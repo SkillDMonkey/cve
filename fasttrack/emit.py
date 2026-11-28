@@ -62,8 +62,9 @@ def unpatched(results: list[SeriesResult]) -> list[dict]:
     """Security fixes we know about that are not in the patch set."""
     rows = []
     for r in results:
+        in_set = _bug_in_set(r, {})
         for c in r.candidates:
-            if c.verdict in (CONFLICT, MISSING) and not c.backport:
+            if c.verdict in (CONFLICT, MISSING) and not c.backport and not (c.unaffected and not in_set(c)):
                 rows.append({"series": r.series, "cves": c.cves, "kev": c.kev, "upstream": c.upstream,
                              "subject": c.subject, "verdict": c.verdict, "files": c.files,
                              "prerequisites": c.prerequisites, "reason": c.reason,
@@ -110,6 +111,7 @@ GROUPS = (("included", "Included"),
           ("backport-stale", "cve/ backport does not apply on this base"),
           ("not-affected-needs-review", "Not affected per work package (needs review)"),
           ("not-affected", "Not affected (reviewed)"),
+          ("not-affected-record", "Not affected per CVE record (stable queued the fix)"),
           ("commit-missing", "Mainline commit not in mirror"))
 
 
@@ -138,7 +140,9 @@ def classify(r: SeriesResult, attempts: dict) -> dict[int, str]:
         elif c.verdict == CONFLICT:
             # A fix that does not apply unchanged is open, or "not affected" per attempts.json.
             key = "needs-backport"
-            if not_affected(c, r.series, attempts) and not in_set(c):
+            if c.unaffected and not in_set(c):
+                key = "not-affected-record"
+            elif not_affected(c, r.series, attempts) and not in_set(c):
                 key = "not-affected" if review(c, r.series, attempts) else "not-affected-needs-review"
         else:
             key = quiet.get(c.verdict, c.verdict)

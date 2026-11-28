@@ -58,6 +58,7 @@ class Candidate:
     build_log: str = ""                                     # compiler errors the patch brings in
     backport: str = ""                                      # cve/<ID>/<series> this patch comes from
     bug_commits: list[str] = field(default_factory=list)    # commits that bring the bug
+    unaffected: bool = False                                # CVE records: this series is not affected
     patch: str = field(default="", repr=False)
 
     def public(self) -> dict:
@@ -92,8 +93,9 @@ def _slug(text: str, n: int = 52) -> str:
 
 
 def _index_cves(records: Iterable[CveRecord], series: tuple[int, int]):
-    """mainline sha → CVE ids, split by whether this series is still exposed."""
+    """mainline sha → CVE ids: all, not "unaffected" in this series, and still unfixed."""
     all_fix: dict[str, list[str]] = {}
+    affected: dict[str, list[str]] = {}
     unfixed: dict[str, list[str]] = {}
     subjects: dict[str, str] = {}
     for r in records:
@@ -101,9 +103,11 @@ def _index_cves(records: Iterable[CveRecord], series: tuple[int, int]):
         for sha in r.fix_commits:
             all_fix.setdefault(sha, []).append(r.cve)
             subjects.setdefault(sha, r.title)
+            if st != "unaffected":
+                affected.setdefault(sha, []).append(r.cve)
             if st == "unfixed":
                 unfixed.setdefault(sha, []).append(r.cve)
-    return all_fix, unfixed, subjects
+    return all_fix, affected, unfixed, subjects
 
 
 def collect(
@@ -115,7 +119,7 @@ def collect(
 ) -> list[Candidate]:
     """Ordered candidate list for one series (queue order first, then mainline)."""
     label = f"{series[0]}.{series[1]}"
-    all_fix, unfixed, subjects = _index_cves(records, series)
+    all_fix, affected, unfixed, subjects = _index_cves(records, series)
     bugs = {r.cve: r.bug_commits for r in records}
     bug_commits = lambda cves: sorted({b for c in cves for b in bugs.get(c, [])})
     out: list[Candidate] = []
@@ -135,7 +139,8 @@ def collect(
             continue
         seen.add(key)
         out.append(Candidate(label, q.upstream or "", q.subject, "stable-queue",
-                             sorted(set(cves)), is_kev, patch=q.body, bug_commits=bug_commits(cves)))
+                             sorted(set(cves)), is_kev, patch=q.body, bug_commits=bug_commits(cves),
+                             unaffected=bool(cves) and not affected.get(q.upstream or "")))
 
     for sha, cves in sorted(unfixed.items()):
         if sha in seen:

@@ -216,6 +216,31 @@ class TestRun(Fixture):
         q = [c for c in self.run_618(mode="all").candidates if c.source == "stable-queue"]
         self.assertEqual([c.verdict for c in q], [engine.ACCEPTED, engine.CONFLICT])
 
+    def queue(self, name, body):
+        q = self.data / "stable-queue" / "queue-6.18"
+        (q / name).write_text(body)
+        (q / "series").write_text((q / "series").read_text() + name + "\n")
+
+    def test_queued_fix_for_unaffected_series_is_not_open(self):
+        # Stable queues the fix of CVE-2026-0005 (record: 6.18 not affected); it does not apply.
+        self.queue("unaffected.patch", "Subject: [PATCH] misc: fix\n\ncommit " + "f" * 40 + " upstream.\n")
+        res = self.run_618()
+        c = next(c for c in res.candidates if c.upstream == "f" * 40)
+        self.assertEqual((c.cves, c.unaffected, c.verdict), (["CVE-2026-0005"], True, engine.CONFLICT))
+        self.assertNotIn("f" * 40, [r["upstream"] for r in emit.unpatched([res])])
+        self.assertEqual(emit.index([res])["CVE-2026-0005"]["6.18"][0]["status"], "not-affected-record")
+
+    def test_queued_fix_for_unaffected_series_still_applies(self):
+        # The record can be wrong: a queued fix that applies stays in the set.
+        foo = (self.repo / "foo.c").read_text().replace("foo line 11", "foo line 11 FIXED")
+        F = commit(self.repo, "foo: other fix", **{"foo.c": foo})
+        body = sh(self.repo, "git", "format-patch", "-1", "--stdout", F)
+        self.queue("applies.patch", body.replace("\n\n", f"\n\ncommit {F} upstream.\n\n", 1))
+        (self.data / "vulns" / "cve" / "published" / "2026" / "CVE-2026-0005.sha1").write_text(F + "\n")
+        self.records = list(vulns.iter_records(self.data / "vulns"))
+        v = {c.upstream: c.verdict for c in self.run_618().candidates}
+        self.assertEqual(v[F], engine.ACCEPTED)
+
     def test_cli_run_writes_patches_and_unpatched_list(self):
         self.assertEqual(cli.main(["--config", str(self.cfg), "run"]), 0)
         d = self.out / "patches" / "6.18"

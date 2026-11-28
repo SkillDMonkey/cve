@@ -339,6 +339,7 @@ def cmd_followups(args) -> int:
 WHY = {"included": "included", "needs-backport": "not included: does not apply, needs a backport",
        "backport-stale": "not included: our backport does not apply on this base",
        "not-affected": "not affected (reviewed)", "not-affected-needs-review": "not affected per work package, not reviewed yet",
+       "not-affected-record": "not affected per CVE record; stable queued a fix that does not apply",
        "in-tree": "fixed: the stable tree has it", "other-arch": "not needed: only architectures we do not build",
        "commit-missing": "not included: fix commit not found"}
 
