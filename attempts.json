@@ -1792,6 +1792,26 @@
       "run": null
     }
   },
+  "CVE-2026-52906": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-11-28",
+      "head": "6.12.119",
+      "outcome": "not-affected-needs-review",
+      "reason": "9p new mount API (1f3e4142c0eb) not in 6.12",
+      "reviewed": "2026-11-28",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-11-28",
+      "head": "6.18.65",
+      "outcome": "not-affected-needs-review",
+      "reason": "9p new mount API (1f3e4142c0eb) not in 6.18",
+      "reviewed": "2026-11-28",
+      "run": null
+    }
+  },
   "CVE-2026-52945": {
     "6.18": {
       "cost": null,
@@ -2426,6 +2446,17 @@
       "run": null
     }
   },
+  "CVE-2026-74260": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-11-28",
+      "head": "6.12.119",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.12 has the per-CPU counter; 1d47b55b36d2 and f37ad9127039 not in 6.12",
+      "reviewed": "2026-11-28",
+      "run": null
+    }
+  },
   "CVE-2026-74272": {
     "6.18": {
       "cost": 0.5865549999999999,
@@ -2951,6 +2982,17 @@
       "run": null
     }
   },
+  "CVE-2026-90059": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-11-28",
+      "head": "6.12.119",
+      "outcome": "not-affected-needs-review",
+      "reason": "stmmac zero-copy RX (df542f669307) not in 6.12",
+      "reviewed": "2026-11-28",
+      "run": null
+    }
+  },
   "CVE-2026-90098": {
     "6.1": {
       "cost": null,
@@ -3359,6 +3401,17 @@
       "run": null
     }
   },
+  "CVE-2026-98268": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-11-28",
+      "head": "6.18.65",
+      "outcome": "not-affected-needs-review",
+      "reason": "mediated guest vPMU APIs (eff95e170275) not in 6.18",
+      "reviewed": "2026-11-28",
+      "run": null
+    }
+  },
   "CVE-2026-98284": {
     "6.18": {
       "cost": null,
@@ -3560,6 +3613,17 @@
       "date": "2026-10-31",
       "head": "6.18.60",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-98571": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-11-28",
+      "head": "6.12.119",
+      "outcome": "not-affected-needs-review",
+      "reason": "stmmac zero-copy RX (df542f669307) not in 6.12",
+      "reviewed": "2026-11-28",
       "run": null
     }
   },
