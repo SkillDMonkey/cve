@@ -528,6 +528,15 @@ git -C tree -c user.name=c -c user.email=c@c commit -qam "baz: fix race" -m "com
         self.assertEqual(self._cve_outcome(), "patched-needs-review")
         self.assertTrue(tree.is_dir())
 
+    def test_collect_not_affected_work_package(self):
+        cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003", "--package"])
+        wdir = self.out / "work" / "CVE-2026-0003" / "6.18"
+        (wdir / "RESULT.md").write_text("Not affected\n\nThe code is not here.\n")
+        cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003", "--collect"])
+        self.assertEqual(self._cve_outcome(), "not-affected-needs-review")
+        a = json.loads((self.out / "attempts.json").read_text())
+        self.assertEqual(a["CVE-2026-0003"]["6.18"]["outcome"], "not-affected-needs-review")
+
     def test_open_result_keeps_backport(self):
         d = self.out / "cve" / "CVE-2026-0003" / "6.18"
         d.mkdir(parents=True)

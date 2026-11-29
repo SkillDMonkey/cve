@@ -232,6 +232,11 @@ def cmd_cve(args) -> int:
                 incident.collect_work(data / "linux", res, wdir, _builder(cfg, args), stack(res))
                 if cid in attempts and res.series in attempts[cid]:
                     attempts[cid][res.series]["outcome"] = res.outcome
+                elif res.outcome == "not-affected-needs-review":
+                    # A package done by hand: record it, so the CVE leaves the open list for review.
+                    attempts.setdefault(cid, {})[res.series] = {
+                        "date": time.strftime("%Y-%m-%d", time.gmtime()), "head": res.head_version,
+                        "outcome": res.outcome, "cost": None, "run": os.environ.get("GITHUB_RUN_ID")}
             elif res.outcome in ("unpatched", "partial") and (args.claude or args.package):
                 wdir = incident.prepare_work(data / "linux", res, out / "work", stack(res))
                 young = _days_in_mainline(data / "linux", fixes, newest_release)
