@@ -43,6 +43,7 @@ find "$repo/.git" -maxdepth 3 -name '*.lock' -delete 2>/dev/null
 
 kmake() { make -s -C "$src" O="$out" ARCH="$arch" CROSS_COMPILE="$cross" -j"$jobs" "$@"; }
 warnings() { grep -c ': warning:' "$1" || true; }
+made_of() { sed -n 's/^ *"made": "\(.*\)",*$/\1/p' "$1/fasttrack.json" 2>/dev/null; }
 
 # Object that compiles $1: the file itself, or the .c in its directory that
 # includes it (e.g. kernel/sched/ext.c in build_policy.c).
@@ -107,24 +108,31 @@ worker() {
 		# Not in the set: on top of the whole set, or skipped when the set has the fix.
 		ver=${d%/}; ver=${ver##*/} prefix=() own=()
 		if [[ $d == cve/* ]] && [ "$(cat "patches/$ver/base" 2>/dev/null)" = "$base" ]; then
+			# A set made again moves after the sets made before it, as the hourly job orders them.
+			made=$(made_of "$d") all=() end=0
 			for p in $(grep -v -e '^#' -e '^$' "patches/$ver/series.conf"); do
-				if grep -q "^X-Fasttrack-Backport: cve/${name%/}$" "patches/$ver/$p"; then
-					own+=("$root/patches/$ver/$p")
-				elif [ ${#own[@]} -eq 0 ]; then
-					prefix+=("$root/patches/$ver/$p")
+				on=$(sed -n 's|^X-Fasttrack-Backport: cve/||p' "patches/$ver/$p")
+				if [ "$on" = "${name%/}" ]; then
+					own+=("$root/patches/$ver/$p"); continue
+				fi
+				all+=("$root/patches/$ver/$p")
+				if [ ${#own[@]} -eq 0 ]; then
+					end=${#all[@]}
+				elif [ -n "$on" ] && om=$(made_of "cve/$on") && [ -n "$made" ] && [[ $om < $made ]]; then
+					end=${#all[@]}
 				fi
 			done
+			prefix=("${all[@]:0:end}")
 			if [ ${#own[@]} -eq 0 ]; then
 				dup=$(sed -n 's/^X-Fasttrack-Upstream: //p' "${patches[@]}" | grep -xFf - <(sed -n 's/^X-Fasttrack-Upstream: //p' "${prefix[@]}") | head -1)
 				if [ -n "$dup" ]; then
 					echo "$name: skipped (patches/$ver has ${dup:0:12})"
 					echo "| $name | skipped | patches/$ver has ${dup:0:12} |" >>"$rows"; continue
 				fi
-				made=$(sed -n 's/^ *"made": "\(.*\)",*$/\1/p' "$d/fasttrack.json" 2>/dev/null)
 				for o in $(for o in "${pending[@]}"; do
 					o=${o%/}/ on=${o#cve/} on=${on%/}
 					[[ $o == cve/*/"$ver"/ ]] && [ "$o" != "${d%/}/" ] || continue
-					om=$(sed -n 's/^ *"made": "\(.*\)",*$/\1/p' "$o/fasttrack.json" 2>/dev/null)
+					om=$(made_of "$o")
 					[ -n "$made" ] && [ -n "$om" ] && [[ $om < $made ]] || continue
 					[ "$(cat "$o/base")" = "$base" ] || continue
 					grep -qs "^X-Fasttrack-Backport: cve/$on$" "patches/$ver"/*.patch && continue
