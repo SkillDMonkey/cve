@@ -868,6 +868,17 @@
       "run": null
     }
   },
+  "CVE-2025-38675": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 already calls xfrm_hash_ptrs_get() right after rcu_read_lock() (stable 80610185e9dd); no state cache path",
+      "reviewed": "2026-11-29",
+      "run": null
+    }
+  },
   "CVE-2025-39707": {
     "6.1": {
       "cost": null,
