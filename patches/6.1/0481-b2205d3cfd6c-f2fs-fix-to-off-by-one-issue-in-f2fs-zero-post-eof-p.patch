@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: b2205d3cfd6c76fd5c5443ee9fdb498cfb0e1c66
+X-Fasttrack-CVE: CVE-2026-93235
+X-Fasttrack-Backport: cve/CVE-2026-93235/6.1
+From: Chao Yu <chao@kernel.org>
+Date: Tue, 11 Aug 2026 15:16:36 +0800
+Subject: [PATCH] f2fs: fix to off-by-one issue in f2fs_zero_post_eof_page()
+
+commit b2205d3cfd6c76fd5c5443ee9fdb498cfb0e1c66 upstream.
+
+Otherwise, it will drop one more page after new_size which is not
+necessary.
+
+Cc: stable@kernel.org
+Fixes: ba8dac350faf ("f2fs: fix to zero post-eof page")
+Signed-off-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+---
+ fs/f2fs/file.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 9e14e6cb6d8934..9405f86545f34c 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -50,7 +50,7 @@ static void f2fs_zero_post_eof_page(struct inode *inode,
+ 	if (lock)
+ 		filemap_invalidate_lock(inode->i_mapping);
+ 	/* zero or drop pages only in range of [old_size, new_size] */
+-	truncate_inode_pages_range(inode->i_mapping, old_size, new_size);
++	truncate_inode_pages_range(inode->i_mapping, old_size, new_size - 1);
+ 	if (lock)
+ 		filemap_invalidate_unlock(inode->i_mapping);
+ }

@@ -3382,45 +3382,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2024-26890"
-    ],
-    "kev": false,
-    "upstream": "de4e88ec58c4202efd1f02eebb4939bbf6945358",
-    "subject": "Bluetooth: btrtl: fix out of bounds memory access",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/bluetooth/hci_h5.c"
-    ],
-    "prerequisites": [
-      "3c0d41f141c9 Bluetooth: hci_h5: Complements reliable packet processing logic",
-      "e15f44fb9cb2 bluetooth: Explicitly include correct DT includes",
-      "7a6d793e9ca8 Bluetooth: hci_h5: Add ability to allocate memory for private data"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/bluetooth/hci_h5.c\ndrivers/bluetooth/hci_h5.c:1073:10: error: \u2018struct h5_vnd\u2019 has no member named \u2018sizeof_priv\u2019"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2024-26888"
-    ],
-    "kev": false,
-    "upstream": "a6e06258f4c31eba0fcd503e19828b5f8fe7b08b",
-    "subject": "Bluetooth: msft: Fix memory leak",
-    "verdict": "needs-backport",
-    "files": [
-      "net/bluetooth/msft.c"
-    ],
-    "prerequisites": [
-      "493ea69970e2 Bluetooth: Convert MSFT filter HCI cmd to hci_sync",
-      "41c56aa94c64 Bluetooth: msft: __hci_cmd_sync() doesn't return NULL"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2024-36951"
     ],
     "kev": false,
@@ -4245,39 +4206,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2024-58241"
-    ],
-    "kev": false,
-    "upstream": "989fa5171f005ecf63440057218d8aeb1795287d",
-    "subject": "Bluetooth: hci_core: Disable works on hci_unregister_dev",
-    "verdict": "needs-backport",
-    "files": [
-      "net/bluetooth/hci_core.c",
-      "net/bluetooth/hci_sync.c"
-    ],
-    "prerequisites": [
-      "e411443c3255 Bluetooth: hci_sync: Fix not setting static address",
-      "ae051b044ebf Bluetooth: hci_sync: Fix smatch warning",
-      "f5d13029a41d Bluetooth: hci_sync: Don't wait peer's reply when powering off",
-      "9f5ae8fcae12 Bluetooth: hci_sync: Remove duplicate statement",
-      "288c90224eec Bluetooth: Enable all supported LE PHY by default",
-      "c09b80be6ffc Bluetooth: hci_conn: Fix not waiting for HCI_EVT_LE_CIS_ESTABLISHED",
-      "6945795bc81a Bluetooth: fix use-bdaddr-property quirk",
-      "7f74563e6140 Bluetooth: ISO: do not emit new LE Create CIS if previous is pending",
-      "6a42e9bfd17f Bluetooth: ISO: Support multiple BIGs",
-      "c33362a528d9 Bluetooth: hci_sync: Enable events for BIS capable devices",
-      "04a51d616929 Bluetooth: hci_sync: Fix not handling ISO_LINK in hci_abort_conn_sync",
-      "f777d8827817 Bluetooth: ISO: Notify user space about failed bis connections",
-      "3f19ffb2f924 Bluetooth: af_bluetooth: Make BT_PKT_STATUS generic",
-      "2889bdd0a9a1 Bluetooth: hci_sync: delete CIS in BT_OPEN/CONNECT/BOUND when aborting",
-      "094e3639623e Bluetooth: hci_sync: Fix handling of HCI_OP_CREATE_CONN_CANCEL"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2024-50217"
     ],
     "kev": false,
@@ -4766,40 +4694,6 @@
     "prerequisites": [],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## drivers/media/test-drivers/vimc/vimc-streamer.c\ndrivers/media/test-drivers/vimc/vimc-streamer.c:66:22: error: implicit declaration of function \u2018v4l2_subdev_is_streaming\u2019 [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2025-21907"
-    ],
-    "kev": false,
-    "upstream": "b81679b1633aa43c0d973adfa816d78c1ed0d032",
-    "subject": "mm: memory-failure: update ttu flag inside unmap_poisoned_folio",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/internal.h",
-      "mm/memory-failure.c",
-      "mm/memory_hotplug.c"
-    ],
-    "prerequisites": [
-      "9fb6beea79c6 filemap: find_get_entries() now updates start offset",
-      "b5f1fc98c62b mm: memory-failure: make put_ref_page() more useful",
-      "183a7c5d15d3 mm: memory-failure: avoid pfn_valid() twice in soft_offline_page()",
-      "b66d00dfebe7 mm: memory-failure: make action_result() return int",
-      "e591ef7d96d6 mm,hwpoison,hugetlb,memory_hotplug: hotremove memory section with hwpoisoned hugepage",
-      "d027122d8363 mm/hwpoison: move definitions of num_poisoned_pages_* to memory-failure.c",
-      "a46c9304b4bb mm/hwpoison: pass pfn to num_poisoned_pages_*()",
-      "5033091de814 mm/hwpoison: introduce per-memory_block hwpoison counter",
-      "dad6a5eb5556 mm,hugetlb: use folio fields in second tail page",
-      "e0ff42804233 mm/memory-failure.c: cleanup in unpoison_memory",
-      "04a42e72d77a mm: move folio_set_compound_order() to mm/internal.h",
-      "799fb82aa132 tools/vm: rename tools/vm to tools/mm",
-      "eec20426d48b mm: convert head_subpages_mapcount() into folio_nr_pages_mapped()",
-      "4c110ec98e39 mm/memory-failure: convert __get_huge_page_for_hwpoison() to folios",
-      "bc1cfde19467 mm/memory-failure: convert try_memory_failure_hugetlb() to folios"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
   },
   {
     "series": "6.1",
@@ -5598,38 +5492,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2025-39775"
-    ],
-    "kev": false,
-    "upstream": "772e5b4a5e8360743645b9a466842d16092c4f94",
-    "subject": "mm/mremap: fix WARN with uffd that has remap events disabled",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/mremap.c"
-    ],
-    "prerequisites": [
-      "7d4a8be0c4b2 mm/mmu_notifier: remove unused mmu_notifier_range_update_to_read_only export",
-      "183654ce26a5 mmap: change do_mas_munmap and do_mas_aligned_munmap() to use vma iterator",
-      "a27a11f92fe2 mm/mremap: use vmi version of vma_merge()",
-      "9760ebffbf55 mm: switch vma_merge(), split_vma(), and __split_vma to vma iterator",
-      "b373037fa9bb mm: add vma iterator to vma_adjust() arguments",
-      "6b73cff239e5 mm: change munmap splitting order and move_vma()",
-      "b2b3b886738f mm: don't use __vma_adjust() in __split_vma()",
-      "7c9813e886bb mm/mremap: convert vma_adjust() to vma_expand()",
-      "e430a95a04ef mm: replace VM_LOCKED_CLEAR_MASK with VM_LOCKED_MASK",
-      "1c71222e5f23 mm: replace vma->vm_flags direct modifications with modifier calls",
-      "4bfbe371dbc5 mm/mremap: simplify vma expansion again",
-      "d6ac235de4ba mm/mremap: write-lock VMA while remapping it to a new address range",
-      "3c54a298db4c mm/mmap: refactor mlock_future_check()",
-      "b0cc5e89caad mm/mlock: rename mlock_future_check() to mlock_future_ok()",
-      "a5be621ee292 mm/mremap: retry if either pte_offset_map_*lock() fails"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2025-39862"
     ],
     "kev": false,
@@ -5952,42 +5814,6 @@
       "16603704559c iommu: Add attach/detach_dev_pasid iommu interfaces",
       "136467962e49 iommu: Add IOMMU SVA domain support",
       "be51b1d6bbff iommu/sva: Refactoring iommu_sva_bind/unbind_device()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2025-68304"
-    ],
-    "kev": false,
-    "upstream": "79a2d4678ba90bdba577dc3af88cc900d6dcd5ee",
-    "subject": "Bluetooth: hci_core: lookup hci_conn on RX path on protocol side",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/bluetooth/hci_core.h",
-      "net/bluetooth/hci_core.c",
-      "net/bluetooth/iso.c",
-      "net/bluetooth/l2cap_core.c",
-      "net/bluetooth/sco.c"
-    ],
-    "prerequisites": [
-      "c9209b269afd Bluetooth: btusb: Introduce generic USB reset",
-      "d11ab690c300 Bluetooth: hci_conn: use HCI dst_type values also for BIS",
-      "462fcd53924c Bluetooth: Add CONFIG_BT_LE_L2CAP_ECRED",
-      "294d749b5df5 Bluetooth: btintel: Iterate only bluetooth device ACPI entries",
-      "d4b20f0b8491 Bluetooth: hci_core: Make hci_conn_hash_add append to the list",
-      "b8b23001b802 Bluetooth: L2CAP: Delay identity address updates",
-      "0fe8c8d07134 Bluetooth: Split bt_iso_qos into dedicated structures",
-      "288c90224eec Bluetooth: Enable all supported LE PHY by default",
-      "06149746e720 Bluetooth: hci_conn: Add support for linking multiple hcon",
-      "a2ac591cb4d8 Bluetooth: Fix UAF in hci_conn_hash_flush again",
-      "14f0dceca60b Bluetooth: ISO: Rework sync_interval to be sync_factor",
-      "ae7533613133 Bluetooth: Check for ISO support in controller",
-      "a0bfde167b50 Bluetooth: ISO: Add support for connecting multiple BISes",
-      "7f74563e6140 Bluetooth: ISO: do not emit new LE Create CIS if previous is pending",
-      "6a42e9bfd17f Bluetooth: ISO: Support multiple BIGs"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -6461,38 +6287,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-45901"
-    ],
-    "kev": false,
-    "upstream": "7f261bb906bf527c4a6e2a646e2d5f3679f2a8bc",
-    "subject": "netfilter: nf_tables: revert commit_mutex usage in reset path",
-    "verdict": "needs-backport",
-    "files": [
-      "net/netfilter/nf_tables_api.c"
-    ],
-    "prerequisites": [
-      "3a07327d10a0 netfilter: nft_inner: support for inner tunnel header matching",
-      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
-      "8daa8fde3fc3 netfilter: nf_tables: Introduce NFT_MSG_GETRULE_RESET",
-      "98cbc40e4f7d netfilter: nft_inner: fix IS_ERR() vs NULL check",
-      "f80a612dd77c netfilter: nf_tables: add support to destroy operation",
-      "1fb7696ac6c3 netfilter: nf_tables: fix wrong pointer passed to PTR_ERR()",
-      "e38fbfa972eb netfilter: nf_tables: merge nft_rules_old structure and end of ruleblob marker",
-      "63e9bbbcca60 netfilter: nf_tables: don't store chain address on jump",
-      "00c320f9b755 netfilter: nf_tables: make validation state per table",
-      "c3c060adc024 netfilter: nf_tables: extended netlink error reporting for netdevice",
-      "28339b21a365 netfilter: nf_tables: do not send complete notification of deletions",
-      "b9703ed44ffb netfilter: nf_tables: support for adding new devices to an existing netdev chain",
-      "7d937b107108 netfilter: nf_tables: support for deleting devices in an existing netdev chain",
-      "207296f1a03b netfilter: nf_tables: allow to create netdev chain without device",
-      "8509f62b0b07 netfilter: nf_tables: hit ENOENT on unexisting chain/flowtable update with missing attributes"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-23341"
     ],
     "kev": false,
@@ -6680,38 +6474,6 @@
       "a9d47a50cf25 netfs: Revert \"netfs: Switch debug logging to pr_debug()\"",
       "f4d3cde410cc netfs: Remove redundant use of smp_rmb()",
       "06fa229ceb36 netfs: Abstract out a rolling folio buffer implementation"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-46130"
-    ],
-    "kev": false,
-    "upstream": "430a05cb926f6bdf53e81460a2c3a553257f3f61",
-    "subject": "dm-verity-fec: fix reading parity bytes split across blocks (take 3)",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/md/dm-verity-fec.c"
-    ],
-    "prerequisites": [
-      "26cb62a28580 dm: remove unnecessary (void*) conversions",
-      "05bdb9965305 block: replace fmode_t with a block-specific type for block open flags",
-      "d95e2c34a3ca dm verity: Fix IO priority lost when reading FEC and hash",
-      "cf715f4b7eb5 dm-verity: always \"map\" the data blocks",
-      "e8f5e933013a dm-verity: make verity_hash() take dm_verity_io instead of ahash_request",
-      "5c292ac6e69f block: Delete bio_prio()",
-      "548c6edbed92 dm-verity FEC: Avoid copying RS parity bytes twice.",
-      "66be40a14e49 dm-verity: fix a memory leak if some arguments are specified multiple times",
-      "bdf253d580d7 dm-verity: remove support for asynchronous hashes",
-      "379475dc88fc dm-verity: reduce scope of real and wanted digests",
-      "ae97648e14f7 dm verity fec: Expose corrected block count via status",
-      "b9dd1f71e6fc dm-verity: remove useless mempool",
-      "b140a921eadf dm-verity: move dm_verity_fec_io to mempool",
-      "533e641b4587 dm-verity: make dm_verity_fec_io::bufs variable-length",
-      "1a257c5fd33a dm-verity: make verity_fec_is_enabled() an inline function"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -7233,32 +6995,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99294"
-    ],
-    "kev": false,
-    "upstream": "1d47b55b36d2ec73fe6901212c8b28a593c3b27c",
-    "subject": "netfilter: nft_fwd_netdev: use recursion counter in neigh egress path",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/netfilter/nf_dup_netdev.h",
-      "net/netfilter/nf_dup_netdev.c",
-      "net/netfilter/nft_fwd_netdev.c"
-    ],
-    "prerequisites": [
-      "a412dbf40ff3 netfilter: nf_tables: limit allowed range via nla_policy",
-      "94090b23f3f7 netfilter: add missing module descriptions",
-      "f37ad9127039 netfilter: nf_dup_netdev: Move the recursion counter struct netdev_xmit",
-      "6b94d081f81d netfilter: nf_tables: remove register tracking infrastructure",
-      "c6f85577584b netfilter: nf_tables_offload: add nft_flow_action_entry_next() and use it",
-      "1049970d7583 netfilter: replace skb_try_make_writable() by skb_ensure_writable()",
-      "0a0b35f0bf10 netfilter: nft_fwd_netdev: add device and headroom validate with neigh forwarding"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-97515"
     ],
     "kev": false,
@@ -7579,70 +7315,6 @@
       "5614c8c487f6 ksmbd: replace generic_fillattr with vfs_getattr",
       "fa9415d4024f ksmbd: mark SMB2_SESSION_EXPIRED to session when destroying previous session",
       "c8efcc786146 ksmbd: add support for durable handles v1/v2"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-63812"
-    ],
-    "kev": false,
-    "upstream": "1f70ddb28a3c71df124da5fa4040c808116d6bb9",
-    "subject": "f2fs: fix incorrect FI_NO_EXTENT handling in __destroy_extent_node()",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/f2fs/extent_cache.c"
-    ],
-    "prerequisites": [
-      "71644dff4811 f2fs: add block_age-based extent cache",
-      "fe59109ae5c0 f2fs: initialize extent_cache parameter",
-      "ed2724765e58 f2fs: don't mix to use union values in extent_info",
-      "22a341b43036 f2fs: should use a temp extent_info for lookup",
-      "04a91ab01684 f2fs: add a f2fs_lookup_extent_cache_block helper",
-      "b03a41a495df f2fs: fix wrong calculation of block age",
-      "d23be468eada f2fs: add sysfs nodes to set last_age_weight",
-      "269d11948100 f2fs: fix to do sanity check on extent cache correctly",
-      "f69475dd4878 f2fs: factor out discard_cmd usage from general rb_tree use",
-      "bf21acf9959a f2fs: remove entire rb_entry sharing",
-      "bd90c5cd339a f2fs: relax sanity check if checkpoint is corrupted",
-      "8375be2b6414 f2fs: remove unnessary comment in __may_age_extent_tree",
-      "31f85ccc84b8 f2fs: unify the error handling of f2fs_is_valid_blkaddr",
-      "128d333f0dff f2fs: introduce device aliasing file",
-      "009a8241a8e5 f2fs: add a sysfs node to limit max read extent count per-inode"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-64525"
-    ],
-    "kev": false,
-    "upstream": "3e52417318473782012b236d0325bf7d2266a597",
-    "subject": "xfrm: move policy_bydst RCU sync from per-netns .exit to .pre_exit",
-    "verdict": "needs-backport",
-    "files": [
-      "net/xfrm/xfrm_policy.c"
-    ],
-    "prerequisites": [
-      "cc2bbbfd9a50 xfrm: Remove not-used total variable",
-      "f157c416c51a xfrm: a few coding style clean ups",
-      "bd12240337f4 xfrm: add extack to xfrm_do_migrate",
-      "919e43fad516 xfrm: add an interface to offload policy",
-      "3c611d40c692 xfrm: speed-up lookup of HW policies",
-      "bf06fcf4be0f xfrm: add missed call to delete offloaded policies",
-      "762c8dc7f269 net: dst: remove unnecessary input parameter in dst_alloc and dst_init",
-      "2b1dc6285c3f xfrm: pass struct net to xfrm_decode_session wrappers",
-      "45f87dd6b309 xfrm: move mark and oif flowi decode into common code",
-      "7a0207094f1b xfrm: policy: replace session decode with flow dissector",
-      "eefed7662ff2 xfrm: policy: fix layer 4 flowi decoding",
-      "8f0ec8c68175 bpf: xfrm: Add bpf_xdp_get_xfrm_state() kfunc",
-      "1982a2a02c91 xfrm: Clear low order bits of ->flowi4_tos in decode_session4().",
-      "63b21caba17e xfrm: introduce forwarding of ICMP Error messages",
-      "1476de6d2b57 xfrm: Simplify the allocation of slab caches in xfrm_policy_init"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -8074,40 +7746,6 @@
       "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF",
       "6728aea7216c bpf: Refactor btf_struct_access",
       "32637e33003f bpf: Expand map key argument of bpf_redirect_map to u64"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-72463"
-    ],
-    "kev": false,
-    "upstream": "8045c0df98d4f14c54e5cb875f1c9c0ce89fe4ff",
-    "subject": "xfrm: Fix dev use-after-free in xfrm async resumption",
-    "verdict": "needs-backport",
-    "files": [
-      "net/ipv4/xfrm4_input.c",
-      "net/ipv6/xfrm6_input.c",
-      "net/xfrm/xfrm_input.c"
-    ],
-    "prerequisites": [
-      "f7fe25a6f005 xfrm: update x->lastused for every packet",
-      "172bf009c18d xfrm: Support GRO for IPv4 ESP in UDP encapsulation",
-      "221ddb723d90 xfrm: Support GRO for IPv6 ESP in UDP encapsulation",
-      "53a5b4f2ea85 xfrm Fix use after free in __xfrm6_udp_encap_rcv.",
-      "80bfab79b835 net: adopt skb_network_offset() and similar helpers",
-      "edbc666cdcbf net: move netdev_max_backlog to net_hotdata",
-      "aeb48a428d7d udpencap: Remove Obsolete UDP_ENCAP_ESPINUDP_NON_IKE Support",
-      "304b44f0d5a4 xfrm: Add dir validation to \"in\" data path lookup",
-      "54fcc6189dfb xfrm: Fix input error path memory access",
-      "15f5fe9e8483 xfrm: Log input direction mismatch error in one place",
-      "4ecbac84b5b8 xfrm: Support crypto offload for inbound IPv4 UDP-encapsulated ESP packet",
-      "66fb6386d358 ipv4: Convert ip_route_input_noref() to dscp_t.",
-      "81a331a0e72d xfrm: Add an inbound percpu state cache.",
-      "7ac64f4598b4 xfrm: add mode_cbs module functionality",
-      "f835bdae7167 net: remove init_dummy_netdev()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -8558,38 +8196,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-90373"
-    ],
-    "kev": false,
-    "upstream": "6486e11a6e2f679597af2d5bb48c3b07a2b2a7ba",
-    "subject": "wifi: mt76: mt7915: clear wcid mask under mutex after RCU pointer clear",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/wireless/mediatek/mt76/mt7915/main.c"
-    ],
-    "prerequisites": [
-      "ee0863aecdec wifi: mt76: mt7915: deal with special variant of mt7916",
-      "7a9a957b2be6 wifi: mt76: mt7915: add spatial extension index support",
-      "150b91419d3d wifi: mt76: mt7915: enable use_cts_prot support",
-      "d107501ae881 wifi: mt76: move aggr_stats array in mt76_phy",
-      "c6cde7b751ee wifi: mt76: mt7915: enable WED RX stats",
-      "3dc00ecf242e wifi: mt76: mt7915: add support to configure spatial reuse parameter set",
-      "66b181b8a991 wifi: mt76: mt7915: enable .sta_set_txpwr support",
-      "6f917bba8709 wifi: mt76: mt7915: fix band_idx usage",
-      "3eb50cc90534 wifi: mt76: mt7915: rely on band_idx of mt76_phy",
-      "5ad42d19f659 wifi: mt76: mt7915: rework mt7915_mcu_set_thermal_throttling",
-      "192ad4066065 wifi: mt76: enable page_pool stats",
-      "731425f3a940 wifi: mt76: add EHT rate stats for ethtool",
-      "885f7af7e544 wifi: mt76: mt7915: remove mt7915_mcu_beacon_check_caps()",
-      "943e4fb96e6f wifi: mt76: mt7915: report tx retries/failed counts for non-WED path",
-      "161a7528e407 wifi: mt76: mt7915: rework tx packets counting when WED is active"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99369"
     ],
     "kev": false,
@@ -8751,29 +8357,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-90170"
-    ],
-    "kev": false,
-    "upstream": "e9b33376bd07bca4175f7bcc2d6034ef250f8181",
-    "subject": "ksmbd: validate ipc response length before dereferencing its fields",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/transport_ipc.c"
-    ],
-    "prerequisites": [
-      "a77e0e02af1c ksmbd: add support for supplementary groups",
-      "0066f623bce8 ksmbd: use __GFP_RETRY_MAYFAIL",
-      "43fb7bce8866 ksmbd: fix broken transfers when exceeding max simultaneous operations",
-      "fe4b4188ebc2 ksmbd: Remove unused functions",
-      "3df614ebc976 ksmbd: ipc: use kzalloc_flex and __counted_by",
-      "8f1b796ff113 ksmbd: add AAPL kAAPL_SERVER_QUERY create context support"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-98162"
     ],
     "kev": false,
@@ -8924,22 +8507,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99342"
-    ],
-    "kev": false,
-    "upstream": "eacdb76c5f04956035c5d7f7e1973028f30684a2",
-    "subject": "KVM: x86/xen: Enforce 4-byte alignment of vcpu_info registration",
-    "verdict": "needs-backport",
-    "files": [
-      "arch/x86/kvm/xen.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-98365"
     ],
     "kev": false,
@@ -8966,22 +8533,6 @@
       "5ff31dfcd6d2 Subject: RDMA/rxe: Handle zero length rdma",
       "72a03627443d RDMA/rxe: Remove rxe_alloc()"
     ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-99360"
-    ],
-    "kev": false,
-    "upstream": "14996e662f3b734427e2d645cacffc27b779f7d1",
-    "subject": "NFSD: Set nn->cld_net before registering the cld pipe",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/nfsd/nfs4recover.c"
-    ],
-    "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -9076,56 +8627,6 @@
       "a69ce85ec9af filelock: split common fields into struct file_lock_core",
       "16f9ce818901 smb/server: adapt to breakup of struct file_lock",
       "5614c8c487f6 ksmbd: replace generic_fillattr with vfs_getattr"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-99522"
-    ],
-    "kev": false,
-    "upstream": "8a8088b899e4cdfe558428cd6113d45df81625be",
-    "subject": "RDMA/irdma: avoid use-after-free in icrdma_remove",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/hw/irdma/icrdma_if.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98295"
-    ],
-    "kev": false,
-    "upstream": "d236517c264e41dc09833c708ef23bccb7a91219",
-    "subject": "Bluetooth: coredump: Quiesce dump work on unregister",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/bluetooth/coredump.h",
-      "net/bluetooth/coredump.c",
-      "net/bluetooth/hci_core.c"
-    ],
-    "prerequisites": [
-      "3f19ffb2f924 Bluetooth: af_bluetooth: Make BT_PKT_STATUS generic",
-      "3cd43dd15f9d Bluetooth: Remove unnecessary NULL check before vfree()",
-      "d77433cdd252 Bluetooth: Disconnect connected devices before rfkilling adapter",
-      "7c2cc5b1db50 Bluetooth: Add proper definitions for scan interval and window",
-      "2e2515c1ba38 Bluetooth: hci_event: Set DISCOVERY_FINDING on SCAN_ENABLED",
-      "21d74b6b4e82 LE Create Connection command timeout increased to 20 secs",
-      "8f7dfe171c57 Bluetooth: hci_core: Prefer struct_size over open coded arithmetic",
-      "c61e41121036 Bluetooth: hci_core: Prefer array indexing over pointer arithmetic",
-      "f25b7fd36cc3 Bluetooth: Add vendor-specific packet classification for ISO data",
-      "92048ab2e2e6 Bluetooth: hci_core: Remove usage of hci_req_sync",
-      "176cbeceb5c5 Bluetooth: hci_core: Don't use hci_prepare_cmd",
-      "8bedf130c265 Bluetooth: hci_sync: Move handling of interleave_scan",
-      "936daee9cf08 Bluetooth: Remove hci_request.{c,h}",
-      "df3d6a3e01fd Bluetooth: hci_event: Fix setting DISCOVERY_FINDING for passive scanning",
-      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -9326,41 +8827,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99482"
-    ],
-    "kev": false,
-    "upstream": "c53791d673ed4da6759d276078627ec4d0c6536b",
-    "subject": "ASoC: amd: ps: fix snd_acp63_remove() teardown ordering",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/soc/amd/ps/acp63.h",
-      "sound/soc/amd/ps/pci-ps.c",
-      "sound/soc/amd/ps/ps-common.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-99381"
-    ],
-    "kev": false,
-    "upstream": "531aa4239b0d80d7146b102b98f7aa7da989ccdd",
-    "subject": "smb: client: reject short or out-of-range FIND response parameters",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/client/cifssmb.c",
-      "fs/smb/client/trace.h"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-98839"
     ],
     "kev": false,
@@ -9519,22 +8985,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99576"
-    ],
-    "kev": false,
-    "upstream": "b9b036bd1e2cfbc189d5811d62d8711e216c40b3",
-    "subject": "f2fs: zone: fix to avoid bio split on sequential zone",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/f2fs/data.c"
-    ],
-    "prerequisites": [],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## fs/f2fs/data.c\nfs/f2fs/data.c:466:13: error: implicit declaration of function \u2018f2fs_is_sequential_zone_area\u2019 [-Wimplicit-function-declaration]\ninclude/linux/f2fs_fs.h:18:41: error: called object is not a function or function pointer"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99570"
     ],
     "kev": false,
@@ -9602,760 +9052,33 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99643"
+      "CVE-2026-98295"
     ],
     "kev": false,
-    "upstream": "eadce52a9ef657d561b3e76c9b5f178bd99735f5",
-    "subject": "khugepaged: fix readahead lock inversion in collapse_file()",
+    "upstream": "d236517c264e41dc09833c708ef23bccb7a91219",
+    "subject": "Bluetooth: coredump: Quiesce dump work on unregister",
     "verdict": "needs-backport",
     "files": [
-      "mm/khugepaged.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-99571"
-    ],
-    "kev": false,
-    "upstream": "2eeeaa9c1ff0c429096acc2947c296db6a56f96d",
-    "subject": "nvme-tcp: Validate the queue state under the queue lock in the address attribute",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/nvme/host/tcp.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-99725"
-    ],
-    "kev": false,
-    "upstream": "1f1f8e8c5176234fa31858cd25f2e9b88aac0a45",
-    "subject": "cipso: fix optlen corruption in cipso_v4_delopt()",
-    "verdict": "needs-backport",
-    "files": [
-      "net/ipv4/cipso_ipv4.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-99676"
-    ],
-    "kev": false,
-    "upstream": "5b5d8f351dd96f56a58bb516a80e2d4d742fe4e2",
-    "subject": "net: restore refcount ordering for lockless socket access",
-    "verdict": "needs-backport",
-    "files": [
-      "net/core/filter.c",
-      "net/ipv4/inet_connection_sock.c",
-      "net/ipv4/inet_hashtables.c",
-      "net/ipv4/inet_timewait_sock.c",
-      "net/ipv4/syncookies.c",
-      "net/ipv4/tcp_fastopen.c",
-      "net/ipv6/inet6_hashtables.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2024-26944"
-    ],
-    "kev": false,
-    "upstream": "1ec17ef59168a1a6f1105f5dc517f783839a5302",
-    "subject": "btrfs: zoned: fix use-after-free in do_zone_finish()",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/btrfs/zoned.c"
+      "include/net/bluetooth/coredump.h",
+      "net/bluetooth/coredump.c",
+      "net/bluetooth/hci_core.c"
     ],
     "prerequisites": [
-      "c7f13d428ea1 btrfs: move fs wide helpers out of ctree.h",
-      "07e81dc94474 btrfs: move accessor helpers into accessors.h",
-      "43dd529abed2 btrfs: update function comments",
-      "fd463ac4616e btrfs: zoned: use helper to check a power of two zone size",
-      "12adffe6cfb8 btrfs: fix uninitialized variable warning in btrfs_sb_log_location",
-      "cd30d3bc78d9 btrfs: zoned: fix uninitialized variable warning in btrfs_get_dev_zones",
-      "69ccf3f4244a btrfs: handle recording of zoned writes in the storage layer",
-      "243cf8d1b673 btrfs: calculate file system wide queue limit for zoned mode",
-      "d5e4377d5051 btrfs: split zone append bios in btrfs_submit_bio",
-      "921603c76246 btrfs: pass a btrfs_bio to btrfs_use_append",
-      "fdf9a37dcfd4 btrfs: never return true for reads in btrfs_use_zone_append",
-      "04f0847c4552 btrfs: don't rely on unchanging ->bi_bdev for zone append remaps",
-      "e15acc25880c btrfs: zoned: drop space_info->active_total_bytes",
-      "4317ff0056be btrfs: introduce btrfs_bio::fs_info member",
-      "b5345d6ceeee btrfs: export bitmap_test_range_all_{set,zero}"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2024-47703"
-    ],
-    "kev": false,
-    "upstream": "5d99e198be279045e6ecefe220f5c52f8ce9bfd5",
-    "subject": "bpf, lsm: Add check for BPF LSM return value",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "include/linux/bpf_lsm.h",
-      "kernel/bpf/bpf_lsm.c",
-      "kernel/bpf/btf.c",
-      "kernel/bpf/verifier.c"
-    ],
-    "prerequisites": [
-      "9ef40974a82a bpf: Allow ringbuf memory to be used as map key",
-      "d1673304097c bpf: Consider all mem_types compatible for map_{key,value} args",
-      "0593dd34e534 bpf: Append _recur naming to the bpf_task_storage helper proto",
-      "4279adb094a1 bpf: Add new bpf_task_storage_get proto with no deadlock detection",
-      "8a7dac37f27a bpf: Add new bpf_task_storage_delete proto with no deadlock detection",
-      "c4bcfb38a95e bpf: Implement cgroup storage available to non-cgroup-attached bpf progs",
-      "b6d207999c35 bpf: Fix a typo in comment for DFS algorithm",
-      "23da464dd6b8 bpf: Allow specifying volatile type modifier for kptrs",
-      "a28ace782e68 bpf: Drop reg_type_may_be_refcounted_or_null",
-      "aa3496accc41 bpf: Refactor kptr_off_tab into btf_record",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "f71b2f64177a bpf: Refactor map->off_arr handling",
-      "2d577252579b bpf: Remove BPF_MAP_OFF_ARR_MAX",
-      "e5feed0f64f7 bpf: Fix copy_map_value, zero_map_value",
-      "f0c5941ff5b2 bpf: Support bpf_list_head in map values"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2024-53176"
-    ],
-    "kev": false,
-    "upstream": "3fa640d035e5ae526769615c35cb9ed4be6e3662",
-    "subject": "smb: During unmount, ensure all cached dir instances drop their dentry",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/client/cached_dir.c",
-      "fs/smb/client/cached_dir.h",
-      "fs/smb/client/cifsfs.c",
-      "fs/smb/client/cifsglob.h",
-      "fs/smb/client/inode.c",
-      "fs/smb/client/trace.h"
-    ],
-    "prerequisites": [
-      "dc765027ed29 cifs: print nosharesock value while dumping mount options",
-      "acf35d79ee8c cifs: print more detail when invalidate_inode_mapping fails",
-      "3ae872de4107 smb: client: fix shared DFS root mounts with different prefixes",
-      "61986a58bc6a cifs: new dynamic tracepoint to track ses not found errors",
-      "d14de8067e3f cifs: Add a laundromat thread for cached directories",
-      "ed5f17f66ef3 fs: Pass argument to fcntl_setlease as int",
-      "c071b34f62dd cifs: is_network_name_deleted should return a bool",
-      "9448765397b6 smb: convert to ctime accessor functions",
-      "a43f95fdd394 cifs: fix charset issue in reconnection",
-      "0d72b92883c6 fs: pass the request_mask to generic_fillattr",
-      "ce04127c5849 smb: client: ensure to try all targets when finding nested links",
-      "8b4e285d8ce3 smb: client: move some params to cifs_open_info_data",
-      "0a049935e47e smb: client: get rid of dfs naming in automount code",
-      "348a04a8d113 smb: client: get rid of dfs code dep in namespace.c",
-      "5f71ebc41294 smb: client: parse reparse point flag in create response"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2025-38207"
-    ],
-    "kev": false,
-    "upstream": "2b12d06c37fd3a394376f42f026a7478d826ed63",
-    "subject": "mm: fix uprobe pte be overwritten when expanding vma",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/vma.c",
-      "mm/vma.h"
-    ],
-    "prerequisites": [
-      "49b1b8d6f683 mm: move internal core VMA manipulation functions to own file",
-      "40b88644dd92 mm: remove arch_unmap()",
-      "4d1b3416659b mm: move can_modify_vma to mm/vma.h",
-      "df2a7df9a9aa mm/munmap: replace can_modify_mm with can_modify_vma",
-      "23c57d1fa2b9 mseal: replace can_modify_mm_madv with a vma variant",
-      "b7012d513f81 mm/vma: correctly position vma_iterator in __split_vma()",
-      "7e7b2370ed05 mm/vma: introduce abort_munmap_vmas()",
-      "01cf21e9e119 mm/vma: introduce vmi_complete_munmap_vmas()",
-      "6898c9039bc8 mm/vma: extract the gathering of vmas from do_vmi_align_munmap()",
-      "dba14840905f mm/vma: introduce vma_munmap_struct for use in munmap operations",
-      "17f1ae9b40c6 mm/vma: change munmap to use vma_munmap_struct() for accounting and surrounding vmas",
-      "89b2d2a57eb9 mm/vma: extract validate_mm() from vma_complete()",
-      "9014b230d88d mm/vma: expand mmap_region() munmap call",
-      "58e60f828427 mm/vma: support vma == NULL in init_vma_munmap()",
-      "d744f4acb81a mm/mmap: reposition vma iterator in mmap_region()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-31487"
-    ],
-    "kev": false,
-    "upstream": "cc34d77dd48708d810c12bfd6f5bf03304f6c824",
-    "subject": "spi: use generic driver_override infrastructure",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/spi/spi.c",
-      "include/linux/spi/spi.h"
-    ],
-    "prerequisites": [
-      "93cc2559d3fd spi: Remove the obsolte u64_stats_fetch_*_irq() users.",
-      "33a2fde5f77b spi: Introduce spi-cs-setup-ns property",
-      "e0fe6a31cac8 spi: Rename spi-cs-setup-ns property to spi-cs-setup-delay-ns",
-      "f276aacf5d2f spi: Use a 32-bit DT property for spi-cs-setup-delay-ns",
-      "5827b31d858e spi: Parse hold/inactive CS delay values from the DT",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "6e80133abeb0 spi: export spi_transfer_cs_change_delay_exec function",
-      "76a85704cb91 spi: spi-mem: Allow controller supporting mem_ops without exec_op",
-      "9d77522b4524 spi: Reorder fields in 'struct spi_transfer'",
-      "fc12d4bb3227 spi: Replace spi_pcpu_stats_totalize() macro by a C function",
-      "ae2ade4ba581 spi: Reorder fields in 'struct spi_message'",
-      "c7cc588bf005 spi: Propagate firmware node",
-      "20064c47f63e spi: Fix cocci warnings",
-      "cc4b15670340 spi: Constify spi_get_ctldata()'s spi parameter",
-      "38dca04d659a spi: Constify spi_get_drvdata()'s spi parameter"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-53115"
-    ],
-    "kev": false,
-    "upstream": "6c8dfb0362732bf1e4829867a2a5239fedc592d0",
-    "subject": "bus: fsl-mc: use generic driver_override infrastructure",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/bus/fsl-mc/fsl-mc-bus.c",
-      "drivers/vfio/fsl-mc/vfio_fsl_mc.c",
-      "include/linux/fsl/mc.h"
-    ],
-    "prerequisites": [
-      "913447d06f03 vfio: Remove vfio_free_device",
-      "9d4c8175b829 bus: fsl-mc: Remove linux/msi.h includes",
-      "a4d1f91db502 vfio-iommufd: Support iommufd for physical VFIO devices",
-      "4a6c971a06ff vfio/fsl-mc: Use GFP_KERNEL_ACCOUNT for userspace persistent allocations",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "75cff725d956 driver core: bus: mark the struct bus_type for sysfs callbacks as constant",
-      "b816b9444c10 bus: fsl-mc: Only warn once about errors on device unbind",
-      "59272ad8d9e8 bus: fsl-mc: Make remove function return void",
-      "9048c7341c4d vfio-iommufd: Add detach_ioas support for physical VFIO devices",
-      "53c5ae638da0 bus: Explicitly include correct DT includes",
-      "6c092088fad4 vfio/fsl-mc: Use module_fsl_mc_driver macro to simplify the code",
-      "09959520d2b0 bus: fsl-mc: Use common ranges functions",
-      "864acca58000 bus: fsl-mc: Drop if block with always false condition",
-      "a8759bd4c4fa bus: fsl-mc: Convert to platform remove callback returning void",
-      "d69d80484598 driver core: have match() callback in struct bus_type take a const *"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-31527"
-    ],
-    "kev": false,
-    "upstream": "2b38efc05bf7a8568ec74bfffea0f5cfa62bc01d",
-    "subject": "driver core: platform: use generic driver_override infrastructure",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/base/platform.c",
-      "drivers/bus/simple-pm-bus.c",
-      "drivers/clk/imx/clk-scu.c",
-      "drivers/slimbus/qcom-ngd-ctrl.c",
-      "include/linux/platform_device.h",
-      "sound/soc/samsung/i2s.c"
-    ],
-    "prerequisites": [
-      "d4ad017d6345 platform: use fwnode_irq_get_byname instead of of_irq_get_byname to get irq",
-      "882cf4c913d7 drivers: bus: simple-pm-bus: Use clocks",
-      "e8433659bf70 Revert \"drivers: bus: simple-pm-bus: Use clocks\"",
-      "97e1a5309190 slimbus: qcom-ngd-ctrl: check for device runtime PM status during ISR",
-      "63c60a226c90 slimbus: qcom-ngd-ctrl: drop PM runtime counter on transfer error paths",
-      "4594cb4b76c6 slimbus: qcom-ngd-ctrl: add support for 44.1 Khz frequency",
-      "1d01bcb4659c slimbus: qcom-ngd-ctrl: use devm_platform_get_and_ioremap_resource()",
-      "319a538d618f slimbus: qcom-ngd-ctrl: reinit the reconf completion flag",
-      "bc36d761cad7 ASoC: samsung: i2s: add support for FSD I2S",
-      "64f797423379 platform: Document platform_add_devices() return value",
-      "9dd4541b1693 platform: remove useless if-branch in __platform_get_irq_byname()",
-      "c45839309c3d drivers: bus: simple-pm-bus: Use clocks",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "b4ce0bf7ab02 driver core: platform: removed unneeded variable from __platform_driver_probe()",
-      "40b3880dc29b driver core: platform: simplify __platform_driver_probe()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-53118"
-    ],
-    "kev": false,
-    "upstream": "85bb534ff12aab6916058897b39c748940a7a4c6",
-    "subject": "vdpa: use generic driver_override infrastructure",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/vdpa/vdpa.c",
-      "include/linux/vdpa.h"
-    ],
-    "prerequisites": [
-      "b9e05399d927 vdpa: merge functionally duplicated dev_features attributes",
-      "1c96d5457f72 vdpa: conditionally fill max max queue pair for stats",
-      "1538a8a49ecb vdpa: Add resume operation",
-      "25da258fa61b vdpa: introduce get_vq_dma_device()",
-      "99fb2b838f44 vdpa: set dma mask for vDPA device",
-      "699209fcc55c vdpa: Fix a couple of spelling mistakes in some messages",
-      "275487b4be89 vdpa: fix improper error message when adding vdpa dev",
-      "6e6d39830bc6 vdpa: conditionally read STATUS in config space",
-      "e7d09cd1d4a2 vdpa: validate provisioned device features against specified attribute",
-      "dbb6f1c42ade vdpa: validate device feature provisioning against supported class",
-      "1d24692732fb vdpa: Add set/get_vq_affinity callbacks in vdpa_config_ops",
-      "c618c84d4ccc vdpa: add bind_mm/unbind_mm callbacks",
-      "9be5d2d424a1 vdpa: address kdoc warnings",
-      "2c4e4a22a3b0 virtio-vdpa: add VIRTIO_F_NOTIFICATION_DATA feature support",
-      "b63e5c70c393 vdpa: add get_backend_features vdpa operation"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-53120"
-    ],
-    "kev": false,
-    "upstream": "10a4206a24013be4d558d476010cbf2eb4c9fa64",
-    "subject": "PCI: use generic driver_override infrastructure",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/pci/pci-driver.c",
-      "drivers/pci/pci-sysfs.c",
-      "drivers/pci/probe.c",
-      "drivers/vfio/pci/vfio_pci_core.c",
-      "drivers/xen/xen-pciback/pci_stub.c",
-      "include/linux/pci.h"
-    ],
-    "prerequisites": [
-      "5984de0b41bf PCI/PM: Remove unused 'state' parameter to pci_legacy_suspend_late()",
-      "913447d06f03 vfio: Remove vfio_free_device",
-      "4e016f969529 vfio: Add an option to get migration data size",
-      "a474d3fbe287 PCI/MSI: Get rid of PCI_MSI_IRQ_DOMAIN",
-      "5c0997dc33ac PCI/MSI: Move pci_alloc_irq_vectors() to api.c",
-      "8f8bcc8c720c vfio/pci: Move all the SPAPR PCI specific logic to vfio_pci_core.ko",
-      "20601c45a0fa vfio: Remove CONFIG_VFIO_SPAPR_EEH",
-      "34026364df8e PCI/MSI: Provide post-enable dynamic allocation interfaces for MSI-X",
-      "0194425af0c8 PCI/MSI: Provide IMS (Interrupt Message Store) support",
-      "c9e5bea27383 PCI/MSI: Provide pci_ims_alloc/free_irq()",
-      "589c3357370a PCI/CXL: Export native CXL error reporting control",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "de82f60f9c86 PCI/ASPM: Add pci_enable_link_state()",
-      "1c71222e5f23 mm: replace vma->vm_flags direct modifications with modifier calls",
-      "2b129f0b24ab PCI/MSI: Provide missing stubs for CONFIG_PCI_MSI=n"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-53178"
-    ],
-    "kev": false,
-    "upstream": "88e994c57a79f62d5338231d8d37ee8dd98baffe",
-    "subject": "staging: rtl8723bs: rtw_mlme: add bounds checks before ie_length subtraction",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/staging/rtl8723bs/core/rtw_mlme.c"
-    ],
-    "prerequisites": [
-      "5a50c621a451 drivers: staging: rtl8723bs: Remove pmlmepriv->num_of_scanned",
-      "af01991005ff staging: rtl8723bs: use is_zero_ether_addr() instead of memcmp()",
-      "be6cded374cc staging: rtl8723bs: Use helpers to check broadcast and multicast Ether addresses",
-      "fee3297b9f6d Staging: rtl8723bs: Remove unnecessary braces in rtw_update_ht_cap",
-      "6fd529666b9c Staging: rtl8723bs: Remove dead code from _rtw_free_network()",
-      "e945c43df60b Staging: rtl8723bs: Delete dead code from update_current_network()",
-      "211b4ed0572c staging: rtl8723bs: Remove unused files rtw_debug.c and rtw_debug.h",
-      "862f4fb8269f staging: rtl8723bs: Remove constant result macro is_primary_adapter",
-      "8fa7292fee5c treewide: Switch/rename to timer_delete[_sync]()",
-      "f6d1d0ac1735 staging: rtl8723bs: remove unnecessary else block after return",
-      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
-      "349f6bef1205 staging: rtl8723bs: remove some 5 GHz code",
-      "400a23b2e0ca staging: rtl8723bs: clean up redundant & parentheses",
-      "907b863508bf staging: rtl8723bs: rtw_get_encrypt_decrypt_from_registrypriv is empty",
-      "08a2e17462dc staging: rtl8723bs: fix space-before-tab warnings"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-80676"
-    ],
-    "kev": false,
-    "upstream": "331d8900121a1d74ecd45cd2db742ddcb5a0a565",
-    "subject": "Drivers: hv: vmbus: use generic driver_override infrastructure",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/hv/vmbus_drv.c",
-      "include/linux/hyperv.h"
-    ],
-    "prerequisites": [
-      "e5dfd093eca0 clocksource/drivers/hyper-v: Include asm/hyperv-tlfs.h not asm/mshyperv.h",
-      "6c0eb5ba3500 ACPI: make remove callback of ACPI driver void",
-      "fce444fa37be hv: fix comment typo in vmbus_channel/low_latency",
-      "8536290f0011 Drivers: hv: Enable vmbus driver for nested root partition",
-      "96ec2939620c Drivers: hv: Make remove callback of hyperv driver void returned",
-      "8afdae83e318 drivers: hv: move device_to_hv_device to use container_of_const()",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "75cff725d956 driver core: bus: mark the struct bus_type for sysfs callbacks as constant",
-      "812b0597fb40 x86/hyperv: Change vTOM handling to use standard coco mechanisms",
-      "525f23fe58b5 hv: simplify sysctl registration",
-      "9c8434238041 Drivers: hv: vmbus: Convert acpi_device to more generic platform_device",
-      "f83705a51275 Driver: VMBus: Add Devicetree support",
-      "6ad0f2f91ad1 Drivers: hv: vmbus: Remove unused extern declaration vmbus_ontimer()",
-      "8387ce06d70b x86/hyperv: Set Virtual Trust Level in VMBus init message",
-      "bb9b0e46b84c hv: hyperv.h: Replace one-element array with flexible-array member"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-74752"
-    ],
-    "kev": false,
-    "upstream": "3dbb44d88b1e94dd31fe43588af7437b34b44d56",
-    "subject": "sctp: validate cookie AUTH state before use",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/sctp/auth.h",
-      "net/sctp/auth.c",
-      "net/sctp/sm_make_chunk.c"
-    ],
-    "prerequisites": [
-      "bd4b28189469 sctp: delete the obsolete code for the host name address param",
-      "add7370a3989 sctp: delete the nested flexible array params",
-      "f97278ff346a sctp: delete the nested flexible array peer_init",
-      "2ab399a931dd sctp: delete the nested flexible array hmac",
-      "2b464cc2fd57 sctp: Spelling s/preceeding/preceding/g",
-      "ac8f09b9210c sctp: Remove unused sctp_assoc_del_peer and sctp_chunk_iif",
-      "bf40785fa437 sctp: Use HMAC-SHA1 and HMAC-SHA256 library for chunk authentication",
-      "2f3dd6ec901f sctp: Convert cookie authentication to use HMAC-SHA256",
-      "06ac47065819 sctp: Remove unused declaration sctp_auth_init_hmacs()",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "9addea5d44b6 net: use get_random_u{16,32,64}() where appropriate",
-      "0861615c28de sctp: validate cached peer INIT chunk length in COOKIE_ECHO processing"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-90230"
-    ],
-    "kev": false,
-    "upstream": "5bb96cc218835769ab74ec7f3ea2bf81fbffe955",
-    "subject": "nvmet: fix heap out-of-bounds read in nvmet_auth_negotiate()",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/nvme/target/fabrics-cmd-auth.c"
-    ],
-    "prerequisites": [
-      "2ad0713c73ff nvmet-auth: remove some dead code",
-      "94c78ea12400 nvmet-auth: remove unnecessary break after goto",
-      "6f66d046eade nvme-auth: always set valid seq_num in dhchap reply",
-      "5032167264ee nvmet: Add 'sq' argument to alloc_ctrl_args",
-      "fa2e0f8bbc68 nvmet-tcp: support secure channel concatenation",
-      "159de7a825ae nvmet-auth: update sc_c in target host hash calculation",
-      "efe8df9f9ce1 nvme-auth: target: remove obsolete crypto_has_shash() checks",
-      "ecf4d2d88351 nvmet-tcp: Don't error if TLS is enabed on a reset",
-      "2e6eb6b277f5 nvmet-tcp: Don't free SQ on authentication success",
-      "3d553be6d295 nvmet: replace use of system_wq with system_percpu_wq",
-      "f920ebd03cd1 Revert \"nvmet-tcp: Don't free SQ on authentication success\"",
-      "3a6d89836ab0 nvme-auth: use crypto_memneq for DH-HMAC-CHAP response comparison"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98126"
-    ],
-    "kev": false,
-    "upstream": "88972e35750792e717af287dc71f42a03b5cbce4",
-    "subject": "smb/client: validate new EOF for zero range",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/client/smb2ops.c"
-    ],
-    "prerequisites": [
-      "396ac4c982f6 smb: delete an unnecessary statement",
-      "0d7aeb68700f Drop the netfs_ prefix from netfs_extract_iter_to_sg()",
-      "e4645cc2f1e2 cifs: add a warning when the in-flight count goes negative",
-      "e8eeca0bf446 smb3: do not reserve too many oplock credits",
-      "ac615db03ba5 cifs: log session id when a matching ses is not found",
-      "61986a58bc6a cifs: new dynamic tracepoint to track ses not found errors",
-      "c071b34f62dd cifs: is_network_name_deleted should return a bool",
-      "9448765397b6 smb: convert to ctime accessor functions",
-      "9a49e221a641 smb: client: do not query reparse points twice on symlinks",
-      "f2762ae4d3e0 smb: client: query reparse points in older dialects",
-      "f4e5ceb6c1a6 smb: client: reduce stack usage in smb2_set_ea()",
-      "b9148756d3e7 smb: client: reduce stack usage in smb2_query_info_compound()",
-      "74e01332d958 smb: client: reduce stack usage in smb2_query_reparse_point()",
-      "09ee7a3bf866 [SMB3] send channel sequence number in SMB3 requests after reconnects",
-      "b3773b19d43f SMB3: rename macro CIFS_SERVER_IS_CHAN to avoid confusion"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98124"
-    ],
-    "kev": false,
-    "upstream": "448ba0ae65ca61064183564d2983c9aa59bd6ba7",
-    "subject": "smb/client: invalidate fscache for fallocate range operations",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/client/smb2ops.c"
-    ],
-    "prerequisites": [
-      "396ac4c982f6 smb: delete an unnecessary statement",
-      "0d7aeb68700f Drop the netfs_ prefix from netfs_extract_iter_to_sg()",
-      "e4645cc2f1e2 cifs: add a warning when the in-flight count goes negative",
-      "e8eeca0bf446 smb3: do not reserve too many oplock credits",
-      "ac615db03ba5 cifs: log session id when a matching ses is not found",
-      "61986a58bc6a cifs: new dynamic tracepoint to track ses not found errors",
-      "c071b34f62dd cifs: is_network_name_deleted should return a bool",
-      "9448765397b6 smb: convert to ctime accessor functions",
-      "9a49e221a641 smb: client: do not query reparse points twice on symlinks",
-      "f2762ae4d3e0 smb: client: query reparse points in older dialects",
-      "f4e5ceb6c1a6 smb: client: reduce stack usage in smb2_set_ea()",
-      "b9148756d3e7 smb: client: reduce stack usage in smb2_query_info_compound()",
-      "74e01332d958 smb: client: reduce stack usage in smb2_query_reparse_point()",
-      "09ee7a3bf866 [SMB3] send channel sequence number in SMB3 requests after reconnects",
-      "b3773b19d43f SMB3: rename macro CIFS_SERVER_IS_CHAN to avoid confusion"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98114"
-    ],
-    "kev": false,
-    "upstream": "c61dc7b1b4a3234b4aa3965502908a292238805c",
-    "subject": "ksmbd: propagate DACL parsing errors",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/smbacl.c"
-    ],
-    "prerequisites": [
-      "0066f623bce8 ksmbd: use __GFP_RETRY_MAYFAIL",
-      "62e7dd0a39c2 smb: common: change the data type of num_aces to le16",
-      "8dd2e58b6273 ksmbd: remove redundant DACL check in smb_check_perm_dacl",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "e5f42cb75772 ksmbd: support access-based directory enumeration",
-      "5d47ebb2795d ksmbd: honor owner rights ACEs in maximal access"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98081"
-    ],
-    "kev": false,
-    "upstream": "a18a6b93a2843b9d103d3456bbd4b3f90282a379",
-    "subject": "btrfs: zoned: finish active block group cleanup if call_zone_finish() fails",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/btrfs/zoned.c"
-    ],
-    "prerequisites": [
-      "c7f13d428ea1 btrfs: move fs wide helpers out of ctree.h",
-      "07e81dc94474 btrfs: move accessor helpers into accessors.h",
-      "43dd529abed2 btrfs: update function comments",
-      "fd463ac4616e btrfs: zoned: use helper to check a power of two zone size",
-      "12adffe6cfb8 btrfs: fix uninitialized variable warning in btrfs_sb_log_location",
-      "cd30d3bc78d9 btrfs: zoned: fix uninitialized variable warning in btrfs_get_dev_zones",
-      "69ccf3f4244a btrfs: handle recording of zoned writes in the storage layer",
-      "243cf8d1b673 btrfs: calculate file system wide queue limit for zoned mode",
-      "d5e4377d5051 btrfs: split zone append bios in btrfs_submit_bio",
-      "921603c76246 btrfs: pass a btrfs_bio to btrfs_use_append",
-      "fdf9a37dcfd4 btrfs: never return true for reads in btrfs_use_zone_append",
-      "04f0847c4552 btrfs: don't rely on unchanging ->bi_bdev for zone append remaps",
-      "e15acc25880c btrfs: zoned: drop space_info->active_total_bytes",
-      "4317ff0056be btrfs: introduce btrfs_bio::fs_info member",
-      "b5345d6ceeee btrfs: export bitmap_test_range_all_{set,zero}"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98125"
-    ],
-    "kev": false,
-    "upstream": "01261a6fa48b62f5ead8e88aaca1e27cb9ab9032",
-    "subject": "smb/client: fix stale page cache in insert/collapse range",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/client/smb2ops.c"
-    ],
-    "prerequisites": [
-      "396ac4c982f6 smb: delete an unnecessary statement",
-      "0d7aeb68700f Drop the netfs_ prefix from netfs_extract_iter_to_sg()",
-      "e4645cc2f1e2 cifs: add a warning when the in-flight count goes negative",
-      "e8eeca0bf446 smb3: do not reserve too many oplock credits",
-      "ac615db03ba5 cifs: log session id when a matching ses is not found",
-      "61986a58bc6a cifs: new dynamic tracepoint to track ses not found errors",
-      "c071b34f62dd cifs: is_network_name_deleted should return a bool",
-      "9448765397b6 smb: convert to ctime accessor functions",
-      "9a49e221a641 smb: client: do not query reparse points twice on symlinks",
-      "f2762ae4d3e0 smb: client: query reparse points in older dialects",
-      "f4e5ceb6c1a6 smb: client: reduce stack usage in smb2_set_ea()",
-      "b9148756d3e7 smb: client: reduce stack usage in smb2_query_info_compound()",
-      "74e01332d958 smb: client: reduce stack usage in smb2_query_reparse_point()",
-      "09ee7a3bf866 [SMB3] send channel sequence number in SMB3 requests after reconnects",
-      "b3773b19d43f SMB3: rename macro CIFS_SERVER_IS_CHAN to avoid confusion"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2025-68768"
-    ],
-    "kev": false,
-    "upstream": "006a5035b495dec008805df249f92c22c89c3d2e",
-    "subject": "inet: frags: flush pending skbs in fqdir_pre_exit()",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/inet_frag.h",
-      "include/net/ipv6_frag.h",
-      "net/ipv4/inet_fragment.c",
-      "net/ipv4/ip_fragment.c"
-    ],
-    "prerequisites": [
-      "4ecbb1c27c36 net: dropreason: add SKB_DROP_REASON_DUP_FRAG",
-      "77adfd3a1d44 net: dropreason: add SKB_DROP_REASON_FRAG_REASM_TIMEOUT",
-      "3bdfb04f13eb net: dropreason: add SKB_DROP_REASON_FRAG_TOO_FAR",
-      "5b8285cca6fe net: move dropreason.h to dropreason-core.h",
-      "d20909a0689f inet: frags: eliminate kernel-doc warning",
-      "c899710fe7f9 networking: Update to register_net_sysctl_sz",
-      "802e12ff9cbf inet: frags: delay fqdir_free_fn()",
-      "bfa858f220ab sysctl: treewide: constify ctl_table_header::ctl_table_arg",
-      "1c106eb01cee net: ipv{6,4}: Remove the now superfluous sentinel elements from ctl_table array",
-      "4d25ca2d6801 net: Rename mono_delivery_time to tstamp_type for scalabilty",
-      "66fb6386d358 ipv4: Convert ip_route_input_noref() to dscp_t.",
-      "82d9983ebeb8 net: ip: make ip_route_input_noref() return drop reasons",
-      "ae2d90355aa5 inet: frags: add inet_frag_putn() helper",
-      "a2fb987c0ecf ipv4: frags: remove ipq_put()",
-      "eb0dfc0ef195 inet: frags: change inet_frag_kill() to defer refcount updates"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-93235"
-    ],
-    "kev": false,
-    "upstream": "5eced87b7d19dbc76ebdddaf322046f9ac582fcb",
-    "subject": "f2fs: fix to zero post-EOF data when extending file size",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/f2fs/file.c"
-    ],
-    "prerequisites": [
-      "138060ba92b3 fs: pass dentry to set acl method",
-      "cac2f8b8d8b5 fs: rename current get acl method",
-      "a5029a57a2f3 f2fs: Fix typo in comments",
-      "41e8f85a75fc f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE",
-      "71644dff4811 f2fs: add block_age-based extent cache",
-      "fe59109ae5c0 f2fs: initialize extent_cache parameter",
-      "39bee2e6acc2 f2fs: file: drop useless initializer in expand_inode_data()",
-      "1cd7565449de f2fs: add a f2fs_ prefix to punch_hole() and expand_inode_data()",
-      "c40e15a9a59f f2fs: merge f2fs_show_injection_info() into time_to_inject()",
-      "c1632a0f1120 fs: port ->setattr() to pass mnt_idmap",
-      "b74d24f7a74f fs: port ->getattr() to pass mnt_idmap",
-      "13e83a4923be fs: port ->set_acl() to pass mnt_idmap",
-      "8782a9aea3ab fs: port ->fileattr_set() to pass mnt_idmap",
-      "f2d40141d5d9 fs: port inode_init_owner() to mnt_idmap",
-      "01beba7957a2 fs: port inode_owner_or_capable() to mnt_idmap"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2024-50211"
-    ],
-    "kev": false,
-    "upstream": "c226964ec786f3797ed389a16392ce4357697d24",
-    "subject": "udf: refactor inode_bmap() to handle error",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/udf/directory.c",
-      "fs/udf/inode.c",
-      "fs/udf/partition.c",
-      "fs/udf/truncate.c",
-      "fs/udf/udfdecl.h"
-    ],
-    "prerequisites": [
-      "36273e5b4e3a udf: remove ->writepage",
-      "e57191a8d400 udf: Move setting of i_lenExtents into udf_do_extend_file()",
-      "b316c443b4e8 udf: Keep i_lenExtents consistent with the total length of extents",
-      "02113feaf62c udf: Fix spelling mistake \"lenght\" -> \"length\"",
-      "1fb40763a58c udf: remove redundant variable netype",
-      "3bea4ae1c97b udf: Zero udf name padding",
-      "ee454ad2fce7 udf: Propagate errors from udf_advance_blk()",
-      "bd904f3c7496 udf: Unify types in anchor block detection",
-      "101ee137d32a udf: Drop VARCONV support",
-      "de80dae03c43 udf: Move incrementing of goal block directly into inode_getblk()",
-      "f3a30be77750 udf: Factor out block mapping into udf_map_block()",
-      "4215db46d538 udf: Use udf_bread() in udf_get_pblock_virt15()",
-      "364a6665d573 udf: Fold udf_block_map() into udf_map_block()",
-      "b3c03fcef271 udf: Pass mapping request into inode_getblk()",
-      "809425217805 udf: Add flag to disable block preallocation"
+      "3f19ffb2f924 Bluetooth: af_bluetooth: Make BT_PKT_STATUS generic",
+      "3cd43dd15f9d Bluetooth: Remove unnecessary NULL check before vfree()",
+      "d77433cdd252 Bluetooth: Disconnect connected devices before rfkilling adapter",
+      "7c2cc5b1db50 Bluetooth: Add proper definitions for scan interval and window",
+      "2e2515c1ba38 Bluetooth: hci_event: Set DISCOVERY_FINDING on SCAN_ENABLED",
+      "21d74b6b4e82 LE Create Connection command timeout increased to 20 secs",
+      "8f7dfe171c57 Bluetooth: hci_core: Prefer struct_size over open coded arithmetic",
+      "c61e41121036 Bluetooth: hci_core: Prefer array indexing over pointer arithmetic",
+      "f25b7fd36cc3 Bluetooth: Add vendor-specific packet classification for ISO data",
+      "92048ab2e2e6 Bluetooth: hci_core: Remove usage of hci_req_sync",
+      "176cbeceb5c5 Bluetooth: hci_core: Don't use hci_prepare_cmd",
+      "8bedf130c265 Bluetooth: hci_sync: Move handling of interleave_scan",
+      "936daee9cf08 Bluetooth: Remove hci_request.{c,h}",
+      "df3d6a3e01fd Bluetooth: hci_event: Fix setting DISCOVERY_FINDING for passive scanning",
+      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

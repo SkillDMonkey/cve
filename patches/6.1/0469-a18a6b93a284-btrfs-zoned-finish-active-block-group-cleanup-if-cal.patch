@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: a18a6b93a2843b9d103d3456bbd4b3f90282a379
+X-Fasttrack-CVE: CVE-2026-98081
+X-Fasttrack-Backport: cve/CVE-2026-98081/6.1
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Date: Wed, 19 Aug 2026 12:26:36 +0200
+Subject: [PATCH] btrfs: zoned: finish active block group cleanup if
+ call_zone_finish() fails
+
+commit a18a6b93a2843b9d103d3456bbd4b3f90282a379 upstream.
+
+[ Backport: 6.1 has no call_zone_finish(); break out of the open-coded
+  blkdev_zone_mgmt() loop on error instead. ]
+
+do_zone_finish() clears BLOCK_GROUP_FLAG_ZONE_IS_ACTIVE before finishing
+the zones. If call_zone_finish() then fails it returned early, leaving the
+now inactive block group on fs_info->zone_active_bgs, leaking its
+reference, the BTRFS_FS_NEED_ZONE_FINISH waiters are never woken, and as
+its alloc_offset equals the zone capacity btrfs_zone_finish_one_bg() keeps
+selecting it, spinning btrfs_zoned_activate_one_bg().
+
+Fall through to the cleanup on failure too and return the error, but keep
+the block group read-only as its zones are left inconsistent.
+
+Fixes: d70cbdda75da ("btrfs: zoned: consolidate zone finish functions")
+Link: https://sashiko.dev/#/patchset/20260818100037.1366563-1-johannes.thumshirn%40wdc.com
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+---
+ fs/btrfs/zoned.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 60b2904b1b7275..01b48e6aa39bc0 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2070,16 +2070,14 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+ 				       device->zone_info->zone_size >> SECTOR_SHIFT,
+ 				       GFP_NOFS);
+ 
+-		if (ret) {
+-			up_read(&dev_replace->rwsem);
+-			return ret;
+-		}
++		if (ret)
++			break;
+ 
+ 		btrfs_dev_clear_active_zone(device, physical);
+ 	}
+ 	up_read(&dev_replace->rwsem);
+ 
+-	if (!fully_written)
++	if (!ret && !fully_written)
+ 		btrfs_dec_block_group_ro(block_group);
+ 
+ 	spin_lock(&fs_info->zone_active_bgs_lock);
+@@ -2092,7 +2090,7 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
+ 
+ 	clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ int btrfs_zone_finish(struct btrfs_block_group *block_group)

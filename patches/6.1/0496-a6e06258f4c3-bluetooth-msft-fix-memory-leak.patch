@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: a6e06258f4c31eba0fcd503e19828b5f8fe7b08b
+X-Fasttrack-CVE: CVE-2024-26888
+X-Fasttrack-Backport: cve/CVE-2024-26888/6.1
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Date: Sun, 29 Nov 2026 05:33:25 +0100
+Subject: [PATCH] Bluetooth: msft: Fix memory leak
+
+commit a6e06258f4c31eba0fcd503e19828b5f8fe7b08b upstream.
+
+[ Backport: context only; 6.1 lacks 41c56aa94c64, so the check is still IS_ERR_OR_NULL(skb) ]
+
+Fix leaking buffer allocated to send MSFT_OP_LE_MONITOR_ADVERTISEMENT.
+
+Fixes: 9e14606d8f38 ("Bluetooth: msft: Extended monitor tracking by address filter")
+---
+ net/bluetooth/msft.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/net/bluetooth/msft.c b/net/bluetooth/msft.c
+index e79775cee65e3d..cb711c5fde3b84 100644
+--- a/net/bluetooth/msft.c
++++ b/net/bluetooth/msft.c
+@@ -892,6 +892,7 @@ static int msft_add_address_filter_sync(struct hci_dev *hdev, void *data)
+ 		remove = true;
+ 		goto done;
+ 	}
++
+ 	cp->sub_opcode           = MSFT_OP_LE_MONITOR_ADVERTISEMENT;
+ 	cp->rssi_high		 = address_filter->rssi_high;
+ 	cp->rssi_low		 = address_filter->rssi_low;
+@@ -904,6 +905,8 @@ static int msft_add_address_filter_sync(struct hci_dev *hdev, void *data)
+ 
+ 	skb = __hci_cmd_sync(hdev, hdev->msft_opcode, size, cp,
+ 			     HCI_CMD_TIMEOUT);
++	kfree(cp);
++
+ 	if (IS_ERR_OR_NULL(skb)) {
+ 		bt_dev_err(hdev, "Failed to enable address %pMR filter",
+ 			   &address_filter->bdaddr);

@@ -1,0 +1,91 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 1231eec6994be29d6bb5c303dfa54731ed9fc0e6
+X-Fasttrack-CVE: CVE-2025-68768
+X-Fasttrack-Backport: cve/CVE-2025-68768/6.1
+From: Jakub Kicinski <kuba@kernel.org>
+Date: Sat, 6 Dec 2025 17:09:40 -0800
+Subject: [PATCH] inet: frags: add inet_frag_queue_flush()
+
+commit 1231eec6994be29d6bb5c303dfa54731ed9fc0e6 upstream.
+
+[ Backport: drop the drop-reason argument; 6.1 inet_frag_rbtree_purge() has none. ]
+
+Instead of exporting inet_frag_rbtree_purge() which requires that
+caller takes care of memory accounting, add a new helper. We will
+need to call it from a few places in the next patch.
+
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Link: https://patch.msgid.link/20251207010942.1672972-3-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+---
+ include/net/inet_frag.h  |  3 +--
+ net/ipv4/inet_fragment.c | 12 ++++++++++--
+ net/ipv4/ip_fragment.c   |  5 +----
+ 3 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
+index 2ed882dd089a71..1adde912de5f73 100644
+--- a/include/net/inet_frag.h
++++ b/include/net/inet_frag.h
+@@ -140,8 +140,7 @@ void inet_frag_kill(struct inet_frag_queue *q);
+ void inet_frag_destroy(struct inet_frag_queue *q);
+ struct inet_frag_queue *inet_frag_find(struct fqdir *fqdir, void *key);
+ 
+-/* Free all skbs in the queue; return the sum of their truesizes. */
+-unsigned int inet_frag_rbtree_purge(struct rb_root *root);
++void inet_frag_queue_flush(struct inet_frag_queue *q);
+ 
+ static inline void inet_frag_put(struct inet_frag_queue *q)
+ {
+diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
+index ba1e851257002d..18c4df8e3b2340 100644
+--- a/net/ipv4/inet_fragment.c
++++ b/net/ipv4/inet_fragment.c
+@@ -263,7 +263,7 @@ static void inet_frag_destroy_rcu(struct rcu_head *head)
+ 	kmem_cache_free(f->frags_cachep, q);
+ }
+ 
+-unsigned int inet_frag_rbtree_purge(struct rb_root *root)
++static unsigned int inet_frag_rbtree_purge(struct rb_root *root)
+ {
+ 	struct rb_node *p = rb_first(root);
+ 	unsigned int sum = 0;
+@@ -283,7 +283,15 @@ unsigned int inet_frag_rbtree_purge(struct rb_root *root)
+ 	}
+ 	return sum;
+ }
+-EXPORT_SYMBOL(inet_frag_rbtree_purge);
++
++void inet_frag_queue_flush(struct inet_frag_queue *q)
++{
++	unsigned int sum;
++
++	sum = inet_frag_rbtree_purge(&q->rb_fragments);
++	sub_frag_mem_limit(q->fqdir, sum);
++}
++EXPORT_SYMBOL(inet_frag_queue_flush);
+ 
+ void inet_frag_destroy(struct inet_frag_queue *q)
+ {
+diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
+index be83c4b74036bd..dece588bb2722f 100644
+--- a/net/ipv4/ip_fragment.c
++++ b/net/ipv4/ip_fragment.c
+@@ -252,15 +252,12 @@ static int ip_frag_too_far(struct ipq *qp)
+ 
+ static int ip_frag_reinit(struct ipq *qp)
+ {
+-	unsigned int sum_truesize = 0;
+-
+ 	if (!mod_timer(&qp->q.timer, jiffies + qp->q.fqdir->timeout)) {
+ 		refcount_inc(&qp->q.refcnt);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+-	sum_truesize = inet_frag_rbtree_purge(&qp->q.rb_fragments);
+-	sub_frag_mem_limit(qp->q.fqdir, sum_truesize);
++	inet_frag_queue_flush(&qp->q);
+ 
+ 	qp->q.flags = 0;
+ 	qp->q.len = 0;

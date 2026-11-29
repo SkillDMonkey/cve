@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: c53791d673ed4da6759d276078627ec4d0c6536b
+X-Fasttrack-CVE: CVE-2026-99482
+X-Fasttrack-Backport: cve/CVE-2026-99482/6.1
+From: Fan Wu <fanwu01@zju.edu.cn>
+Date: Tue, 29 Sep 2026 06:13:49 +0000
+Subject: [PATCH] ASoC: amd: ps: fix snd_acp63_remove() teardown ordering
+
+commit c53791d673ed4da6759d276078627ec4d0c6536b upstream.
+
+[ Backport: call the existing static acp63_disable_interrupts() directly; 6.1 has no acp_hw_ops. ]
+[ Backport: drop the acp63.h and ps-common.c hunks; 6.1 has no hw_ops and no acp70. ]
+[ Backport: call devm_free_irq() ACP6x_DEVS times in PDM mode only; 6.1 probe requests the IRQ once per child device, and only in PDM mode. ]
+
+The ACP IRQ handlers dereference the SoundWire, SoundWire DMA, and PDM
+child platform devices, but snd_acp63_remove() unregisters them while
+the interrupt is still held by devres, which frees it only after remove
+returns. An interrupt in this window is a use-after-free.
+
+Mask the ACP interrupt sources and call devm_free_irq() before the
+first child device is unregistered. The masking goes through the new
+acp_hw_ops->disable_interrupts callback, keeping the remove path
+platform-agnostic. The interrupt line is shared, and acp_hw_deinit()
+clears the sources only after the children are gone, which would
+leave the line raised with no handler left to ack it. The window
+predates the tagged refactor, which only reshaped the dereferences.
+
+devm_free_irq() waits for in-flight handlers, but not for work the
+hardirq has already queued: acp63_irq_handler() schedules
+amd_sdw_irq_thread on the SoundWire manager. Draining that work in
+the manager's remove path is a soundwire-side change and follows
+separately.
+
+This issue was found by an in-house static analysis tool.
+
+Fixes: eaf825037d6d ("ASoC: amd: ps: refactor acp child platform device creation code")
+Cc: stable@vger.kernel.org
+Co-developed-by: Song Li <songl@zju.edu.cn>
+Signed-off-by: Song Li <songl@zju.edu.cn>
+Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
+Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Link: https://patch.msgid.link/20260929061349.3879-1-fanwu01@zju.edu.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ sound/soc/amd/ps/pci-ps.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sound/soc/amd/ps/pci-ps.c b/sound/soc/amd/ps/pci-ps.c
+index c3bce6ed090d79..bf016f3e7416fa 100644
+--- a/sound/soc/amd/ps/pci-ps.c
++++ b/sound/soc/amd/ps/pci-ps.c
+@@ -310,7 +310,10 @@ static void snd_acp63_remove(struct pci_dev *pci)
+ 	int ret, index;
+ 
+ 	adata = pci_get_drvdata(pci);
++	acp63_disable_interrupts(adata->acp63_base);
+ 	if (adata->acp63_audio_mode == ACP6x_PDM_MODE) {
++		for (index = 0; index < ACP6x_DEVS; index++)
++			devm_free_irq(&pci->dev, pci->irq, adata);
+ 		for (index = 0; index < ACP6x_DEVS; index++)
+ 			platform_device_unregister(adata->pdev[index]);
+ 	}

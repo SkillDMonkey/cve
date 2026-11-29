@@ -1,0 +1,49 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: e9b33376bd07bca4175f7bcc2d6034ef250f8181
+X-Fasttrack-CVE: CVE-2026-90170
+X-Fasttrack-Backport: cve/CVE-2026-90170/6.1
+From: Yunseong Kim <yunseong.kim@est.tech>
+Date: Sun, 29 Nov 2026 05:33:24 +0100
+Subject: [PATCH] ksmbd: validate ipc response length before dereferencing its
+ fields
+
+commit e9b33376bd07bca4175f7bcc2d6034ef250f8181 upstream.
+
+[ Backport: 6.1 uses an if/else chain instead of a switch; add the checks there. ]
+[ Backport: drop the share config hunk; 6.1 already has that check. ]
+[ Backport: drop the login_response_ext hunk; 6.1 has no supplementary groups support. ]
+
+ipc_validate_msg() reads length fields from the daemon response before
+it checks that the buffer holds the struct. A short response causes an
+out-of-bounds read. Floor entry->msg_sz against the base struct of each
+event type before reading its length fields.
+
+Fixes: d6a6aa81eac2 ("ksmbd: validate response sizes in ipc_validate_msg()")
+---
+ fs/smb/server/transport_ipc.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/smb/server/transport_ipc.c b/fs/smb/server/transport_ipc.c
+index fb9cb345f6a87d..ae363a3af514e7 100644
+--- a/fs/smb/server/transport_ipc.c
++++ b/fs/smb/server/transport_ipc.c
+@@ -479,12 +479,18 @@ static int ipc_validate_msg(struct ipc_msg_table_entry *entry)
+ 	if (entry->type == KSMBD_EVENT_RPC_REQUEST) {
+ 		struct ksmbd_rpc_command *resp = entry->response;
+ 
++		if (entry->msg_sz < sizeof(struct ksmbd_rpc_command))
++			return -EINVAL;
++
+ 		if (check_add_overflow(sizeof(struct ksmbd_rpc_command),
+ 				       resp->payload_sz, &msg_sz))
+ 			return -EINVAL;
+ 	} else if (entry->type == KSMBD_EVENT_SPNEGO_AUTHEN_REQUEST) {
+ 		struct ksmbd_spnego_authen_response *resp = entry->response;
+ 
++		if (entry->msg_sz < sizeof(struct ksmbd_spnego_authen_response))
++			return -EINVAL;
++
+ 		msg_sz = sizeof(struct ksmbd_spnego_authen_response) +
+ 				resp->session_key_len + resp->spnego_blob_len;
+ 	} else if (entry->type == KSMBD_EVENT_SHARE_CONFIG_REQUEST) {
