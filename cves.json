@@ -2554,11 +2554,18 @@
   "CVE-2024-53177": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "a9685b409a03",
         "source": "mainline",
         "subject": "smb: prevent use-after-free due to open_cached_dir error paths",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "a9685b409a03",
+        "source": "claude",
+        "subject": "smb: prevent use-after-free due to open_cached_dir error paths",
+        "patch": "patches/6.1/0517-a9685b409a03-smb-prevent-use-after-free-due-to-open-cached-dir-er.patch"
       }
     ]
   },

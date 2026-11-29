@@ -9973,6 +9973,25 @@
       "backport": "CVE-2026-99643/6.1",
       "bug_commits": [],
       "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "a9685b409a03b73d2980bbfa53eb47555802d0a9",
+      "subject": "smb: prevent use-after-free due to open_cached_dir error paths",
+      "source": "claude",
+      "cves": [
+        "CVE-2024-53177"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0517-a9685b409a03-smb-prevent-use-after-free-due-to-open-cached-dir-er.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2024-53177/6.1",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

@@ -4302,32 +4302,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2024-53177"
-    ],
-    "kev": false,
-    "upstream": "a9685b409a03b73d2980bbfa53eb47555802d0a9",
-    "subject": "smb: prevent use-after-free due to open_cached_dir error paths",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/client/cached_dir.c"
-    ],
-    "prerequisites": [
-      "d14de8067e3f cifs: Add a laundromat thread for cached directories",
-      "238b351d0935 smb3: allow controlling length of time directory entries are cached with dir leases",
-      "6a50d71d0fff smb3: allow controlling maximum number of cached directories",
-      "2da338ff752a smb3: do not start laundromat thread when dir leases  disabled",
-      "e95f3f744650 smb: client: make laundromat a delayed worker",
-      "81ba10959970 smb: client: prevent new fids from being removed by laundromat",
-      "64cc377b7628 cifs: helper function to check replayable error codes",
-      "4f1fffa23769 cifs: commands that are retried should have replay flag set",
-      "79520587fe42 cifs: update the same create_guid on replay"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2024-58053"
     ],
     "kev": false,

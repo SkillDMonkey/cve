@@ -2,7 +2,7 @@
 
 **Events this run**
 
-- added 6.1: 63 patch(es)
+- added 6.1: 1 patch(es)
 
 ## 6.18 (base 6.18.65, `4700e3adf3b2`)
 
@@ -487,7 +487,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 117 · Other architectures (not built): 18 · cve/ backports no longer needed: 14
 
-### Included (516)
+### Included (517)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1007,8 +1007,9 @@ Already in tree: 117 · Other architectures (not built): 18 · cve/ backports no
 |  | CVE-2025-21907 | `b81679b1633a` | claude | mm: memory-failure: update ttu flag inside unmap_poisoned_folio |
 |  | CVE-2025-39775 | `772e5b4a5e83` | claude | mm/mremap: fix WARN with uffd that has remap events disabled |
 |  | CVE-2026-99643 | `eadce52a9ef6` | claude | khugepaged: fix readahead lock inversion in collapse_file() |
+|  | CVE-2024-53177 | `a9685b409a03` | claude | smb: prevent use-after-free due to open_cached_dir error paths |
 
-### Needs a backport (37)
+### Needs a backport (36)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1016,7 +1017,6 @@ Already in tree: 117 · Other architectures (not built): 18 · cve/ backports no
 |  | CVE-2024-35961 | `c6e77aa9dd82` | mainline | net/mlx5: Register devlink first under devlink lock |
 |  | CVE-2024-46698 | `b49420d6a1ae` | mainline | video/aperture: optionally match the device in sysfb_disable() |
 |  | CVE-2024-46678 | `2aeeef906d5a` | mainline | bonding: change ipsec_lock from spin lock to mutex |
-|  | CVE-2024-53177 | `a9685b409a03` | mainline | smb: prevent use-after-free due to open_cached_dir error paths |
 |  | CVE-2025-38333 | `bb5eb8a5b222` | mainline | f2fs: fix to bail out in get_new_segment() |
 |  | CVE-2025-38311 | `120f28a6f314` | mainline | iavf: get rid of the crit lock |
 |  | CVE-2025-38372 | `2c6b640ea08b` | mainline | RDMA/mlx5: Fix unsafe xarray access in implicit ODP handling |
