@@ -2989,7 +2989,7 @@
       "cost": 4.823925499999999,
       "date": "2026-11-11",
       "head": "6.12.117",
-      "outcome": "partial",
+      "outcome": "patched-needs-review",
       "run": null
     }
   },
