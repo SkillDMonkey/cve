@@ -3373,6 +3373,15 @@
     }
   },
   "CVE-2026-98162": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1.193 has stable 63f5939b5047; upstream's TREE_DISCONNECTED set would make the disconnect return -ENOENT",
+      "reviewed": "2026-11-29",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-10-31",
