@@ -596,12 +596,26 @@ git -C tree -c user.name=c -c user.email=c@c commit -qam "baz: fix race" -m "com
             cands.append(engine.Candidate("6.18", upstream, "backport", "claude", ["CVE-2026-0001"],
                                           filename=f"000{i}-{upstream[:12]}-backport.patch",
                                           patch=sh(wt, "git", "format-patch", "-1", "--stdout")))
-        emit.write_patch_dir(self.out / "cve" / "CVE-2026-0001" / "6.18", "6.18", "h", "6.18.2", cands,
-                             {"made": "2026-11-01T00:00:00Z"})
         head = (self.out / "patches" / "6.18" / "base").read_text().strip()
+        emit.write_patch_dir(self.out / "cve" / "CVE-2026-0001" / "6.18", "6.18", head, "6.18.2", cands,
+                             {"made": "2026-11-01T00:00:00Z"})
         stack = incident.series_stack(self.out, "6.18", head, "CVE-2026-0003/6.18")
         self.assertEqual(len(stack), 2)                               # D and A from patches/
         self.assertFalse(any("cve/CVE-2026-0001/6.18" in t for t in stack))
+
+    def test_stack_leaves_out_set_on_other_head(self):
+        # A cve/ set that does not apply on the new stable head stays out of patches/.
+        # build-test does not stack it, so a new backport must not be made on it.
+        cli.main(["--config", str(self.cfg), "run"])
+        head = (self.out / "patches" / "6.18" / "base").read_text().strip()
+        for cve, base in (("CVE-2026-0008", "0" * 40), ("CVE-2026-0009", head)):
+            cand = engine.Candidate("6.18", "e" * 40, "backport", "claude", [cve],
+                                    filename=f"0001-{cve}.patch", patch=f"{cve} patch\n")
+            emit.write_patch_dir(self.out / "cve" / cve / "6.18", "6.18", base, "6.18.2", [cand],
+                                 {"made": "2026-11-01T00:00:00Z"})
+        stack = "".join(incident.series_stack(self.out, "6.18", head, "CVE-2026-0003/6.18"))
+        self.assertNotIn("CVE-2026-0008 patch", stack)
+        self.assertIn("CVE-2026-0009 patch", stack)
 
     def test_unpatched_round_trip(self):
         cli.main(["--config", str(self.cfg), "run"])

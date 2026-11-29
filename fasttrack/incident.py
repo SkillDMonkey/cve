@@ -272,6 +272,7 @@ def series_stack(out: Path, series: str, head: str, own: str) -> list[str]:
     """The patch set a new backport goes on top of: patches/<series>/ from the last
     run, then cve/ backports made since, oldest first. ``own`` (<ID>/<series>) is left
     out, and so is a superseded set: one whose fix is a clean pick in patches/<series>/.
+    A set made on another stable head is left out too: build-test does not stack it.
     Empty when patches/<series>/ was verified on another stable head."""
     d = out / "patches" / series
     if not (d / "base").exists() or (d / "base").read_text().strip() != head:
@@ -288,6 +289,9 @@ def series_stack(out: Path, series: str, head: str, own: str) -> list[str]:
     for meta_file in out.glob(f"cve/*/{series}/fasttrack.json"):
         meta, cdir = json.loads(meta_file.read_text()), meta_file.parent
         name = f"{cdir.parent.name}/{series}"
+        base = cdir / "base"
+        if base.exists() and base.read_text().strip() != head:
+            continue
         # Superseded: a clean pick carries its fix, so run leaves the whole set out.
         if any(p.get("upstream") in picks for p in meta.get("patches", [])):
             continue
