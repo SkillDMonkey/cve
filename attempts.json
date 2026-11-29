@@ -1193,6 +1193,17 @@
       "run": null
     }
   },
+  "CVE-2026-23088": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 lacks 288709c9f3b0, so no hist variable holds a stacktrace; check_synth_field() rejects the reproducer",
+      "reviewed": "2026-11-29",
+      "run": null
+    }
+  },
   "CVE-2026-23117": {
     "6.1": {
       "cost": null,
@@ -1406,6 +1417,17 @@
       "outcome": "not-affected-needs-review",
       "reason": "batched sends have wr_cqe NULL; send_done() runs only for the last",
       "reviewed": "2026-11-02",
+      "run": null
+    }
+  },
+  "CVE-2026-31648": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 filemap_map_pages() maps one page per loop with do_set_pte(); no nr_pages or filemap_map_folio_range()",
+      "reviewed": "2026-11-29",
       "run": null
     }
   },
@@ -2285,6 +2307,15 @@
     }
   },
   "CVE-2026-72042": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 backport f63723ca7d76 of b52da4054ee0 has no extra kref_put in the handle_read_event_rsp() rollback; stale put came with 3be997d5a64a, not in 6.1",
+      "reviewed": "2026-11-29",
+      "run": null
+    },
     "6.12": {
       "cost": 0.43853475,
       "date": "2026-11-15",
@@ -2412,6 +2443,17 @@
       "date": "2026-11-11",
       "head": "6.18.63",
       "outcome": "partial",
+      "run": null
+    }
+  },
+  "CVE-2026-72395": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 backport f0c9ea9c3a20 of 754bd2b4a084 adds only update_lock; no regulator event worker in 6.1 pmbus",
+      "reviewed": "2026-11-29",
       "run": null
     }
   },
@@ -2565,6 +2607,17 @@
       "date": "2026-10-30",
       "head": "6.18.60",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-74432": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 backport cb720b068b18 of 962fb1f651c2 has no MSG_PEEK condition; recvmsg always puts the call",
+      "reviewed": "2026-11-29",
       "run": null
     }
   },
@@ -3261,6 +3314,17 @@
       "date": "2026-11-15",
       "head": "6.1.192",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-98044": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "needs the 6.4 backtracking rework; 6.1 returns -ENOTSUPP and marks all scalars precise, no -EFAULT",
+      "reviewed": "2026-11-29",
       "run": null
     }
   },
@@ -4073,6 +4137,15 @@
     }
   },
   "CVE-2026-98983": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 has no active namespace references (no nscommon.c, ns_ref_active); put_nsproxy() is a plain count",
+      "reviewed": "2026-11-29",
+      "run": null
+    },
     "6.12": {
       "cost": 0.7276285,
       "date": "2026-11-15",
