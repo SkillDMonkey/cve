@@ -2579,6 +2579,17 @@
       "run": null
     }
   },
+  "CVE-2026-74531": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 has no hci_conn.c abort_conn_sync(); mgmt.c version passes the handle, not a conn pointer",
+      "reviewed": "2026-11-29",
+      "run": null
+    }
+  },
   "CVE-2026-74533": {
     "6.18": {
       "cost": 1.0529294000000002,
@@ -4330,6 +4341,17 @@
       "date": "2026-11-24",
       "head": "6.12.119",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-99570": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-11-29",
+      "head": "6.1.193",
+      "outcome": "not-affected-needs-review",
+      "reason": "change_curseg() returns void in 6.1; error paths (245930617c9b) not in 6.1",
+      "reviewed": "2026-11-29",
       "run": null
     }
   },
