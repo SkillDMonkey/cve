@@ -6731,7 +6731,7 @@
         "upstream": "1aa82181a3c2",
         "source": "claude",
         "subject": "accel/amdxdna: Fix dead lock for suspend and resume",
-        "patch": "patches/6.18/0106-1aa82181a3c2-accel-amdxdna-fix-dead-lock-for-suspend-and-resume.patch"
+        "patch": "patches/6.18/0108-1aa82181a3c2-accel-amdxdna-fix-dead-lock-for-suspend-and-resume.patch"
       }
     ]
   },
@@ -7054,7 +7054,7 @@
   "CVE-2026-23461": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-record",
         "upstream": "752a6c9596dd",
         "source": "stable-queue",
         "subject": "Bluetooth: L2CAP: Fix use-after-free in l2cap_unregister_user",
@@ -8856,20 +8856,20 @@
   "CVE-2026-52906": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-record",
         "upstream": "da2346a48a5a",
         "source": "stable-queue",
         "subject": "9p: fix access mode flags being ORed instead of replaced",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "9p new mount API (1f3e4142c0eb) not in 6.18"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-record",
         "upstream": "da2346a48a5a",
         "source": "stable-queue",
         "subject": "9p: fix access mode flags being ORed instead of replaced",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "9p new mount API (1f3e4142c0eb) not in 6.12"
       }
     ]
   },
@@ -10241,14 +10241,14 @@
         "upstream": "2c8f4742bb76",
         "source": "claude",
         "subject": "netfs: Fix potential for tearing in ->remote_i_size and ->zero_point",
-        "patch": "patches/6.18/0108-2c8f4742bb76-netfs-fix-potential-for-tearing-in-remote-i-size-and.patch"
+        "patch": "patches/6.18/0110-2c8f4742bb76-netfs-fix-potential-for-tearing-in-remote-i-size-and.patch"
       },
       {
         "status": "included",
         "upstream": "",
         "source": "claude",
         "subject": "cifs: Fix undefined variables",
-        "patch": "patches/6.18/0109-q-cifs-fix-undefined-variables.patch"
+        "patch": "patches/6.18/0111-q-cifs-fix-undefined-variables.patch"
       }
     ],
     "6.12": [
@@ -11085,7 +11085,7 @@
         "upstream": "81e985b4c3a6",
         "source": "claude",
         "subject": "afs: Remove setting of AS_RELEASE_ALWAYS for symlinks and mountpoints",
-        "patch": "patches/6.18/0102-81e985b4c3a6-afs-remove-setting-of-as-release-always-for-symlinks.patch"
+        "patch": "patches/6.18/0104-81e985b4c3a6-afs-remove-setting-of-as-release-always-for-symlinks.patch"
       }
     ]
   },
@@ -11212,11 +11212,11 @@
   "CVE-2026-74260": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-record",
         "upstream": "2354e975932d",
         "source": "stable-queue",
         "subject": "netfilter: nf_dup_netdev: add nf_dev_xmit_recursion*() helpers and use them",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "6.12 has the per-CPU counter; 1d47b55b36d2 and f37ad9127039 not in 6.12"
       }
     ]
   },
@@ -11452,11 +11452,11 @@
   "CVE-2026-74531": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected",
         "upstream": "5761d003daa9",
         "source": "mainline",
         "subject": "Bluetooth: hci_conn: hold conn reference in abort_conn_sync()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "6.1 has no hci_conn.c abort_conn_sync(); mgmt.c version passes the handle, not a conn pointer"
       }
     ]
   },
@@ -11699,18 +11699,18 @@
   "CVE-2026-74752": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "3dbb44d88b1e",
         "source": "mainline",
         "subject": "sctp: validate cookie AUTH state before use",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "3dbb44d88b1e",
-        "source": "claude",
+        "source": "stable-list",
         "subject": "sctp: validate cookie AUTH state before use",
-        "reason": "another patch of CVE-2026-74752/6.18 does not apply or build"
+        "patch": "patches/6.18/0044-3dbb44d88b1e-sctp-validate-cookie-auth-state-before-use.patch"
       }
     ],
     "6.1": [
@@ -12224,7 +12224,7 @@
         "upstream": "c37460cd9b2f",
         "source": "claude",
         "subject": "erofs: remove fscache backend entirely",
-        "patch": "patches/6.18/0044-c37460cd9b2f-erofs-remove-fscache-backend-entirely.patch"
+        "patch": "patches/6.18/0045-c37460cd9b2f-erofs-remove-fscache-backend-entirely.patch"
       }
     ],
     "6.12": [
@@ -12320,14 +12320,14 @@
         "upstream": "14b007e17881",
         "source": "claude",
         "subject": "block: validate user space vectors during extraction",
-        "patch": "patches/6.18/0045-14b007e17881-block-validate-user-space-vectors-during-extraction.patch"
+        "patch": "patches/6.18/0046-14b007e17881-block-validate-user-space-vectors-during-extraction.patch"
       },
       {
         "status": "included",
         "upstream": "b0d8d56b7c93",
         "source": "claude",
         "subject": "block: Fix start and length check added to",
-        "patch": "patches/6.18/0046-b0d8d56b7c93-block-fix-start-and-length-check-added-to.patch"
+        "patch": "patches/6.18/0047-b0d8d56b7c93-block-fix-start-and-length-check-added-to.patch"
       }
     ]
   },
@@ -12551,7 +12551,7 @@
         "upstream": "34a00895d032",
         "source": "claude",
         "subject": "mm/migrate_device: clear stale mapping after freeing swapcache",
-        "patch": "patches/6.18/0047-34a00895d032-mm-migrate-device-clear-stale-mapping-after-freeing.patch"
+        "patch": "patches/6.18/0048-34a00895d032-mm-migrate-device-clear-stale-mapping-after-freeing.patch"
       }
     ]
   },
@@ -12569,7 +12569,7 @@
         "upstream": "5376c9db4536",
         "source": "claude",
         "subject": "btrfs: write-protect folios during data writeback",
-        "patch": "patches/6.18/0048-5376c9db4536-btrfs-write-protect-folios-during-data-writeback.patch"
+        "patch": "patches/6.18/0049-5376c9db4536-btrfs-write-protect-folios-during-data-writeback.patch"
       }
     ]
   },
@@ -12580,7 +12580,7 @@
         "upstream": "5258572aa5fd",
         "source": "claude",
         "subject": "ksmbd: fix share_conf UAF in tree_conn disconnect",
-        "patch": "patches/6.18/0049-5258572aa5fd-ksmbd-fix-share-conf-uaf-in-tree-conn-disconnect.patch"
+        "patch": "patches/6.18/0050-5258572aa5fd-ksmbd-fix-share-conf-uaf-in-tree-conn-disconnect.patch"
       },
       {
         "status": "in-tree",
@@ -12623,7 +12623,7 @@
         "upstream": "df72e55e754c",
         "source": "claude",
         "subject": "drm/pagemap: Fix folio allocation fallback and use-after-put",
-        "patch": "patches/6.18/0050-df72e55e754c-drm-pagemap-fix-folio-allocation-fallback-and-use-af.patch"
+        "patch": "patches/6.18/0051-df72e55e754c-drm-pagemap-fix-folio-allocation-fallback-and-use-af.patch"
       }
     ]
   },
@@ -12764,29 +12764,36 @@
   "CVE-2026-90040": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "d1a3c2162334",
         "source": "mainline",
         "subject": "KVM: SEV: Forcefully invalidate SNP VMSA if its backing gmem page is zapped",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
+        "upstream": "309d28576f0a",
+        "source": "claude",
+        "subject": "KVM: SVM: Fix SNP AP destroy race with VMRUN",
+        "patch": "patches/6.12/0198-309d28576f0a-kvm-svm-fix-snp-ap-destroy-race-with-vmrun.patch"
+      },
+      {
+        "status": "included",
         "upstream": "d1a3c2162334",
         "source": "claude",
         "subject": "KVM: SEV: Forcefully invalidate SNP VMSA if its backing gmem page is zapped",
-        "reason": "another patch of CVE-2026-90040/6.12 does not apply or build"
+        "patch": "patches/6.12/0199-d1a3c2162334-kvm-sev-forcefully-invalidate-snp-vmsa-if-its-backin.patch"
       }
     ]
   },
   "CVE-2026-90059": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-record",
         "upstream": "23680bf5f8c6",
         "source": "stable-queue",
         "subject": "net: stmmac: restore NET_IP_ALIGN in the RX DMA offset",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "stmmac zero-copy RX (df542f669307) not in 6.12"
       }
     ]
   },
@@ -12804,7 +12811,7 @@
         "upstream": "b62793a7baee",
         "source": "claude",
         "subject": "net: sparx5: fix sleep in atomic context in MAC table access",
-        "patch": "patches/6.18/0051-b62793a7baee-net-sparx5-fix-sleep-in-atomic-context-in-mac-table.patch"
+        "patch": "patches/6.18/0052-b62793a7baee-net-sparx5-fix-sleep-in-atomic-context-in-mac-table.patch"
       }
     ],
     "6.12": [
@@ -13016,7 +13023,7 @@
         "upstream": "3679da4ad8be",
         "source": "claude",
         "subject": "netfilter: nft_ct: move custom expectation support to helper",
-        "patch": "patches/6.18/0098-3679da4ad8be-netfilter-nft-ct-move-custom-expectation-support-to.patch"
+        "patch": "patches/6.18/0100-3679da4ad8be-netfilter-nft-ct-move-custom-expectation-support-to.patch"
       }
     ],
     "6.12": [
@@ -13101,7 +13108,7 @@
         "upstream": "2b66c83ff175",
         "source": "mainline",
         "subject": "Bluetooth: L2CAP: use proto_lock for l2cap_data to fix l2cap_disconn_ind",
-        "patch": "patches/6.18/0052-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch"
+        "patch": "patches/6.18/0053-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch"
       },
       {
         "status": "superseded",
@@ -13207,7 +13214,7 @@
         "upstream": "2cf82b46d5e4",
         "source": "claude",
         "subject": "ocfs2: validate external xattr entries when reading metadata",
-        "patch": "patches/6.18/0053-2cf82b46d5e4-ocfs2-validate-external-xattr-entries-when-reading-m.patch"
+        "patch": "patches/6.18/0054-2cf82b46d5e4-ocfs2-validate-external-xattr-entries-when-reading-m.patch"
       }
     ],
     "6.1": [
@@ -13241,7 +13248,7 @@
         "upstream": "8914a3330b72",
         "source": "claude",
         "subject": "ocfs2: validate inline xattrs during inode block validation",
-        "patch": "patches/6.18/0094-8914a3330b72-ocfs2-validate-inline-xattrs-during-inode-block-vali.patch"
+        "patch": "patches/6.18/0096-8914a3330b72-ocfs2-validate-inline-xattrs-during-inode-block-vali.patch"
       }
     ],
     "6.1": [
@@ -13509,7 +13516,7 @@
         "upstream": "34746b5a84ec",
         "source": "mainline",
         "subject": "bpf: Disallow interpreter fallback for arena-related insns",
-        "patch": "patches/6.18/0054-34746b5a84ec-bpf-disallow-interpreter-fallback-for-arena-related.patch"
+        "patch": "patches/6.18/0055-34746b5a84ec-bpf-disallow-interpreter-fallback-for-arena-related.patch"
       },
       {
         "status": "superseded",
@@ -13550,7 +13557,7 @@
         "upstream": "fa98563ab00d",
         "source": "claude",
         "subject": "drm/v3d: Associate BOs with every job that accesses them",
-        "patch": "patches/6.18/0055-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch"
+        "patch": "patches/6.18/0056-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch"
       }
     ],
     "6.12": [
@@ -13681,14 +13688,14 @@
         "upstream": "9a6df65d5c6a",
         "source": "claude",
         "subject": "bpf: Introduce jit_required flag and remove bpf_prog_has_kfunc_call()",
-        "patch": "patches/6.18/0056-9a6df65d5c6a-bpf-introduce-jit-required-flag-and-remove-bpf-prog.patch"
+        "patch": "patches/6.18/0057-9a6df65d5c6a-bpf-introduce-jit-required-flag-and-remove-bpf-prog.patch"
       },
       {
         "status": "included",
         "upstream": "f1c27922576e",
         "source": "claude",
         "subject": "bpf: Reject programs with inlined helpers if JIT is not available",
-        "patch": "patches/6.18/0057-f1c27922576e-bpf-reject-programs-with-inlined-helpers-if-jit-is-n.patch"
+        "patch": "patches/6.18/0058-f1c27922576e-bpf-reject-programs-with-inlined-helpers-if-jit-is-n.patch"
       }
     ],
     "6.12": [
@@ -13805,7 +13812,7 @@
         "upstream": "174f0582e38a",
         "source": "claude",
         "subject": "perf/x86/intel/uncore: Fix uncore_box ref/unref ordering",
-        "patch": "patches/6.18/0058-174f0582e38a-perf-x86-intel-uncore-fix-uncore-box-ref-unref-order.patch"
+        "patch": "patches/6.18/0059-174f0582e38a-perf-x86-intel-uncore-fix-uncore-box-ref-unref-order.patch"
       }
     ]
   },
@@ -13834,7 +13841,7 @@
         "upstream": "90f095b816e2",
         "source": "claude",
         "subject": "mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()",
-        "patch": "patches/6.18/0059-90f095b816e2-mm-page-owner-use-memcg-data-snapshot-to-avoid-tocto.patch"
+        "patch": "patches/6.18/0060-90f095b816e2-mm-page-owner-use-memcg-data-snapshot-to-avoid-tocto.patch"
       }
     ],
     "6.1": [
@@ -13954,7 +13961,7 @@
         "upstream": "7a0855e73757",
         "source": "claude",
         "subject": "bpf: Disallow interpreter fallback for BPF_ADDR_PERCPU insn",
-        "patch": "patches/6.18/0060-7a0855e73757-bpf-disallow-interpreter-fallback-for-bpf-addr-percp.patch"
+        "patch": "patches/6.18/0061-7a0855e73757-bpf-disallow-interpreter-fallback-for-bpf-addr-percp.patch"
       }
     ],
     "6.12": [
@@ -14136,7 +14143,7 @@
         "upstream": "5be5bdda5863",
         "source": "claude",
         "subject": "smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()",
-        "patch": "patches/6.18/0061-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch"
+        "patch": "patches/6.18/0062-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch"
       }
     ],
     "6.12": [
@@ -14249,18 +14256,18 @@
   "CVE-2026-97953": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5e38d732ec67",
         "source": "mainline",
         "subject": "net: stmmac: fix TX descriptor availability check for TSO traffic",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "5e38d732ec67",
         "source": "claude",
         "subject": "net: stmmac: fix TX descriptor availability check for TSO traffic",
-        "reason": "another patch of CVE-2026-97953/6.1 does not apply or build"
+        "patch": "patches/6.1/0450-5e38d732ec67-net-stmmac-fix-tx-descriptor-availability-check-for.patch"
       }
     ]
   },
@@ -14867,7 +14874,7 @@
         "upstream": "c4126f1db36e",
         "source": "claude",
         "subject": "drm/pagemap: Prevent double migration of device pages",
-        "patch": "patches/6.18/0062-c4126f1db36e-drm-pagemap-prevent-double-migration-of-device-pages.patch"
+        "patch": "patches/6.18/0063-c4126f1db36e-drm-pagemap-prevent-double-migration-of-device-pages.patch"
       }
     ]
   },
@@ -14939,14 +14946,14 @@
         "upstream": "d12168084c8c",
         "source": "claude",
         "subject": "ksmbd: safely drain sessions during logoff",
-        "patch": "patches/6.18/0104-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch"
+        "patch": "patches/6.18/0106-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch"
       },
       {
         "status": "included",
         "upstream": "636abbe7a66d",
         "source": "claude",
         "subject": "ksmbd: fix sparc build with atomic work state",
-        "patch": "patches/6.18/0105-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch"
+        "patch": "patches/6.18/0107-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch"
       }
     ],
     "6.12": [
@@ -14987,7 +14994,7 @@
         "upstream": "fed0b33e6c58",
         "source": "claude",
         "subject": "netfs: Fix readahead synchronisation issues by loading all folios upfront",
-        "patch": "patches/6.18/0100-fed0b33e6c58-netfs-fix-readahead-synchronisation-issues-by-loadin.patch"
+        "patch": "patches/6.18/0102-fed0b33e6c58-netfs-fix-readahead-synchronisation-issues-by-loadin.patch"
       }
     ],
     "6.12": [
@@ -15025,7 +15032,7 @@
         "upstream": "448ba0ae65ca",
         "source": "claude",
         "subject": "smb/client: invalidate fscache for fallocate range operations",
-        "patch": "patches/6.18/0101-448ba0ae65ca-smb-client-invalidate-fscache-for-fallocate-range-op.patch"
+        "patch": "patches/6.18/0103-448ba0ae65ca-smb-client-invalidate-fscache-for-fallocate-range-op.patch"
       }
     ],
     "6.1": [
@@ -15059,7 +15066,7 @@
         "upstream": "01261a6fa48b",
         "source": "claude",
         "subject": "smb/client: fix stale page cache in insert/collapse range",
-        "patch": "patches/6.18/0103-01261a6fa48b-smb-client-fix-stale-page-cache-in-insert-collapse-r.patch"
+        "patch": "patches/6.18/0105-01261a6fa48b-smb-client-fix-stale-page-cache-in-insert-collapse-r.patch"
       }
     ],
     "6.12": [
@@ -15210,14 +15217,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "nvme: set ns->head in nvme_alloc_ns_head",
-        "patch": "patches/6.18/0063-q-nvme-set-ns-head-in-nvme-alloc-ns-head.patch"
+        "patch": "patches/6.18/0064-q-nvme-set-ns-head-in-nvme-alloc-ns-head.patch"
       },
       {
         "status": "included",
         "upstream": "56e1c6bbe4bb",
         "source": "claude",
         "subject": "nvme: fix racy access to FDP placement id array",
-        "patch": "patches/6.18/0064-56e1c6bbe4bb-nvme-fix-racy-access-to-fdp-placement-id-array.patch"
+        "patch": "patches/6.18/0065-56e1c6bbe4bb-nvme-fix-racy-access-to-fdp-placement-id-array.patch"
       }
     ]
   },
@@ -15486,11 +15493,11 @@
   "CVE-2026-98268": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-record",
         "upstream": "88aed0422f39",
         "source": "stable-queue",
         "subject": "perf: Fix null pointer access in is_include_guest_event()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "mediated guest vPMU APIs (eff95e170275) not in 6.18"
       }
     ]
   },
@@ -15630,7 +15637,7 @@
         "upstream": "ceac0de741bf",
         "source": "claude",
         "subject": "netlink: do not free nlk->groups while lockless readers can use it",
-        "patch": "patches/6.18/0065-ceac0de741bf-netlink-do-not-free-nlk-groups-while-lockless-reader.patch"
+        "patch": "patches/6.18/0066-ceac0de741bf-netlink-do-not-free-nlk-groups-while-lockless-reader.patch"
       }
     ],
     "6.12": [
@@ -15743,7 +15750,7 @@
         "upstream": "15989abd74f1",
         "source": "claude",
         "subject": "net: stmmac: fix TSO header length truncation",
-        "patch": "patches/6.18/0066-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch"
+        "patch": "patches/6.18/0067-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch"
       }
     ],
     "6.12": [
@@ -15764,18 +15771,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "15989abd74f1",
         "source": "mainline",
         "subject": "net: stmmac: fix TSO header length truncation",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "15989abd74f1",
         "source": "claude",
         "subject": "net: stmmac: fix TSO header length truncation",
-        "reason": "another patch of CVE-2026-98288/6.1 does not apply or build"
+        "patch": "patches/6.1/0453-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch"
       }
     ]
   },
@@ -15798,11 +15805,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4a4263dfeaba",
         "source": "mainline",
         "subject": "af_unix: Unify scc_index when finalising SCC in __unix_walk_scc().",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4a4263dfeaba",
+        "source": "claude",
+        "subject": "af_unix: Unify scc_index when finalising SCC in __unix_walk_scc().",
+        "patch": "patches/6.1/0452-4a4263dfeaba-af-unix-unify-scc-index-when-finalising-scc-in-unix.patch"
       }
     ]
   },
@@ -16088,7 +16102,7 @@
         "upstream": "23c240d9509e",
         "source": "claude",
         "subject": "smb: client: validate absolute native symlink targets before NT fixups",
-        "patch": "patches/6.18/0067-23c240d9509e-smb-client-validate-absolute-native-symlink-targets.patch"
+        "patch": "patches/6.18/0068-23c240d9509e-smb-client-validate-absolute-native-symlink-targets.patch"
       }
     ]
   },
@@ -16246,7 +16260,7 @@
         "upstream": "78183e833195",
         "source": "claude",
         "subject": "wifi: mac80211: reset the LED state when ifup fails",
-        "patch": "patches/6.18/0068-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch"
+        "patch": "patches/6.18/0069-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch"
       }
     ],
     "6.12": [
@@ -16350,7 +16364,7 @@
         "upstream": "708f9d43d6a2",
         "source": "claude",
         "subject": "wifi: cfg80211: ibss: ref BSS entry for joined event",
-        "patch": "patches/6.18/0069-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch"
+        "patch": "patches/6.18/0070-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch"
       }
     ],
     "6.12": [
@@ -16668,7 +16682,7 @@
         "upstream": "d7fd1f98607f",
         "source": "claude",
         "subject": "ksmbd: follow SMB2 session expiration semantics",
-        "patch": "patches/6.18/0099-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch"
+        "patch": "patches/6.18/0101-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch"
       }
     ],
     "6.12": [
@@ -16763,7 +16777,7 @@
         "upstream": "7f4a5ec6258f",
         "source": "claude",
         "subject": "net/sched: codel: bound the dropping loop per dequeue call",
-        "patch": "patches/6.18/0070-7f4a5ec6258f-net-sched-codel-bound-the-dropping-loop-per-dequeue.patch"
+        "patch": "patches/6.18/0071-7f4a5ec6258f-net-sched-codel-bound-the-dropping-loop-per-dequeue.patch"
       }
     ],
     "6.12": [
@@ -16813,7 +16827,7 @@
         "upstream": "a44a3f175eae",
         "source": "claude",
         "subject": "RDMA/uverbs: Fix mmap_lock/disassociation_lock circular dependency",
-        "patch": "patches/6.18/0071-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch"
+        "patch": "patches/6.18/0072-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch"
       }
     ],
     "6.12": [
@@ -16858,7 +16872,7 @@
         "upstream": "9480dd7ec3fc",
         "source": "claude",
         "subject": "accel/amdxdna: Disable device buffer exporting",
-        "patch": "patches/6.18/0072-9480dd7ec3fc-accel-amdxdna-disable-device-buffer-exporting.patch"
+        "patch": "patches/6.18/0073-9480dd7ec3fc-accel-amdxdna-disable-device-buffer-exporting.patch"
       }
     ]
   },
@@ -16876,7 +16890,7 @@
         "upstream": "ffb48dccce19",
         "source": "claude",
         "subject": "xfs: drop dquot flush lock when we can't find a buffer to flush",
-        "patch": "patches/6.18/0073-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch"
+        "patch": "patches/6.18/0074-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch"
       }
     ],
     "6.12": [
@@ -17072,18 +17086,18 @@
   "CVE-2026-98558": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "06e3f54e8b22",
         "source": "mainline",
         "subject": "net: flush skb_defer_nodes in dev_cpu_dead()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "06e3f54e8b22",
-        "source": "claude",
+        "source": "stable-list",
         "subject": "net: flush skb_defer_nodes in dev_cpu_dead()",
-        "reason": "another patch of CVE-2026-98558/6.18 does not apply or build"
+        "patch": "patches/6.18/0075-06e3f54e8b22-net-flush-skb-defer-nodes-in-dev-cpu-dead.patch"
       }
     ],
     "6.12": [
@@ -17133,7 +17147,7 @@
         "upstream": "3173cba11701",
         "source": "claude",
         "subject": "net: libwx: fix races in Tx timestamp handling",
-        "patch": "patches/6.18/0074-3173cba11701-net-libwx-fix-races-in-tx-timestamp-handling.patch"
+        "patch": "patches/6.18/0076-3173cba11701-net-libwx-fix-races-in-tx-timestamp-handling.patch"
       }
     ]
   },
@@ -17187,11 +17201,11 @@
   "CVE-2026-98571": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-record",
         "upstream": "0a7822e34a0b",
         "source": "stable-queue",
         "subject": "net: stmmac: clear stale buf->page after recycling on skb build failure",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "stmmac zero-copy RX (df542f669307) not in 6.12"
       }
     ]
   },
@@ -17209,7 +17223,7 @@
         "upstream": "a6c1edfbe240",
         "source": "claude",
         "subject": "bpf: Reject pkt arguments in mutating subprogs",
-        "patch": "patches/6.18/0075-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch"
+        "patch": "patches/6.18/0077-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch"
       }
     ],
     "6.12": [
@@ -17293,7 +17307,7 @@
         "upstream": "79a9172f3ab4",
         "source": "claude",
         "subject": "bpf: Reject non-negative offsets in stack_slot_obj_get_spi()",
-        "patch": "patches/6.18/0076-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch"
+        "patch": "patches/6.18/0078-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch"
       }
     ],
     "6.12": [
@@ -17338,7 +17352,7 @@
         "upstream": "b5d9e9d4d0c1",
         "source": "claude",
         "subject": "eth: fbnic: use the Rx queue napi pointer to find the napi vector",
-        "patch": "patches/6.18/0077-b5d9e9d4d0c1-eth-fbnic-use-the-rx-queue-napi-pointer-to-find-the.patch"
+        "patch": "patches/6.18/0079-b5d9e9d4d0c1-eth-fbnic-use-the-rx-queue-napi-pointer-to-find-the.patch"
       }
     ]
   },
@@ -17374,7 +17388,7 @@
         "upstream": "261b61d3735b",
         "source": "claude",
         "subject": "bpf: Make post-verification instruction rewrites killable",
-        "patch": "patches/6.18/0078-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch"
+        "patch": "patches/6.18/0080-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch"
       }
     ],
     "6.12": [
@@ -17739,7 +17753,7 @@
         "upstream": "499485a67fba",
         "source": "claude",
         "subject": "serial: core: fix NULL pointer dereference in serial_core_unregister_port()",
-        "patch": "patches/6.18/0079-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch"
+        "patch": "patches/6.18/0081-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch"
       }
     ],
     "6.12": [
@@ -17784,7 +17798,7 @@
         "upstream": "f35e3b578422",
         "source": "claude",
         "subject": "futex: Fix private hash use-after-free on resize",
-        "patch": "patches/6.18/0080-f35e3b578422-futex-fix-private-hash-use-after-free-on-resize.patch"
+        "patch": "patches/6.18/0082-f35e3b578422-futex-fix-private-hash-use-after-free-on-resize.patch"
       }
     ]
   },
@@ -17802,7 +17816,7 @@
         "upstream": "fbd97dd1d3ce",
         "source": "claude",
         "subject": "bpf: Fix objects stuck in free_by_rcu_ttrace",
-        "patch": "patches/6.18/0081-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch"
+        "patch": "patches/6.18/0083-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch"
       }
     ],
     "6.12": [
@@ -17922,18 +17936,18 @@
   "CVE-2026-98799": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "17637e1a581a",
         "source": "mainline",
         "subject": "bpf: Skip detached progs in trampoline images that are still in use",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "17637e1a581a",
         "source": "claude",
         "subject": "bpf: Skip detached progs in trampoline images that are still in use",
-        "reason": "another patch of CVE-2026-98799/6.18 does not apply or build"
+        "patch": "patches/6.18/0120-17637e1a581a-bpf-skip-detached-progs-in-trampoline-images-that-ar.patch"
       }
     ],
     "6.12": [
@@ -17972,18 +17986,18 @@
   "CVE-2026-98800": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "0fb5751a6e41",
         "source": "mainline",
         "subject": "bpf: Wait for an RCU tasks grace period before freeing trampoline progs",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "0fb5751a6e41",
         "source": "claude",
         "subject": "bpf: Wait for an RCU tasks grace period before freeing trampoline progs",
-        "reason": "another patch of CVE-2026-98800/6.18 does not apply or build"
+        "patch": "patches/6.18/0119-0fb5751a6e41-bpf-wait-for-an-rcu-tasks-grace-period-before-freein.patch"
       }
     ],
     "6.12": [
@@ -18092,18 +18106,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "88095728511e",
         "source": "mainline",
         "subject": "net: stmmac: fix rx Scatter-Gather support",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "88095728511e",
         "source": "claude",
         "subject": "net: stmmac: fix rx Scatter-Gather support",
-        "reason": "another patch of CVE-2026-98803/6.1 does not apply or build"
+        "patch": "patches/6.1/0451-88095728511e-net-stmmac-fix-rx-scatter-gather-support.patch"
       }
     ]
   },
@@ -18121,7 +18135,7 @@
         "upstream": "056994563935",
         "source": "claude",
         "subject": "octeontx2-pf: Fix aura BPID assignment when CONFIG_DCB is enabled",
-        "patch": "patches/6.18/0082-056994563935-octeontx2-pf-fix-aura-bpid-assignment-when-config-dc.patch"
+        "patch": "patches/6.18/0084-056994563935-octeontx2-pf-fix-aura-bpid-assignment-when-config-dc.patch"
       }
     ]
   },
@@ -18204,7 +18218,7 @@
         "upstream": "ab39974240a0",
         "source": "claude",
         "subject": "bpf: Hold map BTF for the memory allocator destructor record",
-        "patch": "patches/6.18/0107-ab39974240a0-bpf-hold-map-btf-for-the-memory-allocator-destructor.patch"
+        "patch": "patches/6.18/0109-ab39974240a0-bpf-hold-map-btf-for-the-memory-allocator-destructor.patch"
       }
     ],
     "6.12": [
@@ -18238,7 +18252,7 @@
         "upstream": "72ece656abd4",
         "source": "claude",
         "subject": "nvme: fix command effects log lifetime for multipath heads",
-        "patch": "patches/6.18/0083-72ece656abd4-nvme-fix-command-effects-log-lifetime-for-multipath.patch"
+        "patch": "patches/6.18/0085-72ece656abd4-nvme-fix-command-effects-log-lifetime-for-multipath.patch"
       }
     ],
     "6.12": [
@@ -18288,14 +18302,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "nvme: add nvme_get_ns_head()",
-        "patch": "patches/6.18/0095-q-nvme-add-nvme-get-ns-head.patch"
+        "patch": "patches/6.18/0097-q-nvme-add-nvme-get-ns-head.patch"
       },
       {
         "status": "included",
         "upstream": "9952f3882ecb",
         "source": "claude",
         "subject": "nvme: fix cdev lifetime",
-        "patch": "patches/6.18/0096-9952f3882ecb-nvme-fix-cdev-lifetime.patch"
+        "patch": "patches/6.18/0098-9952f3882ecb-nvme-fix-cdev-lifetime.patch"
       }
     ],
     "6.12": [
@@ -18359,7 +18373,7 @@
         "upstream": "ad139384ecdd",
         "source": "claude",
         "subject": "bpf: Fix overflow of jump offset in constant blinding",
-        "patch": "patches/6.18/0084-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch"
+        "patch": "patches/6.18/0086-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch"
       }
     ],
     "6.12": [
@@ -18409,7 +18423,7 @@
         "upstream": "af2fb3ee6679",
         "source": "claude",
         "subject": "mm/slab: do not wake up kswapd in __kfree_rcu_sheaf()",
-        "patch": "patches/6.18/0085-af2fb3ee6679-mm-slab-do-not-wake-up-kswapd-in-kfree-rcu-sheaf.patch"
+        "patch": "patches/6.18/0087-af2fb3ee6679-mm-slab-do-not-wake-up-kswapd-in-kfree-rcu-sheaf.patch"
       }
     ]
   },
@@ -18701,21 +18715,21 @@
         "upstream": "d977dca7d073",
         "source": "claude",
         "subject": "bpf: Extract is_addr_space_cast32() utility function",
-        "patch": "patches/6.18/0086-d977dca7d073-bpf-extract-is-addr-space-cast32-utility-function.patch"
+        "patch": "patches/6.18/0088-d977dca7d073-bpf-extract-is-addr-space-cast32-utility-function.patch"
       },
       {
         "status": "included",
         "upstream": "ef1ddbfcfaef",
         "source": "claude",
         "subject": "bpf: Track upper 32-bit register halves' liveness in compute_live_registers()",
-        "patch": "patches/6.18/0087-ef1ddbfcfaef-bpf-track-upper-32-bit-register-halves-liveness-in-c.patch"
+        "patch": "patches/6.18/0089-ef1ddbfcfaef-bpf-track-upper-32-bit-register-halves-liveness-in-c.patch"
       },
       {
         "status": "included",
         "upstream": "7ce090afbf72",
         "source": "claude",
         "subject": "bpf: Infer zext_dst based on static register liveness analysis",
-        "patch": "patches/6.18/0088-7ce090afbf72-bpf-infer-zext-dst-based-on-static-register-liveness.patch"
+        "patch": "patches/6.18/0090-7ce090afbf72-bpf-infer-zext-dst-based-on-static-register-liveness.patch"
       }
     ]
   },
@@ -19010,7 +19024,7 @@
         "upstream": "8fa813b7fd1e",
         "source": "claude",
         "subject": "drm/amd/display: Remove sink usage from DPMS",
-        "patch": "patches/6.18/0089-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch"
+        "patch": "patches/6.18/0091-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch"
       }
     ],
     "6.12": [
@@ -19219,7 +19233,7 @@
         "upstream": "6abc8e4dcfbc",
         "source": "claude",
         "subject": "drm/vc4: Disable the V3D interrupt across runtime suspend",
-        "patch": "patches/6.18/0090-6abc8e4dcfbc-drm-vc4-disable-the-v3d-interrupt-across-runtime-sus.patch"
+        "patch": "patches/6.18/0092-6abc8e4dcfbc-drm-vc4-disable-the-v3d-interrupt-across-runtime-sus.patch"
       }
     ],
     "6.12": [
@@ -19301,7 +19315,7 @@
         "upstream": "59052a88ba5f",
         "source": "claude",
         "subject": "riscv: ptrace: Zero-initialize regset buffers before copyin",
-        "patch": "patches/6.18/0091-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch"
+        "patch": "patches/6.18/0093-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch"
       }
     ],
     "6.12": [
@@ -19432,7 +19446,7 @@
         "upstream": "51562a8cb116",
         "source": "claude",
         "subject": "btrfs: don't stash io_uring encoded data across -EAGAIN",
-        "patch": "patches/6.18/0092-51562a8cb116-btrfs-don-t-stash-io-uring-encoded-data-across-eagai.patch"
+        "patch": "patches/6.18/0094-51562a8cb116-btrfs-don-t-stash-io-uring-encoded-data-across-eagai.patch"
       }
     ]
   },
@@ -19479,7 +19493,7 @@
         "upstream": "e06b678e3b4e",
         "source": "claude",
         "subject": "cgroup/cpuset: Don't access cpuset_cgrp_subsys.root in is_in_v2_mode()",
-        "patch": "patches/6.18/0093-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch"
+        "patch": "patches/6.18/0095-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch"
       }
     ],
     "6.12": [
@@ -19763,7 +19777,7 @@
         "upstream": "55a67aa89342",
         "source": "claude",
         "subject": "drm/amd/display: Fix NULL sink dereference in USB4 bandwidth functions",
-        "patch": "patches/6.18/0097-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch"
+        "patch": "patches/6.18/0099-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch"
       }
     ],
     "6.12": [
@@ -20161,7 +20175,7 @@
         "upstream": "531aa4239b0d",
         "source": "claude",
         "subject": "smb: client: reject short or out-of-range FIND response parameters",
-        "patch": "patches/6.18/0113-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch"
+        "patch": "patches/6.18/0115-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch"
       }
     ],
     "6.12": [
@@ -20286,7 +20300,7 @@
         "upstream": "da260bcb56fe",
         "source": "claude",
         "subject": "KVM: pfncache: use a dedicated invalidation sequence for cache refresh",
-        "patch": "patches/6.18/0112-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch"
+        "patch": "patches/6.18/0114-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch"
       }
     ],
     "6.12": [
@@ -20331,7 +20345,7 @@
         "upstream": "7b88e8b6d714",
         "source": "claude",
         "subject": "s390/zcrypt: Guard domain index uses against speculative bypass",
-        "patch": "patches/6.18/0115-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch"
+        "patch": "patches/6.18/0117-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch"
       }
     ],
     "6.12": [
@@ -20374,7 +20388,7 @@
         "upstream": "5e9b339f3232",
         "source": "claude",
         "subject": "s390/zcrypt: Fix and improve zcrypt reply message verification checks",
-        "patch": "patches/6.18/0116-5e9b339f3232-s390-zcrypt-fix-and-improve-zcrypt-reply-message-ver.patch"
+        "patch": "patches/6.18/0118-5e9b339f3232-s390-zcrypt-fix-and-improve-zcrypt-reply-message-ver.patch"
       }
     ],
     "6.12": [
@@ -20488,11 +20502,11 @@
   "CVE-2026-99570": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected",
         "upstream": "e74476ad8162",
         "source": "mainline",
         "subject": "f2fs: fix to invalidate curseg if change_curseg() fails",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "change_curseg() returns void in 6.1; error paths (245930617c9b) not in 6.1"
       }
     ]
   },
@@ -20582,7 +20596,7 @@
         "upstream": "84c6089a365f",
         "source": "claude",
         "subject": "iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA",
-        "patch": "patches/6.18/0111-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch"
+        "patch": "patches/6.18/0113-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch"
       }
     ],
     "6.12": [
@@ -20636,7 +20650,7 @@
         "upstream": "c282051fc2ca",
         "source": "claude",
         "subject": "sched/fair: Clear throttle state when leaving the fair class",
-        "patch": "patches/6.18/0110-c282051fc2ca-sched-fair-clear-throttle-state-when-leaving-the-fai.patch"
+        "patch": "patches/6.18/0112-c282051fc2ca-sched-fair-clear-throttle-state-when-leaving-the-fai.patch"
       }
     ]
   },
@@ -20902,7 +20916,7 @@
         "upstream": "2ff3730998b0",
         "source": "claude",
         "subject": "smb/server: prevent file publication after tree disconnect",
-        "patch": "patches/6.18/0114-2ff3730998b0-smb-server-prevent-file-publication-after-tree-disco.patch"
+        "patch": "patches/6.18/0116-2ff3730998b0-smb-server-prevent-file-publication-after-tree-disco.patch"
       }
     ],
     "6.12": [

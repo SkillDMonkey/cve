@@ -33,7 +33,8 @@
         "c0a83f29a24c7e7f8516630848ef6db4c174deed",
         "c92686867638cda954fdb2bdbac8a75e3aa6eaae",
         "ec987c0654651036dad6a42f7fa2a6d7c16a3687"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -53,7 +54,8 @@
       "backport": "",
       "bug_commits": [
         "27e1f8273113adec0e98bf513e4091636b27cc2a"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -73,7 +75,8 @@
       "backport": "",
       "bug_commits": [
         "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -93,7 +96,8 @@
       "backport": "",
       "bug_commits": [
         "d1c3414c2a9d10ef7f0f7665f5d2947cd088c093"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -113,7 +117,8 @@
       "backport": "",
       "bug_commits": [
         "e2f34481b24db2fd634b5edb0a5bd0e4d38cc6e9"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -133,7 +138,8 @@
       "backport": "",
       "bug_commits": [
         "3a47c54f09c4c89128d8f67d49296b1c25b317d0"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -153,7 +159,8 @@
       "backport": "",
       "bug_commits": [
         "67a8dbbc4e04cd256987b189352472a59aff73be"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -173,7 +180,8 @@
       "backport": "",
       "bug_commits": [
         "c42a6abe3012832a68a371dabe17c2ced97e62ad"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -193,7 +201,8 @@
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -213,7 +222,8 @@
       "backport": "",
       "bug_commits": [
         "5478f9ba9a34d660eb3227dcd16314689c51f946"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -233,7 +243,8 @@
       "backport": "",
       "bug_commits": [
         "651350d10f93bed7003c9a66e24cf25e0f8eed3d"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -253,7 +264,8 @@
       "backport": "",
       "bug_commits": [
         "527851124d10f9c50b1c578e0a56fcd49922422d"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -273,7 +285,8 @@
       "backport": "",
       "bug_commits": [
         "90bf45134d55d626ae2713cac50cda10c6c8b0c2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -293,7 +306,8 @@
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -313,7 +327,8 @@
       "backport": "",
       "bug_commits": [
         "96085b949672dca19773495813b577eb3bedf06e"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -333,7 +348,8 @@
       "backport": "",
       "bug_commits": [
         "fad4d5b1f042a659e07ceba3a6d1744b30f8ff7c"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -353,7 +369,8 @@
       "backport": "",
       "bug_commits": [
         "67247289688d49a610a956c23c4ff032f0281845"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -373,7 +390,8 @@
       "backport": "",
       "bug_commits": [
         "315054f023d28ee64f308adf8b5737831541776b"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -396,7 +414,8 @@
         "c4c2345214b66e2505a26fd2ea58839dd7a1d48d",
         "f9f2d957a8ea93c73182aebf7de30935a58c027d",
         "fa2bbff7b0b4e211fec5e5686ef96350690597b5"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -418,7 +437,8 @@
         "22465bbac53c821319089016f268a2437de9b00a",
         "58bf93580fec30d84a46be41171c5fad98b5cc70",
         "c1291ea131d186296dc8d328a36c3caf38e8e159"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -443,7 +463,8 @@
         "95597d11dc8bddb2b9a051c9232000bfbb5e43ba",
         "9baf26a91565b7bb2b1d9f99aaf884a2b28c2f6d",
         "b1f22a658a7b20bcb7d34d40cb2ef3e52847e2fb"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -465,7 +486,8 @@
         "5dd9488ae41070b69d2f4acb580f77db5705f9ca",
         "a469bab3386aebff33c59506f3a95e35b91118fd",
         "f66ee0410b1c3481ee75e5db9b34547b4d582465"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -485,7 +507,8 @@
       "backport": "",
       "bug_commits": [
         "be1df61cf06efb355c90702e46b8d46f055acb4e"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -509,7 +532,8 @@
         "b1dc92f55b22a80ded8f0263c9ef4ba902303895",
         "cfdde9197ecd957281507be99af172671a57755c",
         "d19dd814b5b7dd9bfc288308a69cb29528f041fd"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -536,7 +560,8 @@
         "c1bb9336ae6b54a5f6a353c4bd4ed9a4307e429b",
         "c85cff648a2bc92322912db5f1727ad05afae7b6",
         "e2d19969c8d9198ecc3090bcd5312ecd503a3339"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -558,7 +583,8 @@
         "251840f22eff35c25de531a3fcb523df94c128c0",
         "aa22d6c58505d239814b5ef8fa7da4ce43e9212b",
         "b8f67b9ddf4f8fe6dd536590712b5912ad78f99c"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -580,7 +606,8 @@
         "1294e1d50d96a3990dd115fda90bb120ec53f329",
         "2858f6e5f06440d6b9e9c3f57bc68915344830a9",
         "41714150f3d148fbcd7a947869c85531b53c50d4"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -600,7 +627,8 @@
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -620,7 +648,8 @@
       "backport": "",
       "bug_commits": [
         "2154be651b90ab0e6b5e9b9cf127a75429f9e90c"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -643,7 +672,8 @@
         "1d7dd485108d4f633b543c9c14071cc325b68ae5",
         "3dfd727873c3e8da74a2e3907120ff052c5f0bcc",
         "a7accf181a4709a6e380360372150cc4a1b6b89a"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -663,7 +693,8 @@
       "backport": "",
       "bug_commits": [
         "c5d4355d10d414a96ca870b731756b89d068d57a"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -683,7 +714,8 @@
       "backport": "",
       "bug_commits": [
         "25ee3286dcbc830a833354bb1d15567956844813"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -703,7 +735,8 @@
       "backport": "",
       "bug_commits": [
         "5a93929d9f9a1d82946ddd49e260b6dd1756ad6d"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -723,7 +756,8 @@
       "backport": "",
       "bug_commits": [
         "79a7f8bdb159d9914b58740f3d31d602a6e4aca8"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -743,7 +777,8 @@
       "backport": "",
       "bug_commits": [
         "1cd472bf036ca038e783ef5f058f54e45b7e8180"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -763,7 +798,8 @@
       "backport": "",
       "bug_commits": [
         "e0b67035a90b58d01f911fed77b6e3da153da66e"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -783,7 +819,8 @@
       "backport": "",
       "bug_commits": [
         "bf361ad38165939049a2649b1a0078f3268d4bd1"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -803,7 +840,8 @@
       "backport": "",
       "bug_commits": [
         "fb9987d0f748c983bb795a86f47522313f701a08"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -836,7 +874,8 @@
         "c432cd18a07b623651ed15ea167bd303467004cc",
         "c447c5a9c47bb4858ab12bf90879fe595d2b7f46",
         "dce525185bc92864e5a318040285ee070563fe34"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -856,7 +895,8 @@
       "backport": "",
       "bug_commits": [
         "788586efd116d6d7d05985881eda503333e702b4"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -876,7 +916,8 @@
       "backport": "",
       "bug_commits": [
         "9b8a74e3482f9fc077a88c13fa0ceca8feb0b772"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -896,7 +937,8 @@
       "backport": "",
       "bug_commits": [
         "9e2ee5c7e7c35d195e2aa0692a7241d47a433d1e"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -916,7 +958,8 @@
       "backport": "",
       "bug_commits": [
         "6d0c5de2fd84a0ad07f0cecea24def3987675192"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -936,7 +979,8 @@
       "backport": "",
       "bug_commits": [
         "8ed936b5671bfb33d89bc60bdcc7cf0470ba52fe"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -956,7 +1000,8 @@
       "backport": "",
       "bug_commits": [
         "0a4b92c05ed02ad7abdd165823eaf4bbcb33ae5c"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -974,7 +1019,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-27080/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -992,7 +1038,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-40965/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1010,7 +1057,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-40965/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1028,7 +1076,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39981/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1046,7 +1095,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39981/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1064,7 +1114,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39981/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1082,7 +1133,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39981/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1100,7 +1152,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39981/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1118,7 +1171,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64109/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1136,7 +1190,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80670/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1154,7 +1209,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80670/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1172,7 +1228,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80999/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1190,7 +1247,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80999/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1208,7 +1266,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93216/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1226,7 +1285,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98509/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1244,7 +1304,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98509/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1262,7 +1323,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98924/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1280,7 +1342,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98924/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1298,7 +1361,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-35808/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1316,7 +1380,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-27079/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1334,7 +1399,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-27079/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1352,7 +1418,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-27079/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1370,7 +1437,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-36949/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1388,7 +1456,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-42162/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1406,7 +1475,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-39508/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1424,7 +1494,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-42317/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1442,7 +1513,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-45015/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1460,7 +1532,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-45015/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1478,7 +1551,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-47691/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1496,7 +1570,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56544/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1514,7 +1589,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-50028/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1532,7 +1608,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-50028/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1550,7 +1627,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-50166/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1568,7 +1646,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-50166/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1586,7 +1665,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53219/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1604,7 +1684,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53219/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1622,7 +1703,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53079/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1640,7 +1722,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-57809/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1658,7 +1741,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-57809/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1676,7 +1760,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-58237/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1694,7 +1779,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-58237/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1712,7 +1798,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-58237/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1730,7 +1817,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53687/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1748,7 +1836,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-57857/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1766,7 +1855,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21693/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1784,7 +1874,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21693/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1802,7 +1893,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21693/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1820,7 +1912,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21693/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1838,7 +1931,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-58089/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1856,7 +1950,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21817/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1874,7 +1969,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21825/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1892,7 +1988,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-23133/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1910,7 +2007,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-23133/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1928,7 +2026,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38039/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1946,7 +2045,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-23132/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1964,7 +2064,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-23130/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -1982,7 +2083,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-22125/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2000,7 +2102,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-22125/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2018,7 +2121,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-22125/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2036,7 +2140,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-22125/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2054,7 +2159,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21976/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2072,7 +2178,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-21976/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2090,7 +2197,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-22113/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2108,7 +2216,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-22113/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2126,7 +2235,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37834/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2144,7 +2254,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37834/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2162,7 +2273,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37834/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2180,7 +2292,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38426/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2198,7 +2311,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37776/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2216,7 +2330,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37776/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2234,7 +2349,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37777/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2252,7 +2368,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37777/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2270,7 +2387,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37800/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2288,7 +2406,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-37800/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2306,7 +2425,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38264/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2324,7 +2444,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38264/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2342,7 +2463,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39746/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2360,7 +2482,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39746/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2378,7 +2501,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39746/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2396,7 +2520,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38449/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2414,7 +2539,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38449/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2432,7 +2558,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-57975/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2450,7 +2577,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53218/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2468,7 +2596,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-58098/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2486,7 +2615,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-57795/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2504,7 +2634,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-57795/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2522,7 +2653,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39732/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2540,7 +2672,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39789/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2558,7 +2691,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38716/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2576,7 +2710,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-38585/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2594,7 +2729,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39940/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2614,7 +2750,8 @@
       "backport": "",
       "bug_commits": [
         "ab7ac4eb9832e32a09f4e8042705484d2fb0aad3"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2632,7 +2769,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39990/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2650,7 +2788,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-40025/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2668,7 +2807,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39965/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2686,7 +2826,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39927/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2704,7 +2845,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39947/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2722,7 +2864,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-40333/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2740,7 +2883,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-39961/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2758,7 +2902,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-40355/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2776,7 +2921,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-40303/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2794,7 +2940,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-68334/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2812,7 +2959,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-68296/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2830,7 +2978,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-71065/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2848,7 +2997,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-71160/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2866,7 +3016,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-71160/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2886,7 +3037,8 @@
       "backport": "",
       "bug_commits": [
         "0807c500a1a6d7fa20cbd7bbe7fea14a66112463"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2904,7 +3056,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-71272/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2922,7 +3075,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43172/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2940,7 +3094,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43309/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2958,7 +3113,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43309/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2976,7 +3132,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31537/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -2994,7 +3151,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31537/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3012,7 +3170,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23239/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3030,7 +3189,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23346/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3048,7 +3208,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23346/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3066,7 +3227,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23346/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3084,7 +3246,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23346/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3102,7 +3265,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23346/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3120,7 +3284,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23346/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3138,7 +3303,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23355/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3156,7 +3322,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46014/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3174,7 +3341,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31493/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3192,7 +3360,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23276/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3210,7 +3379,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23276/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3228,7 +3398,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23276/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3246,7 +3417,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23276/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3266,7 +3438,8 @@
       "backport": "",
       "bug_commits": [
         "dc32cbb3dbd7da38c700d6e0fc6354df24920525"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3284,7 +3457,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43409/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3302,7 +3476,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43409/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3320,7 +3495,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43409/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3338,7 +3514,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46282/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3356,7 +3533,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23035/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3374,7 +3552,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53106/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3392,7 +3571,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23265/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3410,7 +3590,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23265/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3428,7 +3609,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43317/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3446,7 +3628,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46068/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3464,7 +3647,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31444/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3482,7 +3666,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-22996/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3500,7 +3685,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-22996/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3518,7 +3704,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43053/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3536,7 +3723,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43053/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3554,7 +3742,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43053/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3572,7 +3761,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43053/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3590,7 +3780,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31777/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3608,7 +3799,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23000/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3626,7 +3818,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43073/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3644,7 +3837,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43073/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3662,7 +3856,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43073/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3680,7 +3875,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31692/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3698,7 +3894,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31579/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3716,7 +3913,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63858/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3734,7 +3932,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46153/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3752,7 +3951,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46153/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3770,7 +3970,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98916/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3788,7 +3989,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64078/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3806,7 +4008,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64078/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3824,7 +4027,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43500/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3842,7 +4046,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53179/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3860,7 +4065,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97499/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3878,7 +4084,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97496/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3896,7 +4103,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98914/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3914,7 +4122,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53091/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3932,7 +4141,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53091/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3950,7 +4160,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53091/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3968,7 +4179,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53091/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -3986,7 +4198,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53091/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4004,7 +4217,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53117/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4022,7 +4236,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64079/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4040,7 +4255,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64079/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4058,7 +4274,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64001/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4076,7 +4293,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64241/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4094,7 +4312,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97424/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4112,7 +4331,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63805/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4130,7 +4350,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98906/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4148,7 +4369,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98906/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4166,7 +4388,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72469/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4184,7 +4407,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74272/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4202,7 +4426,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72454/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4220,7 +4445,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98903/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4238,7 +4464,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98904/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4256,7 +4483,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63819/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4274,7 +4502,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98901/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4292,7 +4521,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64513/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4310,7 +4540,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64513/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4332,7 +4563,8 @@
         "2781b86d7e45de09befa5ace296b66787146561f",
         "490d84f6d73c12f4204241cff8651eed60aae914",
         "e448dfd6d3ec944411f6575bc24e4f8baa1e297f"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4350,7 +4582,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72397/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4368,7 +4601,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98937/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4386,7 +4620,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4404,7 +4639,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4422,7 +4658,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4440,7 +4677,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4458,7 +4696,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-68470/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4476,7 +4715,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89722/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4494,7 +4734,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93099/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4512,7 +4753,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93799/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4530,7 +4772,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93091/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4548,7 +4791,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98926/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4566,7 +4810,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98815/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4584,7 +4829,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98815/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4602,7 +4848,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93047/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4620,7 +4867,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-92499/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4638,7 +4886,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-92500/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4656,7 +4905,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-92493/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4674,7 +4924,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74536/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4692,7 +4943,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90379/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4710,7 +4962,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90359/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4728,7 +4981,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74653/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4746,7 +5000,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90321/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4764,7 +5019,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80556/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4782,7 +5038,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72324/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4800,7 +5057,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72324/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4818,7 +5076,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53226/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4836,7 +5095,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90320/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4854,7 +5114,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74592/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4872,7 +5133,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90315/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4890,7 +5152,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74677/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4908,7 +5171,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80728/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4926,7 +5190,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89913/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4944,7 +5209,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74753/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4962,7 +5228,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89938/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4980,7 +5247,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80580/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -4998,7 +5266,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89675/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5016,7 +5285,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89708/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5034,7 +5304,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98156/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5052,7 +5323,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-100072/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5070,7 +5342,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80920/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5088,7 +5361,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90154/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5106,7 +5380,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90119/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5124,7 +5399,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90119/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5142,7 +5418,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98148/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5160,7 +5437,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89637/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5178,7 +5456,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98142/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5196,7 +5475,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98131/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5214,7 +5494,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98127/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5232,7 +5513,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98111/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5250,7 +5532,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98107/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5268,7 +5551,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98103/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5286,7 +5570,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98099/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5304,7 +5589,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98097/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5322,7 +5608,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98087/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5342,7 +5629,8 @@
       "backport": "",
       "bug_commits": [
         "0da6bc8cc3417a5e452efb886ff2c61e72b743d6"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5360,7 +5648,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97565/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5378,7 +5667,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98079/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5396,7 +5686,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98073/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5414,7 +5705,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98056/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5432,7 +5724,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98041/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5450,7 +5743,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98033/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5468,7 +5762,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98034/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5486,7 +5781,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98026/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5504,7 +5800,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98021/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5522,7 +5819,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98019/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5540,7 +5838,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98003/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5558,7 +5857,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97992/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5576,7 +5876,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97994/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5594,7 +5895,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98101/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5612,7 +5914,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98102/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5630,7 +5933,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98043/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5648,7 +5952,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80785/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5666,7 +5971,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97563/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5684,7 +5990,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97997/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5702,7 +6009,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97990/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5720,7 +6028,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97988/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5738,7 +6047,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97989/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5756,7 +6066,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98394/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5774,7 +6085,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97984/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5792,7 +6104,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98393/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5810,7 +6123,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97978/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5828,7 +6142,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98341/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5846,7 +6161,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98337/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5864,7 +6180,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98338/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5882,7 +6199,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98333/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5900,7 +6218,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98334/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5918,7 +6237,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98425/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5936,7 +6256,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98330/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5954,7 +6275,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98332/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5972,7 +6294,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98329/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -5990,7 +6313,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98329/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6008,7 +6332,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98329/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6026,7 +6351,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98327/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6044,7 +6370,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97965/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6062,7 +6389,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98180/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6080,7 +6408,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98180/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6098,7 +6427,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98180/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6116,7 +6446,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98180/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6134,7 +6465,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98180/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6152,7 +6484,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98180/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6170,7 +6503,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98180/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6188,7 +6522,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98317/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6206,7 +6541,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98313/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6224,7 +6560,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98309/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6242,7 +6579,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98309/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6260,7 +6598,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98307/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6278,7 +6617,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98304/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6296,7 +6636,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98294/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6314,7 +6655,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98286/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6332,7 +6674,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98284/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6350,7 +6693,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98279/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6368,7 +6712,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98634/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6386,7 +6731,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98427/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6404,7 +6750,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98273/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6424,7 +6771,8 @@
       "backport": "",
       "bug_commits": [
         "6fa01ccd883021105e9f8af7d04b9f156fa3494a"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6442,7 +6790,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98269/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6460,7 +6809,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98628/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6478,7 +6828,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98620/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6496,7 +6847,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98829/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6514,7 +6866,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98827/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6532,7 +6885,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98826/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6550,7 +6904,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98598/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6568,7 +6923,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98824/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6586,7 +6942,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98822/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6604,7 +6961,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98589/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6622,7 +6980,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98929/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6640,7 +6999,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98565/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6658,7 +7018,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98556/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6676,7 +7037,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98816/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6694,7 +7056,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98814/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6712,7 +7075,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98558/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6730,7 +7094,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98424/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6748,7 +7113,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98335/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6768,7 +7134,8 @@
       "backport": "",
       "bug_commits": [
         "588cb03ea208b303e6dee7e916f329043fd0fc26"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6786,7 +7153,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98737/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6804,7 +7172,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98808/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6822,7 +7191,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98807/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6840,7 +7210,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98802/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6858,7 +7229,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98801/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6876,7 +7248,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98799/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6894,7 +7267,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98800/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6912,7 +7286,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98853/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6930,7 +7305,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98797/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6948,7 +7324,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98796/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6966,7 +7343,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98795/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -6984,7 +7362,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98792/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7002,7 +7381,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98972/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7020,7 +7400,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98786/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7038,7 +7419,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99215/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7056,7 +7438,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99215/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7074,7 +7457,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98959/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7092,7 +7476,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98957/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7110,7 +7495,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98954/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7128,7 +7514,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98471/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7146,7 +7533,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98947/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7164,7 +7552,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98946/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7182,7 +7571,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98946/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7200,7 +7590,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98975/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7218,7 +7609,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90389/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7236,7 +7628,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90333/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7254,7 +7647,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90333/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7272,7 +7666,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98718/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7290,7 +7685,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99211/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7308,7 +7704,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-68086/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7326,7 +7723,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43137/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7344,7 +7742,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-58100/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7362,7 +7761,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-58100/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7380,7 +7780,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99191/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7398,7 +7799,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99191/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7416,7 +7818,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98067/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7434,7 +7837,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90237/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7452,7 +7856,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90237/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7470,7 +7875,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90237/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7488,7 +7894,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90237/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7506,7 +7913,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90227/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7524,7 +7932,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74374/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7542,7 +7951,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43362/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7560,7 +7970,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80636/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7578,7 +7989,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7596,7 +8008,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7614,7 +8027,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7632,7 +8046,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7650,7 +8065,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7668,7 +8084,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7686,7 +8103,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7704,7 +8122,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7722,7 +8141,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7740,7 +8160,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7758,7 +8179,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7776,7 +8198,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7794,7 +8217,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7812,7 +8236,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7830,7 +8255,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-56591/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7850,7 +8276,8 @@
       "backport": "",
       "bug_commits": [
         "f87e62d45e51b12d48d2cb46b5cde8f83b866bc4"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7870,7 +8297,8 @@
       "backport": "",
       "bug_commits": [
         "fd22aef8b47cfc068448df65c1183698b0abd815"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7888,7 +8316,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-68152/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7908,7 +8337,8 @@
       "backport": "",
       "bug_commits": [
         "937317c7c1097aa878a5000e3aab616eb5c590c0"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7926,7 +8356,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89797/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7944,7 +8375,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64160/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7962,7 +8394,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53185/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7980,7 +8413,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53185/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -7998,7 +8432,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74638/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8016,7 +8451,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90129/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8034,7 +8470,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90129/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8052,7 +8489,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53107/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8070,7 +8508,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53107/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8088,7 +8527,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93090/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8106,7 +8546,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98834/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8124,7 +8565,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72369/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8142,7 +8584,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53132/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8160,7 +8603,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80581/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8178,7 +8622,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97975/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8196,7 +8641,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53085/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8214,7 +8660,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53085/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8232,7 +8679,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99586/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.1",
@@ -8250,7 +8698,84 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97985/6.1",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "5e38d732ec67a5b1f9a56e6c73add480c4b6030a",
+      "subject": "net: stmmac: fix TX descriptor availability check for TSO traffic",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-97953"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0450-5e38d732ec67-net-stmmac-fix-tx-descriptor-availability-check-for.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-97953/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "88095728511e0df9c89528944f5a1762ad298983",
+      "subject": "net: stmmac: fix rx Scatter-Gather support",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98803"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0451-88095728511e-net-stmmac-fix-rx-scatter-gather-support.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98803/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "4a4263dfeabad72f95e8ab6e15146861fa4144dd",
+      "subject": "af_unix: Unify scc_index when finalising SCC in __unix_walk_scc().",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98289"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0452-4a4263dfeaba-af-unix-unify-scc-index-when-finalising-scc-in-unix.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98289/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "15989abd74f16f44bf953d056b95f1d2fda9b0cd",
+      "subject": "net: stmmac: fix TSO header length truncation",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98288"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0453-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98288/6.1",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

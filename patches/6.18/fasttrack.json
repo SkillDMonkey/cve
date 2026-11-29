@@ -31,7 +31,8 @@
         "e93384b12443c9bb6830b56b7d299beed432b865",
         "ea3fb2ce5fa794d02135f5c079e05cd6fc3f545d",
         "f709f7b28d76de327373598a0fda9f916c36b5e6"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -51,7 +52,8 @@
       "backport": "",
       "bug_commits": [
         "161d34609f9b319d0706eaf7d2cb7a2731251b25"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -71,7 +73,8 @@
       "backport": "",
       "bug_commits": [
         "3b95bd160547f56a68aeb972c33ae9511e7a8380"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -91,7 +94,8 @@
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -111,7 +115,8 @@
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -131,7 +136,8 @@
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -151,7 +157,8 @@
       "backport": "",
       "bug_commits": [
         "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -171,7 +178,8 @@
       "backport": "",
       "bug_commits": [
         "3bd64a5ba1719c2bb6cba4493dfd3e23a7653e54"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -194,7 +202,8 @@
         "782373ba27660ba7d330208cf5509ece6feb4545",
         "975cb1d2121511584695d0e47fdb90e6782da007",
         "e15cebc1b21856944b387f4abd03b66bd3d4f027"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -214,7 +223,8 @@
       "backport": "",
       "bug_commits": [
         "bf361ad38165939049a2649b1a0078f3268d4bd1"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -234,7 +244,8 @@
       "backport": "",
       "bug_commits": [
         "25ee3286dcbc830a833354bb1d15567956844813"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -267,7 +278,8 @@
         "c432cd18a07b623651ed15ea167bd303467004cc",
         "c447c5a9c47bb4858ab12bf90879fe595d2b7f46",
         "dce525185bc92864e5a318040285ee070563fe34"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -287,7 +299,8 @@
       "backport": "",
       "bug_commits": [
         "140f04c33bbcf89440dcaf8bef04918abff5a52d"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -311,7 +324,8 @@
         "dd6c85f98ff33b009b819090268cbf679dc208b9",
         "e0489f6e221f5ddee6cb3bd51b992b790c5fa4b9",
         "f1b4affca1e13706ca2eb075bf6775421236d7d1"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -331,7 +345,8 @@
       "backport": "",
       "bug_commits": [
         "e806c7fb8e9bae87fc23958c3789f2c2f96f54a4"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -351,7 +366,8 @@
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -371,7 +387,8 @@
       "backport": "",
       "bug_commits": [
         "db69718b8efac802c7cc20d5a6c7dfc913f99c43"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -391,7 +408,8 @@
       "backport": "",
       "bug_commits": [
         "5a93929d9f9a1d82946ddd49e260b6dd1756ad6d"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -411,7 +429,8 @@
       "backport": "",
       "bug_commits": [
         "dfe018bf99537e42c816d3f543620a7e09fcf3cd"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -431,7 +450,8 @@
       "backport": "",
       "bug_commits": [
         "e0b67035a90b58d01f911fed77b6e3da153da66e"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -451,7 +471,8 @@
       "backport": "",
       "bug_commits": [
         "a5f69d94d8e239b48299abdd836840b7447866ab"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -471,7 +492,8 @@
       "backport": "",
       "bug_commits": [
         "b190bc4ac9e6d9763b61654c5a0c085ff77d7a09"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -491,7 +513,8 @@
       "backport": "",
       "bug_commits": [
         "9b8a74e3482f9fc077a88c13fa0ceca8feb0b772"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -511,7 +534,8 @@
       "backport": "",
       "bug_commits": [
         "9e2ee5c7e7c35d195e2aa0692a7241d47a433d1e"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -529,7 +553,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-100073/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -547,7 +572,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43042/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -565,7 +591,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43174/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -583,7 +610,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43326/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -601,7 +629,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46153/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -619,7 +648,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46153/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -637,7 +667,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53091/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -655,7 +686,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53106/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -673,7 +705,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63977/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -691,7 +724,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63977/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -709,7 +743,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-68103/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -727,7 +762,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-68103/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -745,7 +781,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-68447/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -763,7 +800,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72397/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -781,7 +819,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74272/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -799,7 +838,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74314/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -817,7 +857,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74354/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -835,7 +876,8 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74419/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -853,7 +895,27 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74533/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "3dbb44d88b1e94dd31fe43588af7437b34b44d56",
+      "subject": "sctp: validate cookie AUTH state before use",
+      "source": "stable-list",
+      "cves": [
+        "CVE-2026-74752"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0044-3dbb44d88b1e-sctp-validate-cookie-auth-state-before-use.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-74752/6.18",
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -866,12 +928,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0044-c37460cd9b2f-erofs-remove-fscache-backend-entirely.patch",
+      "filename": "0045-c37460cd9b2f-erofs-remove-fscache-backend-entirely.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80899/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -884,12 +947,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0045-14b007e17881-block-validate-user-space-vectors-during-extraction.patch",
+      "filename": "0046-14b007e17881-block-validate-user-space-vectors-during-extraction.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89584/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -902,12 +966,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0046-b0d8d56b7c93-block-fix-start-and-length-check-added-to.patch",
+      "filename": "0047-b0d8d56b7c93-block-fix-start-and-length-check-added-to.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89584/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -920,12 +985,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0047-34a00895d032-mm-migrate-device-clear-stale-mapping-after-freeing.patch",
+      "filename": "0048-34a00895d032-mm-migrate-device-clear-stale-mapping-after-freeing.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89755/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -938,12 +1004,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0048-5376c9db4536-btrfs-write-protect-folios-during-data-writeback.patch",
+      "filename": "0049-5376c9db4536-btrfs-write-protect-folios-during-data-writeback.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89772/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -956,12 +1023,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0049-5258572aa5fd-ksmbd-fix-share-conf-uaf-in-tree-conn-disconnect.patch",
+      "filename": "0050-5258572aa5fd-ksmbd-fix-share-conf-uaf-in-tree-conn-disconnect.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89788/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -974,12 +1042,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0050-df72e55e754c-drm-pagemap-fix-folio-allocation-fallback-and-use-af.patch",
+      "filename": "0051-df72e55e754c-drm-pagemap-fix-folio-allocation-fallback-and-use-af.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89805/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -992,12 +1061,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0051-b62793a7baee-net-sparx5-fix-sleep-in-atomic-context-in-mac-table.patch",
+      "filename": "0052-b62793a7baee-net-sparx5-fix-sleep-in-atomic-context-in-mac-table.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90098/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1010,7 +1080,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0052-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch",
+      "filename": "0053-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1020,7 +1090,8 @@
         "ab4eedb790cae44313759b50fe47da285e2519d5",
         "efc30877bd4bc85fefe98d80af60fafc86e5775e",
         "f87271d21dd4ee83857ca11b94e7b4952749bbae"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1033,12 +1104,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0053-2cf82b46d5e4-ocfs2-validate-external-xattr-entries-when-reading-m.patch",
+      "filename": "0054-2cf82b46d5e4-ocfs2-validate-external-xattr-entries-when-reading-m.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90320/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1051,14 +1123,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0054-34746b5a84ec-bpf-disallow-interpreter-fallback-for-arena-related.patch",
+      "filename": "0055-34746b5a84ec-bpf-disallow-interpreter-fallback-for-arena-related.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
         "6082b6c328b5486da2b356eae94b8b83c98b5565"
-      ]
+      ],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1071,12 +1144,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0055-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch",
+      "filename": "0056-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93047/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1089,12 +1163,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0056-9a6df65d5c6a-bpf-introduce-jit-required-flag-and-remove-bpf-prog.patch",
+      "filename": "0057-9a6df65d5c6a-bpf-introduce-jit-required-flag-and-remove-bpf-prog.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93135/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1107,12 +1182,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0057-f1c27922576e-bpf-reject-programs-with-inlined-helpers-if-jit-is-n.patch",
+      "filename": "0058-f1c27922576e-bpf-reject-programs-with-inlined-helpers-if-jit-is-n.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93135/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1125,12 +1201,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0058-174f0582e38a-perf-x86-intel-uncore-fix-uncore-box-ref-unref-order.patch",
+      "filename": "0059-174f0582e38a-perf-x86-intel-uncore-fix-uncore-box-ref-unref-order.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93181/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1143,12 +1220,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0059-90f095b816e2-mm-page-owner-use-memcg-data-snapshot-to-avoid-tocto.patch",
+      "filename": "0060-90f095b816e2-mm-page-owner-use-memcg-data-snapshot-to-avoid-tocto.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93216/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1161,12 +1239,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0060-7a0855e73757-bpf-disallow-interpreter-fallback-for-bpf-addr-percp.patch",
+      "filename": "0061-7a0855e73757-bpf-disallow-interpreter-fallback-for-bpf-addr-percp.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93270/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1179,12 +1258,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0061-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch",
+      "filename": "0062-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97563/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1197,12 +1277,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0062-c4126f1db36e-drm-pagemap-prevent-double-migration-of-device-pages.patch",
+      "filename": "0063-c4126f1db36e-drm-pagemap-prevent-double-migration-of-device-pages.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98106/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1215,12 +1296,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0063-q-nvme-set-ns-head-in-nvme-alloc-ns-head.patch",
+      "filename": "0064-q-nvme-set-ns-head-in-nvme-alloc-ns-head.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98153/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1233,12 +1315,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0064-56e1c6bbe4bb-nvme-fix-racy-access-to-fdp-placement-id-array.patch",
+      "filename": "0065-56e1c6bbe4bb-nvme-fix-racy-access-to-fdp-placement-id-array.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98153/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1251,12 +1334,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0065-ceac0de741bf-netlink-do-not-free-nlk-groups-while-lockless-reader.patch",
+      "filename": "0066-ceac0de741bf-netlink-do-not-free-nlk-groups-while-lockless-reader.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98284/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1269,12 +1353,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0066-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch",
+      "filename": "0067-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98288/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1287,12 +1372,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0067-23c240d9509e-smb-client-validate-absolute-native-symlink-targets.patch",
+      "filename": "0068-23c240d9509e-smb-client-validate-absolute-native-symlink-targets.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98318/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1305,12 +1391,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0068-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch",
+      "filename": "0069-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98333/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1323,12 +1410,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0069-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch",
+      "filename": "0070-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98338/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1341,12 +1429,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0070-7f4a5ec6258f-net-sched-codel-bound-the-dropping-loop-per-dequeue.patch",
+      "filename": "0071-7f4a5ec6258f-net-sched-codel-bound-the-dropping-loop-per-dequeue.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98427/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1359,12 +1448,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0071-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch",
+      "filename": "0072-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98431/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1377,12 +1467,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0072-9480dd7ec3fc-accel-amdxdna-disable-device-buffer-exporting.patch",
+      "filename": "0073-9480dd7ec3fc-accel-amdxdna-disable-device-buffer-exporting.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98436/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1395,12 +1486,32 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0073-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch",
+      "filename": "0074-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98444/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "06e3f54e8b22040ada01a28343badf1990b4dd7d",
+      "subject": "net: flush skb_defer_nodes in dev_cpu_dead()",
+      "source": "stable-list",
+      "cves": [
+        "CVE-2026-98558"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0075-06e3f54e8b22-net-flush-skb-defer-nodes-in-dev-cpu-dead.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98558/6.18",
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1413,12 +1524,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0074-3173cba11701-net-libwx-fix-races-in-tx-timestamp-handling.patch",
+      "filename": "0076-3173cba11701-net-libwx-fix-races-in-tx-timestamp-handling.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98562/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1431,12 +1543,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0075-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch",
+      "filename": "0077-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98589/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1449,12 +1562,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0076-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch",
+      "filename": "0078-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98599/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1467,12 +1581,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0077-b5d9e9d4d0c1-eth-fbnic-use-the-rx-queue-napi-pointer-to-find-the.patch",
+      "filename": "0079-b5d9e9d4d0c1-eth-fbnic-use-the-rx-queue-napi-pointer-to-find-the.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98617/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1485,12 +1600,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0078-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch",
+      "filename": "0080-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98628/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1503,12 +1619,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0079-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch",
+      "filename": "0081-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98747/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1521,12 +1638,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0080-f35e3b578422-futex-fix-private-hash-use-after-free-on-resize.patch",
+      "filename": "0082-f35e3b578422-futex-fix-private-hash-use-after-free-on-resize.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98788/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1539,12 +1657,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0081-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch",
+      "filename": "0083-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98789/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1557,12 +1676,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0082-056994563935-octeontx2-pf-fix-aura-bpid-assignment-when-config-dc.patch",
+      "filename": "0084-056994563935-octeontx2-pf-fix-aura-bpid-assignment-when-config-dc.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98806/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1575,12 +1695,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0083-72ece656abd4-nvme-fix-command-effects-log-lifetime-for-multipath.patch",
+      "filename": "0085-72ece656abd4-nvme-fix-command-effects-log-lifetime-for-multipath.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98814/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1593,12 +1714,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0084-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch",
+      "filename": "0086-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98816/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1611,12 +1733,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0085-af2fb3ee6679-mm-slab-do-not-wake-up-kswapd-in-kfree-rcu-sheaf.patch",
+      "filename": "0087-af2fb3ee6679-mm-slab-do-not-wake-up-kswapd-in-kfree-rcu-sheaf.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98818/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1629,12 +1752,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0086-d977dca7d073-bpf-extract-is-addr-space-cast32-utility-function.patch",
+      "filename": "0088-d977dca7d073-bpf-extract-is-addr-space-cast32-utility-function.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98869/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1647,12 +1771,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0087-ef1ddbfcfaef-bpf-track-upper-32-bit-register-halves-liveness-in-c.patch",
+      "filename": "0089-ef1ddbfcfaef-bpf-track-upper-32-bit-register-halves-liveness-in-c.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98869/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1665,12 +1790,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0088-7ce090afbf72-bpf-infer-zext-dst-based-on-static-register-liveness.patch",
+      "filename": "0090-7ce090afbf72-bpf-infer-zext-dst-based-on-static-register-liveness.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98869/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1683,12 +1809,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0089-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch",
+      "filename": "0091-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98926/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1701,12 +1828,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0090-6abc8e4dcfbc-drm-vc4-disable-the-v3d-interrupt-across-runtime-sus.patch",
+      "filename": "0092-6abc8e4dcfbc-drm-vc4-disable-the-v3d-interrupt-across-runtime-sus.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98946/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1719,12 +1847,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0091-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch",
+      "filename": "0093-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98951/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1737,12 +1866,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0092-51562a8cb116-btrfs-don-t-stash-io-uring-encoded-data-across-eagai.patch",
+      "filename": "0094-51562a8cb116-btrfs-don-t-stash-io-uring-encoded-data-across-eagai.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98960/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1755,12 +1885,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0093-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch",
+      "filename": "0095-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98972/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1773,12 +1904,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0094-8914a3330b72-ocfs2-validate-inline-xattrs-during-inode-block-vali.patch",
+      "filename": "0096-8914a3330b72-ocfs2-validate-inline-xattrs-during-inode-block-vali.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90321/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1791,12 +1923,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0095-q-nvme-add-nvme-get-ns-head.patch",
+      "filename": "0097-q-nvme-add-nvme-get-ns-head.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98815/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1809,12 +1942,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0096-9952f3882ecb-nvme-fix-cdev-lifetime.patch",
+      "filename": "0098-9952f3882ecb-nvme-fix-cdev-lifetime.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98815/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1827,12 +1961,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0097-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch",
+      "filename": "0099-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99151/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1845,12 +1980,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0098-3679da4ad8be-netfilter-nft-ct-move-custom-expectation-support-to.patch",
+      "filename": "0100-3679da4ad8be-netfilter-nft-ct-move-custom-expectation-support-to.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90237/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1863,12 +1999,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0099-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch",
+      "filename": "0101-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98420/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1881,12 +2018,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0100-fed0b33e6c58-netfs-fix-readahead-synchronisation-issues-by-loadin.patch",
+      "filename": "0102-fed0b33e6c58-netfs-fix-readahead-synchronisation-issues-by-loadin.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98118/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1899,12 +2037,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0101-448ba0ae65ca-smb-client-invalidate-fscache-for-fallocate-range-op.patch",
+      "filename": "0103-448ba0ae65ca-smb-client-invalidate-fscache-for-fallocate-range-op.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98124/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1917,12 +2056,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0102-81e985b4c3a6-afs-remove-setting-of-as-release-always-for-symlinks.patch",
+      "filename": "0104-81e985b4c3a6-afs-remove-setting-of-as-release-always-for-symlinks.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72377/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1935,12 +2075,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0103-01261a6fa48b-smb-client-fix-stale-page-cache-in-insert-collapse-r.patch",
+      "filename": "0105-01261a6fa48b-smb-client-fix-stale-page-cache-in-insert-collapse-r.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98125/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1953,12 +2094,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0104-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch",
+      "filename": "0106-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98115/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1971,12 +2113,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0105-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch",
+      "filename": "0107-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98115/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -1989,12 +2132,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0106-1aa82181a3c2-accel-amdxdna-fix-dead-lock-for-suspend-and-resume.patch",
+      "filename": "0108-1aa82181a3c2-accel-amdxdna-fix-dead-lock-for-suspend-and-resume.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23295/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2007,12 +2151,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0107-ab39974240a0-bpf-hold-map-btf-for-the-memory-allocator-destructor.patch",
+      "filename": "0109-ab39974240a0-bpf-hold-map-btf-for-the-memory-allocator-destructor.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98813/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2025,12 +2170,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0108-2c8f4742bb76-netfs-fix-potential-for-tearing-in-remote-i-size-and.patch",
+      "filename": "0110-2c8f4742bb76-netfs-fix-potential-for-tearing-in-remote-i-size-and.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64160/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2043,12 +2189,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0109-q-cifs-fix-undefined-variables.patch",
+      "filename": "0111-q-cifs-fix-undefined-variables.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64160/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2061,12 +2208,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0110-c282051fc2ca-sched-fair-clear-throttle-state-when-leaving-the-fai.patch",
+      "filename": "0112-c282051fc2ca-sched-fair-clear-throttle-state-when-leaving-the-fai.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99595/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2079,12 +2227,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0111-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch",
+      "filename": "0113-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99586/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2097,12 +2246,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0112-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch",
+      "filename": "0114-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99472/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2115,12 +2265,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0113-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch",
+      "filename": "0115-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99381/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2133,12 +2284,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0114-2ff3730998b0-smb-server-prevent-file-publication-after-tree-disco.patch",
+      "filename": "0116-2ff3730998b0-smb-server-prevent-file-publication-after-tree-disco.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99792/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2151,12 +2303,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0115-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch",
+      "filename": "0117-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99493/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
     },
     {
       "series": "6.18",
@@ -2169,12 +2322,51 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0116-5e9b339f3232-s390-zcrypt-fix-and-improve-zcrypt-reply-message-ver.patch",
+      "filename": "0118-5e9b339f3232-s390-zcrypt-fix-and-improve-zcrypt-reply-message-ver.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99495/6.18",
-      "bug_commits": []
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "0fb5751a6e411b1b466c06e50021818d9391df98",
+      "subject": "bpf: Wait for an RCU tasks grace period before freeing trampoline progs",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98800"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0119-0fb5751a6e41-bpf-wait-for-an-rcu-tasks-grace-period-before-freein.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98800/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "17637e1a581a22466ac3620a91e099683ff9cc6f",
+      "subject": "bpf: Skip detached progs in trampoline images that are still in use",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98799"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0120-17637e1a581a-bpf-skip-detached-progs-in-trampoline-images-that-ar.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98799/6.18",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

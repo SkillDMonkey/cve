@@ -1,0 +1,1122 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 17637e1a581a22466ac3620a91e099683ff9cc6f
+X-Fasttrack-CVE: CVE-2026-98799
+X-Fasttrack-Backport: cve/CVE-2026-98799/6.18
+From: "Florent Revest (Anthropic)" <florent.revest@linux.dev>
+Date: Sat, 26 Sep 2026 13:55:59 +0000
+Subject: [PATCH] bpf: Skip detached progs in trampoline images that are still
+ in use
+
+commit 17637e1a581a22466ac3620a91e099683ff9cc6f upstream.
+
+[ Backport: 6.18 uses struct bpf_tramp_link/bpf_tramp_links instead of
+  bpf_tramp_node/bpf_tramp_nodes, so take the prog from l->link.prog.
+  6.18 has no trampoline_lock(), use tr->mutex in
+  __bpf_tramp_image_put_deferred().
+  6.18 has no bpf_trampoline_remove_prog(), call bpf_trampoline_skip_prog()
+  from __bpf_trampoline_unlink_prog() after the prog is unhashed.
+  6.18 bpf_arch_text_poke() takes (ip, type, old, new), so the weak
+  arch_bpf_trampoline_skip() pokes a BPF_MOD_JUMP with old_addr NULL.
+  6.18 has no kzalloc_objs(), use kcalloc().
+  6.18 bpf_trampoline_update() has no combined out_free label, so track the
+  image right after modify/register_fentry() succeeds instead.
+  riscv, loongarch, powerpc and s390 in 6.18 call invoke_bpf_prog()
+  directly in loops (no invoke_bpf() helper and no func_meta/fsession),
+  so only those call sites take the image.
+  6.18 larch_insn_text_copy() uses stop_machine(), which takes
+  cpus_read_lock() itself, so loongarch arch_bpf_trampoline_skip() only
+  takes text_mutex, like 6.18 bpf_arch_text_poke() there. ]
+
+bpf_tramp_image_put() makes sure a trampoline image is not freed while
+a task may still be running in it, but nothing similar is done for the
+progs called by that image. Detach drops the last prog reference right
+away and the prog is freed after grace periods, on the basis that a
+task still in the traced function skips the fexit progs once the nop at
+ip_after_call is patched to a jump.
+
+That leaves out a task sleeping in a sleepable prog that runs before
+the detached one, which no grace period waits for:
+
+  CPU 0                               CPU 1
+  in image I, sleeping in prog S
+                                      detach P from I's trampoline
+                                       -> new image, bpf_tramp_image_put(I)
+                                      bpf_prog_put(P), last ref
+                                      grace periods, P freed
+  back from S
+  __bpf_prog_enter(P)
+  call P->bpf_func
+
+If S and P are fexit progs the task is already past the patched jump,
+and fentry only images don't have one. On x86 this is an int3 in
+poisoned bpf_prog_pack memory:
+
+  Oops: int3: 0000 [#1] SMP NOPTI
+  CPU: 18 UID: 0 PID: 94573 Comm: x169 Not tainted 6.18.44 #1 PREEMPT(lazy)
+  RIP: 0010:0xffffffffc0601d8d
+  Call Trace:
+   <TASK>
+   ? bpf_trampoline_6442515411+0x1a4/0x21b
+   bpf_lsm_bprm_committed_creds+0x5/0x10
+   security_bprm_committed_creds+0x5f/0x70
+   begin_new_exec+0x2d6/0x410
+   ...
+
+We hit this in production when progs attached through trampolines got
+detached while their hooks were busy, and it was independently found
+with a fuzzer and KASAN.
+
+Have the JITs emit a patchable nop in front of each prog call sequence
+and record it in the image. When a prog is detached, patch its nop to a
+jump over the call sequence. Progs that stay attached keep running for
+the tasks that are in the image, and ip_after_call isn't needed anymore.
+
+The task can be in any image that isn't freed yet, not only in the
+current one. It sleeps in image I1 that calls S, P and Q, then P is
+detached and the trampoline moves to image I2, then Q is detached and
+its call is still in I1. So the trampoline keeps a list of its images
+until they are freed, and detaching a prog patches its nop in all of
+them. Images hold a reference on the trampoline for that long.
+
+On riscv and loongarch a jump of any range takes several instructions,
+and a task preempted in the middle of them could resume into half of the
+new sequence. The nop is a single instruction there, patched to a near
+branch through arch_bpf_trampoline_skip().
+
+With the extra nops, BPF_MAX_TRAMP_LINKS progs no longer fit in a page
+on x86 and arm64 (and already didn't on powerpc), so lower the limit
+there like s390 does.
+
+Fixes: e21aa341785c ("bpf: Fix fexit trampoline.")
+Reported-by: Sechang Lim <rhkrqnwk98@gmail.com>
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Florent Revest (Anthropic) <florent.revest@linux.dev>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260926135605.1217928-3-florent.revest@linux.dev
+Closes: https://lore.kernel.org/bpf/20260815071927.147049-1-zirajs7@gmail.com/
+---
+ arch/arm64/net/bpf_jit_comp.c   | 37 ++++++++-------
+ arch/loongarch/net/bpf_jit.c    | 56 +++++++++++++++--------
+ arch/powerpc/net/bpf_jit_comp.c | 45 ++++++++++---------
+ arch/riscv/net/bpf_jit_comp64.c | 45 ++++++++++++++-----
+ arch/s390/net/bpf_jit_comp.c    | 43 +++++++++++-------
+ arch/x86/net/bpf_jit_comp.c     | 26 ++++++-----
+ include/linux/bpf.h             | 44 ++++++++++++++++--
+ kernel/bpf/trampoline.c         | 80 ++++++++++++++++++++++++++-------
+ 8 files changed, 264 insertions(+), 112 deletions(-)
+
+diff --git a/arch/arm64/net/bpf_jit_comp.c b/arch/arm64/net/bpf_jit_comp.c
+index f2ed5e511acb98..73b1371811f700 100644
+--- a/arch/arm64/net/bpf_jit_comp.c
++++ b/arch/arm64/net/bpf_jit_comp.c
+@@ -2278,10 +2278,11 @@ bool bpf_jit_supports_subprog_tailcalls(void)
+ 	return true;
+ }
+ 
+-static void invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_link *l,
+-			    int bargs_off, int retval_off, int run_ctx_off,
+-			    bool save_ret)
++static void invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_image *im,
++			    struct bpf_tramp_link *l, int bargs_off,
++			    int retval_off, int run_ctx_off, bool save_ret)
+ {
++	void *skip;
+ 	__le32 *branch;
+ 	u64 enter_prog;
+ 	u64 exit_prog;
+@@ -2291,6 +2292,10 @@ static void invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_link *l,
+ 	enter_prog = (u64)bpf_trampoline_enter(p);
+ 	exit_prog = (u64)bpf_trampoline_exit(p);
+ 
++	/* nop, patched to skip this prog when it is detached */
++	skip = ctx->ro_image + ctx->idx;
++	emit(A64_NOP, ctx);
++
+ 	if (l->cookie == 0) {
+ 		/* if cookie is zero, one instruction is enough to store it */
+ 		emit(A64_STR64I(A64_ZR, A64_SP, run_ctx_off + cookie_off), ctx);
+@@ -2343,11 +2348,13 @@ static void invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_link *l,
+ 	emit(A64_ADD_I(1, A64_R(2), A64_SP, run_ctx_off), ctx);
+ 
+ 	emit_call(exit_prog, ctx);
++
++	bpf_tramp_image_add_skip(im, p, skip, ctx->ro_image + ctx->idx);
+ }
+ 
+-static void invoke_bpf_mod_ret(struct jit_ctx *ctx, struct bpf_tramp_links *tl,
+-			       int bargs_off, int retval_off, int run_ctx_off,
+-			       __le32 **branches)
++static void invoke_bpf_mod_ret(struct jit_ctx *ctx, struct bpf_tramp_image *im,
++			       struct bpf_tramp_links *tl, int bargs_off,
++			       int retval_off, int run_ctx_off, __le32 **branches)
+ {
+ 	int i;
+ 
+@@ -2356,7 +2363,7 @@ static void invoke_bpf_mod_ret(struct jit_ctx *ctx, struct bpf_tramp_links *tl,
+ 	 */
+ 	emit(A64_STR64I(A64_ZR, A64_SP, retval_off), ctx);
+ 	for (i = 0; i < tl->nr_links; i++) {
+-		invoke_bpf_prog(ctx, tl->links[i], bargs_off, retval_off,
++		invoke_bpf_prog(ctx, im, tl->links[i], bargs_off, retval_off,
+ 				run_ctx_off, true);
+ 		/* if (*(u64 *)(sp + retval_off) !=  0)
+ 		 *	goto do_fexit;
+@@ -2657,7 +2664,7 @@ static int prepare_trampoline(struct jit_ctx *ctx, struct bpf_tramp_image *im,
+ 	}
+ 
+ 	for (i = 0; i < fentry->nr_links; i++)
+-		invoke_bpf_prog(ctx, fentry->links[i], bargs_off,
++		invoke_bpf_prog(ctx, im, fentry->links[i], bargs_off,
+ 				retval_off, run_ctx_off,
+ 				flags & BPF_TRAMP_F_RET_FENTRY_RET);
+ 
+@@ -2667,7 +2674,7 @@ static int prepare_trampoline(struct jit_ctx *ctx, struct bpf_tramp_image *im,
+ 		if (!branches)
+ 			return -ENOMEM;
+ 
+-		invoke_bpf_mod_ret(ctx, fmod_ret, bargs_off, retval_off,
++		invoke_bpf_mod_ret(ctx, im, fmod_ret, bargs_off, retval_off,
+ 				   run_ctx_off, branches);
+ 	}
+ 
+@@ -2680,9 +2687,6 @@ static int prepare_trampoline(struct jit_ctx *ctx, struct bpf_tramp_image *im,
+ 		emit(A64_RET(A64_R(10)), ctx);
+ 		/* store return value */
+ 		emit(A64_STR64I(A64_R(0), A64_SP, retval_off), ctx);
+-		/* reserve a nop for bpf_tramp_image_put */
+-		im->ip_after_call = ctx->ro_image + ctx->idx;
+-		emit(A64_NOP, ctx);
+ 	}
+ 
+ 	/* update the branches saved in invoke_bpf_mod_ret with cbnz */
+@@ -2692,11 +2696,10 @@ static int prepare_trampoline(struct jit_ctx *ctx, struct bpf_tramp_image *im,
+ 	}
+ 
+ 	for (i = 0; i < fexit->nr_links; i++)
+-		invoke_bpf_prog(ctx, fexit->links[i], bargs_off, retval_off,
++		invoke_bpf_prog(ctx, im, fexit->links[i], bargs_off, retval_off,
+ 				run_ctx_off, false);
+ 
+ 	if (flags & BPF_TRAMP_F_CALL_ORIG) {
+-		im->ip_epilogue = ctx->ro_image + ctx->idx;
+ 		/* for the first pass, assume the worst case */
+ 		if (!ctx->image)
+ 			ctx->idx += 4;
+@@ -2750,7 +2753,7 @@ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 		.image = NULL,
+ 		.idx = 0,
+ 	};
+-	struct bpf_tramp_image im;
++	struct bpf_tramp_image im = {};
+ 	struct arg_aux aaux;
+ 	int ret;
+ 
+@@ -3038,6 +3041,10 @@ int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type poke_type,
+ 	 *    longer reachable, since bpf_tramp_image_put() function already
+ 	 *    uses percpu_ref and task-based rcu to do the sync, no need to call
+ 	 *    the sync version here, see bpf_tramp_image_put() for details.
++	 *
++	 * 3. when a detached prog is patched out of a trampoline, a CPU that
++	 *    still executes the old nop calls the prog before it went through
++	 *    a quiescent state, and the prog is freed after grace periods.
+ 	 */
+ 	ret = aarch64_insn_patch_text_nosync(ip, new_insn);
+ out:
+diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
+index 3fb764bc5e1b91..36d8efe1e0e9e7 100644
+--- a/arch/loongarch/net/bpf_jit.c
++++ b/arch/loongarch/net/bpf_jit.c
+@@ -1307,6 +1307,22 @@ void *bpf_arch_text_copy(void *dst, void *src, size_t len)
+ 	return ret ? ERR_PTR(-EINVAL) : dst;
+ }
+ 
++int arch_bpf_trampoline_skip(void *nop, void *target)
++{
++	u32 old_insn = INSN_NOP;
++	u32 new_insn = larch_insn_gen_b((unsigned long)nop, (unsigned long)target);
++	int ret;
++
++	if (memcmp(nop, &old_insn, LOONGARCH_INSN_SIZE))
++		return -EFAULT;
++
++	mutex_lock(&text_mutex);
++	ret = larch_insn_text_copy(nop, &new_insn, LOONGARCH_INSN_SIZE);
++	mutex_unlock(&text_mutex);
++
++	return ret;
++}
++
+ int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type poke_type,
+ 		       void *old_addr, void *new_addr)
+ {
+@@ -1398,13 +1414,18 @@ static void restore_args(struct jit_ctx *ctx, int nargs, int args_off)
+ 	}
+ }
+ 
+-static int invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_link *l,
+-			   int args_off, int retval_off, int run_ctx_off, bool save_ret)
++static int invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_image *im,
++			   struct bpf_tramp_link *l, int args_off, int retval_off,
++			   int run_ctx_off, bool save_ret)
+ {
+ 	int ret;
+ 	u32 *branch;
+ 	struct bpf_prog *p = l->link.prog;
+ 	int cookie_off = offsetof(struct bpf_tramp_run_ctx, bpf_cookie);
++	void *skip = ctx->ro_image + ctx->idx;
++
++	/* nop, patched to a b over this prog when it is detached */
++	emit_insn(ctx, nop);
+ 
+ 	if (l->cookie) {
+ 		move_imm(ctx, LOONGARCH_GPR_T1, l->cookie, false);
+@@ -1458,18 +1479,22 @@ static int invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_link *l,
+ 	/* arg3: &run_ctx */
+ 	emit_insn(ctx, addid, LOONGARCH_GPR_A2, LOONGARCH_GPR_FP, -run_ctx_off);
+ 	ret = emit_call(ctx, (const u64)bpf_trampoline_exit(p));
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	bpf_tramp_image_add_skip(im, p, skip, ctx->ro_image + ctx->idx);
++	return 0;
+ }
+ 
+-static void invoke_bpf_mod_ret(struct jit_ctx *ctx, struct bpf_tramp_links *tl,
+-			       int args_off, int retval_off, int run_ctx_off, u32 **branches)
++static void invoke_bpf_mod_ret(struct jit_ctx *ctx, struct bpf_tramp_image *im,
++			       struct bpf_tramp_links *tl, int args_off, int retval_off,
++			       int run_ctx_off, u32 **branches)
+ {
+ 	int i;
+ 
+ 	emit_insn(ctx, std, LOONGARCH_GPR_ZERO, LOONGARCH_GPR_FP, -retval_off);
+ 	for (i = 0; i < tl->nr_links; i++) {
+-		invoke_bpf_prog(ctx, tl->links[i], args_off, retval_off, run_ctx_off, true);
++		invoke_bpf_prog(ctx, im, tl->links[i], args_off, retval_off, run_ctx_off, true);
+ 		emit_insn(ctx, ldd, LOONGARCH_GPR_T1, LOONGARCH_GPR_FP, -retval_off);
+ 		branches[i] = (u32 *)ctx->image + ctx->idx;
+ 		emit_insn(ctx, nop);
+@@ -1672,7 +1697,7 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
+ 	}
+ 
+ 	for (i = 0; i < fentry->nr_links; i++) {
+-		ret = invoke_bpf_prog(ctx, fentry->links[i], args_off, retval_off,
++		ret = invoke_bpf_prog(ctx, im, fentry->links[i], args_off, retval_off,
+ 				      run_ctx_off, flags & BPF_TRAMP_F_RET_FENTRY_RET);
+ 		if (ret)
+ 			return ret;
+@@ -1682,7 +1707,7 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
+ 		if (!branches)
+ 			return -ENOMEM;
+ 
+-		invoke_bpf_mod_ret(ctx, fmod_ret, args_off, retval_off, run_ctx_off, branches);
++		invoke_bpf_mod_ret(ctx, im, fmod_ret, args_off, retval_off, run_ctx_off, branches);
+ 	}
+ 
+ 	if (flags & BPF_TRAMP_F_CALL_ORIG) {
+@@ -1696,10 +1721,6 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
+ 			goto out;
+ 		emit_insn(ctx, std, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -retval_off);
+ 		emit_insn(ctx, std, regmap[BPF_REG_0], LOONGARCH_GPR_FP, -(retval_off - 8));
+-		im->ip_after_call = ctx->ro_image + ctx->idx;
+-		/* Reserve space for the move_imm + jirl instruction */
+-		for (i = 0; i < LOONGARCH_LONG_JUMP_NINSNS; i++)
+-			emit_insn(ctx, nop);
+ 	}
+ 
+ 	for (i = 0; ctx->image && i < fmod_ret->nr_links; i++) {
+@@ -1708,13 +1729,13 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
+ 	}
+ 
+ 	for (i = 0; i < fexit->nr_links; i++) {
+-		ret = invoke_bpf_prog(ctx, fexit->links[i], args_off, retval_off, run_ctx_off, false);
++		ret = invoke_bpf_prog(ctx, im, fexit->links[i], args_off, retval_off,
++				      run_ctx_off, false);
+ 		if (ret)
+ 			goto out;
+ 	}
+ 
+ 	if (flags & BPF_TRAMP_F_CALL_ORIG) {
+-		im->ip_epilogue = ctx->ro_image + ctx->idx;
+ 		move_addr(ctx, LOONGARCH_GPR_A0, (const u64)im);
+ 		ret = emit_call(ctx, (const u64)__bpf_tramp_exit);
+ 		if (ret)
+@@ -1816,11 +1837,8 @@ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 			     struct bpf_tramp_links *tlinks, void *func_addr)
+ {
+ 	int ret;
+-	struct jit_ctx ctx;
+-	struct bpf_tramp_image im;
+-
+-	ctx.image = NULL;
+-	ctx.idx = 0;
++	struct jit_ctx ctx = {};
++	struct bpf_tramp_image im = {};
+ 
+ 	ret = __arch_prepare_bpf_trampoline(&ctx, &im, m, tlinks, func_addr, flags);
+ 
+diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
+index 829b60ae485ffb..611abc7fb49834 100644
+--- a/arch/powerpc/net/bpf_jit_comp.c
++++ b/arch/powerpc/net/bpf_jit_comp.c
+@@ -501,14 +501,18 @@ int arch_protect_bpf_trampoline(void *image, unsigned int size)
+ }
+ 
+ static int invoke_bpf_prog(u32 *image, u32 *ro_image, struct codegen_context *ctx,
+-			   struct bpf_tramp_link *l, int regs_off, int retval_off,
+-			   int run_ctx_off, bool save_ret)
++			   struct bpf_tramp_image *im, struct bpf_tramp_link *l,
++			   int regs_off, int retval_off, int run_ctx_off, bool save_ret)
+ {
+ 	struct bpf_prog *p = l->link.prog;
+ 	ppc_inst_t branch_insn;
+-	u32 jmp_idx;
++	u32 jmp_idx, skip_idx;
+ 	int ret = 0;
+ 
++	/* nop, patched to skip this prog when it is detached */
++	skip_idx = ctx->idx;
++	EMIT(PPC_RAW_NOP());
++
+ 	/* Save cookie */
+ 	if (IS_ENABLED(CONFIG_PPC64)) {
+ 		PPC_LI64(_R3, l->cookie);
+@@ -578,13 +582,17 @@ static int invoke_bpf_prog(u32 *image, u32 *ro_image, struct codegen_context *ct
+ 	EMIT(PPC_RAW_ADDI(_R5, _R1, run_ctx_off));
+ 	ret = bpf_jit_emit_func_call_rel(image, ro_image, ctx,
+ 					 (unsigned long)bpf_trampoline_exit(p));
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	if (ro_image) /* image is NULL for dummy pass */
++		bpf_tramp_image_add_skip(im, p, &ro_image[skip_idx], &ro_image[ctx->idx]);
++	return 0;
+ }
+ 
+ static int invoke_bpf_mod_ret(u32 *image, u32 *ro_image, struct codegen_context *ctx,
+-			      struct bpf_tramp_links *tl, int regs_off, int retval_off,
+-			      int run_ctx_off, u32 *branches)
++			      struct bpf_tramp_image *im, struct bpf_tramp_links *tl,
++			      int regs_off, int retval_off, int run_ctx_off, u32 *branches)
+ {
+ 	int i;
+ 
+@@ -595,8 +603,8 @@ static int invoke_bpf_mod_ret(u32 *image, u32 *ro_image, struct codegen_context
+ 	EMIT(PPC_RAW_LI(_R3, 0));
+ 	EMIT(PPC_RAW_STL(_R3, _R1, retval_off));
+ 	for (i = 0; i < tl->nr_links; i++) {
+-		if (invoke_bpf_prog(image, ro_image, ctx, tl->links[i], regs_off, retval_off,
+-				    run_ctx_off, true))
++		if (invoke_bpf_prog(image, ro_image, ctx, im, tl->links[i], regs_off,
++				    retval_off, run_ctx_off, true))
+ 			return -EINVAL;
+ 
+ 		/*
+@@ -897,8 +905,8 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	}
+ 
+ 	for (i = 0; i < fentry->nr_links; i++)
+-		if (invoke_bpf_prog(image, ro_image, ctx, fentry->links[i], regs_off, retval_off,
+-				    run_ctx_off, flags & BPF_TRAMP_F_RET_FENTRY_RET))
++		if (invoke_bpf_prog(image, ro_image, ctx, im, fentry->links[i], regs_off,
++				    retval_off, run_ctx_off, flags & BPF_TRAMP_F_RET_FENTRY_RET))
+ 			return -EINVAL;
+ 
+ 	if (fmod_ret->nr_links) {
+@@ -906,7 +914,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 		if (!branches)
+ 			return -ENOMEM;
+ 
+-		if (invoke_bpf_mod_ret(image, ro_image, ctx, fmod_ret, regs_off, retval_off,
++		if (invoke_bpf_mod_ret(image, ro_image, ctx, im, fmod_ret, regs_off, retval_off,
+ 				       run_ctx_off, branches)) {
+ 			ret = -EINVAL;
+ 			goto cleanup;
+@@ -943,11 +951,6 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 		/* Restore updated tail_call_cnt */
+ 		if (flags & BPF_TRAMP_F_TAIL_CALL_CTX)
+ 			bpf_trampoline_restore_tail_call_cnt(image, ctx, func_frame_offset, r4_off);
+-
+-		/* Reserve space to patch branch instruction to skip fexit progs */
+-		if (ro_image) /* image is NULL for dummy pass */
+-			im->ip_after_call = &((u32 *)ro_image)[ctx->idx];
+-		EMIT(PPC_RAW_NOP());
+ 	}
+ 
+ 	/* Update branches saved in invoke_bpf_mod_ret with address of do_fexit */
+@@ -962,15 +965,13 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	}
+ 
+ 	for (i = 0; i < fexit->nr_links; i++)
+-		if (invoke_bpf_prog(image, ro_image, ctx, fexit->links[i], regs_off, retval_off,
+-				    run_ctx_off, false)) {
++		if (invoke_bpf_prog(image, ro_image, ctx, im, fexit->links[i], regs_off,
++				    retval_off, run_ctx_off, false)) {
+ 			ret = -EINVAL;
+ 			goto cleanup;
+ 		}
+ 
+ 	if (flags & BPF_TRAMP_F_CALL_ORIG) {
+-		if (ro_image) /* image is NULL for dummy pass */
+-			im->ip_epilogue = &((u32 *)ro_image)[ctx->idx];
+ 		PPC_LI_ADDR(_R3, im);
+ 		ret = bpf_jit_emit_func_call_rel(image, ro_image, ctx,
+ 						 (unsigned long)__bpf_tramp_exit);
+@@ -1030,7 +1031,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 			     struct bpf_tramp_links *tlinks, void *func_addr)
+ {
+-	struct bpf_tramp_image im;
++	struct bpf_tramp_image im = {};
+ 	int ret;
+ 
+ 	ret = __arch_prepare_bpf_trampoline(&im, NULL, NULL, NULL, m, flags, tlinks, func_addr);
+@@ -1158,7 +1159,7 @@ int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type poke_type,
+ 
+ 	/*
+ 	 * If we are not poking at bpf prog entry, then we are simply patching in/out
+-	 * an unconditional branch instruction at im->ip_after_call
++	 * an unconditional branch instruction in a trampoline image
+ 	 */
+ 	if (offset) {
+ 		if (poke_type != BPF_MOD_JUMP) {
+diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
+index 480a5262f14775..f803a7932ce113 100644
+--- a/arch/riscv/net/bpf_jit_comp64.c
++++ b/arch/riscv/net/bpf_jit_comp64.c
+@@ -883,6 +883,24 @@ int bpf_arch_text_poke(void *ip, enum bpf_text_poke_type poke_type,
+ 	return ret;
+ }
+ 
++int arch_bpf_trampoline_skip(void *nop, void *target)
++{
++	u32 old_insn = rv_nop();
++	u32 new_insn = rv_jal(RV_REG_ZERO, (target - nop) >> 1);
++	int ret;
++
++	if (memcmp(nop, &old_insn, sizeof(old_insn)))
++		return -EFAULT;
++
++	cpus_read_lock();
++	mutex_lock(&text_mutex);
++	ret = patch_text(nop, &new_insn, sizeof(new_insn));
++	mutex_unlock(&text_mutex);
++	cpus_read_unlock();
++
++	return ret;
++}
++
+ static void store_args(int nr_arg_slots, int args_off, int stack_args_off,
+ 		       struct rv_jit_context *ctx)
+ {
+@@ -923,12 +941,17 @@ static void restore_stack_args(int nr_stack_args, int args_off, int stk_arg_off,
+ 	}
+ }
+ 
+-static int invoke_bpf_prog(struct bpf_tramp_link *l, int args_off, int retval_off,
+-			   int run_ctx_off, bool save_ret, struct rv_jit_context *ctx)
++static int invoke_bpf_prog(struct bpf_tramp_image *im, struct bpf_tramp_link *l,
++			   int args_off, int retval_off, int run_ctx_off, bool save_ret,
++			   struct rv_jit_context *ctx)
+ {
+ 	int ret, branch_off;
+ 	struct bpf_prog *p = l->link.prog;
+ 	int cookie_off = offsetof(struct bpf_tramp_run_ctx, bpf_cookie);
++	void *skip = ctx->ro_insns + ctx->ninsns;
++
++	/* nop, patched to a jal over this prog when it is detached */
++	emit(rv_nop(), ctx);
+ 
+ 	if (l->cookie) {
+ 		emit_imm(RV_REG_T1, l->cookie, ctx);
+@@ -983,8 +1006,11 @@ static int invoke_bpf_prog(struct bpf_tramp_link *l, int args_off, int retval_of
+ 	/* arg3: &run_ctx */
+ 	emit_addi(RV_REG_A2, RV_REG_FP, -run_ctx_off, ctx);
+ 	ret = emit_call((const u64)bpf_trampoline_exit(p), true, ctx);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	bpf_tramp_image_add_skip(im, p, skip, ctx->ro_insns + ctx->ninsns);
++	return 0;
+ }
+ 
+ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+@@ -1147,7 +1173,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 	}
+ 
+ 	for (i = 0; i < fentry->nr_links; i++) {
+-		ret = invoke_bpf_prog(fentry->links[i], args_off, retval_off, run_ctx_off,
++		ret = invoke_bpf_prog(im, fentry->links[i], args_off, retval_off, run_ctx_off,
+ 				      flags & BPF_TRAMP_F_RET_FENTRY_RET, ctx);
+ 		if (ret)
+ 			return ret;
+@@ -1161,7 +1187,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 		/* cleanup to avoid garbage return value confusion */
+ 		emit_sd(RV_REG_FP, -retval_off, RV_REG_ZERO, ctx);
+ 		for (i = 0; i < fmod_ret->nr_links; i++) {
+-			ret = invoke_bpf_prog(fmod_ret->links[i], args_off, retval_off,
++			ret = invoke_bpf_prog(im, fmod_ret->links[i], args_off, retval_off,
+ 					      run_ctx_off, true, ctx);
+ 			if (ret)
+ 				goto out;
+@@ -1180,10 +1206,6 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 			goto out;
+ 		emit_sd(RV_REG_FP, -retval_off, RV_REG_A0, ctx);
+ 		emit_sd(RV_REG_FP, -(retval_off - 8), regmap[BPF_REG_0], ctx);
+-		im->ip_after_call = ctx->ro_insns + ctx->ninsns;
+-		/* 2 nops reserved for auipc+jalr pair */
+-		emit(rv_nop(), ctx);
+-		emit(rv_nop(), ctx);
+ 	}
+ 
+ 	/* update branches saved in invoke_bpf_mod_ret with bnez */
+@@ -1194,14 +1216,13 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 	}
+ 
+ 	for (i = 0; i < fexit->nr_links; i++) {
+-		ret = invoke_bpf_prog(fexit->links[i], args_off, retval_off,
++		ret = invoke_bpf_prog(im, fexit->links[i], args_off, retval_off,
+ 				      run_ctx_off, false, ctx);
+ 		if (ret)
+ 			goto out;
+ 	}
+ 
+ 	if (flags & BPF_TRAMP_F_CALL_ORIG) {
+-		im->ip_epilogue = ctx->ro_insns + ctx->ninsns;
+ 		emit_imm(RV_REG_A0, ctx->insns ? (const s64)im : RV_MAX_COUNT_IMM, ctx);
+ 		ret = emit_call((const u64)__bpf_tramp_exit, true, ctx);
+ 		if (ret)
+@@ -1259,7 +1280,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 			     struct bpf_tramp_links *tlinks, void *func_addr)
+ {
+-	struct bpf_tramp_image im;
++	struct bpf_tramp_image im = {};
+ 	struct rv_jit_context ctx;
+ 	int ret;
+ 
+diff --git a/arch/s390/net/bpf_jit_comp.c b/arch/s390/net/bpf_jit_comp.c
+index d7cdd907ac7970..72f53e465ebf0e 100644
+--- a/arch/s390/net/bpf_jit_comp.c
++++ b/arch/s390/net/bpf_jit_comp.c
+@@ -2505,6 +2505,8 @@ struct bpf_tramp_jit {
+ 	int r14_off;		/* Offset of saved %r14, has to be at the
+ 				 * bottom */
+ 	int do_fexit;		/* do_fexit: label */
++	int skip[BPF_MAX_TRAMP_LINKS];	/* skip: labels after each prog */
++	int nr_progs;
+ };
+ 
+ static void load_imm64(struct bpf_jit *jit, int dst_reg, u64 val)
+@@ -2516,6 +2518,7 @@ static void load_imm64(struct bpf_jit *jit, int dst_reg, u64 val)
+ }
+ 
+ static int invoke_bpf_prog(struct bpf_tramp_jit *tjit,
++			   struct bpf_tramp_image *im,
+ 			   const struct btf_func_model *m,
+ 			   struct bpf_tramp_link *tlink, bool save_ret)
+ {
+@@ -2523,8 +2526,20 @@ static int invoke_bpf_prog(struct bpf_tramp_jit *tjit,
+ 	int cookie_off = tjit->run_ctx_off +
+ 			 offsetof(struct bpf_tramp_run_ctx, bpf_cookie);
+ 	struct bpf_prog *p = tlink->link.prog;
++	void *skip = jit->prg_buf + jit->prg;
++	int idx = tjit->nr_progs++;
+ 	int patch;
+ 
++	if (idx >= ARRAY_SIZE(tjit->skip))
++		return -E2BIG;
++
++	/*
++	 * nop, patched to skip this prog when it is detached
++	 */
++
++	/* brcl 0,skip */
++	EMIT6_PCREL_RILC(0xc0040000, 0, tjit->skip[idx]);
++
+ 	/*
+ 	 * run_ctx.cookie = tlink->cookie;
+ 	 */
+@@ -2587,6 +2602,10 @@ static int invoke_bpf_prog(struct bpf_tramp_jit *tjit,
+ 	/* brasl %r14,__bpf_prog_exit */
+ 	EMIT6_PCREL_RILB_PTR(0xc0050000, REG_14, bpf_trampoline_exit(p));
+ 
++	/* skip: */
++	tjit->skip[idx] = jit->prg;
++	bpf_tramp_image_add_skip(im, p, skip, jit->prg_buf + jit->prg);
++
+ 	return 0;
+ }
+ 
+@@ -2623,6 +2642,11 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 	int arg, bpf_arg_off;
+ 	int i, j;
+ 
++	/* The skip labels are taken from the previous pass. */
++	tjit->nr_progs = 0;
++	if (im)
++		im->nr_skips = 0;
++
+ 	/* Support as many stack arguments as "mvc" instruction can handle. */
+ 	nr_reg_args = min_t(int, m->nr_args, MAX_NR_REG_ARGS);
+ 	nr_stack_args = m->nr_args - nr_reg_args;
+@@ -2777,7 +2801,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 	}
+ 
+ 	for (i = 0; i < fentry->nr_links; i++)
+-		if (invoke_bpf_prog(tjit, m, fentry->links[i],
++		if (invoke_bpf_prog(tjit, im, m, fentry->links[i],
+ 				    flags & BPF_TRAMP_F_RET_FENTRY_RET))
+ 			return -EINVAL;
+ 
+@@ -2791,7 +2815,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 		       0xf000 | tjit->retval_off);
+ 
+ 		for (i = 0; i < fmod_ret->nr_links; i++) {
+-			if (invoke_bpf_prog(tjit, m, fmod_ret->links[i], true))
++			if (invoke_bpf_prog(tjit, im, m, fmod_ret->links[i], true))
+ 				return -EINVAL;
+ 
+ 			/*
+@@ -2845,26 +2869,15 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ 		/* mvc tccnt_off(%r15),tail_call_cnt(4,%r15) */
+ 		_EMIT6(0xd203f000 | tjit->tccnt_off,
+ 		       0xf000 | offsetof(struct prog_frame, tail_call_cnt));
+-
+-		im->ip_after_call = jit->prg_buf + jit->prg;
+-
+-		/*
+-		 * The following nop will be patched by bpf_tramp_image_put().
+-		 */
+-
+-		/* brcl 0,im->ip_epilogue */
+-		EMIT6_PCREL_RILC(0xc0040000, 0, (u64)im->ip_epilogue);
+ 	}
+ 
+ 	/* do_fexit: */
+ 	tjit->do_fexit = jit->prg;
+ 	for (i = 0; i < fexit->nr_links; i++)
+-		if (invoke_bpf_prog(tjit, m, fexit->links[i], false))
++		if (invoke_bpf_prog(tjit, im, m, fexit->links[i], false))
+ 			return -EINVAL;
+ 
+ 	if (flags & BPF_TRAMP_F_CALL_ORIG) {
+-		im->ip_epilogue = jit->prg_buf + jit->prg;
+-
+ 		/*
+ 		 * __bpf_tramp_exit(im);
+ 		 */
+@@ -2913,7 +2926,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im,
+ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 			     struct bpf_tramp_links *tlinks, void *orig_call)
+ {
+-	struct bpf_tramp_image im;
++	struct bpf_tramp_image im = {};
+ 	struct bpf_tramp_jit tjit;
+ 	int ret;
+ 
+diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
+index 39cf6974e11e16..623089fbe0b7d4 100644
+--- a/arch/x86/net/bpf_jit_comp.c
++++ b/arch/x86/net/bpf_jit_comp.c
+@@ -2935,16 +2935,21 @@ static void restore_regs(const struct btf_func_model *m, u8 **prog,
+ }
+ 
+ static int invoke_bpf_prog(const struct btf_func_model *m, u8 **pprog,
++			   struct bpf_tramp_image *im,
+ 			   struct bpf_tramp_link *l, int stack_size,
+ 			   int run_ctx_off, bool save_ret,
+ 			   void *image, void *rw_image)
+ {
+ 	u8 *prog = *pprog;
+-	u8 *jmp_insn;
++	u8 *jmp_insn, *skip;
+ 	int ctx_cookie_off = offsetof(struct bpf_tramp_run_ctx, bpf_cookie);
+ 	struct bpf_prog *p = l->link.prog;
+ 	u64 cookie = l->cookie;
+ 
++	/* nop, patched to skip this prog when it is detached */
++	skip = image + (prog - (u8 *)rw_image);
++	emit_nops(&prog, X86_PATCH_SIZE);
++
+ 	/* mov rdi, cookie */
+ 	emit_mov_imm64(&prog, BPF_REG_1, (long) cookie >> 32, (u32) (long) cookie);
+ 
+@@ -3019,6 +3024,8 @@ static int invoke_bpf_prog(const struct btf_func_model *m, u8 **pprog,
+ 	if (emit_rsb_call(&prog, bpf_trampoline_exit(p), image + (prog - (u8 *)rw_image)))
+ 		return -EINVAL;
+ 
++	bpf_tramp_image_add_skip(im, p, skip, image + (prog - (u8 *)rw_image));
++
+ 	*pprog = prog;
+ 	return 0;
+ }
+@@ -3050,6 +3057,7 @@ static int emit_cond_near_jump(u8 **pprog, void *func, void *ip, u8 jmp_cond)
+ }
+ 
+ static int invoke_bpf(const struct btf_func_model *m, u8 **pprog,
++		      struct bpf_tramp_image *im,
+ 		      struct bpf_tramp_links *tl, int stack_size,
+ 		      int run_ctx_off, bool save_ret,
+ 		      void *image, void *rw_image)
+@@ -3058,7 +3066,7 @@ static int invoke_bpf(const struct btf_func_model *m, u8 **pprog,
+ 	u8 *prog = *pprog;
+ 
+ 	for (i = 0; i < tl->nr_links; i++) {
+-		if (invoke_bpf_prog(m, &prog, tl->links[i], stack_size,
++		if (invoke_bpf_prog(m, &prog, im, tl->links[i], stack_size,
+ 				    run_ctx_off, save_ret, image, rw_image))
+ 			return -EINVAL;
+ 	}
+@@ -3067,6 +3075,7 @@ static int invoke_bpf(const struct btf_func_model *m, u8 **pprog,
+ }
+ 
+ static int invoke_bpf_mod_ret(const struct btf_func_model *m, u8 **pprog,
++			      struct bpf_tramp_image *im,
+ 			      struct bpf_tramp_links *tl, int stack_size,
+ 			      int run_ctx_off, u8 **branches,
+ 			      void *image, void *rw_image)
+@@ -3080,7 +3089,7 @@ static int invoke_bpf_mod_ret(const struct btf_func_model *m, u8 **pprog,
+ 	emit_mov_imm32(&prog, false, BPF_REG_0, 0);
+ 	emit_stx(&prog, BPF_DW, BPF_REG_FP, BPF_REG_0, -8);
+ 	for (i = 0; i < tl->nr_links; i++) {
+-		if (invoke_bpf_prog(m, &prog, tl->links[i], stack_size, run_ctx_off, true,
++		if (invoke_bpf_prog(m, &prog, im, tl->links[i], stack_size, run_ctx_off, true,
+ 				    image, rw_image))
+ 			return -EINVAL;
+ 
+@@ -3333,7 +3342,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	}
+ 
+ 	if (fentry->nr_links) {
+-		if (invoke_bpf(m, &prog, fentry, regs_off, run_ctx_off,
++		if (invoke_bpf(m, &prog, im, fentry, regs_off, run_ctx_off,
+ 			       flags & BPF_TRAMP_F_RET_FENTRY_RET, image, rw_image))
+ 			return -EINVAL;
+ 	}
+@@ -3344,7 +3353,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 		if (!branches)
+ 			return -ENOMEM;
+ 
+-		if (invoke_bpf_mod_ret(m, &prog, fmod_ret, regs_off,
++		if (invoke_bpf_mod_ret(m, &prog, im, fmod_ret, regs_off,
+ 				       run_ctx_off, branches, image, rw_image)) {
+ 			ret = -EINVAL;
+ 			goto cleanup;
+@@ -3374,8 +3383,6 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 		}
+ 		/* remember return value in a stack for bpf prog to access */
+ 		emit_stx(&prog, BPF_DW, BPF_REG_FP, BPF_REG_0, -8);
+-		im->ip_after_call = image + (prog - (u8 *)rw_image);
+-		emit_nops(&prog, X86_PATCH_SIZE);
+ 	}
+ 
+ 	if (fmod_ret->nr_links) {
+@@ -3395,7 +3402,7 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	}
+ 
+ 	if (fexit->nr_links) {
+-		if (invoke_bpf(m, &prog, fexit, regs_off, run_ctx_off,
++		if (invoke_bpf(m, &prog, im, fexit, regs_off, run_ctx_off,
+ 			       false, image, rw_image)) {
+ 			ret = -EINVAL;
+ 			goto cleanup;
+@@ -3410,7 +3417,6 @@ static int __arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *rw_im
+ 	 * restored to R0.
+ 	 */
+ 	if (flags & BPF_TRAMP_F_CALL_ORIG) {
+-		im->ip_epilogue = image + (prog - (u8 *)rw_image);
+ 		/* arg1: mov rdi, im */
+ 		emit_mov_imm64(&prog, BPF_REG_1, (long) im >> 32, (u32) (long) im);
+ 		if (emit_rsb_call(&prog, __bpf_tramp_exit, image + (prog - (u8 *)rw_image))) {
+@@ -3494,7 +3500,7 @@ int arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *image, void *i
+ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 			     struct bpf_tramp_links *tlinks, void *func_addr)
+ {
+-	struct bpf_tramp_image im;
++	struct bpf_tramp_image im = {};
+ 	void *image;
+ 	int ret;
+ 
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 091bdac842cffa..ef29727171c384 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -1176,11 +1176,15 @@ struct btf_func_model {
+ #define BPF_TRAMP_F_INDIRECT		BIT(8)
+ 
+ /* Each call __bpf_prog_enter + call bpf_func + call __bpf_prog_exit is ~50
+- * bytes on x86.
++ * bytes on x86. The trampoline image has to fit in PAGE_SIZE.
+  */
+ enum {
+-#if defined(__s390x__)
++#if defined(__s390x__) || defined(__powerpc64__)
+ 	BPF_MAX_TRAMP_LINKS = 27,
++#elif defined(__x86_64__)
++	BPF_MAX_TRAMP_LINKS = 36,
++#elif defined(__aarch64__)
++	BPF_MAX_TRAMP_LINKS = 37,
+ #else
+ 	BPF_MAX_TRAMP_LINKS = 38,
+ #endif
+@@ -1221,6 +1225,7 @@ int arch_prepare_bpf_trampoline(struct bpf_tramp_image *im, void *image, void *i
+ void *arch_alloc_bpf_trampoline(unsigned int size);
+ void arch_free_bpf_trampoline(void *image, unsigned int size);
+ int __must_check arch_protect_bpf_trampoline(void *image, unsigned int size);
++int arch_bpf_trampoline_skip(void *nop, void *target);
+ int arch_bpf_trampoline_size(const struct btf_func_model *m, u32 flags,
+ 			     struct bpf_tramp_links *tlinks, void *func_addr);
+ 
+@@ -1254,19 +1259,48 @@ enum bpf_tramp_prog_type {
+ 	BPF_TRAMP_REPLACE, /* more than MAX */
+ };
+ 
++/*
++ * Each prog call in a trampoline image is preceded by a nop. When the prog is
++ * detached, the nop is patched to a jump to target, right after the call, so
++ * that tasks still running in the image skip the prog.
++ */
++struct bpf_tramp_skip {
++	struct bpf_prog *prog;
++	void *nop;
++	void *target;
++};
++
+ struct bpf_tramp_image {
+ 	void *image;
+ 	int size;
+ 	struct bpf_ksym ksym;
+ 	struct percpu_ref pcref;
+-	void *ip_after_call;
+-	void *ip_epilogue;
++	bool call_orig;
++	/* entry in tr->images, the image holds a reference on tr */
++	struct bpf_trampoline *tr;
++	struct list_head list;
++	int nr_skips;
++	struct bpf_tramp_skip *skips;
+ 	union {
+ 		struct rcu_head rcu;
+ 		struct work_struct work;
+ 	};
+ };
+ 
++static inline void bpf_tramp_image_add_skip(struct bpf_tramp_image *im, struct bpf_prog *prog,
++					    void *nop, void *target)
++{
++	struct bpf_tramp_skip *skip;
++
++	/* struct_ops trampolines and arch_bpf_trampoline_size() have no image */
++	if (!im || !im->skips)
++		return;
++	skip = &im->skips[im->nr_skips++];
++	skip->prog = prog;
++	skip->nop = nop;
++	skip->target = target;
++}
++
+ struct bpf_trampoline {
+ 	/* hlist for trampoline_table */
+ 	struct hlist_node hlist;
+@@ -1292,6 +1326,8 @@ struct bpf_trampoline {
+ 	int progs_cnt[BPF_TRAMP_MAX];
+ 	/* Executable image of trampoline */
+ 	struct bpf_tramp_image *cur_image;
++	/* Images not freed yet, cur_image and older ones still in use */
++	struct list_head images;
+ };
+ 
+ struct bpf_attach_target_info {
+diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+index c86509b44f4e10..1d2ddc1fbd4a53 100644
+--- a/kernel/bpf/trampoline.c
++++ b/kernel/bpf/trampoline.c
+@@ -168,6 +168,7 @@ static struct bpf_trampoline *bpf_trampoline_lookup(u64 key)
+ 	hlist_add_head(&tr->hlist, head);
+ 	refcount_set(&tr->refcnt, 1);
+ 	mutex_init(&tr->mutex);
++	INIT_LIST_HEAD(&tr->images);
+ 	for (i = 0; i < BPF_TRAMP_MAX; i++)
+ 		INIT_HLIST_HEAD(&tr->progs_hlist[i]);
+ out:
+@@ -263,15 +264,22 @@ static void bpf_tramp_image_free(struct bpf_tramp_image *im)
+ 	arch_free_bpf_trampoline(im->image, im->size);
+ 	bpf_jit_uncharge_modmem(im->size);
+ 	percpu_ref_exit(&im->pcref);
++	kfree(im->skips);
+ 	kfree_rcu(im, rcu);
+ }
+ 
+ static void __bpf_tramp_image_put_deferred(struct work_struct *work)
+ {
+ 	struct bpf_tramp_image *im;
++	struct bpf_trampoline *tr;
+ 
+ 	im = container_of(work, struct bpf_tramp_image, work);
++	tr = im->tr;
++	mutex_lock(&tr->mutex);
++	list_del(&im->list);
++	mutex_unlock(&tr->mutex);
+ 	bpf_tramp_image_free(im);
++	bpf_trampoline_put(tr);
+ }
+ 
+ /* callback, fexit step 3 or fentry step 2 */
+@@ -299,7 +307,7 @@ static void __bpf_tramp_image_put_rcu_tasks(struct rcu_head *rcu)
+ 	struct bpf_tramp_image *im;
+ 
+ 	im = container_of(rcu, struct bpf_tramp_image, rcu);
+-	if (im->ip_after_call)
++	if (im->call_orig)
+ 		/* the case of fmod_ret/fexit trampoline and CONFIG_PREEMPTION=y */
+ 		percpu_ref_kill(&im->pcref);
+ 	else
+@@ -319,9 +327,9 @@ static void bpf_tramp_image_put(struct bpf_tramp_image *im)
+ 	 *
+ 	 * The trampoline is unreachable before bpf_tramp_image_put().
+ 	 *
+-	 * First, patch the trampoline to avoid calling into fexit progs.
+-	 * The progs will be freed even if the original function is still
+-	 * executing or sleeping.
++	 * Progs are patched out of the image when they are detached, see
++	 * bpf_trampoline_skip_prog(), so they can be freed even if a task is
++	 * still in the image.
+ 	 * In case of CONFIG_PREEMPT=y use call_rcu_tasks() to wait on
+ 	 * first few asm instructions to execute and call into
+ 	 * __bpf_tramp_enter->percpu_ref_get.
+@@ -335,10 +343,7 @@ static void bpf_tramp_image_put(struct bpf_tramp_image *im)
+ 	 * percpu_ref_kill will be waiting for. Hence the first
+ 	 * call_rcu_tasks() is not necessary.
+ 	 */
+-	if (im->ip_after_call) {
+-		int err = bpf_arch_text_poke(im->ip_after_call, BPF_MOD_JUMP,
+-					     NULL, im->ip_epilogue);
+-		WARN_ON(err);
++	if (im->call_orig) {
+ 		if (IS_ENABLED(CONFIG_TASKS_RCU))
+ 			call_rcu_tasks(&im->rcu, __bpf_tramp_image_put_rcu_tasks);
+ 		else
+@@ -355,7 +360,7 @@ static void bpf_tramp_image_put(struct bpf_tramp_image *im)
+ 	call_rcu_tasks_trace(&im->rcu, __bpf_tramp_image_put_rcu_tasks);
+ }
+ 
+-static struct bpf_tramp_image *bpf_tramp_image_alloc(u64 key, int size)
++static struct bpf_tramp_image *bpf_tramp_image_alloc(u64 key, int size, int nr_progs)
+ {
+ 	struct bpf_tramp_image *im;
+ 	struct bpf_ksym *ksym;
+@@ -366,6 +371,10 @@ static struct bpf_tramp_image *bpf_tramp_image_alloc(u64 key, int size)
+ 	if (!im)
+ 		goto out;
+ 
++	im->skips = kcalloc(nr_progs, sizeof(*im->skips), GFP_KERNEL);
++	if (!im->skips)
++		goto out_free_im;
++
+ 	err = bpf_jit_charge_modmem(size);
+ 	if (err)
+ 		goto out_free_im;
+@@ -392,6 +401,7 @@ static struct bpf_tramp_image *bpf_tramp_image_alloc(u64 key, int size)
+ out_uncharge:
+ 	bpf_jit_uncharge_modmem(size);
+ out_free_im:
++	kfree(im->skips);
+ 	kfree(im);
+ out:
+ 	return ERR_PTR(err);
+@@ -458,11 +468,12 @@ static int bpf_trampoline_update(struct bpf_trampoline *tr, bool lock_direct_mut
+ 		goto out;
+ 	}
+ 
+-	im = bpf_tramp_image_alloc(tr->key, size);
++	im = bpf_tramp_image_alloc(tr->key, size, total);
+ 	if (IS_ERR(im)) {
+ 		err = PTR_ERR(im);
+ 		goto out;
+ 	}
++	im->call_orig = tr->flags & BPF_TRAMP_F_CALL_ORIG;
+ 
+ 	err = arch_prepare_bpf_trampoline(im, im->image, im->image + size,
+ 					  &tr->func.model, tr->flags, tlinks,
+@@ -495,6 +506,11 @@ static int bpf_trampoline_update(struct bpf_trampoline *tr, bool lock_direct_mut
+ 	if (err)
+ 		goto out_free;
+ 
++	/* track the image until it is freed, for bpf_trampoline_skip_prog() */
++	refcount_inc(&tr->refcnt);
++	im->tr = tr;
++	list_add(&im->list, &tr->images);
++
+ 	if (tr->cur_image)
+ 		bpf_tramp_image_put(tr->cur_image);
+ 	tr->cur_image = im;
+@@ -615,6 +631,41 @@ int bpf_trampoline_link_prog(struct bpf_tramp_link *link,
+ 	return err;
+ }
+ 
++/*
++ * Patch the nop in front of a prog call to a jump over it. A task can be
++ * preempted anywhere in the image, so archs that need several instructions for
++ * a jump of any range patch a single near branch here instead.
++ */
++int __weak arch_bpf_trampoline_skip(void *nop, void *target)
++{
++	return bpf_arch_text_poke(nop, BPF_MOD_JUMP, NULL, target);
++}
++
++/*
++ * prog was detached and can be freed, but tasks may still be running in images
++ * that call it, sleeping in an earlier prog for example. They can be in any
++ * image that is not freed yet, not only in cur_image, so patch all of them to
++ * jump over prog.
++ */
++static void bpf_trampoline_skip_prog(struct bpf_trampoline *tr, struct bpf_prog *prog)
++{
++	struct bpf_tramp_image *im;
++	int i, err;
++
++	list_for_each_entry(im, &tr->images, list) {
++		for (i = 0; i < im->nr_skips; i++) {
++			struct bpf_tramp_skip *skip = &im->skips[i];
++
++			if (skip->prog != prog)
++				continue;
++			err = arch_bpf_trampoline_skip(skip->nop, skip->target);
++			WARN_ON_ONCE(err);
++			/* not a nop anymore, and prog's address can be reused */
++			skip->prog = NULL;
++		}
++	}
++}
++
+ static int __bpf_trampoline_unlink_prog(struct bpf_tramp_link *link,
+ 					struct bpf_trampoline *tr,
+ 					struct bpf_prog *tgt_prog)
+@@ -634,6 +685,7 @@ static int __bpf_trampoline_unlink_prog(struct bpf_tramp_link *link,
+ 	}
+ 	hlist_del_init(&link->tramp_hlist);
+ 	tr->progs_cnt[kind]--;
++	bpf_trampoline_skip_prog(tr, link->link.prog);
+ 	return bpf_trampoline_update(tr, true /* lock_direct_mutex */);
+ }
+ 
+@@ -857,11 +909,9 @@ void bpf_trampoline_put(struct bpf_trampoline *tr)
+ 		if (WARN_ON_ONCE(!hlist_empty(&tr->progs_hlist[i])))
+ 			goto out;
+ 
+-	/* This code will be executed even when the last bpf_tramp_image
+-	 * is alive. All progs are detached from the trampoline and the
+-	 * trampoline image is patched with jmp into epilogue to skip
+-	 * fexit progs. The fentry-only trampoline will be freed via
+-	 * multiple rcu callbacks.
++	/*
++	 * All progs are detached and the last image has been freed, images
++	 * hold a reference on the trampoline until then.
+ 	 */
+ 	hlist_del(&tr->hlist);
+ 	if (tr->fops) {
