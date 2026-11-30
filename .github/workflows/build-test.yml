@@ -70,6 +70,9 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      # Each job checks out kernel trees. 128 at once saturate the disk of a shared
+      # self-hosted runner host. Repo variable BUILDTEST_MAX_PARALLEL sets the cap.
+      max-parallel: ${{ fromJSON(vars.BUILDTEST_MAX_PARALLEL || '8') }}
       matrix:
         arch: [arm64, arm, riscv, x86]
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
