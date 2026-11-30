@@ -78,6 +78,20 @@ prepare() { # $1 = base commit; in this slot's tree
 		kmake olddefconfig && kmake prepare && touch "$out/.prepared"
 }
 
+# Sets that patches/<series> has. Such a set is tested where the series uses it,
+# at the series base: its own base can be older, when the series moves to a new
+# stable release.
+declare -A in_patches=()
+while read -r n; do in_patches[$n]=1; done < <(sed -n 's|^X-Fasttrack-Backport: cve/||p' patches/*/*.patch 2>/dev/null)
+base_of() {
+	local d=${1%/}
+	if [[ $d == cve/* ]] && [ -n "${in_patches[${d#cve/}]:-}" ] && [ -f "patches/${d##*/}/base" ]; then
+		cat "patches/${d##*/}/base"
+	else
+		cat "$d/base"
+	fi
+}
+
 exec 3>&1	# progress to the job log; build output goes to logs/
 
 # One slot: its own worktree and build dirs; prints its result rows to $rows.
@@ -86,9 +100,9 @@ worker() {
 	src=$work/tree-$slot rows=$work/rows-$slot fail=0
 	: >"$rows"
 	# -f -f: a cancelled job can leave the worktree missing but locked.
-	[ -e "$src/.git" ] || git -C "$repo" worktree add -q -f -f --detach "$src" "$(cat "$1/base")" || return 1
+	[ -e "$src/.git" ] || git -C "$repo" worktree add -q -f -f --detach "$src" "$(base_of "$1")" || return 1
 	for d in "$@"; do
-		base=$(cat "$d/base")
+		base=$(base_of "$d")
 		name=${d#cve/}
 		echo "[slot $slot] $name ..."
 		log=$work/logs/${name//\//_}.log
@@ -134,7 +148,7 @@ worker() {
 					[[ $o == cve/*/"$ver"/ ]] && [ "$o" != "${d%/}/" ] || continue
 					om=$(made_of "$o")
 					[ -n "$made" ] && [ -n "$om" ] && [[ $om < $made ]] || continue
-					[ "$(cat "$o/base")" = "$base" ] || continue
+					[ "$(base_of "$o")" = "$base" ] || continue
 					grep -qs "^X-Fasttrack-Backport: cve/$on$" "patches/$ver"/*.patch && continue
 					# Superseded: the set has its upstream commit.
 					sed -n 's/^X-Fasttrack-Upstream: //p' "$o"/*.patch | grep -qxFf - <(sed -n 's/^X-Fasttrack-Upstream: //p' "patches/$ver"/*.patch) && continue
@@ -206,7 +220,7 @@ worker() {
 }
 
 # Sorted by base, so a slot prepares each base once. Fetch every base first.
-mapfile -t units < <(for d in "$@"; do [ -f "$d/base" ] && echo "$(cat "$d/base") ${d%/}"; done | sort | cut -d' ' -f2)
+mapfile -t units < <(for d in "$@"; do [ -f "$d/base" ] && echo "$(base_of "$d") ${d%/}"; done | sort | cut -d' ' -f2)
 if [ -n "${SHARD:-}" ]; then
 	mine=()
 	for ((k = ${SHARD%/*}; k < ${#units[@]}; k += ${SHARD#*/})); do mine+=("${units[k]}"); done
@@ -216,12 +230,12 @@ fi
 [ "$slots" -le ${#units[@]} ] || slots=${#units[@]}
 jobs=$(( cpus / slots + 1 ))
 git -C "$repo" worktree prune
-for b in $(cat "${units[@]/%//base}" | sort -u); do
+for b in $(for u in "${units[@]}"; do base_of "$u"; done | sort -u); do
 	git -C "$repo" cat-file -e "$b^{commit}" 2>/dev/null ||
 		git -C "$repo" fetch -q --depth 1 "${LINUX_URL:-https://github.com/armbian/linux.git}" "$b" || exit 1
 done
 # Drop build dirs of bases no longer tested, and trees of slots not used.
-bases=" $(cat "${units[@]/%//base}" | cut -c1-12 | sort -u | tr '\n' ' ')"
+bases=" $(for u in "${units[@]}"; do base_of "$u"; done | cut -c1-12 | sort -u | tr '\n' ' ')"
 for o in "$work"/out-*; do
 	[ -d "$o" ] && [[ "$bases" != *" ${o##*-} "* ]] && rm -rf "$o"
 done
