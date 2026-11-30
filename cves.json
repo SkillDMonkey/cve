@@ -12873,17 +12873,6 @@
       }
     ]
   },
-  "CVE-2026-90059": {
-    "6.12": [
-      {
-        "status": "not-affected-record",
-        "upstream": "23680bf5f8c6",
-        "source": "stable-queue",
-        "subject": "net: stmmac: restore NET_IP_ALIGN in the RX DMA offset",
-        "reason": "stmmac zero-copy RX (df542f669307) not in 6.12"
-      }
-    ]
-  },
   "CVE-2026-90098": {
     "6.18": [
       {
@@ -17285,17 +17274,6 @@
         "source": "mainline",
         "subject": "net: ipv6: keep room for the mac header in dst_dev_overhead()",
         "patch": "patches/6.1/0039-87cd6b717e40-net-ipv6-keep-room-for-the-mac-header-in-dst-dev-ove.patch"
-      }
-    ]
-  },
-  "CVE-2026-98571": {
-    "6.12": [
-      {
-        "status": "not-affected-record",
-        "upstream": "0a7822e34a0b",
-        "source": "stable-queue",
-        "subject": "net: stmmac: clear stale buf->page after recycling on skb build failure",
-        "reason": "stmmac zero-copy RX (df542f669307) not in 6.12"
       }
     ]
   },

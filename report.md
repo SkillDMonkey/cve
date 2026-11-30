@@ -468,14 +468,12 @@ Already in tree: 145 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-98983 | `0b6f31a3c0b1` | mainline | unshare: don't drop active namespace references that were never taken — active ns refs (3a18f809184b) not in 6.12; put_nsproxy() only drops refs the new nsproxy owns |
 |  | CVE-2026-99093 | `2fb552b0bee7` | mainline | mm: don't schedule deferred kernel page table freeing while booting — no deferred kernel page-table freeing (pagetable_free_kernel()) in 6.12 |
 
-### Not affected per CVE record (stable queued the fix) (4)
+### Not affected per CVE record (stable queued the fix) (2)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-74260 | `2354e975932d` | stable-queue | netfilter: nf_dup_netdev: add nf_dev_xmit_recursion*() helpers and use them — 6.12 has the per-CPU counter; 1d47b55b36d2 and f37ad9127039 not in 6.12 |
 |  | CVE-2026-52906 | `da2346a48a5a` | stable-queue | 9p: fix access mode flags being ORed instead of replaced — 9p new mount API (1f3e4142c0eb) not in 6.12 |
-|  | CVE-2026-90059 | `23680bf5f8c6` | stable-queue | net: stmmac: restore NET_IP_ALIGN in the RX DMA offset — stmmac zero-copy RX (df542f669307) not in 6.12 |
-|  | CVE-2026-98571 | `0a7822e34a0b` | stable-queue | net: stmmac: clear stale buf->page after recycling on skb build failure — stmmac zero-copy RX (df542f669307) not in 6.12 |
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
