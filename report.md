@@ -1,5 +1,9 @@
 # Kernel security fast-track
 
+**Events this run**
+
+- added 6.1: 1 patch(es)
+
 ## 6.18 (base 6.18.65, `4700e3adf3b2`)
 
 Already in tree: 158 · Other architectures (not built): 4 · cve/ backports no longer needed: 6
@@ -481,7 +485,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 117 · Other architectures (not built): 18 · cve/ backports no longer needed: 14
 
-### Included (517)
+### Included (518)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -502,6 +506,7 @@ Already in tree: 117 · Other architectures (not built): 18 · cve/ backports no
 |  | CVE-2026-99573 | `a1b4bd2c2c26` | stable-queue | KVM: arm64: vgic: Stop the target vcpu when disabling LPIs |
 |  | CVE-2026-99809 | `420bed9131db` | stable-queue | vfio/platform: prevent read-only region mappings from becoming writable |
 |  | CVE-2026-99810 | `25fd8b27ee8d` | stable-queue | vfio/fsl-mc: prevent read-only region mappings from becoming writable |
+|  | CVE-2026-99818 | `80218408836f` | stable-queue | fs/ntfs3: do not mark frame pages uptodate on read error |
 |  | CVE-2026-31448 | `5422fe71d26d` | stable-queue | ext4: avoid infinite loops caused by residual data |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
