@@ -329,6 +329,31 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-72210"
+    ],
+    "kev": false,
+    "upstream": "18760a74ef7c28df93726445b5595162e62ed341",
+    "subject": "ntfs: fix off-by-one in mapping pairs decoding bounds checks",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/runlist.c"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "11ccc9107dc4 ntfs: update runlist handling and cluster allocator",
+      "ea3566a3fa23 ntfs: add missing newlines to pr_err() messages",
+      "4e59f8a1a82b ntfs: fix variable dereferenced before check warnings",
+      "cad7c6f0a514 ntfs: fix VCN overflow in ntfs_mapping_pairs_decompress()",
+      "9e9354075d5a ntfs: Use return instead of goto in ntfs_mapping_pairs_decompress()",
+      "11816f7131c8 ntfs: fix out-of-bounds write in ntfs_rl_collapse_range() merge path",
+      "949ba99cfe92 ntfs: remove unnecessary ternary boolean conversion"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-72200"
     ],
     "kev": false,
@@ -2763,6 +2788,31 @@
       "563d0d4c2c1d ntfs: wait for sync mft writes to complete",
       "6098790c403d ntfs: validate MFT attrs_offset against bytes_in_use",
       "679ee5afd5b4 ntfs: fix MFT bitmap scan 2^32 boundary check"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-72210"
+    ],
+    "kev": false,
+    "upstream": "18760a74ef7c28df93726445b5595162e62ed341",
+    "subject": "ntfs: fix off-by-one in mapping pairs decoding bounds checks",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/runlist.c"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "11ccc9107dc4 ntfs: update runlist handling and cluster allocator",
+      "ea3566a3fa23 ntfs: add missing newlines to pr_err() messages",
+      "4e59f8a1a82b ntfs: fix variable dereferenced before check warnings",
+      "cad7c6f0a514 ntfs: fix VCN overflow in ntfs_mapping_pairs_decompress()",
+      "9e9354075d5a ntfs: Use return instead of goto in ntfs_mapping_pairs_decompress()",
+      "11816f7131c8 ntfs: fix out-of-bounds write in ntfs_rl_collapse_range() merge path",
+      "949ba99cfe92 ntfs: remove unnecessary ternary boolean conversion"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -10576,68 +10626,6 @@
       "drivers/media/platform/qcom/venus/core.h"
     ],
     "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-89611"
-    ],
-    "kev": false,
-    "upstream": "a83e82b0ec3ae523028e24813f23f18b43e8fc1c",
-    "subject": "ntfs: validate non-resident attribute offsets",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/attrib.c"
-    ],
-    "prerequisites": [
-      "253f3137ebfd ntfs: Correct spelling",
-      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
-      "495e90fa3348 ntfs: update attrib operations",
-      "c418e9675410 ntfs: Place check before dereference",
-      "1c85157ea88e ntfs: Add missing error code",
-      "ac9ccb6e75c5 ntfs: Fix possible deadlock",
-      "d9038d99fb5c ntfs: change mft_no type to u64",
-      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
-      "ea3566a3fa23 ntfs: add missing newlines to pr_err() messages",
-      "4e59f8a1a82b ntfs: fix variable dereferenced before check warnings",
-      "6ceb4cc81ef3 ntfs: add bound checking to ntfs_attr_find",
-      "a198a0c4b898 ntfs: add bound checking to ntfs_external_attr_find",
-      "0b79de329907 ntfs: limit memory allocation in ntfs_attr_readall",
-      "dacc18029ef6 ntfs: fix uninitialized variable in ntfs_map_runlist_nolock",
-      "de08874bae7d ntfs: match ntfs_resident_attr_min_value_length with $AttrDef"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-89610"
-    ],
-    "kev": false,
-    "upstream": "fea9e4488f384c0ef1c0e3d96b565127c1b98447",
-    "subject": "ntfs: verify run length exceeding volume boundary",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/runlist.c"
-    ],
-    "prerequisites": [
-      "aa0b42b7b4b5 ntfs: fix multiple kernel-doc warnings",
-      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
-      "11ccc9107dc4 ntfs: update runlist handling and cluster allocator",
-      "ea3566a3fa23 ntfs: add missing newlines to pr_err() messages",
-      "4e59f8a1a82b ntfs: fix variable dereferenced before check warnings",
-      "cad7c6f0a514 ntfs: fix VCN overflow in ntfs_mapping_pairs_decompress()",
-      "9e9354075d5a ntfs: Use return instead of goto in ntfs_mapping_pairs_decompress()",
-      "11816f7131c8 ntfs: fix out-of-bounds write in ntfs_rl_collapse_range() merge path",
-      "949ba99cfe92 ntfs: remove unnecessary ternary boolean conversion",
-      "18760a74ef7c ntfs: fix off-by-one in mapping pairs decoding bounds checks",
-      "ec4f061f2219 ntfs: detect mapping-pairs LCN accumulator overflow",
-      "8bed376124ab ntfs: harden runlist realloc size calculations",
-      "19cac7902a8a ntfs: bound the free-cluster bitmap scan to the volume"
-    ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },

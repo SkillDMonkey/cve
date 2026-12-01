@@ -2,18 +2,14 @@
 
 **Events this run**
 
-- new-stable 6.18: 6.18.65 → 6.18.66
-- retired 6.18: 12 patch(es) (landed upstream or superseded)
-- new-stable 6.12: 6.12.119 → 6.12.120
-- retired 6.12: 15 patch(es) (landed upstream or superseded)
-- added 6.1: 1 patch(es)
-- new-stable 7.3: 7.3.6 → 7.3.7
+- retired 6.18: 2 patch(es) (landed upstream or superseded)
+- retired 6.1: 1 patch(es) (landed upstream or superseded)
 
 ## 6.18 (base 6.18.66, `2c7bb1d0212c`)
 
-Already in tree: 163 · Other architectures (not built): 4 · cve/ backports no longer needed: 9
+Already in tree: 147 · Other architectures (not built): 4 · cve/ backports no longer needed: 9
 
-### Included (96)
+### Included (94)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -54,7 +50,6 @@ Already in tree: 163 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-80899 | `c37460cd9b2f` | claude | erofs: remove fscache backend entirely |
 |  | CVE-2026-89584 | `14b007e17881` | claude | block: validate user space vectors during extraction |
 |  | CVE-2026-89584 | `b0d8d56b7c93` | claude | block: Fix start and length check added to |
-|  | CVE-2026-89755 | `34a00895d032` | claude | mm/migrate_device: clear stale mapping after freeing swapcache |
 |  | CVE-2026-89772 | `5376c9db4536` | claude | btrfs: write-protect folios during data writeback |
 |  | CVE-2026-89788 | `5258572aa5fd` | claude | ksmbd: fix share_conf UAF in tree_conn disconnect |
 |  | CVE-2026-89805 | `df72e55e754c` | claude | drm/pagemap: Fix folio allocation fallback and use-after-put |
@@ -107,19 +102,19 @@ Already in tree: 163 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-98813 | `ab39974240a0` | claude | bpf: Hold map BTF for the memory allocator destructor record |
 |  | CVE-2026-64160 | `2c8f4742bb76` | claude | netfs: Fix potential for tearing in ->remote_i_size and ->zero_point |
 |  | CVE-2026-64160 | `—` | claude | cifs: Fix undefined variables |
-|  | CVE-2026-99595 | `c282051fc2ca` | claude | sched/fair: Clear throttle state when leaving the fair class |
 |  | CVE-2026-99586 | `84c6089a365f` | claude | iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA |
 |  | CVE-2026-99472 | `da260bcb56fe` | claude | KVM: pfncache: use a dedicated invalidation sequence for cache refresh |
 |  | CVE-2026-99381 | `531aa4239b0d` | claude | smb: client: reject short or out-of-range FIND response parameters |
 |  | CVE-2026-99792 | `2ff3730998b0` | claude | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98799 | `17637e1a581a` | claude | bpf: Skip detached progs in trampoline images that are still in use |
 
-### Needs a backport (48)
+### Needs a backport (49)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-139188 | `c6648c9f3b51` | stable-queue | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
 | set adds bug 7fb4c1967011 | CVE-2026-99636 | `35d2d6e5ac0d` | stable-queue | net: reject a negative TCP header offset in qdisc_pkt_len_segs_init() |
+|  | CVE-2026-72210 | `18760a74ef7c` | mainline | ntfs: fix off-by-one in mapping pairs decoding bounds checks |
 |  | CVE-2026-72377 | `81e985b4c3a6` | mainline | afs: Remove setting of AS_RELEASE_ALWAYS for symlinks and mountpoints |
 |  | CVE-2026-139079 | `33154da9f780` | mainline | media: saa7134: Specify rc type at rc_allocate_type() |
 |  | CVE-2026-139080 | `415ad9147484` | mainline | ocfs2: reject inconsistent local xattr entries |
@@ -213,7 +208,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.12 (base 6.12.120, `fa3ff5a9ce6f`)
 
-Already in tree: 150 · Other architectures (not built): 11 · cve/ backports no longer needed: 4
+Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no longer needed: 4
 
 ### Included (183)
 
@@ -403,7 +398,7 @@ Already in tree: 150 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-90040 | `309d28576f0a` | claude | KVM: SVM: Fix SNP AP destroy race with VMRUN |
 |  | CVE-2026-90040 | `d1a3c2162334` | claude | KVM: SEV: Forcefully invalidate SNP VMSA if its backing gmem page is zapped |
 
-### Needs a backport (72)
+### Needs a backport (73)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -412,6 +407,7 @@ Already in tree: 150 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2025-40146 | `b86433721f46` | mainline | blk-mq: fix potential deadlock while nr_requests grown |
 |  | CVE-2025-71315 | `02e2681ffe1a` | mainline | drm/vkms: Convert to DRM's vblank timer |
 |  | CVE-2026-43029 | `5dd8025a49c2` | mainline | mptcp: fix soft lockup in mptcp_recvmsg() |
+|  | CVE-2026-72210 | `18760a74ef7c` | mainline | ntfs: fix off-by-one in mapping pairs decoding bounds checks |
 |  | CVE-2026-74337 | `89edbdfc5d03` | mainline | bpf: Fix NMI/tracepoint re-entry deadlock on lru locks |
 |  | CVE-2026-80899 | `c37460cd9b2f` | mainline | erofs: remove fscache backend entirely |
 |  | CVE-2026-139079 | `33154da9f780` | mainline | media: saa7134: Specify rc type at rc_allocate_type() |
@@ -566,9 +562,9 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.1 (base 6.1.193, `1ca1436ccc68`)
 
-Already in tree: 117 · Other architectures (not built): 19 · cve/ backports no longer needed: 20
+Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no longer needed: 19
 
-### Included (598)
+### Included (597)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -688,6 +684,7 @@ Already in tree: 117 · Other architectures (not built): 19 · cve/ backports no
 |  | CVE-2026-68107 | `3b4082fabc67` | stable-queue | drm/amdgpu/vcn4: avoid rereading IB param length |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
+|  | CVE-2025-68781 | `41ca62e3e21e` | mainline | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
 |  | CVE-2026-23451 | `b7405dcf7385` | mainline | bonding: prevent potential infinite loop in bond_header_parse() |
 |  | CVE-2026-72434 | `4a597a87e2e2` | mainline | netfilter: ipset: make sure gc is properly stopped — 6.1 cancel_delayed_work_sync() holds PENDING; the self-requeue in gc fails, so gc cannot run after cancel. |
 |  | CVE-2026-93184 | `3359ba93d01a` | mainline | ASoC: fsl_audmix: rework runtime PM handling in probe |
@@ -826,7 +823,6 @@ Already in tree: 117 · Other architectures (not built): 19 · cve/ backports no
 |  | CVE-2025-71065 | `ca8b201f2854` | claude | f2fs: fix to avoid potential deadlock |
 |  | CVE-2025-71160 | `—` | claude | netfilter: nf_tables: remove redundant chain validation on register store |
 |  | CVE-2025-71160 | `8e1a1bc4f5a4` | claude | netfilter: nf_tables: avoid chain re-validation if possible |
-|  | CVE-2025-68781 | `41ca62e3e21e` | mainline | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
 |  | CVE-2025-71272 | `1f4c9d8a1021` | claude | most: core: fix resource leak in most_register_interface error paths |
 |  | CVE-2026-43172 | `58192b9ce09b` | claude | wifi: iwlwifi: fix 22000 series SMEM parsing |
 |  | CVE-2026-43309 | `55dcfdf8af9c` | claude | dm raid: use proper md_ro_state enumerators |
@@ -1050,7 +1046,6 @@ Already in tree: 117 · Other architectures (not built): 19 · cve/ backports no
 |  | CVE-2026-98795 | `0d2c49915bc3` | claude | net: sparx5: skip ptp deinit if init was skipped |
 |  | CVE-2026-98792 | `7c549fb7eecd` | claude | netfilter: flowtable: generalize pending status bit |
 |  | CVE-2026-98972 | `e06b678e3b4e` | claude | cgroup/cpuset: Don't access cpuset_cgrp_subsys.root in is_in_v2_mode() |
-|  | CVE-2026-98786 | `217f64f348c9` | claude | drm/amd/display: guard dc_sink dereferences in MST mode validation |
 |  | CVE-2026-99215 | `—` | claude | power: supply: Use power_supply_external_power_changed() in __power_supply_changed_work() |
 |  | CVE-2026-99215 | `5b4bd13e0552` | claude | power: supply: core: prevent unregistering a power supply while a callback runs |
 |  | CVE-2026-98957 | `916c484d29d8` | claude | wifi: mt76: mt7915: disable rx napi when removing device |
@@ -1319,7 +1314,7 @@ Already in tree: 117 · Other architectures (not built): 19 · cve/ backports no
 |---|---|---|---|---|
 |  | CVE-2024-35843 | `def054b01a86` | mainline | iommu/vt-d: Use device rbtree in iopf reporting path |
 
-### Not affected (reviewed) (160)
+### Not affected (reviewed) (158)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1469,8 +1464,6 @@ Already in tree: 117 · Other architectures (not built): 19 · cve/ backports no
 |  | CVE-2026-74642 | `f8a80cfb6861` | mainline | ALSA: usb: Fix UAF at delayed release of MIDI2 EPs — sound/usb/midi2.c and include/sound/ump.h do not exist in 6.1. |
 |  | CVE-2026-93238 | `bf09b9d7cd78` | mainline | s390/vfio-ap: fix potential use of uninitialized apm_filtered bitmap — drivers/s390/crypto/vfio_ap_ops.c: vfio_ap_mdev_hot_plug_cfg() in 6.1 has no apm_filtered bitmap. |
 |  | CVE-2026-98162 | `39f203209671` | mainline | smb/server: fix tree connection leak in smb2_tree_connect() — 6.1.193 has stable 63f5939b5047; upstream's TREE_DISCONNECTED set would make the disconnect return -ENOENT |
-|  | CVE-2026-89611 | `a83e82b0ec3a` | mainline | ntfs: validate non-resident attribute offsets — 6.1.y removed fs/ntfs (b06b4fc2138d). |
-|  | CVE-2026-89610 | `fea9e4488f38` | mainline | ntfs: verify run length exceeding volume boundary — 6.1.y removed fs/ntfs (b06b4fc2138d). |
 |  | CVE-2026-98365 | `d10e2a08799e` | mainline | RDMA/rxe: Fix integer overflow in mr_check_range() leading to OOB access — 6.1 mr_check_range() already uses an overflow-safe check. |
 |  | CVE-2026-98044 | `e7d28823c662` | mainline | bpf: Reject legacy packet loads from callbacks — needs the 6.4 backtracking rework; 6.1 returns -ENOTSUPP and marks all scalars precise, no -EFAULT |
 |  | CVE-2026-98508 | `846b3c64fe3e` | mainline | drm/virtio: fix NULL pointer dereference on fence allocation failure — fix already in patch set 0110 (6.1.y 1/2 adds the !out_fence check) |
