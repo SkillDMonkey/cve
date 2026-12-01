@@ -92,6 +92,23 @@ base_of() {
 	fi
 }
 
+# Why a cve/ set is not tested, or nothing. A set that patches/<series> does not
+# use is skipped when the set has its fix from another source, at any base. A run
+# over all sets also skips the other unused sets: they do not ship.
+skip_reason() {
+	local d=${1%/} ver dup
+	[[ $d == cve/* ]] && [ -z "${in_patches[${d#cve/}]:-}" ] || return 0
+	ver=${d##*/}
+	[ -f "patches/$ver/base" ] || return 0
+	dup=$(sed -n 's/^X-Fasttrack-Upstream: //p' "$d"/*.patch 2>/dev/null |
+		grep -xFf - <(sed -n 's/^X-Fasttrack-Upstream: //p' "patches/$ver"/*.patch) | head -1)
+	if [ -n "$dup" ]; then
+		echo "patches/$ver has ${dup:0:12}"
+	elif [ ${#pending[@]} -eq 0 ]; then
+		echo "not in patches/$ver"
+	fi
+}
+
 exec 3>&1	# progress to the job log; build output goes to logs/
 
 # One slot: its own worktree and build dirs; prints its result rows to $rows.
@@ -226,7 +243,19 @@ if [ -n "${SHARD:-}" ]; then
 	for ((k = ${SHARD%/*}; k < ${#units[@]}; k += ${SHARD#*/})); do mine+=("${units[k]}"); done
 	units=("${mine[@]}")
 fi
-[ ${#units[@]} -gt 0 ] || { echo "no series to test"; exit 0; }
+keep=()
+for u in "${units[@]}"; do
+	why=$(skip_reason "$u")
+	[ -z "$why" ] && { keep+=("$u"); continue; }
+	echo "${u#cve/}: skipped ($why)"
+	echo "| ${u#cve/} | skipped | $why |" >>"$work/rows-skip"
+done
+units=("${keep[@]}")
+if [ ${#units[@]} -eq 0 ]; then
+	echo "no series to test"
+	[ -f "$work/rows-skip" ] && { echo "| Series | $arch | Notes |"; echo "|---|---|---|"; sort "$work/rows-skip"; } >>"$summary"
+	exit 0
+fi
 [ "$slots" -le ${#units[@]} ] || slots=${#units[@]}
 jobs=$(( cpus / slots + 1 ))
 git -C "$repo" worktree prune

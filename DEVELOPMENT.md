@@ -103,7 +103,8 @@ A series directory with nothing left is deleted. `report.md` records each drop a
 
 `fasttrack prune` does the same for incident results under `cve/<ID>/<series>/`. It runs
 hourly in CI, and a set is deleted once every patch in it reverse-applies on the stable
-head, or once the head reaches the version that carries the fix.
+head, once the head has every upstream commit of the set (also as its own backport), or
+once the head reaches the version that carries the fix.
 
 ## `cve`: specific incidents
 
@@ -149,7 +150,7 @@ You can use it in two ways:
 
 Either way, the tool then takes Claude's commits and re-verifies the whole series, with no fuzz, on a fresh tree. It marks them `claude-backport` and the outcome `patched-needs-review`. A Claude backport arrives as a PR into `cve/`. A human reviews it there.
 
-Once merged, the next `run` adds it to `patches/<series>/`, after the clean mainline picks. It is verified with the whole set, and it is all-or-nothing per `cve/` directory. `X-Fasttrack-Backport` names its source directory. A backport is left out when:
+Once merged, the next `run` adds it to `patches/<series>/`, after the clean mainline picks. It is verified with the whole set, and it is all-or-nothing per `cve/` directory. `X-Fasttrack-Backport` names its source directory. Backports go in `made` order, oldest first: a later one can need an earlier one. A backport collected again keeps its `made`, so it keeps its place. A backport is left out when:
 
 - the mainline fix now applies unchanged or is in tree. `report.md` counts it as no longer needed, and `prune` deletes it.
 - it does not apply or build on top of the set. `report.md` lists it, and the fix shows as open again. Make it again with `--retry`.

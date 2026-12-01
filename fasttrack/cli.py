@@ -263,6 +263,9 @@ def cmd_cve(args) -> int:
             pdir = out / "cve" / cid / res.series
             made_before = (pdir / "fasttrack.json").exists() and \
                 json.loads((pdir / "fasttrack.json").read_text()).get("made")
+            # A refreshed set keeps its place: later sets can need its patches.
+            if made and made_before:
+                made = made_before
             if res.outcome not in ("unpatched", "partial") or (res.patches and (made or not made_before)):
                 emit.write_patch_dir(pdir, res.series, res.head, res.head_version,
                                      res.patches, {"incident": cid, "outcome": res.outcome,

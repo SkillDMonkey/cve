@@ -506,8 +506,10 @@ def prune(repo: Path, cve_root: Path, remote: str = "origin", branch_fmt: str = 
     """Delete incident patch sets that the current stable head no longer needs.
 
     A set is retired when every patch in it reverse-applies on the stable head
-    (stable shipped the same change) or the head is at or past the version the
-    CVE record says carries the fix. Returns "ID series: reason" for each removal.
+    (stable shipped the same change), when the head has every upstream commit of
+    the set (stable shipped its own backport), or when the head is at or past the
+    version the CVE record says carries the fix. Returns "ID series: reason" for
+    each removal.
     """
     import shutil
 
@@ -531,6 +533,12 @@ def prune(repo: Path, cve_root: Path, remote: str = "origin", branch_fmt: str = 
                 hv = ".".join(map(str, gitutil.makefile_version(repo, ref)))
                 if fixed and parse_version(hv) >= parse_version(fixed):
                     reason = f"stable {hv} carries the fix (fixed in {fixed})"
+            if not reason and meta.exists():
+                # Stable can carry the fix as its own backport: neither other check matches.
+                ups = [p["upstream"] for p in json.loads(meta.read_text()).get("patches", []) if p.get("upstream")]
+                if ups and all(gitutil.in_history(repo, u, ref) or u in gitutil.stable_backports(repo, ref)
+                               for u in ups):
+                    reason = "stable head carries every upstream commit of the set"
             if not reason and patches:
                 if ref not in trees:
                     trees[ref] = stack.enter_context(gitutil.Worktree(repo, ref, Path(tmpd) / ref[:12]))

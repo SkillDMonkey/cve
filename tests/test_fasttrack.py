@@ -576,6 +576,11 @@ git -C tree -c user.name=c -c user.email=c@c commit -qam "baz: fix race" -m "com
         self.assertEqual(self._cve_outcome(), "patched-needs-review")
         meta = json.loads((self.out / "cve" / "CVE-2026-0003" / "6.18" / "fasttrack.json").read_text())
         self.assertTrue(meta["made"])
+        # Collected again (a refresh): the set keeps its "made", so it keeps its place in the set.
+        mf = self.out / "cve" / "CVE-2026-0003" / "6.18" / "fasttrack.json"
+        mf.write_text(json.dumps(dict(meta, made="2026-01-01T00:00:00Z")))
+        cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003", "--collect"])
+        self.assertEqual(json.loads(mf.read_text())["made"], "2026-01-01T00:00:00Z")
         # The next run carries the backport in the one patch set.
         cli.main(["--config", str(self.cfg), "run"])
         self.assertIn("X-Fasttrack-Backport: cve/CVE-2026-0003/6.18",
@@ -915,6 +920,21 @@ class TestExpiry(Fixture):
         self.assertTrue(d.is_dir())                                    # nothing landed yet
         sh(self.repo, "git", "checkout", "-q", "linux-6.18.y")
         sh(self.repo, "git", "merge", "-q", "--ff-only", sh(wt, "git", "rev-parse", "HEAD").strip())
+        commit(self.repo, "Linux 6.18.3", Makefile=makefile(3))
+        sh(self.repo, "git", "checkout", "-q", "master")
+        sh(self.tmp, "git", "-C", str(self.data / "linux"), "fetch", "-q", str(self.repo),
+           "+refs/heads/linux-6.18.y:refs/remotes/origin/linux-6.18.y")
+        cli.main(["--config", str(self.cfg), "prune"])
+        self.assertFalse(d.exists())
+
+    def test_prune_retires_set_stable_backported_differently(self):
+        # Stable takes its own backport of A: the set does not reverse-apply, but it is not needed.
+        cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0001", "--adapt"])
+        d = self.out / "cve" / "CVE-2026-0001" / "6.18"
+        self.assertTrue(d.is_dir())
+        sh(self.repo, "git", "checkout", "-q", "linux-6.18.y")
+        foo = (self.repo / "foo.c").read_text().replace("foo line 6\n", "foo line 6 FIXED BY STABLE\n")
+        commit(self.repo, f"foo: fix the bug\n\ncommit {self.A} upstream.", **{"foo.c": foo})
         commit(self.repo, "Linux 6.18.3", Makefile=makefile(3))
         sh(self.repo, "git", "checkout", "-q", "master")
         sh(self.tmp, "git", "-C", str(self.data / "linux"), "fetch", "-q", str(self.repo),
