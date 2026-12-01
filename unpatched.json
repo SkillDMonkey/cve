@@ -710,7 +710,7 @@
     ],
     "prerequisites": [],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1241:21: error: implicit declaration of function \u2018l2cap_chan_lock_conn\u2019; did you mean \u2018l2cap_chan_conn\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1271:9: error: implicit declaration of function \u2018l2cap_chan_unlock_conn\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1473:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1241:21: error: implicit declaration of function \u2018l2cap_chan_lock_conn\u2019; did you mean \u2018l2cap_chan_conn\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1271:9: error: implicit declaration of function \u2018l2cap_chan_unlock_conn\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1474:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.18",
@@ -725,8 +725,8 @@
       "net/bluetooth/6lowpan.c"
     ],
     "prerequisites": [],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## net/bluetooth/6lowpan.c\nnet/bluetooth/6lowpan.c:925:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -1390,6 +1390,186 @@
     "build_log": ""
   },
   {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-74314"
+    ],
+    "kev": false,
+    "upstream": "a3a81d247651218e47153f2d2afd7aee236726fd",
+    "subject": "bpf: Cancel special fields on map value recycle",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/bpf.h",
+      "kernel/bpf/arraymap.c",
+      "kernel/bpf/hashtab.c",
+      "kernel/bpf/syscall.c",
+      "tools/testing/selftests/bpf/prog_tests/htab_update.c",
+      "tools/testing/selftests/bpf/prog_tests/linked_list.c",
+      "tools/testing/selftests/bpf/prog_tests/map_kptr.c",
+      "tools/testing/selftests/bpf/prog_tests/refcounted_kptr.c",
+      "tools/testing/selftests/bpf/progs/htab_update.c",
+      "tools/testing/selftests/bpf/progs/linked_list.c",
+      "tools/testing/selftests/bpf/progs/refcounted_kptr.c"
+    ],
+    "prerequisites": [
+      "4c97c4b149a0 bpf: Extract internal structs validation logic into helpers",
+      "f7d72d0b3f43 bpf: save the start of functions in bpf_prog_aux",
+      "44481e492532 bpf: generalize and export map_get_next_key for arrays",
+      "70e0a80a1f35 treewide: Remove in_irq()",
+      "531b87d865eb bpf: widen dynptr size/offset to 64 bit",
+      "8d8771dc03e4 bpf: add plumbing for file-backed dynptr",
+      "2c52e8943a43 bpf: dispatch to sleepable file dynptr",
+      "b4ce5923e780 bpf, x86: add new map type: instructions array",
+      "493d9e0d6083 bpf, x86: add support for indirect jumps",
+      "07c428ece322 bpf: Export necessary symbols for modules with struct_ops",
+      "c1cbf0d21c41 selftests/bpf: Add test to verify freeing the special fields in pcpu maps",
+      "4722981cca37 bpf: don't skip other information if xlated_prog_insns is skipped",
+      "9ac09bb9feac mm: consistently use current->mm in mm_get_unmapped_area()",
+      "e0940c672ab4 bpf: Document cfi_stubs and owner fields in struct bpf_struct_ops",
+      "373f2f44c300 bpf,x86: adjust the \"jmp\" mode for bpf trampoline"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-98288"
+    ],
+    "kev": false,
+    "upstream": "15989abd74f16f44bf953d056b95f1d2fda9b0cd",
+    "subject": "net: stmmac: fix TSO header length truncation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [
+      "0bc832a54d27 net: stmmac: place .mac_finish() method more appropriately",
+      "e82c64be9b45 net: stmmac: avoid PHY speed change when configuring MTU",
+      "4a4094ba7ad2 net: stmmac: rename stmmac_phy_setup() to include phylink",
+      "19064a58bd3c net: stmmac: remove unused PCS loopback support",
+      "70589b05a03e net: stmmac: remove RGMII \"pcs\" mode",
+      "c7b0d7874de0 net: stmmac: move reverse-\"pcs\" mode setup to stmmac_check_pcs_mode()",
+      "412d5f32cb36 net: stmmac: simplify stmmac_check_pcs_mode()",
+      "5d1e7621f869 net: stmmac: hw->ps becomes hw->reverse_sgmii_enable",
+      "5c61db08d9ae net: stmmac: do not require snps,ps-speed for SGMII",
+      "045d7e5727c4 net: stmmac: only call stmmac_pcs_ctrl_ane() for integrated SGMII PCS",
+      "237e54caeaef net: stmmac: provide PCS initialisation hook",
+      "2c81f3357136 net: stmmac: convert to phylink PCS support",
+      "6911308d7d11 net: stmmac: convert to phylink-managed Wake-on-Lan",
+      "d65cb2e27e6e net: stmmac: convert to phylink managed WoL PHY speed",
+      "792000fbcd0c net: stmmac: Move subsecond increment configuration in dedicated helper"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-98869"
+    ],
+    "kev": false,
+    "upstream": "7ce090afbf725e25fff29caacce1eaf8459b1117",
+    "subject": "bpf: Infer zext_dst based on static register liveness analysis",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/bpf_verifier.h",
+      "kernel/bpf/fixups.c",
+      "kernel/bpf/liveness.c",
+      "kernel/bpf/verifier.c"
+    ],
+    "prerequisites": [
+      "f233d4855918 bpf: Refactor storage_get_func_atomic to generic non_sleepable flag",
+      "ec8e3e27a140 bpf: mark mm->owner as __safe_rcu_or_null",
+      "7484e7cd8ab1 bpf: mark vma->{vm_mm,vm_file} as __safe_trusted_or_null",
+      "96d31dff3fa4 bpf: Clarify get_outer_instance() handling in propagate_to_outer_instance()",
+      "f7d72d0b3f43 bpf: save the start of functions in bpf_prog_aux",
+      "2f69c5685427 bpf: make bpf_insn_successors to return a pointer",
+      "9cba966f1c55 bpf: verifier: centralize const dynptr check in unmark_stack_slots_dynptr()",
+      "8d8771dc03e4 bpf: add plumbing for file-backed dynptr",
+      "d869d56ca848 bpf: verifier: refactor kfunc specialization",
+      "2c52e8943a43 bpf: dispatch to sleepable file dynptr",
+      "d43ad9da8052 bpf: Skip bounds adjustment for conditional jumps on same scalar register",
+      "b4ce5923e780 bpf, x86: add new map type: instructions array",
+      "30ec0ec09bf5 bpf: support instructions arrays with constants blinding",
+      "493d9e0d6083 bpf, x86: add support for indirect jumps",
+      "e5d2e34e726b bpf: Add missing checks to avoid verbose verifier log"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-23295"
+    ],
+    "kev": false,
+    "upstream": "1aa82181a3c285c7351523d587f7981ae4c015c8",
+    "subject": "accel/amdxdna: Fix dead lock for suspend and resume",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/accel/amdxdna/aie2_ctx.c",
+      "drivers/accel/amdxdna/aie2_pci.c",
+      "drivers/accel/amdxdna/aie2_pm.c",
+      "drivers/accel/amdxdna/amdxdna_ctx.c",
+      "drivers/accel/amdxdna/amdxdna_pm.c",
+      "drivers/accel/amdxdna/amdxdna_pm.h"
+    ],
+    "prerequisites": [
+      "b291e4f1a495 accel/amdxdna: Support getting last hardware error",
+      "7ea046838021 accel/amdxdna: Support firmware debug buffer",
+      "41ee90230c57 accel/amdxdna: Fix incorrect return value in aie2_hwctx_sync_debug_bo()",
+      "71829d7f2f70 accel/amdxdna: Use MSG_OP_CHAIN_EXEC_NPU when supported",
+      "1556c170d2f7 accel/amdxdna: Add IOCTL parameter for resource data",
+      "e568dc3e625d accel/amdxdna: Add IOCTL parameter for telemetry data",
+      "3a0ff7b98af4 accel/amdxdna: Support preemption requests",
+      "7818618a09a0 accel/amdxdna: Enable temporal sharing only mode",
+      "f1eac46fe5f7 accel/amdxdna: Update firmware version check for latest firmware",
+      "b853007fdcdd accel/amdxdna: Remove hardware context status",
+      "d19d963d2a4a accel/amdxdna: Fix incorrect DPM level after suspend/resume",
+      "69674c1c704c accel/amdxdna: Move RPM resume into job run function",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-98800"
+    ],
+    "kev": false,
+    "upstream": "0fb5751a6e411b1b466c06e50021818d9391df98",
+    "subject": "bpf: Wait for an RCU tasks grace period before freeing trampoline progs",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/bpf.h",
+      "kernel/bpf/syscall.c",
+      "kernel/bpf/trampoline.c"
+    ],
+    "prerequisites": [
+      "4c97c4b149a0 bpf: Extract internal structs validation logic into helpers",
+      "f7d72d0b3f43 bpf: save the start of functions in bpf_prog_aux",
+      "44481e492532 bpf: generalize and export map_get_next_key for arrays",
+      "70e0a80a1f35 treewide: Remove in_irq()",
+      "531b87d865eb bpf: widen dynptr size/offset to 64 bit",
+      "8d8771dc03e4 bpf: add plumbing for file-backed dynptr",
+      "2c52e8943a43 bpf: dispatch to sleepable file dynptr",
+      "b4ce5923e780 bpf, x86: add new map type: instructions array",
+      "493d9e0d6083 bpf, x86: add support for indirect jumps",
+      "07c428ece322 bpf: Export necessary symbols for modules with struct_ops",
+      "4722981cca37 bpf: don't skip other information if xlated_prog_insns is skipped",
+      "9ac09bb9feac mm: consistently use current->mm in mm_get_unmapped_area()",
+      "e0940c672ab4 bpf: Document cfi_stubs and owner fields in struct bpf_struct_ops",
+      "373f2f44c300 bpf,x86: adjust the \"jmp\" mode for bpf trampoline",
+      "ae4a3160d19c bpf: specify the old and new poke_type for bpf_arch_text_poke"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
     "series": "6.12",
     "cves": [
       "CVE-2026-90129"
@@ -1419,7 +1599,7 @@
       "7c59cc9cf729 virtio-balloon: Destroy mutex before freeing virtio_balloon"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/virtio/virtio_balloon.c\ndrivers/virtio/virtio_balloon.c:1151:9: error: implicit declaration of function \u2018virtballoon_quiesce\u2019; did you mean \u2018virtballoon_remove\u2019? [-Wimplicit-function-declaration]\ndrivers/virtio/virtio_balloon.c:1152:9: error: implicit declaration of function \u2018virtio_device_shutdown\u2019; did you mean \u2018virtio_device_restore\u2019? [-Wimplicit-function-declaration]\ndrivers/virtio/virtio_balloon.c:1225:10: error: \u2018struct virtio_driver\u2019 has no member named \u2018shutdown\u2019"
+    "build_log": "## drivers/virtio/virtio_balloon.c\ndrivers/virtio/virtio_balloon.c:1150:9: error: implicit declaration of function \u2018virtballoon_quiesce\u2019; did you mean \u2018virtballoon_remove\u2019? [-Wimplicit-function-declaration]\ndrivers/virtio/virtio_balloon.c:1151:9: error: implicit declaration of function \u2018virtio_device_shutdown\u2019; did you mean \u2018virtio_device_restore\u2019? [-Wimplicit-function-declaration]\ndrivers/virtio/virtio_balloon.c:1224:10: error: \u2018struct virtio_driver\u2019 has no member named \u2018shutdown\u2019"
   },
   {
     "series": "6.12",
@@ -1655,11 +1835,11 @@
       "e203e20a8b2b blk-mq: Unexport blk_mq_flush_busy_ctxs()",
       "2a8f6153e1c2 block: pre-calculate max_zone_append_sectors",
       "ab9bc81c1cf0 Revert \"block: pre-calculate max_zone_append_sectors\"",
-      "8e71afb94d6e block: Replace sprintf() with sysfs_emit()",
       "54027869df83 block: remove blk_freeze_queue()",
       "559218d43ec9 block: pre-calculate max_zone_append_sectors",
       "dcbb598e689e block: blk-mq: fix uninit-value in blk_rq_prep_clone and refactor",
-      "edc80c585772 block: Remove extra part pointer NULLify in blk_rq_init()"
+      "edc80c585772 block: Remove extra part pointer NULLify in blk_rq_init()",
+      "312ccd4b755a blk-mq: Clean up blk_mq_requeue_work()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -3375,7 +3555,7 @@
     ],
     "prerequisites": [],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1445:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1446:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.12",
@@ -3719,8 +3899,6 @@
       "faac6f105ef1 perf/core: Check sample_type in perf_sample_save_brstack",
       "6057b90ecc84 perf/core: Export perf_exclude_event()",
       "8aeacf257070 perf/core: Move perf_event sysctls into kernel/events",
-      "4baeb0687abf perf/core: Merge struct pmu::pmu_disable_count into struct perf_cpu_pmu_context::pmu_disable_count",
-      "4eabf533fb18 perf/core: Detach 'struct perf_cpu_pmu_context' and 'struct pmu' lifetimes",
       "c53e14f1ea4a perf: Extend per event callchain limit to branch stack",
       "cb4369129339 perf: Save PMU specific data in task_struct",
       "506e64e710ff perf: attach/detach PMU specific data",
@@ -3728,7 +3906,9 @@
       "1fbc6c8e5289 perf/x86: Remove swap_task_ctx()",
       "bd2da08d9363 perf: Clean up pmu specific data",
       "12e766d16814 perf: Fix __percpu annotation",
-      "da916e96e2de perf: Make perf_pmu_unregister() useable"
+      "da916e96e2de perf: Make perf_pmu_unregister() useable",
+      "4dfe3232cc04 perf/x86: Add dynamic constraint",
+      "c9449c8506a5 perf: Extend the bit width of the arch-specific flag"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -3865,6 +4045,28 @@
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-98802"
+    ],
+    "kev": false,
+    "upstream": "8ae3f4067ba4ae3a15581392f6dac422e3d3def0",
+    "subject": "seg6: ensure packet data is writable before modifying SRH and IPv6 DA",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/seg6_local.c"
+    ],
+    "prerequisites": [
+      "50038bf38e65 net: ip: make ip_route_input() return drop reasons",
+      "01c411238c06 seg6: Extend seg6_lookup_any_nexthop() with an oif argument",
+      "3159671855d4 seg6: Call seg6_lookup_any_nexthop() from End.X behavior",
+      "a2840d4e2527 seg6: Allow End.X behavior to accept an oif",
+      "db3e2ceab3c7 seg6: fix lenghts typo in a comment"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/ipv6/seg6_local.c\nnet/ipv6/seg6_local.c:1526:31: error: \u2018reason\u2019 undeclared (first use in this function)"
   },
   {
     "series": "6.12",
@@ -4621,6 +4823,114 @@
       "block/blk-mq.c"
     ],
     "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-74314"
+    ],
+    "kev": false,
+    "upstream": "a3a81d247651218e47153f2d2afd7aee236726fd",
+    "subject": "bpf: Cancel special fields on map value recycle",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/bpf.h",
+      "kernel/bpf/arraymap.c",
+      "kernel/bpf/hashtab.c",
+      "kernel/bpf/syscall.c",
+      "tools/testing/selftests/bpf/prog_tests/htab_update.c",
+      "tools/testing/selftests/bpf/prog_tests/linked_list.c",
+      "tools/testing/selftests/bpf/prog_tests/map_kptr.c",
+      "tools/testing/selftests/bpf/prog_tests/refcounted_kptr.c",
+      "tools/testing/selftests/bpf/progs/htab_update.c",
+      "tools/testing/selftests/bpf/progs/linked_list.c",
+      "tools/testing/selftests/bpf/progs/refcounted_kptr.c"
+    ],
+    "prerequisites": [
+      "1cb80d9e93f8 bpf: Support __uptr type tag in BTF",
+      "ba512b00e5ef bpf: Add uptr support in the map_value of the task local storage.",
+      "61c6fefa92bb bpf: decouple BPF link/attach hook and BPF program sleepable semantics",
+      "24507ce81eaf bpf: ensure RCU Tasks Trace GP for sleepable raw tracepoint BPF links",
+      "d920179b3d48 bpf: Add support for uprobe multi session attach",
+      "213a695297e1 bpf: Replace the document for PTR_TO_BTF_ID_OR_NULL",
+      "e00931c02568 bpf: Enable private stack for eligible subprogs",
+      "7d1cd70d4b16 bpf, x86: Support private stack in jit",
+      "5bd36da1e37e bpf: Support private stack for struct_ops progs",
+      "7cd1107f48e2 bpf, xdp: constify some bpf_prog * function arguments",
+      "4e885fab7164 bpf: Add a __btf_get_by_fd helper",
+      "4d3ae294f900 bpf: Add fd_array_cnt attribute for prog_load",
+      "53f2ba0b1cc0 bpf: Remove migrate_{disable|enable} in htab_elem_free",
+      "4b7e7cd1c105 bpf: Disable migration before calling ops->map_free()",
+      "45dc92c32a47 bpf: Free special fields after unlock in htab_lru_map_delete_node()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-98288"
+    ],
+    "kev": false,
+    "upstream": "15989abd74f16f44bf953d056b95f1d2fda9b0cd",
+    "subject": "net: stmmac: fix TSO header length truncation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [
+      "2c6ad81de163 net: stmmac: Introduce separate files for FPE implementation",
+      "af478ca82204 net: stmmac: Introduce stmmac_fpe_supported()",
+      "c9cd9a5a834c net: stmmac: Refactor FPE functions to generic version",
+      "c8fab05d021d net: stmmac: Extend CSR calc support",
+      "cb09f61a9ab8 net: stmmac: Fix clock rate variables size",
+      "d13cefbb108e net: stmmac: use PCS supported_interfaces",
+      "e62de01008bd net: stmmac: Unexport stmmac_rx_offset() from stmmac.h",
+      "1991819debaa net: stmmac: move tx_lpi_timer tracking to phylib",
+      "bba9f4765515 net: stmmac: use correct type for tx_lpi_timer",
+      "7e19a351b22d net: stmmac: use unsigned int for eee_timer",
+      "beb1e0148e6d net: stmmac: make EEE depend on phy->enable_tx_lpi",
+      "80fada6c0d3e net: stmmac: remove redundant code from ethtool EEE ops",
+      "e40dd46d2fc5 net: stmmac: clean up stmmac_disable_eee_mode()",
+      "865ff410a071 net: stmmac: remove priv->tx_lpi_enabled",
+      "a3242177d9f2 net: stmmac: convert to use phy_eee_rx_clock_stop()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-98800"
+    ],
+    "kev": false,
+    "upstream": "0fb5751a6e411b1b466c06e50021818d9391df98",
+    "subject": "bpf: Wait for an RCU tasks grace period before freeing trampoline progs",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/bpf.h",
+      "kernel/bpf/syscall.c",
+      "kernel/bpf/trampoline.c"
+    ],
+    "prerequisites": [
+      "1cb80d9e93f8 bpf: Support __uptr type tag in BTF",
+      "ba512b00e5ef bpf: Add uptr support in the map_value of the task local storage.",
+      "61c6fefa92bb bpf: decouple BPF link/attach hook and BPF program sleepable semantics",
+      "24507ce81eaf bpf: ensure RCU Tasks Trace GP for sleepable raw tracepoint BPF links",
+      "d920179b3d48 bpf: Add support for uprobe multi session attach",
+      "213a695297e1 bpf: Replace the document for PTR_TO_BTF_ID_OR_NULL",
+      "e00931c02568 bpf: Enable private stack for eligible subprogs",
+      "7d1cd70d4b16 bpf, x86: Support private stack in jit",
+      "5bd36da1e37e bpf: Support private stack for struct_ops progs",
+      "7cd1107f48e2 bpf, xdp: constify some bpf_prog * function arguments",
+      "4e885fab7164 bpf: Add a __btf_get_by_fd helper",
+      "4d3ae294f900 bpf: Add fd_array_cnt attribute for prog_load",
+      "4b7e7cd1c105 bpf: Disable migration before calling ops->map_free()",
+      "1751f872cc97 treewide: const qualify ctl_tables where applicable",
+      "432051806f61 bpf: Make every prog keep a copy of ctx_arg_info"
+    ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -12244,40 +12554,6 @@
       "5d1f3fe7d2d5 net: stmmac: dwmac-sogfpga: use the lynx pcs driver",
       "aa571b6275fb net: stmmac: add new switch to struct plat_stmmacenet_data",
       "d26979f1cef7 net: stmmac: replace the has_integrated_pcs field with a flag"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98295"
-    ],
-    "kev": false,
-    "upstream": "d236517c264e41dc09833c708ef23bccb7a91219",
-    "subject": "Bluetooth: coredump: Quiesce dump work on unregister",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/bluetooth/coredump.h",
-      "net/bluetooth/coredump.c",
-      "net/bluetooth/hci_core.c"
-    ],
-    "prerequisites": [
-      "3f19ffb2f924 Bluetooth: af_bluetooth: Make BT_PKT_STATUS generic",
-      "3cd43dd15f9d Bluetooth: Remove unnecessary NULL check before vfree()",
-      "d77433cdd252 Bluetooth: Disconnect connected devices before rfkilling adapter",
-      "7c2cc5b1db50 Bluetooth: Add proper definitions for scan interval and window",
-      "2e2515c1ba38 Bluetooth: hci_event: Set DISCOVERY_FINDING on SCAN_ENABLED",
-      "21d74b6b4e82 LE Create Connection command timeout increased to 20 secs",
-      "8f7dfe171c57 Bluetooth: hci_core: Prefer struct_size over open coded arithmetic",
-      "c61e41121036 Bluetooth: hci_core: Prefer array indexing over pointer arithmetic",
-      "f25b7fd36cc3 Bluetooth: Add vendor-specific packet classification for ISO data",
-      "92048ab2e2e6 Bluetooth: hci_core: Remove usage of hci_req_sync",
-      "176cbeceb5c5 Bluetooth: hci_core: Don't use hci_prepare_cmd",
-      "8bedf130c265 Bluetooth: hci_sync: Move handling of interleave_scan",
-      "936daee9cf08 Bluetooth: Remove hci_request.{c,h}",
-      "df3d6a3e01fd Bluetooth: hci_event: Fix setting DISCOVERY_FINDING for passive scanning",
-      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
