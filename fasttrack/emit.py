@@ -255,11 +255,18 @@ def cve_report(resolutions) -> str:
     return "\n".join(out)
 
 
+def no_mention(text: str) -> str:
+    """Text without GitHub mentions. A zero-width space after each @ keeps the text
+    as it reads, but GitHub does not link "@flags" (a kernel subject) to a user and
+    does not list that user as a release contributor."""
+    return text.replace("@", "@\u200b")
+
+
 def release_notes(out: Path, events: list[str], title: str) -> str:
     """Release text: the fixes in each patches/<series>/, from its fasttrack.json."""
     lines = [f"# {title}", ""]
     if events:
-        lines += ["**Changes**", ""] + [f"- {e}" for e in events] + [""]
+        lines += ["**Changes**", ""] + [f"- {no_mention(e)}" for e in events] + [""]
     for f in sorted(out.glob("patches/*/fasttrack.json"), key=lambda f: [int(x) for x in f.parent.name.split(".")]):
         meta = json.loads(f.read_text())
         rows = meta.get("patches", [])
@@ -269,7 +276,7 @@ def release_notes(out: Path, events: list[str], title: str) -> str:
             cves = ", ".join(p.get("cves") or []) or "—"
             kev = " 🔥 KEV" if p.get("kev") else ""
             lines.append(f"| {cves}{kev} | `{(p.get('upstream') or '—')[:12]}` | {p.get('source', '')} "
-                         f"| {p.get('subject', '').replace('|', '/')} |")
+                         f"| {no_mention(p.get('subject', '').replace('|', '/'))} |")
         lines += ["", f"Apply on `{meta['base']['commit'][:12]}` in `series.conf` order: "
                       f"`armbian-cve-{meta['series']}-*.tar.gz`.", ""]
     text = "\n".join(lines)

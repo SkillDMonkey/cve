@@ -297,6 +297,11 @@ class TestRun(Fixture):
         self.assertIn("CVE-2026-0004 🔥 KEV", md)
         self.assertIn(f"`{self.A[:12]}`", md)
 
+    def test_release_notes_no_mention(self):
+        # A kernel subject like "Make @flags handling consistent" must not mention user "flags".
+        self.assertEqual(emit.no_mention("Make @flags handling"), "Make @\u200bflags handling")
+        self.assertNotRegex(emit.no_mention("a @b and c@d"), r"@[A-Za-z0-9]")
+
     def test_events(self):
         res = self.run_618(kev={"CVE-2026-0004": "x"})
         state, events = emit.diff_state({"series": {"6.18": {"version": "6.18.1", "accepted": [self.A]}}}, [res])
