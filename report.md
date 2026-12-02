@@ -103,7 +103,7 @@ Already in tree: 147 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-99792 | `2ff3730998b0` | claude | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98799 | `17637e1a581a` | claude | bpf: Skip detached progs in trampoline images that are still in use |
 
-### Needs a backport (49)
+### Needs a backport (44)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -121,17 +121,12 @@ Already in tree: 147 · Other architectures (not built): 4 · cve/ backports no 
 | does not build | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
 |  | CVE-2026-98118 | `fed0b33e6c58` | mainline | netfs: Fix readahead synchronisation issues by loading all folios upfront |
 |  | CVE-2026-139774 | `6a1f6cb7593a` | mainline | accel/amdxdna: Fix possible use-after-free when freeing device BO |
-|  | CVE-2026-100010 | `56a64ee0f99d` | mainline | ntfs: fix volume flag update races |
-|  | CVE-2026-100008 | `521978c4f444` | mainline | ntfs: sync the volume dirty bit with the recorded error state |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
-|  | CVE-2026-100006 | `17a1edda75fd` | mainline | ntfs: fail remount on sync errors and keep the dirty bit on SB_FORCE |
-|  | CVE-2026-100009 | `55af94ca0ee3` | mainline | ntfs: set the volume dirty bit unconditionally on metadata changes |
 |  | CVE-2026-139547 | `c7cd8be3d72f` | mainline | bpf: arena: Allocate the fault-in page outside the lock |
 |  | CVE-2026-139566 | `66444f06a9fe` | mainline | ice: rebuild ring stats arrays instead of reallocating them in place |
 |  | CVE-2026-139565 | `f1c3b87896e6` | mainline | ice: size ring stats arrays from the final queue count |
 |  | CVE-2026-139606 | `939bb6270ee3` | mainline | bpf: Leave out the hidden exit edge of a subprogram without an exit |
 |  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
-|  | CVE-2026-99995 | `c6ee0986b807` | mainline | ntfs: add a runlist merge that leaves the source runlist to the caller |
 |  | CVE-2026-139483 | `49701802948a` | mainline | wifi: mt76: keep beacons from queueing the scan work during an abort |
 |  | CVE-2026-139434 | `3e32932d3626` | mainline | accel/amdxdna: Reject device heap BO when dev_mem_size is not set |
 |  | CVE-2026-139435 | `b91a661514f3` | mainline | block: unpin all pages of a bvec in bio_iov_iter_align_down() |
@@ -393,7 +388,7 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-90040 | `309d28576f0a` | claude | KVM: SVM: Fix SNP AP destroy race with VMRUN |
 |  | CVE-2026-90040 | `d1a3c2162334` | claude | KVM: SEV: Forcefully invalidate SNP VMSA if its backing gmem page is zapped |
 
-### Needs a backport (73)
+### Needs a backport (66)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -417,13 +412,8 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
 |  | CVE-2026-139615 | `258ba46543ab` | mainline | vfio: Reject a second cdev open before mutating shared device state |
 |  | CVE-2026-138833 | `d350956d829f` | mainline | proc/task_mmu: handle special PMDs in clear_refs and pagemap |
-|  | CVE-2026-100010 | `56a64ee0f99d` | mainline | ntfs: fix volume flag update races |
-|  | CVE-2026-100008 | `521978c4f444` | mainline | ntfs: sync the volume dirty bit with the recorded error state |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
-|  | CVE-2026-100006 | `17a1edda75fd` | mainline | ntfs: fail remount on sync errors and keep the dirty bit on SB_FORCE |
-|  | CVE-2026-100009 | `55af94ca0ee3` | mainline | ntfs: set the volume dirty bit unconditionally on metadata changes |
 |  | CVE-2026-139636 | `48c72318ef1e` | mainline | HID: Intel-thc-hid: Intel-quicki2c: Use hid_safe_input_report() |
-|  | CVE-2026-139547 | `c7cd8be3d72f` | mainline | bpf: arena: Allocate the fault-in page outside the lock |
 | does not build | CVE-2026-138922 | `780cd10c8e78` | mainline | crypto: sa2ul - Fix HMAC key preparation |
 |  | CVE-2026-139566 | `66444f06a9fe` | mainline | ice: rebuild ring stats arrays instead of reallocating them in place |
 |  | CVE-2026-139565 | `f1c3b87896e6` | mainline | ice: size ring stats arrays from the final queue count |
@@ -432,7 +422,6 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 | does not build | CVE-2026-98802 | `8ae3f4067ba4` | mainline | seg6: ensure packet data is writable before modifying SRH and IPv6 DA |
 |  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
 |  | CVE-2026-139454 | `bcda00c78d07` | mainline | cxl/port: Attach endpoints to a dport under the lock that pins it |
-|  | CVE-2026-99995 | `c6ee0986b807` | mainline | ntfs: add a runlist merge that leaves the source runlist to the caller |
 |  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
 |  | CVE-2026-139226 | `228e21764b38` | mainline | Drivers: hv: Run VMBus kexec cleanup from syscore shutdown |
 |  | CVE-2026-139452 | `7a78c18bffc6` | mainline | ALSA: hda: Disable unsol event handling at error and shutdown paths |
@@ -454,7 +443,6 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-139296 | `f693030a187b` | mainline | bpf: Keep values of a dead owner for sleepable programs |
 |  | CVE-2026-99975 | `10463bcd4349` | mainline | fbcon: Include font geometry in the rotated font cache |
 |  | CVE-2026-139270 | `db27a748a399` | mainline | cgroup/cpuset: Properly disabling partition when partition state switching fails |
-|  | CVE-2026-139194 | `c0189e75d3b8` | mainline | cgroup/cpuset: Don't allow a child root partition under an isolated parent |
 |  | CVE-2026-99934 | `085bb18a0b91` | mainline | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
 |  | CVE-2026-99906 | `68c11eed4f80` | mainline | KVM: arm64: Sanitise ID_AA64MMFR3_EL1.S1P[IO]E |
 |  | CVE-2026-139188 | `c6648c9f3b51` | mainline | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
@@ -483,7 +471,7 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-90237 | `3679da4ad8be` | claude | netfilter: nft_ct: move custom expectation support to helper |
 |  | CVE-2026-98800 | `0fb5751a6e41` | claude | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 
-### Not affected (reviewed) (65)
+### Not affected (reviewed) (64)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -519,7 +507,6 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-64255 | `f056fc2b9274` | mainline | wifi: iwlwifi: mld: validate sta_mask before ffs() in BA session handlers — iwlwifi mld sub-driver (drivers/net/wireless/intel/iwlwifi/mld/) not in 6.12 |
 |  | CVE-2026-63885 | `7164d78559b0` | mainline | drm/gem: fix race between change_handle and handle_delete — no GEM_CHANGE_HANDLE ioctl in 6.12 |
 |  | CVE-2026-53243 | `6d99479799c6` | mainline | rseq: Fix using an uninitialized stack variable in rseq_exit_user_update() — rseq_entry.h and 82f572449cfe not in 6.12 |
-|  | CVE-2026-53246 | `0861615c28de` | mainline | sctp: validate cached peer INIT chunk length in COOKIE_ECHO processing — fixed in 6.12.114 by stable 29ab56e7660b |
 |  | CVE-2026-46317 | `70543358fa08` | mainline | KVM: arm64: Reassign nested_mmus array behind mmu_lock — 6.12 has fixed-size nested_mmus array (ea242bdc29e8) |
 |  | CVE-2026-72203 | `76bc14c7097f` | mainline | ntfs: skip extent mft records in writeback to prevent deadlock — classic fs/ntfs not in 6.12; removed in 6.9 |
 |  | CVE-2026-72200 | `ec4f061f2219` | mainline | ntfs: detect mapping-pairs LCN accumulator overflow — classic fs/ntfs not in 6.12; removed in 6.9 |
@@ -1161,7 +1148,7 @@ Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no 
 |  | CVE-2026-98295 | `d236517c264e` | claude | Bluetooth: coredump: Quiesce dump work on unregister |
 |  | CVE-2024-53177 | `a9685b409a03` | claude | smb: prevent use-after-free due to open_cached_dir error paths |
 
-### Needs a backport (119)
+### Needs a backport (103)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1200,30 +1187,19 @@ Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no 
 |  | CVE-2026-99369 | `bbfa823f624d` | mainline | NFSD: Destroy a recalled delegation the client does not hold |
 |  | CVE-2026-139080 | `415ad9147484` | mainline | ocfs2: reject inconsistent local xattr entries |
 |  | CVE-2026-89862 | `0fb52cc63246` | mainline | scsi: qla2xxx: Fix BSG job leak on validate flash image error path |
-|  | CVE-2026-139555 | `98421ba5925f` | mainline | soundwire: debugfs: replace writable string helper |
-|  | CVE-2026-139016 | `936293c9f3f4` | mainline | dm vdo indexer: prevent delta list overflow on load |
-|  | CVE-2026-139015 | `e3683a76a313` | mainline | dm vdo indexer: validate record page numbers better |
 |  | CVE-2026-138944 | `953439251b59` | mainline | media: venus: Fix iova allocation from restrict region |
 | does not build | CVE-2026-90129 | `7e17eef04600` | mainline | virtio_balloon: quiesce balloon work before device shutdown |
 | does not build | CVE-2026-90098 | `b62793a7baee` | mainline | net: sparx5: fix sleep in atomic context in MAC table access |
 |  | CVE-2026-139706 | `4cf50332b538` | mainline | crypto: rsassa-pkcs1 - reject undersized keys when signing |
-|  | CVE-2026-139055 | `242757d109bd` | mainline | ARM: imx: Fix suspend/resume crash with Clang CFI |
-|  | CVE-2026-139768 | `d785f7d92f19` | mainline | dlm: fix buffer overflow from negative len in dlm_search_rsb_tree |
 |  | CVE-2026-98085 | `387b1baefbb7` | mainline | bpf: backtrack_insn(): Handle ld_{abs,ind} subprog exit edge |
 |  | CVE-2026-98420 | `d7fd1f98607f` | mainline | ksmbd: follow SMB2 session expiration semantics |
-|  | CVE-2026-100010 | `56a64ee0f99d` | mainline | ntfs: fix volume flag update races |
-|  | CVE-2026-100008 | `521978c4f444` | mainline | ntfs: sync the volume dirty bit with the recorded error state |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
-|  | CVE-2026-100006 | `17a1edda75fd` | mainline | ntfs: fail remount on sync errors and keep the dirty bit on SB_FORCE |
 |  | CVE-2026-139673 | `aee05c455ad3` | mainline | drm/amdgpu/atom: bound the VBIOS date, part number, version and build getters |
 |  | CVE-2026-99973 | `ed1d71e41c7b` | mainline | PCI: qcom-ep: Deinitialize endpoint on remove |
 |  | CVE-2026-138841 | `18e3e9798267` | mainline | mailbox: mtk-cmdq: Fix runtime PM leak in cmdq_mbox_flush() |
-|  | CVE-2026-100009 | `55af94ca0ee3` | mainline | ntfs: set the volume dirty bit unconditionally on metadata changes |
 |  | CVE-2026-139636 | `48c72318ef1e` | mainline | HID: Intel-thc-hid: Intel-quicki2c: Use hid_safe_input_report() |
 |  | CVE-2026-139539 | `4c90b76e0198` | mainline | md: Fix the null-ptr-deref of 'mddev->private' while submitting IO |
-|  | CVE-2026-139547 | `c7cd8be3d72f` | mainline | bpf: arena: Allocate the fault-in page outside the lock |
 | does not build | CVE-2026-138922 | `780cd10c8e78` | mainline | crypto: sa2ul - Fix HMAC key preparation |
-|  | CVE-2026-139566 | `66444f06a9fe` | mainline | ice: rebuild ring stats arrays instead of reallocating them in place |
 |  | CVE-2026-98996 | `6857e209015f` | mainline | fs: don't silently unmount busy mounts |
 |  | CVE-2026-139606 | `939bb6270ee3` | mainline | bpf: Leave out the hidden exit edge of a subprogram without an exit |
 |  | CVE-2026-139575 | `1c5335a69026` | mainline | RDMA/cxgb4: Do not allow userspace to write the status page |
@@ -1234,7 +1210,6 @@ Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no 
 |  | CVE-2026-138919 | `cf533b4d3630` | mainline | KVM: arm64: Validate the host vCPU's VM before reading it under pKVM |
 |  | CVE-2026-139454 | `bcda00c78d07` | mainline | cxl/port: Attach endpoints to a dport under the lock that pins it |
 |  | CVE-2026-98789 | `fbd97dd1d3ce` | mainline | bpf: Fix objects stuck in free_by_rcu_ttrace |
-|  | CVE-2026-99995 | `c6ee0986b807` | mainline | ntfs: add a runlist merge that leaves the source runlist to the caller |
 |  | CVE-2026-99495 | `5e9b339f3232` | mainline | s390/zcrypt: Fix and improve zcrypt reply message verification checks |
 |  | CVE-2026-99493 | `7b88e8b6d714` | mainline | s390/zcrypt: Guard domain index uses against speculative bypass |
 |  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
@@ -1247,8 +1222,6 @@ Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no 
 |  | CVE-2026-139239 | `95811c873d1b` | mainline | ibmveth: do not close twice after a failed reopen |
 |  | CVE-2026-139237 | `fd052c6823b3` | mainline | ibmveth: release the pool kobjects when probe fails |
 |  | CVE-2026-139235 | `9486c89a8e15` | mainline | ibmveth: check headers in the RX large send and checksum helpers |
-|  | CVE-2026-99873 | `1233dd17f99c` | mainline | drm/amdkfd: tear down KFD processes before early fini_sw on disconnect |
-|  | CVE-2026-99983 | `232213c9bd7f` | mainline | drm/amdgpu/gmc9: add extra type-2 TLB flush for gfx942/gfx950 |
 |  | CVE-2026-139087 | `fc9577079df8` | mainline | minix: reject rmdir of a directory with a corrupted link count |
 |  | CVE-2026-139325 | `9bdd5e7f5d83` | mainline | bpf: Forbid sleeping in hash map for_each callbacks |
 |  | CVE-2026-139323 | `ccb88db8dac8` | mainline | bpf: Don't hand out a linked element as extra element |
@@ -1260,8 +1233,6 @@ Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no 
 |  | CVE-2026-139299 | `5bdd61e98da5` | mainline | bpf: Free what map_free() unlinks for sleepable readers |
 |  | CVE-2026-139296 | `f693030a187b` | mainline | bpf: Keep values of a dead owner for sleepable programs |
 |  | CVE-2026-99975 | `10463bcd4349` | mainline | fbcon: Include font geometry in the rotated font cache |
-|  | CVE-2026-100016 | `82da1acad6fd` | mainline | ALSA: compress: reject buffer geometry change on gapless next_track |
-|  | CVE-2026-139194 | `c0189e75d3b8` | mainline | cgroup/cpuset: Don't allow a child root partition under an isolated parent |
 |  | CVE-2026-99874 | `90d91a192751` | mainline | drm/amdkfd: Validate the control stack of a restored queue |
 |  | CVE-2026-99934 | `085bb18a0b91` | mainline | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
 |  | CVE-2026-99792 | `2ff3730998b0` | mainline | smb/server: prevent file publication after tree disconnect |
@@ -1309,7 +1280,7 @@ Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no 
 |---|---|---|---|---|
 |  | CVE-2024-35843 | `def054b01a86` | mainline | iommu/vt-d: Use device rbtree in iopf reporting path |
 
-### Not affected (reviewed) (158)
+### Not affected (reviewed) (157)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1438,7 +1409,6 @@ Already in tree: 93 · Other architectures (not built): 19 · cve/ backports no 
 |  | CVE-2026-63885 | `7164d78559b0` | mainline | drm/gem: fix race between change_handle and handle_delete — The vulnerable function does not exist in this tree. |
 |  | CVE-2026-53243 | `6d99479799c6` | mainline | rseq: Fix using an uninitialized stack variable in rseq_exit_user_update() — The vulnerable code does not exist in 6.1. |
 |  | CVE-2026-53143 | `352ea59028ea` | mainline | drm/amdkfd: Fix buffer overflow in SDMA queue checkpoint/restore on GFX11 — 6.1 `drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c` has no `checkpoint_mqd`/`restore_mqd` callbacks. |
-|  | CVE-2026-53246 | `0861615c28de` | mainline | sctp: validate cached peer INIT chunk length in COOKIE_ECHO processing — an equivalent check is already in linux-6.1.y. |
 |  | CVE-2026-68205 | `06cb687a5132` | mainline | media: v4l2-fwnode: Fix subdev owner overwritten in v4l2_async_register_subdev_sensor() — 6.1 never sets sd->owner; prerequisite 8a718752f5c3 is absent. |
 |  | CVE-2026-53156 | `5b6b6fc49189` | mainline | nvmem: core: fix use-after-free bugs in error paths — The use-after-free needs NVMEM layout code that 6.1 does not have. |
 |  | CVE-2026-53145 | `1a4f03d22fb6` | mainline | drm/gem: Try to fix change_handle ioctl, attempt 4 — The vulnerable function `drm_gem_change_handle_ioctl()` and the `DRM_IOCTL_GEM_CHANGE_HANDLE` ioctl do not exist in 6.1. |

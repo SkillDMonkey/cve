@@ -850,40 +850,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-100010"
-    ],
-    "kev": false,
-    "upstream": "56a64ee0f99d4ca1756cf743f951c110d39401e5",
-    "subject": "ntfs: fix volume flag update races",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/super.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-100008"
-    ],
-    "kev": false,
-    "upstream": "521978c4f4441953d67297286e5804485ae05698",
-    "subject": "ntfs: sync the volume dirty bit with the recorded error state",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/ntfs.h",
-      "fs/ntfs/super.c",
-      "fs/ntfs/volume.h"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-100007"
     ],
     "kev": false,
@@ -892,39 +858,6 @@
     "verdict": "needs-backport",
     "files": [
       "fs/ntfs/super.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-100006"
-    ],
-    "kev": false,
-    "upstream": "17a1edda75fd371f36085b1568e0b70baff99969",
-    "subject": "ntfs: fail remount on sync errors and keep the dirty bit on SB_FORCE",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/super.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-100009"
-    ],
-    "kev": false,
-    "upstream": "55af94ca0ee3512c08d12ffbbb948229da4e1565",
-    "subject": "ntfs: set the volume dirty bit unconditionally on metadata changes",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/file.c",
-      "fs/ntfs/namei.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -1047,23 +980,6 @@
       "drivers/cxl/cxl.h",
       "drivers/cxl/mem.c",
       "drivers/cxl/pci.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-99995"
-    ],
-    "kev": false,
-    "upstream": "c6ee0986b80715c44d547e9cbdc1a72ad855071c",
-    "subject": "ntfs: add a runlist merge that leaves the source runlist to the caller",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/runlist.c",
-      "fs/ntfs/runlist.h"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -2710,27 +2626,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-53246"
-    ],
-    "kev": false,
-    "upstream": "0861615c28de668669d748ef4eb913ea9262d13b",
-    "subject": "sctp: validate cached peer INIT chunk length in COOKIE_ECHO processing",
-    "verdict": "needs-backport",
-    "files": [
-      "net/sctp/sm_make_chunk.c"
-    ],
-    "prerequisites": [
-      "ac8f09b9210c sctp: Remove unused sctp_assoc_del_peer and sctp_chunk_iif",
-      "bf40785fa437 sctp: Use HMAC-SHA1 and HMAC-SHA256 library for chunk authentication",
-      "2f3dd6ec901f sctp: Convert cookie authentication to use HMAC-SHA256",
-      "9addea5d44b6 net: use get_random_u{16,32,64}() where appropriate"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-46317"
     ],
     "kev": false,
@@ -3732,61 +3627,11 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-100010"
-    ],
-    "kev": false,
-    "upstream": "56a64ee0f99d4ca1756cf743f951c110d39401e5",
-    "subject": "ntfs: fix volume flag update races",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/super.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-100008"
-    ],
-    "kev": false,
-    "upstream": "521978c4f4441953d67297286e5804485ae05698",
-    "subject": "ntfs: sync the volume dirty bit with the recorded error state",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/ntfs.h",
-      "fs/ntfs/super.c",
-      "fs/ntfs/volume.h"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-100007"
     ],
     "kev": false,
     "upstream": "5d0e57ea8e37db3e32d1b1b7fa4f3c7a94ff8e56",
     "subject": "ntfs: persist the dirty state after the final put_super() commits",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/super.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-100006"
-    ],
-    "kev": false,
-    "upstream": "17a1edda75fd371f36085b1568e0b70baff99969",
-    "subject": "ntfs: fail remount on sync errors and keep the dirty bit on SB_FORCE",
     "verdict": "needs-backport",
     "files": [
       "fs/ntfs/super.c"
@@ -3862,23 +3707,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-100009"
-    ],
-    "kev": false,
-    "upstream": "55af94ca0ee3512c08d12ffbbb948229da4e1565",
-    "subject": "ntfs: set the volume dirty bit unconditionally on metadata changes",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/file.c",
-      "fs/ntfs/namei.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-139636"
     ],
     "kev": false,
@@ -3890,22 +3718,6 @@
       "drivers/hid/intel-thc-hid/intel-quicki2c/quicki2c-dev.h",
       "drivers/hid/intel-thc-hid/intel-quicki2c/quicki2c-hid.c",
       "drivers/hid/intel-thc-hid/intel-quicki2c/quicki2c-hid.h"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139547"
-    ],
-    "kev": false,
-    "upstream": "c7cd8be3d72f9b03454424fff31542b8a0122437",
-    "subject": "bpf: arena: Allocate the fault-in page outside the lock",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/bpf/arena.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4237,23 +4049,6 @@
     "verdict": "needs-backport",
     "files": [
       "drivers/cxl/core/port.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-99995"
-    ],
-    "kev": false,
-    "upstream": "c6ee0986b80715c44d547e9cbdc1a72ad855071c",
-    "subject": "ntfs: add a runlist merge that leaves the source runlist to the caller",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/runlist.c",
-      "fs/ntfs/runlist.h"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4637,25 +4432,6 @@
     "verdict": "needs-backport",
     "files": [
       "kernel/cgroup/cpuset.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139194"
-    ],
-    "kev": false,
-    "upstream": "c0189e75d3b8355ed29fea33c184c3eb00dc273d",
-    "subject": "cgroup/cpuset: Don't allow a child root partition under an isolated parent",
-    "verdict": "needs-backport",
-    "files": [
-      "Documentation/admin-guide/cgroup-v2.rst",
-      "kernel/cgroup/cpuset-internal.h",
-      "kernel/cgroup/cpuset.c",
-      "tools/testing/selftests/cgroup/test_cpuset_prs.sh"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -9629,31 +9405,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-53246"
-    ],
-    "kev": false,
-    "upstream": "0861615c28de668669d748ef4eb913ea9262d13b",
-    "subject": "sctp: validate cached peer INIT chunk length in COOKIE_ECHO processing",
-    "verdict": "needs-backport",
-    "files": [
-      "net/sctp/sm_make_chunk.c"
-    ],
-    "prerequisites": [
-      "bd4b28189469 sctp: delete the obsolete code for the host name address param",
-      "add7370a3989 sctp: delete the nested flexible array params",
-      "f97278ff346a sctp: delete the nested flexible array peer_init",
-      "2b464cc2fd57 sctp: Spelling s/preceeding/preceding/g",
-      "ac8f09b9210c sctp: Remove unused sctp_assoc_del_peer and sctp_chunk_iif",
-      "bf40785fa437 sctp: Use HMAC-SHA1 and HMAC-SHA256 library for chunk authentication",
-      "2f3dd6ec901f sctp: Convert cookie authentication to use HMAC-SHA256",
-      "9addea5d44b6 net: use get_random_u{16,32,64}() where appropriate"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-68205"
     ],
     "kev": false,
@@ -10470,22 +10221,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139555"
-    ],
-    "kev": false,
-    "upstream": "98421ba5925fd95db714727f7ae82e87e571979b",
-    "subject": "soundwire: debugfs: replace writable string helper",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/soundwire/debugfs.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-74642"
     ],
     "kev": false,
@@ -10512,39 +10247,6 @@
       "b28654233f65 ALSA: usb-audio: Accept multiple protocols in GTBs",
       "ac3a9185bd5f ALSA: usb-audio: Set MIDI1 flag appropriately for GTB MIDI 1.0 entry"
     ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139016"
-    ],
-    "kev": false,
-    "upstream": "936293c9f3f4f2a0d1b80df9332e96c552ac3b37",
-    "subject": "dm vdo indexer: prevent delta list overflow on load",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/md/dm-vdo/indexer/delta-index.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139015"
-    ],
-    "kev": false,
-    "upstream": "e3683a76a313a81f3f7bc7f65e4fc1e61232838b",
-    "subject": "dm vdo indexer: validate record page numbers better",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/md/dm-vdo/indexer/chapter-index.c",
-      "drivers/md/dm-vdo/indexer/volume.c"
-    ],
-    "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -10704,24 +10406,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139055"
-    ],
-    "kev": false,
-    "upstream": "242757d109bd5c9b8fb7194fb4d44625be0b859a",
-    "subject": "ARM: imx: Fix suspend/resume crash with Clang CFI",
-    "verdict": "needs-backport",
-    "files": [
-      "arch/arm/include/asm/linkage.h",
-      "arch/arm/mach-imx/pm-imx6.c",
-      "arch/arm/mach-imx/suspend-imx6.S"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-98365"
     ],
     "kev": false,
@@ -10748,23 +10432,6 @@
       "5ff31dfcd6d2 Subject: RDMA/rxe: Handle zero length rdma",
       "72a03627443d RDMA/rxe: Remove rxe_alloc()"
     ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139768"
-    ],
-    "kev": false,
-    "upstream": "d785f7d92f197b72d496bbcf54a160cd54f00263",
-    "subject": "dlm: fix buffer overflow from negative len in dlm_search_rsb_tree",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/dlm/lock.c",
-      "fs/dlm/lock.h"
-    ],
-    "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -10866,61 +10533,11 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-100010"
-    ],
-    "kev": false,
-    "upstream": "56a64ee0f99d4ca1756cf743f951c110d39401e5",
-    "subject": "ntfs: fix volume flag update races",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/super.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-100008"
-    ],
-    "kev": false,
-    "upstream": "521978c4f4441953d67297286e5804485ae05698",
-    "subject": "ntfs: sync the volume dirty bit with the recorded error state",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/ntfs.h",
-      "fs/ntfs/super.c",
-      "fs/ntfs/volume.h"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-100007"
     ],
     "kev": false,
     "upstream": "5d0e57ea8e37db3e32d1b1b7fa4f3c7a94ff8e56",
     "subject": "ntfs: persist the dirty state after the final put_super() commits",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/super.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-100006"
-    ],
-    "kev": false,
-    "upstream": "17a1edda75fd371f36085b1568e0b70baff99969",
-    "subject": "ntfs: fail remount on sync errors and keep the dirty bit on SB_FORCE",
     "verdict": "needs-backport",
     "files": [
       "fs/ntfs/super.c"
@@ -11008,23 +10625,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-100009"
-    ],
-    "kev": false,
-    "upstream": "55af94ca0ee3512c08d12ffbbb948229da4e1565",
-    "subject": "ntfs: set the volume dirty bit unconditionally on metadata changes",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/file.c",
-      "fs/ntfs/namei.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-139636"
     ],
     "kev": false,
@@ -11052,22 +10652,6 @@
     "verdict": "needs-backport",
     "files": [
       "drivers/md/md.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139547"
-    ],
-    "kev": false,
-    "upstream": "c7cd8be3d72f9b03454424fff31542b8a0122437",
-    "subject": "bpf: arena: Allocate the fault-in page outside the lock",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/bpf/arena.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -11155,22 +10739,6 @@
       "d4b2e0d43376 block: fix missing nr_hw_queues update in blk_mq_realloc_tag_set_tags",
       "90b0296ece4b block: fix crash in 'blk_mq_elv_switch_none'"
     ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139566"
-    ],
-    "kev": false,
-    "upstream": "66444f06a9fe96ac49f5c168d06aaebbfa109c9e",
-    "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/ethernet/intel/ice/ice_lib.c"
-    ],
-    "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -11499,23 +11067,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99995"
-    ],
-    "kev": false,
-    "upstream": "c6ee0986b80715c44d547e9cbdc1a72ad855071c",
-    "subject": "ntfs: add a runlist merge that leaves the source runlist to the caller",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/runlist.c",
-      "fs/ntfs/runlist.h"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99495"
     ],
     "kev": false,
@@ -11768,39 +11319,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99873"
-    ],
-    "kev": false,
-    "upstream": "1233dd17f99c75787a31035656ecfeff80522421",
-    "subject": "drm/amdkfd: tear down KFD processes before early fini_sw on disconnect",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
-      "drivers/gpu/drm/amd/amdkfd/kfd_device.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-99983"
-    ],
-    "kev": false,
-    "upstream": "232213c9bd7f703836164f23160b76657094a7db",
-    "subject": "drm/amdgpu/gmc9: add extra type-2 TLB flush for gfx942/gfx950",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdgpu/gmc_v9_0.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99151"
     ],
     "kev": false,
@@ -12011,41 +11529,6 @@
     "files": [
       "drivers/video/fbdev/core/fbcon.h",
       "drivers/video/fbdev/core/fbcon_rotate.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-100016"
-    ],
-    "kev": false,
-    "upstream": "82da1acad6fd60b6072dd5f3383e6a55efdd2ac7",
-    "subject": "ALSA: compress: reject buffer geometry change on gapless next_track",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/core/compress_offload.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139194"
-    ],
-    "kev": false,
-    "upstream": "c0189e75d3b8355ed29fea33c184c3eb00dc273d",
-    "subject": "cgroup/cpuset: Don't allow a child root partition under an isolated parent",
-    "verdict": "needs-backport",
-    "files": [
-      "Documentation/admin-guide/cgroup-v2.rst",
-      "kernel/cgroup/cpuset-internal.h",
-      "kernel/cgroup/cpuset.c",
-      "tools/testing/selftests/cgroup/test_cpuset_prs.sh"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
