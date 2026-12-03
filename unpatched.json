@@ -34,6 +34,74 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-143153"
+    ],
+    "kev": false,
+    "upstream": "2b9fd1a0abf0c1c7200be7a33cfeeca1c68089b6",
+    "subject": "tcp: free saved_syn after an RCU grace period",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/tcp.h",
+      "include/net/request_sock.h",
+      "net/core/filter.c",
+      "net/ipv4/inet_connection_sock.c",
+      "net/ipv4/tcp_input.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143094"
+    ],
+    "kev": false,
+    "upstream": "d04ad85dd8015713b0b2531b5b934fe67828d741",
+    "subject": "spi: tegra210-quad: Unmap DMA buffers on transfer timeout",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/spi/spi-tegra210-quad.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143052"
+    ],
+    "kev": false,
+    "upstream": "7031366be218f291592a7ad38bc34a7cd1459737",
+    "subject": "ovl: do not read the flags of a put upper dentry in lookup",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/overlayfs/namei.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143051"
+    ],
+    "kev": false,
+    "upstream": "f1b7e5534854043077bb72afc8d87ad1e0b283e0",
+    "subject": "ovl: fix leak of lowerdata redirect on ovl_get_inode() failure",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/overlayfs/namei.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2025-68226"
     ],
     "kev": false,
@@ -567,6 +635,22 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-142930"
+    ],
+    "kev": false,
+    "upstream": "6c40719489c8d799798989b15bc07b0700c132f8",
+    "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-89611"
     ],
     "kev": false,
@@ -850,6 +934,22 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-143390"
+    ],
+    "kev": false,
+    "upstream": "843a011534b007a609ae25a91581c5c535e78741",
+    "subject": "wifi: ath12k: Fix failure to create ath12k_dp_peer on MLO reconnect",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/wireless/ath/ath12k/mac.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-100007"
     ],
     "kev": false,
@@ -1020,6 +1120,22 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-143299"
+    ],
+    "kev": false,
+    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/virtio/virtio_ring.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-139434"
     ],
     "kev": false,
@@ -1028,6 +1144,46 @@
     "verdict": "needs-backport",
     "files": [
       "drivers/accel/amdxdna/amdxdna_gem.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-142815"
+    ],
+    "kev": false,
+    "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
+    "subject": "ksmbd: track delivery of queued TCP writes",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/connection.c",
+      "fs/smb/server/connection.h",
+      "fs/smb/server/transport_tcp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-142814"
+    ],
+    "kev": false,
+    "upstream": "14ad1f21fbf05179116dd6ef4ab3b6556478fa50",
+    "subject": "ksmbd: retry break notifications on another connection",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/ksmbd_work.c",
+      "fs/smb/server/ksmbd_work.h",
+      "fs/smb/server/mgmt/user_session.c",
+      "fs/smb/server/mgmt/user_session.h",
+      "fs/smb/server/oplock.c",
+      "fs/smb/server/oplock.h",
+      "fs/smb/server/vfs_cache.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -1060,6 +1216,22 @@
     "verdict": "needs-backport",
     "files": [
       "drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143250"
+    ],
+    "kev": false,
+    "upstream": "78945c8c44bb2cfd6e5d2f762535efce0cefb086",
+    "subject": "drm/xe/guc: Protect timeout handling from device unplug",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/xe/xe_guc_submit.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -1240,6 +1412,22 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-143383"
+    ],
+    "kev": false,
+    "upstream": "fe74d991f3387febfd57b65c7383d2d49e14e19a",
+    "subject": "wifi: ath12k: set MSDU payload correctly",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/wireless/ath/ath12k/dp_mon.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-139251"
     ],
     "kev": false,
@@ -1248,6 +1436,24 @@
     "verdict": "needs-backport",
     "files": [
       "kernel/sched/ext/ext.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143316"
+    ],
+    "kev": false,
+    "upstream": "5d005ded2cb14531c4d4ab5d02383407c75dbee6",
+    "subject": "Bluetooth: L2CAP: Hold incoming data until encryption key size is known",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/bluetooth/hci_core.h",
+      "net/bluetooth/hci_event.c",
+      "net/bluetooth/l2cap_core.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -1275,6 +1481,22 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-143259"
+    ],
+    "kev": false,
+    "upstream": "0c93e25ef11a9dee43f6076bd1f09771dc2b167e",
+    "subject": "sched/deadline: Fix this_bw on class change of a dying task",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/deadline.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-139192"
     ],
     "kev": false,
@@ -1284,6 +1506,22 @@
     "files": [
       "kernel/cgroup/cpuset.c",
       "tools/testing/selftests/cgroup/test_cpuset_prs.sh"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143291"
+    ],
+    "kev": false,
+    "upstream": "f5128a76726105f398d7ee70ee523dd4f68d62f4",
+    "subject": "can: dev: can_tdc_fill_info(): don't read automatic TDCV if interface is down",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/can/dev/netlink.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -1325,6 +1563,440 @@
       "drivers/net/ethernet/microsoft/mana/mana_ethtool.c",
       "include/net/mana/gdma.h",
       "include/net/mana/mana.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143038"
+    ],
+    "kev": false,
+    "upstream": "fb39fbd782bcd2dccd05f633bc6ac348209dc272",
+    "subject": "smb: client: retry writeback on interrupts and allocation failures",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/file.c",
+      "fs/smb/client/smb2pdu.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143312"
+    ],
+    "kev": false,
+    "upstream": "ebc4f217c1fbe8364b5ef2ad8e3a8e9a1b2701a7",
+    "subject": "Bluetooth: SMP: Protect link keys during LTK derivation",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143311"
+    ],
+    "kev": false,
+    "upstream": "add463a65802bb117e4a17b8c00d747fa70399fc",
+    "subject": "Bluetooth: SMP: Protect LTK encryption with RCU",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143339"
+    ],
+    "kev": false,
+    "upstream": "e9aeaa63fd94b0d2bb9b303be5774b33ca9c01cf",
+    "subject": "erofs: apply the stacked fs check to extra file-backed devices",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/erofs/super.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143289"
+    ],
+    "kev": false,
+    "upstream": "787268686c64be60023743b527645a907e38ccca",
+    "subject": "ipmr, ip6mr: queue netlink route queries out of band",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/mroute_base.h",
+      "net/ipv4/ipmr.c",
+      "net/ipv6/ip6mr.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143109"
+    ],
+    "kev": false,
+    "upstream": "32e564e222b7ca3811b2acee404b73fcaf43f312",
+    "subject": "dcache: let umount find a disconnected ex-mountpoint",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/dcache.c",
+      "include/linux/fs/super_types.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143367"
+    ],
+    "kev": false,
+    "upstream": "91068ed2d3ee0713d7566c7977b995f8a0936bea",
+    "subject": "bpf, x86: Fix bpf_throw() in a prog with a private stack",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/x86/net/bpf_jit_comp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143085"
+    ],
+    "kev": false,
+    "upstream": "9ce6fca02867911ba79bc3664219effe8c7be8f4",
+    "subject": "sched_ext: Fix stale pick when the donor changes during dispatch",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/ext/ext.c",
+      "kernel/sched/ext/inlines.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143306"
+    ],
+    "kev": false,
+    "upstream": "1ddffb57b36239e84b8224b12e34b87f6031b29c",
+    "subject": "bpf: Emit timed may_goto for JITed progs only",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/fixups.c",
+      "tools/testing/selftests/bpf/progs/verifier_may_goto_1.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143278"
+    ],
+    "kev": false,
+    "upstream": "a0fe1a3f390a75152c7395fdf63fc39da77d7838",
+    "subject": "ipv6: Flush rt->from in rt6_uncached_list_flush_dev().",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/route.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143261"
+    ],
+    "kev": false,
+    "upstream": "309f7a5585aeaf77d3d7c27304ac97e515447dac",
+    "subject": "libfs: walk offset directories in offset order",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/libfs.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## fs/libfs.c\nfs/libfs.c:495:54: error: \u2018DCACHE_PERSISTENT\u2019 undeclared (first use in this function)"
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143363"
+    ],
+    "kev": false,
+    "upstream": "52498f14c2d26d67a9bf06998b797900827a06ad",
+    "subject": "bpf: Don't let bpf_arena_free_pages() see a half-set user range",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/arena.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143358"
+    ],
+    "kev": false,
+    "upstream": "c1ca06e48e8848743fd876a1dc6b0f57bc76d23e",
+    "subject": "bpf: Set a dst for test runs of lwt_in progs",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bpf/test_run.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143353"
+    ],
+    "kev": false,
+    "upstream": "95f1d5e4abb79fe85a54f7a46b41f297ce533c31",
+    "subject": "bpf: Don't let lwt_in progs call into IPv6 when it is disabled",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/filter.c",
+      "net/core/lwt_bpf.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143323"
+    ],
+    "kev": false,
+    "upstream": "4c2e0751d5e6d181a5b9b2a8ada869b5bee66a83",
+    "subject": "sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/ext/ext.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143324"
+    ],
+    "kev": false,
+    "upstream": "92b5ce3ca5b7c641e2678f92419aa7833951bc9d",
+    "subject": "bpf: Don't move a MAP_FIXED address in arena_get_unmapped_area()",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/arena.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143214"
+    ],
+    "kev": false,
+    "upstream": "67869597fab06abaa5b977cb7004532269fc960b",
+    "subject": "net: mana: fix XDP_REDIRECT of pre-allocated RX buffers",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/microsoft/mana/mana_bpf.c",
+      "drivers/net/ethernet/microsoft/mana/mana_en.c",
+      "include/net/mana/mana.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143293"
+    ],
+    "kev": false,
+    "upstream": "d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8",
+    "subject": "virtio_blk: freeze the virtqueue layout at probe time",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/block/virtio_blk.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143053"
+    ],
+    "kev": false,
+    "upstream": "82028344caeed2ea3536708906adee02e472633d",
+    "subject": "gpiolib: synchronize updates of descriptor labels",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpio/gpiolib.c",
+      "drivers/gpio/gpiolib.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143207"
+    ],
+    "kev": false,
+    "upstream": "d9e4ac08ea892da54c5aa7ae4a368f2d09db589c",
+    "subject": "net/mlx5e: Block E-Switch mode changes during IPsec policy creation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/eswitch.h",
+      "drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143206"
+    ],
+    "kev": false,
+    "upstream": "0d09de8e4f11391e8468219dbbc7af027e39e9b8",
+    "subject": "net/mlx5e: Block E-Switch mode changes during IPsec state creation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143060"
+    ],
+    "kev": false,
+    "upstream": "20bed0d6ff62d985fe8222958825504b8aad4e88",
+    "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/mgmt/user_config.h",
+      "fs/smb/server/smb2pdu.c",
+      "fs/smb/server/smbacl.c",
+      "fs/smb/server/smbacl.h",
+      "fs/smb/server/tests/smbacl_kunit.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143200"
+    ],
+    "kev": false,
+    "upstream": "8b4ddd28ec5bdec14cefc57f8bf792cb4764d724",
+    "subject": "erofs: reset buf->off in erofs_init_metabuf()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/erofs/data.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143188"
+    ],
+    "kev": false,
+    "upstream": "201f0531e413d6cdd9673a77bea340839e1713ae",
+    "subject": "tls: Break the connection after a burst of empty data records",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/tls.h",
+      "net/tls/tls_sw.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143187"
+    ],
+    "kev": false,
+    "upstream": "db6a6c6863bd22b2543e313cb8e4807fdd33778b",
+    "subject": "tls: Consume empty data records in tls_sw_splice_read()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/tls/tls_sw.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143194"
+    ],
+    "kev": false,
+    "upstream": "700a332c3fe33014bbd5ae852d71ba679fc29e0a",
+    "subject": "sched_ext: Reject DSQ iterator kfuncs in tracing programs",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/ext/ext.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -1541,6 +2213,108 @@
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## drivers/virtio/virtio_balloon.c\ndrivers/virtio/virtio_balloon.c:1150:9: error: implicit declaration of function \u2018virtballoon_quiesce\u2019; did you mean \u2018virtballoon_remove\u2019? [-Wimplicit-function-declaration]\ndrivers/virtio/virtio_balloon.c:1151:9: error: implicit declaration of function \u2018virtio_device_shutdown\u2019; did you mean \u2018virtio_device_restore\u2019? [-Wimplicit-function-declaration]\ndrivers/virtio/virtio_balloon.c:1224:10: error: \u2018struct virtio_driver\u2019 has no member named \u2018shutdown\u2019"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143150"
+    ],
+    "kev": false,
+    "upstream": "62754aad50d0b30938bd8ce30b43474ce502a2af",
+    "subject": "tcp: fix request_sock use-after-free during Fast Open accept()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/inet_connection_sock.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/ipv4/inet_connection_sock.c\nnet/ipv4/inet_connection_sock.c:686:28: error: \u2018struct tcp_sock\u2019 has no member named \u2018syn_fastopen_child\u2019; did you mean \u2018syn_fastopen_ch\u2019?"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143176"
+    ],
+    "kev": false,
+    "upstream": "94defd41d80f10bbe883c0c8d1b28d1665b6b153",
+    "subject": "errseq: don't let errseq_check_and_advance() hide later errors",
+    "verdict": "needs-backport",
+    "files": [
+      "lib/errseq.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143153"
+    ],
+    "kev": false,
+    "upstream": "2b9fd1a0abf0c1c7200be7a33cfeeca1c68089b6",
+    "subject": "tcp: free saved_syn after an RCU grace period",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/tcp.h",
+      "include/net/request_sock.h",
+      "net/core/filter.c",
+      "net/ipv4/inet_connection_sock.c",
+      "net/ipv4/tcp_input.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143135"
+    ],
+    "kev": false,
+    "upstream": "82052e5b5ec36504fe1b9c3c28a711a78fcacf37",
+    "subject": "netfilter: nf_dup: preserve guard across NFQUEUE reinjection",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/netfilter/nf_queue.h",
+      "net/netfilter/nf_queue.c",
+      "net/netfilter/nfnetlink_queue.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/netfilter/nf_queue.c\nnet/netfilter/nf_queue.c:221:43: error: \u2018struct task_struct\u2019 has no member named \u2018in_nf_duplicate\u2019\n## net/netfilter/nfnetlink_queue.c\nnet/netfilter/nfnetlink_queue.c:354:9: error: implicit declaration of function \u2018DEBUG_NET_WARN_ONCE\u2019; did you mean \u2018DEBUG_NET_WARN_ON_ONCE\u2019? [-Wimplicit-function-declaration]\nnet/netfilter/nfnetlink_queue.c:354:36: error: \u2018struct task_struct\u2019 has no member named \u2018in_nf_duplicate\u2019\nnet/netfilter/nfnetlink_queue.c:359:38: error: \u2018struct task_struct\u2019 has no member named \u2018in_nf_duplicate\u2019\nnet/netfilter/nfnetlink_queue.c:364:16: error: \u2018struct task_struct\u2019 has no member named \u2018in_nf_duplicate\u2019\nnet/netfilter/nfnetlink_queue.c:409:16: error: \u2018struct task_struct\u2019 has no member named \u2018in_nf_duplicate\u2019"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143052"
+    ],
+    "kev": false,
+    "upstream": "7031366be218f291592a7ad38bc34a7cd1459737",
+    "subject": "ovl: do not read the flags of a put upper dentry in lookup",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/overlayfs/namei.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143051"
+    ],
+    "kev": false,
+    "upstream": "f1b7e5534854043077bb72afc8d87ad1e0b283e0",
+    "subject": "ovl: fix leak of lowerdata redirect on ovl_get_inode() failure",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/overlayfs/namei.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
   },
   {
     "series": "6.12",
@@ -3309,6 +4083,22 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-142930"
+    ],
+    "kev": false,
+    "upstream": "6c40719489c8d799798989b15bc07b0700c132f8",
+    "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-138944"
     ],
     "kev": false,
@@ -3489,6 +4279,22 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-142928"
+    ],
+    "kev": false,
+    "upstream": "364e520095b26fa551a8e92f52119d0f38a4177b",
+    "subject": "crypto: rsassa-pkcs1 - reject undersized keys when verifying",
+    "verdict": "needs-backport",
+    "files": [
+      "crypto/rsassa-pkcs1.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139085"
     ],
     "kev": false,
@@ -3594,6 +4400,22 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-143242"
+    ],
+    "kev": false,
+    "upstream": "8ca411c7ad2c02ae65ae208a3f7483d6e0159c4f",
+    "subject": "btrfs: zoned: fix possible UAF in wait_eb_writebacks()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/btrfs/zoned.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139615"
     ],
     "kev": false,
@@ -3619,6 +4441,22 @@
     "verdict": "needs-backport",
     "files": [
       "fs/proc/task_mmu.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-142947"
+    ],
+    "kev": false,
+    "upstream": "b25af6afd2f26b455108bab03dfeba52378e8dd2",
+    "subject": "cxl/core: Skip einj_inject creation when devm_add_action_or_reset() fails",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/cxl/core/port.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -3703,6 +4541,22 @@
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143329"
+    ],
+    "kev": false,
+    "upstream": "cf0a5805d43236e308f14188f9737ddcf83fb53a",
+    "subject": "vduse: avoid infinite loop when no affinity CPU is online",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/vdpa/vdpa_user/vduse_dev.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## drivers/vdpa/vdpa_user/vduse_dev.c\ndrivers/vdpa/vdpa_user/vduse_dev.c:1163:20: error: implicit declaration of function \u2018cpumask_next_and_wrap\u2019; did you mean \u2018cpumask_next_wrap\u2019? [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.12",
@@ -4103,6 +4957,62 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-143299"
+    ],
+    "kev": false,
+    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/virtio/virtio_ring.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-142815"
+    ],
+    "kev": false,
+    "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
+    "subject": "ksmbd: track delivery of queued TCP writes",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/connection.c",
+      "fs/smb/server/connection.h",
+      "fs/smb/server/transport_tcp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-142814"
+    ],
+    "kev": false,
+    "upstream": "14ad1f21fbf05179116dd6ef4ab3b6556478fa50",
+    "subject": "ksmbd: retry break notifications on another connection",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/ksmbd_work.c",
+      "fs/smb/server/ksmbd_work.h",
+      "fs/smb/server/mgmt/user_session.c",
+      "fs/smb/server/mgmt/user_session.h",
+      "fs/smb/server/oplock.c",
+      "fs/smb/server/oplock.h",
+      "fs/smb/server/vfs_cache.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139226"
     ],
     "kev": false,
@@ -4149,6 +5059,22 @@
     "files": [
       "Documentation/block/ublk.rst",
       "drivers/block/ublk_drv.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143302"
+    ],
+    "kev": false,
+    "upstream": "1f5bc40e33d8b3e5e3b89047956099b0c19f1d3d",
+    "subject": "vhost-scsi: do not count PI bytes in the data length",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/vhost/scsi.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4205,6 +5131,40 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-143251"
+    ],
+    "kev": false,
+    "upstream": "db58638d5d0531beafafa498cffa516779876ee5",
+    "subject": "drm/xe: Prevent VF memory IRQ from accessing a torn-down engine",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/xe/xe_hw_engine.c",
+      "drivers/gpu/drm/xe/xe_irq.c",
+      "drivers/gpu/drm/xe/xe_memirq.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143250"
+    ],
+    "kev": false,
+    "upstream": "78945c8c44bb2cfd6e5d2f762535efce0cefb086",
+    "subject": "drm/xe/guc: Protect timeout handling from device unplug",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/xe/xe_guc_submit.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139239"
     ],
     "kev": false,
@@ -4214,6 +5174,22 @@
     "files": [
       "drivers/net/ethernet/ibm/ibmveth.c",
       "drivers/net/ethernet/ibm/ibmveth.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-142898"
+    ],
+    "kev": false,
+    "upstream": "c9b95adc755f2396307be676ce838161fb011986",
+    "subject": "ibmveth: step past bad RX correlators instead of spinning or oopsing",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/ibm/ibmveth.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4264,6 +5240,22 @@
     "files": [
       "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
       "drivers/gpu/drm/amd/amdkfd/kfd_device.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-142876"
+    ],
+    "kev": false,
+    "upstream": "623507b8f4fe24851b2f1cb2c177f8ae3c8584b8",
+    "subject": "drm/amdgpu/userq: wait for GPU reset before mapping or unmapping queues",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4456,6 +5448,22 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-143268"
+    ],
+    "kev": false,
+    "upstream": "1cec19d70bc282a8e7f7c42697d44046f60dc506",
+    "subject": "netfilter: nft_set_rbtree: check catchall_sync return before queue_done",
+    "verdict": "needs-backport",
+    "files": [
+      "net/netfilter/nft_set_rbtree.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-99906"
     ],
     "kev": false,
@@ -4474,6 +5482,41 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-143316"
+    ],
+    "kev": false,
+    "upstream": "5d005ded2cb14531c4d4ab5d02383407c75dbee6",
+    "subject": "Bluetooth: L2CAP: Hold incoming data until encryption key size is known",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/bluetooth/hci_core.h",
+      "net/bluetooth/hci_event.c",
+      "net/bluetooth/l2cap_core.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143377"
+    ],
+    "kev": false,
+    "upstream": "1cd28b5354ab77c727ed87255bf289a87178b415",
+    "subject": "bpf: Drop percpu_counter from the htab element count",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/bpf.h",
+      "kernel/bpf/hashtab.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139188"
     ],
     "kev": false,
@@ -4482,6 +5525,22 @@
     "verdict": "needs-backport",
     "files": [
       "net/core/dev.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143297"
+    ],
+    "kev": false,
+    "upstream": "3a9892bca4dd0182db61702e131cad569b1d71e6",
+    "subject": "blk-mq: reset queue state on scheduler teardown",
+    "verdict": "needs-backport",
+    "files": [
+      "block/blk-mq-sched.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4529,6 +5588,22 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-143259"
+    ],
+    "kev": false,
+    "upstream": "0c93e25ef11a9dee43f6076bd1f09771dc2b167e",
+    "subject": "sched/deadline: Fix this_bw on class change of a dying task",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/deadline.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139193"
     ],
     "kev": false,
@@ -4555,6 +5630,102 @@
     "files": [
       "kernel/cgroup/cpuset.c",
       "tools/testing/selftests/cgroup/test_cpuset_prs.sh"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143094"
+    ],
+    "kev": false,
+    "upstream": "d04ad85dd8015713b0b2531b5b934fe67828d741",
+    "subject": "spi: tegra210-quad: Unmap DMA buffers on transfer timeout",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/spi/spi-tegra210-quad.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143291"
+    ],
+    "kev": false,
+    "upstream": "f5128a76726105f398d7ee70ee523dd4f68d62f4",
+    "subject": "can: dev: can_tdc_fill_info(): don't read automatic TDCV if interface is down",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/can/dev/netlink.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143346"
+    ],
+    "kev": false,
+    "upstream": "26219e9402c22181f021034f127a8e278d40545f",
+    "subject": "net: stmmac: take ownership of saved RX state at poll entry",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143344"
+    ],
+    "kev": false,
+    "upstream": "52ffd771e0029c5ad0504b1b4a8b7f932b65eea3",
+    "subject": "net: stmmac: drop multi-buffer frames in XDP mode",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143342"
+    ],
+    "kev": false,
+    "upstream": "68bdbffcae08699af5c16f7a2ec61a5489b78dbe",
+    "subject": "net: stmmac: fix VLAN tag stripping on short and non-linear RX frames",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143341"
+    ],
+    "kev": false,
+    "upstream": "363ff816277d4c7064514b160e655bed1dfb3ed8",
+    "subject": "net: stmmac: fix XDP RX buffer DMA sync length",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4647,6 +5818,685 @@
     "verdict": "needs-backport",
     "files": [
       "block/blk-mq.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143288"
+    ],
+    "kev": false,
+    "upstream": "bc2170d365861d29dce20f982093873baad09804",
+    "subject": "nvme-loop: delete the controller if a reset fails",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/target/loop.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143286"
+    ],
+    "kev": false,
+    "upstream": "41ad4af45ac90259c652135b24539a08a92a7491",
+    "subject": "nvmet-auth: keep the old keys if the new ones fail",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/target/auth.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143038"
+    ],
+    "kev": false,
+    "upstream": "fb39fbd782bcd2dccd05f633bc6ac348209dc272",
+    "subject": "smb: client: retry writeback on interrupts and allocation failures",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/file.c",
+      "fs/smb/client/smb2pdu.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143312"
+    ],
+    "kev": false,
+    "upstream": "ebc4f217c1fbe8364b5ef2ad8e3a8e9a1b2701a7",
+    "subject": "Bluetooth: SMP: Protect link keys during LTK derivation",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143311"
+    ],
+    "kev": false,
+    "upstream": "add463a65802bb117e4a17b8c00d747fa70399fc",
+    "subject": "Bluetooth: SMP: Protect LTK encryption with RCU",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143339"
+    ],
+    "kev": false,
+    "upstream": "e9aeaa63fd94b0d2bb9b303be5774b33ca9c01cf",
+    "subject": "erofs: apply the stacked fs check to extra file-backed devices",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/erofs/super.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143289"
+    ],
+    "kev": false,
+    "upstream": "787268686c64be60023743b527645a907e38ccca",
+    "subject": "ipmr, ip6mr: queue netlink route queries out of band",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/mroute_base.h",
+      "net/ipv4/ipmr.c",
+      "net/ipv6/ip6mr.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143109"
+    ],
+    "kev": false,
+    "upstream": "32e564e222b7ca3811b2acee404b73fcaf43f312",
+    "subject": "dcache: let umount find a disconnected ex-mountpoint",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/dcache.c",
+      "include/linux/fs/super_types.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143085"
+    ],
+    "kev": false,
+    "upstream": "9ce6fca02867911ba79bc3664219effe8c7be8f4",
+    "subject": "sched_ext: Fix stale pick when the donor changes during dispatch",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/ext/ext.c",
+      "kernel/sched/ext/inlines.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143278"
+    ],
+    "kev": false,
+    "upstream": "a0fe1a3f390a75152c7395fdf63fc39da77d7838",
+    "subject": "ipv6: Flush rt->from in rt6_uncached_list_flush_dev().",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/route.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143261"
+    ],
+    "kev": false,
+    "upstream": "309f7a5585aeaf77d3d7c27304ac97e515447dac",
+    "subject": "libfs: walk offset directories in offset order",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/libfs.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## fs/libfs.c\nfs/libfs.c:482:17: error: implicit declaration of function \u2018VFS_WARN_ON_ONCE\u2019; did you mean \u2018VM_WARN_ON_ONCE\u2019? [-Wimplicit-function-declaration]\nfs/libfs.c:482:54: error: \u2018DCACHE_PERSISTENT\u2019 undeclared (first use in this function)"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143271"
+    ],
+    "kev": false,
+    "upstream": "a76ab5e733b41dede6f238a691eefb4374f99f79",
+    "subject": "bonding: fix missing down path on speed/duplex failure after FAIL->UP",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/bonding/bond_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143363"
+    ],
+    "kev": false,
+    "upstream": "52498f14c2d26d67a9bf06998b797900827a06ad",
+    "subject": "bpf: Don't let bpf_arena_free_pages() see a half-set user range",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/arena.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143358"
+    ],
+    "kev": false,
+    "upstream": "c1ca06e48e8848743fd876a1dc6b0f57bc76d23e",
+    "subject": "bpf: Set a dst for test runs of lwt_in progs",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bpf/test_run.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143353"
+    ],
+    "kev": false,
+    "upstream": "95f1d5e4abb79fe85a54f7a46b41f297ce533c31",
+    "subject": "bpf: Don't let lwt_in progs call into IPv6 when it is disabled",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/filter.c",
+      "net/core/lwt_bpf.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143323"
+    ],
+    "kev": false,
+    "upstream": "4c2e0751d5e6d181a5b9b2a8ada869b5bee66a83",
+    "subject": "sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/ext/ext.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143324"
+    ],
+    "kev": false,
+    "upstream": "92b5ce3ca5b7c641e2678f92419aa7833951bc9d",
+    "subject": "bpf: Don't move a MAP_FIXED address in arena_get_unmapped_area()",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/arena.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143214"
+    ],
+    "kev": false,
+    "upstream": "67869597fab06abaa5b977cb7004532269fc960b",
+    "subject": "net: mana: fix XDP_REDIRECT of pre-allocated RX buffers",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/microsoft/mana/mana_bpf.c",
+      "drivers/net/ethernet/microsoft/mana/mana_en.c",
+      "include/net/mana/mana.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143233"
+    ],
+    "kev": false,
+    "upstream": "94ae1259175f566ed5a33f37b09b6f32a1b2d8af",
+    "subject": "xsk: fix list corruption in xsk_buff_add_frag()",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/xdp_sock_drv.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143232"
+    ],
+    "kev": false,
+    "upstream": "a259b7ec09efec032d5521dc2eb751a959c11d15",
+    "subject": "i40e: xsk: fix xsk_buff_add_frag() error handling in Rx",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/i40e/i40e_xsk.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143231"
+    ],
+    "kev": false,
+    "upstream": "8b7bd01b9c56c0d1f65d0e2ad304b775e0d709e3",
+    "subject": "ice: xsk: fix leaking Rx buffers in multi-buffer path",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/ice/ice_xsk.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143230"
+    ],
+    "kev": false,
+    "upstream": "5a9b5e315e101dfa02af5d8d3b27d893ba3e5566",
+    "subject": "ice: xsk: do not free in-flight frags on XDP_TX completion",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/ice/ice_xsk.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143227"
+    ],
+    "kev": false,
+    "upstream": "d5e7a86b7cd6c38a628635baace7eb2fdce14a43",
+    "subject": "ice: xsk: free stashed Rx frame when cleaning the ring",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/ice/ice_xsk.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143293"
+    ],
+    "kev": false,
+    "upstream": "d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8",
+    "subject": "virtio_blk: freeze the virtqueue layout at probe time",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/block/virtio_blk.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143279"
+    ],
+    "kev": false,
+    "upstream": "e6f50e602e373583423654ec000cad8b8d08f7bc",
+    "subject": "cpufreq: Hold the policy write lock when changing boost state",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/cpufreq/cpufreq.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143166"
+    ],
+    "kev": false,
+    "upstream": "d27d0039bc1334be8a72c769e14c0b0c3efc317d",
+    "subject": "btrfs: fix bio counter and bioc leak when async checksumming fails",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/btrfs/bio.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143223"
+    ],
+    "kev": false,
+    "upstream": "d5f898d4c47217ce42506698a3a98741393217b7",
+    "subject": "af_unix: Convert unsigned long to u64 for GC.",
+    "verdict": "needs-backport",
+    "files": [
+      "net/unix/garbage.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143225"
+    ],
+    "kev": false,
+    "upstream": "45441a94d50200f1478c52857725e6df624bf2ad",
+    "subject": "net: raw: fix ICMP unreachable sent when receive queue is full",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/raw.c",
+      "net/ipv6/raw.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143220"
+    ],
+    "kev": false,
+    "upstream": "908561cc4b4db4510465f02f5323e98f2dc00fad",
+    "subject": "net/mlx5: Use only loaded devices for PTP clock operations",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/lib/clock.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/lib/clock.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143240"
+    ],
+    "kev": false,
+    "upstream": "c2213d9b61c1d6e99645a636630ee767c7542f78",
+    "subject": "tcp: rate limit receive queue collapsing",
+    "verdict": "needs-backport",
+    "files": [
+      "Documentation/networking/net_cachelines/tcp_sock.rst",
+      "include/linux/tcp.h",
+      "net/ipv4/tcp.c",
+      "net/ipv4/tcp_input.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143053"
+    ],
+    "kev": false,
+    "upstream": "82028344caeed2ea3536708906adee02e472633d",
+    "subject": "gpiolib: synchronize updates of descriptor labels",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpio/gpiolib.c",
+      "drivers/gpio/gpiolib.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143208"
+    ],
+    "kev": false,
+    "upstream": "5b310ae1eff7531030b123bfcb192b0176d73075",
+    "subject": "net/mlx5e: Fix ipsec core device access during profile changes",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/en_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143207"
+    ],
+    "kev": false,
+    "upstream": "d9e4ac08ea892da54c5aa7ae4a368f2d09db589c",
+    "subject": "net/mlx5e: Block E-Switch mode changes during IPsec policy creation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/eswitch.h",
+      "drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143206"
+    ],
+    "kev": false,
+    "upstream": "0d09de8e4f11391e8468219dbbc7af027e39e9b8",
+    "subject": "net/mlx5e: Block E-Switch mode changes during IPsec state creation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143245"
+    ],
+    "kev": false,
+    "upstream": "704251f9dad3cb5f93ef64ff2d547868d42de319",
+    "subject": "ASoC: qcom: x1e80100: recreate the headset jack on card rebind",
+    "verdict": "needs-backport",
+    "files": [
+      "sound/soc/qcom/x1e80100.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143246"
+    ],
+    "kev": false,
+    "upstream": "b2a161687acdc297aa91fec7fa0966b5aecf0d16",
+    "subject": "gpiolib: fix GPIO descriptor leak in gpiod_get_array()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpio/gpiolib.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143060"
+    ],
+    "kev": false,
+    "upstream": "20bed0d6ff62d985fe8222958825504b8aad4e88",
+    "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/mgmt/user_config.h",
+      "fs/smb/server/smb2pdu.c",
+      "fs/smb/server/smbacl.c",
+      "fs/smb/server/smbacl.h",
+      "fs/smb/server/tests/smbacl_kunit.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143400"
+    ],
+    "kev": false,
+    "upstream": "29dfa436bc488056a84ee423ba82336db453e2a6",
+    "subject": "virtio_net: check RX buffer length before DMA sync",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/virtio_net.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143188"
+    ],
+    "kev": false,
+    "upstream": "201f0531e413d6cdd9673a77bea340839e1713ae",
+    "subject": "tls: Break the connection after a burst of empty data records",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/tls.h",
+      "net/tls/tls_sw.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143187"
+    ],
+    "kev": false,
+    "upstream": "db6a6c6863bd22b2543e313cb8e4807fdd33778b",
+    "subject": "tls: Consume empty data records in tls_sw_splice_read()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/tls/tls_sw.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143194"
+    ],
+    "kev": false,
+    "upstream": "700a332c3fe33014bbd5ae852d71ba679fc29e0a",
+    "subject": "sched_ext: Reject DSQ iterator kfuncs in tracing programs",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/ext/ext.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4763,6 +6613,171 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143356"
+    ],
+    "kev": false,
+    "upstream": "0fcb3f11a93d740e7f9ae1aeb48fe4d25838be18",
+    "subject": "bpf: Move the MAC header in bpf_lwt_seg6_adjust_srh()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/filter.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143355"
+    ],
+    "kev": false,
+    "upstream": "b3ad42f6183286ab376389a5d26edf7ee3bdba27",
+    "subject": "bpf: Reset skb->cb after an lwt prog pushes an IP header",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/lwt_bpf.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/core/lwt_bpf.c\nnet/core/lwt_bpf.c:100:59: error: implicit declaration of function \u2018IPCB\u2019; did you mean \u2018IP6CB\u2019? [-Wimplicit-function-declaration]\nnet/core/lwt_bpf.c:100:68: error: invalid type argument of \u2018->\u2019 (have \u2018int\u2019)\nnet/core/lwt_bpf.c:100:42: error: invalid type argument of \u2018->\u2019 (have \u2018int\u2019)\nnet/core/lwt_bpf.c:100:42: error: invalid type argument of \u2018->\u2019 (have \u2018int\u2019)\nnet/core/lwt_bpf.c:100:42: error: invalid type argument of \u2018->\u2019 (have \u2018int\u2019)\nnet/core/lwt_bpf.c:103:45: error: invalid type argument of unary \u2018*\u2019 (have \u2018int\u2019)\nnet/core/lwt_bpf.c:103:24: error: passing argument 1 of \u2018__builtin_object_size\u2019 makes pointer from integer without a cast [-Wint-conversion]\nnet/core/lwt_bpf.c:103:24: error: passing argument 1 of \u2018__builtin_object_size\u2019 makes pointer from integer without a cast [-Wint-conversion]\nnet/core/lwt_bpf.c:103:24: error: passing argument 1 of \u2018__underlying_memset\u2019 makes pointer from integer without a cast [-Wint-conversion]\nnet/core/lwt_bpf.c:104:26: error: invalid type argument of \u2018->\u2019 (have \u2018int\u2019)\nnet/core/lwt_bpf.c:106:32: error: invalid type argument of \u2018->\u2019 (have \u2018int\u2019)"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143354"
+    ],
+    "kev": false,
+    "upstream": "d9618a6196953718f7470de5d2e84121bed063f7",
+    "subject": "bpf: Require BPF_LWT_REROUTE when an lwt_in prog changes the protocol",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/lwt_bpf.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143345"
+    ],
+    "kev": false,
+    "upstream": "834ec95308320cbd8c162d86788ab95cc3fd6bf8",
+    "subject": "net: stmmac: drop split frames on AF_XDP zero-copy RX",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/enh_desc.c",
+      "drivers/net/ethernet/stmicro/stmmac/norm_desc.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143327"
+    ],
+    "kev": false,
+    "upstream": "053c50a7052549aab0d310ad505947db3e211592",
+    "subject": "regulator: qcom_spmi: don't take a sleeping lock in the SAW IPI",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/regulator/Kconfig",
+      "drivers/regulator/qcom_spmi-regulator.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143325"
+    ],
+    "kev": false,
+    "upstream": "9e4b35c95fede87bad36f68b7ff1eae94ea6b910",
+    "subject": "gpio: mpc8xxx: Fix potential use-after-free of IRQ domain",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpio/gpio-mpc8xxx.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143281"
+    ],
+    "kev": false,
+    "upstream": "a4387799d4228866dc1746b466cd17e1c638d050",
+    "subject": "nvmet-rdma: disconnect a queue on device removal",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/target/rdma.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143253"
+    ],
+    "kev": false,
+    "upstream": "30c71476d842b094651bd7712f6c8ee8716147d0",
+    "subject": "ipv6: Check the Home Address option again before its address is used",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/exthdrs_core.c",
+      "net/ipv6/icmp.c",
+      "net/ipv6/mip6.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143221"
+    ],
+    "kev": false,
+    "upstream": "ff618cb00a645f1e3f89068c5fbda3f3a7f4ae63",
+    "subject": "team: fix promisc/allmulti leak in team_port_add error path",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/team/team.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143201"
+    ],
+    "kev": false,
+    "upstream": "511582022bfd07475d0daa209e6e6aa5a940740d",
+    "subject": "net: gro: compare skb->protocol in gro_list_prepare()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/gro.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-138864"
     ],
     "kev": false,
@@ -4771,6 +6786,22 @@
     "verdict": "needs-backport",
     "files": [
       "mm/page_counter.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142927"
+    ],
+    "kev": false,
+    "upstream": "c94619c8a5b5d3b980433d247ac87a2d1c827cb6",
+    "subject": "ACPI: glue: Carry out companion lookup under bus_type_sem",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/acpi/glue.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -4806,6 +6837,116 @@
     "verdict": "needs-backport",
     "files": [
       "fs/nfs/flexfilelayout/flexfilelayout.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142965"
+    ],
+    "kev": false,
+    "upstream": "270f76c3b88c9cc3d6ca58c5c0c0f34c2373b27c",
+    "subject": "USB: serial: io_edgeport: fix potential fifo corruption",
+    "verdict": "needs-backport",
+    "files": [],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143168"
+    ],
+    "kev": false,
+    "upstream": "b3e3a760eb68449e2794ef68ab212173d9c3e8c7",
+    "subject": "mm/page_alloc: snapshot the preferred zone against shrink rebuilds",
+    "verdict": "needs-backport",
+    "files": [
+      "mm/page_alloc.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143171"
+    ],
+    "kev": false,
+    "upstream": "4cc1bcdf2e4ebcd319005ce2ea132489f6155139",
+    "subject": "mm/mempolicy: read the zoneref slot once in mempolicy_slab_node()",
+    "verdict": "needs-backport",
+    "files": [
+      "mm/mempolicy.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143162"
+    ],
+    "kev": false,
+    "upstream": "68c183619f24982a635930697bf8e148f2d78f71",
+    "subject": "net/mlx5e: SHAMPO, Disable end padding when relaxed ordering is supported",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en/params.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143184"
+    ],
+    "kev": false,
+    "upstream": "be94710b1f6ba1bea33e73129c110af80e999b2d",
+    "subject": "tracing/eprobe: Install the trigger for every instance that enables the eprobe",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/trace/trace_eprobe.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143176"
+    ],
+    "kev": false,
+    "upstream": "94defd41d80f10bbe883c0c8d1b28d1665b6b153",
+    "subject": "errseq: don't let errseq_check_and_advance() hide later errors",
+    "verdict": "needs-backport",
+    "files": [
+      "lib/errseq.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143002"
+    ],
+    "kev": false,
+    "upstream": "824a27d391cf934d3232e8e2dabee221fc4e18ae",
+    "subject": "misc: vmw_vmci: wait for callbacks in event unsubscribe",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/misc/vmw_vmci/vmci_event.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -9256,6 +11397,23 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143397"
+    ],
+    "kev": false,
+    "upstream": "37dce65a0b4356d7ec289a5d09cece5db241c302",
+    "subject": "9p: use fc->net_ns for network namespace in RDMA and socket transports",
+    "verdict": "needs-backport",
+    "files": [
+      "net/9p/trans_fd.c",
+      "net/9p/trans_rdma.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-63885"
     ],
     "kev": false,
@@ -10406,6 +12564,41 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-142928"
+    ],
+    "kev": false,
+    "upstream": "364e520095b26fa551a8e92f52119d0f38a4177b",
+    "subject": "crypto: rsassa-pkcs1 - reject undersized keys when verifying",
+    "verdict": "needs-backport",
+    "files": [
+      "crypto/rsassa-pkcs1.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142933"
+    ],
+    "kev": false,
+    "upstream": "00f623647c331d31df8629af958f7582a7fc874c",
+    "subject": "wifi: mac80211: don't seed an S1G sta's last_rate",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mac80211/ieee80211_i.h",
+      "net/mac80211/mlme.c",
+      "net/mac80211/rate.c",
+      "net/mac80211/s1g.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-98365"
     ],
     "kev": false,
@@ -10493,6 +12686,57 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143242"
+    ],
+    "kev": false,
+    "upstream": "8ca411c7ad2c02ae65ae208a3f7483d6e0159c4f",
+    "subject": "btrfs: zoned: fix possible UAF in wait_eb_writebacks()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/btrfs/zoned.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143336"
+    ],
+    "kev": false,
+    "upstream": "8517ed4429a2eefd002dce00ea46e23e6714350b",
+    "subject": "vdpa_sim: serialize IOTLB updates with dataplane access",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/vdpa/vdpa_sim/vdpa_sim.c",
+      "drivers/vhost/vdpa.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143335"
+    ],
+    "kev": false,
+    "upstream": "acbf36deb53d9e14e4768bf58883795a8232aa5b",
+    "subject": "vdpa: invalidate DMA mappings before releasing memory",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/vdpa/mlx5/net/mlx5_vnet.c",
+      "drivers/vdpa/vdpa_sim/vdpa_sim.c",
+      "drivers/vhost/vdpa.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-98420"
     ],
     "kev": false,
@@ -10527,6 +12771,22 @@
       "16f9ce818901 smb/server: adapt to breakup of struct file_lock",
       "5614c8c487f6 ksmbd: replace generic_fillattr with vfs_getattr"
     ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142947"
+    ],
+    "kev": false,
+    "upstream": "b25af6afd2f26b455108bab03dfeba52378e8dd2",
+    "subject": "cxl/core: Skip einj_inject creation when devm_add_action_or_reset() fails",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/cxl/core/port.c"
+    ],
+    "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -10597,6 +12857,39 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143330"
+    ],
+    "kev": false,
+    "upstream": "c9c1c1b7b31fc8b9a5d6c04f5f0ae647d081a39d",
+    "subject": "vhost-vdpa: drop the parent's vq callback before the call fd is released",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/vhost/vdpa.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142926"
+    ],
+    "kev": false,
+    "upstream": "96858e2308431ff5678e0e6fab1a06e19f3d95da",
+    "subject": "md/raid5: give the io_unit slab caches per-array names",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/md/raid5-cache.c",
+      "drivers/md/raid5-ppl.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-98508"
     ],
     "kev": false,
@@ -10652,6 +12945,23 @@
     "verdict": "needs-backport",
     "files": [
       "drivers/md/md.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143385"
+    ],
+    "kev": false,
+    "upstream": "ff1baa01a6e1f24741f7428119e6f3a61b995604",
+    "subject": "9p: fall back to the normal open path for non-regular files",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/9p/vfs_inode.c",
+      "fs/9p/vfs_inode_dotl.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -10739,6 +13049,28 @@
       "d4b2e0d43376 block: fix missing nr_hw_queues update in blk_mq_realloc_tag_set_tags",
       "90b0296ece4b block: fix crash in 'blk_mq_elv_switch_none'"
     ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143368"
+    ],
+    "kev": false,
+    "upstream": "d6c18cadfc6c7a88e9e07e0a1b5ead37c0ddf866",
+    "subject": "netfilter: nft_reject: prevent unbounded recursion in output hooks",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/netdevice_xmit.h",
+      "include/net/netfilter/nf_dup_netdev.h",
+      "include/net/netfilter/nf_recursion.h",
+      "net/ipv4/netfilter/nf_reject_ipv4.c",
+      "net/ipv6/netfilter/nf_reject_ipv6.c",
+      "net/netfilter/nf_dup_netdev.c",
+      "net/netfilter/nft_fwd_netdev.c"
+    ],
+    "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -11150,6 +13482,22 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143299"
+    ],
+    "kev": false,
+    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/virtio/virtio_ring.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-100057"
     ],
     "kev": false,
@@ -11163,6 +13511,46 @@
     "prerequisites": [],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## net/ipv4/ip_gre.c\nnet/ipv4/ip_gre.c:1322:12: error: \u2018struct net_device\u2019 has no member named \u2018lltx\u2019\n## net/ipv6/ip6_gre.c\nnet/ipv6/ip6_gre.c:1931:12: error: \u2018struct net_device\u2019 has no member named \u2018lltx\u2019"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142815"
+    ],
+    "kev": false,
+    "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
+    "subject": "ksmbd: track delivery of queued TCP writes",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/connection.c",
+      "fs/smb/server/connection.h",
+      "fs/smb/server/transport_tcp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142814"
+    ],
+    "kev": false,
+    "upstream": "14ad1f21fbf05179116dd6ef4ab3b6556478fa50",
+    "subject": "ksmbd: retry break notifications on another connection",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/ksmbd_work.c",
+      "fs/smb/server/ksmbd_work.h",
+      "fs/smb/server/mgmt/user_session.c",
+      "fs/smb/server/mgmt/user_session.h",
+      "fs/smb/server/oplock.c",
+      "fs/smb/server/oplock.h",
+      "fs/smb/server/vfs_cache.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
   },
   {
     "series": "6.1",
@@ -11221,6 +13609,22 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143302"
+    ],
+    "kev": false,
+    "upstream": "1f5bc40e33d8b3e5e3b89047956099b0c19f1d3d",
+    "subject": "vhost-scsi: do not count PI bytes in the data length",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/vhost/scsi.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139403"
     ],
     "kev": false,
@@ -11253,6 +13657,22 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-142913"
+    ],
+    "kev": false,
+    "upstream": "50f413b83b31ea8d8ee4276165ab95ed5ab0e10f",
+    "subject": "ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE",
+    "verdict": "needs-backport",
+    "files": [
+      "sound/core/pcm_native.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-99570"
     ],
     "kev": false,
@@ -11261,6 +13681,22 @@
     "verdict": "needs-backport",
     "files": [
       "fs/f2fs/segment.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142910"
+    ],
+    "kev": false,
+    "upstream": "d5096bb9beacb448091c1c9541432021dd5c1fcd",
+    "subject": "ALSA: pcm: Protect delay DMA sync in forward and rewind, too",
+    "verdict": "needs-backport",
+    "files": [
+      "sound/core/pcm_native.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -11278,6 +13714,22 @@
     "files": [
       "drivers/net/ethernet/ibm/ibmveth.c",
       "drivers/net/ethernet/ibm/ibmveth.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142898"
+    ],
+    "kev": false,
+    "upstream": "c9b95adc755f2396307be676ce838161fb011986",
+    "subject": "ibmveth: step past bad RX correlators instead of spinning or oopsing",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/ibm/ibmveth.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -11319,6 +13771,22 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-142796"
+    ],
+    "kev": false,
+    "upstream": "088bfdc0d7947d623f4899b9011c866e4445074d",
+    "subject": "mm/slab: sample slab_state once in kmem_cache_destroy()",
+    "verdict": "needs-backport",
+    "files": [
+      "mm/slab_common.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-99151"
     ],
     "kev": false,
@@ -11345,6 +13813,22 @@
       "a1c9a1e27022 drm/amd/display: skip CLEAR_PAYLOAD_ID_TABLE if device mst_en is 0",
       "7727e7b60f82 drm/amd/display: Improve robustness of FIXED_VS link training at DP1 rates"
     ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142876"
+    ],
+    "kev": false,
+    "upstream": "623507b8f4fe24851b2f1cb2c177f8ae3c8584b8",
+    "subject": "drm/amdgpu/userq: wait for GPU reset before mapping or unmapping queues",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c"
+    ],
+    "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -11595,6 +14079,59 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143316"
+    ],
+    "kev": false,
+    "upstream": "5d005ded2cb14531c4d4ab5d02383407c75dbee6",
+    "subject": "Bluetooth: L2CAP: Hold incoming data until encryption key size is known",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/bluetooth/hci_core.h",
+      "net/bluetooth/hci_event.c",
+      "net/bluetooth/l2cap_core.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142936"
+    ],
+    "kev": false,
+    "upstream": "e21a6f39aa6d0336ffbf5f34e5fa20ff8de36773",
+    "subject": "quota: initialize dquot cache before mounting rootfs",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/dcache.c",
+      "fs/quota/dquot.c",
+      "include/linux/quotaops.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143377"
+    ],
+    "kev": false,
+    "upstream": "1cd28b5354ab77c727ed87255bf289a87178b415",
+    "subject": "bpf: Drop percpu_counter from the htab element count",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/bpf.h",
+      "kernel/bpf/hashtab.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-99932"
     ],
     "kev": false,
@@ -11627,6 +14164,22 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143315"
+    ],
+    "kev": false,
+    "upstream": "674006912777747170ad70d7727804ad4f2d047f",
+    "subject": "Bluetooth: hci_sync: Copy the LE accept list under hdev->lock",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/hci_sync.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139188"
     ],
     "kev": false,
@@ -11635,6 +14188,39 @@
     "verdict": "needs-backport",
     "files": [
       "net/core/dev.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143297"
+    ],
+    "kev": false,
+    "upstream": "3a9892bca4dd0182db61702e131cad569b1d71e6",
+    "subject": "blk-mq: reset queue state on scheduler teardown",
+    "verdict": "needs-backport",
+    "files": [
+      "block/blk-mq-sched.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143318"
+    ],
+    "kev": false,
+    "upstream": "19b4e5701712f74d005cc66a36374559e8dfd281",
+    "subject": "Bluetooth: hci_core: Fix queuing rx_work while workqueue is drained",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/hci_core.c",
+      "net/bluetooth/hci_sync.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -11679,6 +14265,54 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143259"
+    ],
+    "kev": false,
+    "upstream": "0c93e25ef11a9dee43f6076bd1f09771dc2b167e",
+    "subject": "sched/deadline: Fix this_bw on class change of a dying task",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/sched/deadline.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143094"
+    ],
+    "kev": false,
+    "upstream": "d04ad85dd8015713b0b2531b5b934fe67828d741",
+    "subject": "spi: tegra210-quad: Unmap DMA buffers on transfer timeout",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/spi/spi-tegra210-quad.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143069"
+    ],
+    "kev": false,
+    "upstream": "a155ef2ef79531c139244289c5b8f15c05d16a0e",
+    "subject": "wifi: mac80211: fix use-after-free when MLO link setup is rolled back",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mac80211/link.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139139"
     ],
     "kev": false,
@@ -11689,6 +14323,102 @@
       "drivers/net/ppp/ppp_generic.c",
       "drivers/net/ppp/pppoe.c",
       "include/linux/ppp_channel.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143291"
+    ],
+    "kev": false,
+    "upstream": "f5128a76726105f398d7ee70ee523dd4f68d62f4",
+    "subject": "can: dev: can_tdc_fill_info(): don't read automatic TDCV if interface is down",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/can/dev/netlink.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143346"
+    ],
+    "kev": false,
+    "upstream": "26219e9402c22181f021034f127a8e278d40545f",
+    "subject": "net: stmmac: take ownership of saved RX state at poll entry",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143344"
+    ],
+    "kev": false,
+    "upstream": "52ffd771e0029c5ad0504b1b4a8b7f932b65eea3",
+    "subject": "net: stmmac: drop multi-buffer frames in XDP mode",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143342"
+    ],
+    "kev": false,
+    "upstream": "68bdbffcae08699af5c16f7a2ec61a5489b78dbe",
+    "subject": "net: stmmac: fix VLAN tag stripping on short and non-linear RX frames",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143341"
+    ],
+    "kev": false,
+    "upstream": "363ff816277d4c7064514b160e655bed1dfb3ed8",
+    "subject": "net: stmmac: fix XDP RX buffer DMA sync length",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143241"
+    ],
+    "kev": false,
+    "upstream": "bcad7df05237382237ad1517411721d839174009",
+    "subject": "btrfs: zoned: don't wait for ordered extents in do_zone_finish()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/btrfs/zoned.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -11754,6 +14484,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143070"
+    ],
+    "kev": false,
+    "upstream": "9083da9dd3223068237395432323b407012aec1f",
+    "subject": "wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers",
+    "verdict": "needs-backport",
+    "files": [
+      "net/wireless/util.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143348"
+    ],
+    "kev": false,
+    "upstream": "23fec4bd76904e9df7a8cc0a81ceb14c36971da4",
+    "subject": "ipv6: fix fib6 walker UAF on NLM_F_REPLACE",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/ip6_fib.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139126"
     ],
     "kev": false,
@@ -11786,6 +14548,570 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143288"
+    ],
+    "kev": false,
+    "upstream": "bc2170d365861d29dce20f982093873baad09804",
+    "subject": "nvme-loop: delete the controller if a reset fails",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/target/loop.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143286"
+    ],
+    "kev": false,
+    "upstream": "41ad4af45ac90259c652135b24539a08a92a7491",
+    "subject": "nvmet-auth: keep the old keys if the new ones fail",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/target/auth.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143045"
+    ],
+    "kev": false,
+    "upstream": "0df0f24803061b6c2bef0d24de7c63c9cce46a49",
+    "subject": "smb: client: don't block dying tasks waiting for writeback on fsync",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/file.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143312"
+    ],
+    "kev": false,
+    "upstream": "ebc4f217c1fbe8364b5ef2ad8e3a8e9a1b2701a7",
+    "subject": "Bluetooth: SMP: Protect link keys during LTK derivation",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143311"
+    ],
+    "kev": false,
+    "upstream": "add463a65802bb117e4a17b8c00d747fa70399fc",
+    "subject": "Bluetooth: SMP: Protect LTK encryption with RCU",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143234"
+    ],
+    "kev": false,
+    "upstream": "86706ffa990ecd46a4326f8eecbccbbd60a6cb8d",
+    "subject": "net: skbuff: preserve fclone lifetime when freeing stolen heads",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143020"
+    ],
+    "kev": false,
+    "upstream": "4fe2c2baad01da64d47f1a0c8fc093df994bcef5",
+    "subject": "dm snapshot: split discards on chunk boundaries",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/md/dm-snap.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## drivers/md/dm-snap.c\ndrivers/md/dm-snap.c:1375:19: error: \u2018struct dm_target\u2019 has no member named \u2018max_discard_granularity\u2019"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143289"
+    ],
+    "kev": false,
+    "upstream": "787268686c64be60023743b527645a907e38ccca",
+    "subject": "ipmr, ip6mr: queue netlink route queries out of band",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/mroute_base.h",
+      "net/ipv4/ipmr.c",
+      "net/ipv6/ip6mr.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143109"
+    ],
+    "kev": false,
+    "upstream": "32e564e222b7ca3811b2acee404b73fcaf43f312",
+    "subject": "dcache: let umount find a disconnected ex-mountpoint",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/dcache.c",
+      "include/linux/fs/super_types.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143278"
+    ],
+    "kev": false,
+    "upstream": "a0fe1a3f390a75152c7395fdf63fc39da77d7838",
+    "subject": "ipv6: Flush rt->from in rt6_uncached_list_flush_dev().",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/route.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143271"
+    ],
+    "kev": false,
+    "upstream": "a76ab5e733b41dede6f238a691eefb4374f99f79",
+    "subject": "bonding: fix missing down path on speed/duplex failure after FAIL->UP",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/bonding/bond_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143032"
+    ],
+    "kev": false,
+    "upstream": "0e85145af984f7cae2aadaa694cb8612009027ac",
+    "subject": "smb: client: don't write back through O_DIRECT handles",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/cifsglob.h",
+      "fs/smb/client/file.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143364"
+    ],
+    "kev": false,
+    "upstream": "a08ba2ab79dffd92c32d3f2dadfc7eba03625a2b",
+    "subject": "bpf: Clamp the trace length before the skip test in stackid_init()",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/stackmap.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143362"
+    ],
+    "kev": false,
+    "upstream": "2962329f7c86fc51c177d4049c0f15a95ebd270c",
+    "subject": "bpf: Require prog fd or capability for cgroup detach",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/cgroup.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## kernel/bpf/cgroup.c\nkernel/bpf/cgroup.c:908:42: error: implicit declaration of function \u2018bpf_net_capable\u2019; did you mean \u2018bpf_lsm_capable\u2019? [-Wimplicit-function-declaration]"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143361"
+    ],
+    "kev": false,
+    "upstream": "3f9780d62dd1112ca15b5ae73568d29d42ccc950",
+    "subject": "bpf, cgroup: Keep the skb network offset signed",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/bpf/cgroup.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143358"
+    ],
+    "kev": false,
+    "upstream": "c1ca06e48e8848743fd876a1dc6b0f57bc76d23e",
+    "subject": "bpf: Set a dst for test runs of lwt_in progs",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bpf/test_run.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143353"
+    ],
+    "kev": false,
+    "upstream": "95f1d5e4abb79fe85a54f7a46b41f297ce533c31",
+    "subject": "bpf: Don't let lwt_in progs call into IPv6 when it is disabled",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/filter.c",
+      "net/core/lwt_bpf.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143269"
+    ],
+    "kev": false,
+    "upstream": "57889a8f6d49fc153aa0017d13086ab736567f8a",
+    "subject": "tcp: initialize send sequence numbers before deferring TFO",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/tcp_fastopen.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143276"
+    ],
+    "kev": false,
+    "upstream": "8e069fd3fd396b89af417e50b359bc9892dd41cd",
+    "subject": "tcp: ipv6: do not read ireq->pktopts from tcp_v6_send_synack()",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/tcp.h",
+      "net/ipv6/tcp_ipv6.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143160"
+    ],
+    "kev": false,
+    "upstream": "d7900fa51642fbc2a5a03354238e71050a7d391d",
+    "subject": "net/smc: fix lgr/lnk lifetime vs diag reader race",
+    "verdict": "needs-backport",
+    "files": [
+      "net/smc/af_smc.c",
+      "net/smc/smc.h",
+      "net/smc/smc_close.c",
+      "net/smc/smc_core.c",
+      "net/smc/smc_diag.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143308"
+    ],
+    "kev": false,
+    "upstream": "1eb52f35fc8fb06ab7f2973fff29cba81f96b947",
+    "subject": "Bluetooth: validate retained LE Create CIS command length",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/bluetooth/hci_core.h",
+      "net/bluetooth/hci_core.c",
+      "net/bluetooth/hci_event.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143307"
+    ],
+    "kev": false,
+    "upstream": "ed4d302af778b9e2ead28134a2196c09a4ad248a",
+    "subject": "Bluetooth: validate retained LE Set CIG Parameters command length",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/hci_event.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143293"
+    ],
+    "kev": false,
+    "upstream": "d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8",
+    "subject": "virtio_blk: freeze the virtqueue layout at probe time",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/block/virtio_blk.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143223"
+    ],
+    "kev": false,
+    "upstream": "d5f898d4c47217ce42506698a3a98741393217b7",
+    "subject": "af_unix: Convert unsigned long to u64 for GC.",
+    "verdict": "needs-backport",
+    "files": [
+      "net/unix/garbage.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143136"
+    ],
+    "kev": false,
+    "upstream": "98d949a15ff9d3fffaa6983223178374aab92db6",
+    "subject": "net: gro: invalidate frag0 after a pull",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/gro.h",
+      "net/core/gro.c",
+      "net/ipv4/esp4_offload.c",
+      "net/ipv4/udp_offload.c",
+      "net/ipv6/esp6_offload.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143220"
+    ],
+    "kev": false,
+    "upstream": "908561cc4b4db4510465f02f5323e98f2dc00fad",
+    "subject": "net/mlx5: Use only loaded devices for PTP clock operations",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/lib/clock.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/lib/clock.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143235"
+    ],
+    "kev": false,
+    "upstream": "e5c463e5074a940c644d54d8fc29aba06709aab0",
+    "subject": "ublk: publish a new device by its id only once it is set up",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/block/ublk_drv.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-142988"
+    ],
+    "kev": false,
+    "upstream": "2f2fe3201029ffc215b46ac40a0a9587715bc43a",
+    "subject": "usb: xhci: disable the correct slot on alloc_dev failure",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/usb/host/xhci.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143208"
+    ],
+    "kev": false,
+    "upstream": "5b310ae1eff7531030b123bfcb192b0176d73075",
+    "subject": "net/mlx5e: Fix ipsec core device access during profile changes",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c",
+      "drivers/net/ethernet/mellanox/mlx5/core/en_main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143206"
+    ],
+    "kev": false,
+    "upstream": "0d09de8e4f11391e8468219dbbc7af027e39e9b8",
+    "subject": "net/mlx5e: Block E-Switch mode changes during IPsec state creation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143210"
+    ],
+    "kev": false,
+    "upstream": "8b67debdfbf6b370312ebec5c9e0a1c39b5c7733",
+    "subject": "net: skbuff: uncharge trimmed zerocopy frags on error",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143246"
+    ],
+    "kev": false,
+    "upstream": "b2a161687acdc297aa91fec7fa0966b5aecf0d16",
+    "subject": "gpiolib: fix GPIO descriptor leak in gpiod_get_array()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpio/gpiolib.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143046"
+    ],
+    "kev": false,
+    "upstream": "a2dabe73ea05ad3b3f8e1cc08fb2e7c2ddc5564b",
+    "subject": "smb: client: compare owner and group SIDs using their encoded lengths",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/cifsacl.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143159"
+    ],
+    "kev": false,
+    "upstream": "e227b511582828c5a6513f70fc6a71211e5efbf0",
+    "subject": "net/smc: fix link group ownership in handshake abort",
+    "verdict": "needs-backport",
+    "files": [
+      "net/smc/af_smc.c",
+      "net/smc/smc_core.c",
+      "net/smc/smc_core.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139788"
     ],
     "kev": false,
@@ -11799,6 +15125,126 @@
       "net/netlabel/netlabel_kapi.c",
       "security/selinux/netlabel.c",
       "security/smack/smack_lsm.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143043"
+    ],
+    "kev": false,
+    "upstream": "86aacc2f3f6ba18e1d87feee24f37c94b3ce863a",
+    "subject": "smb: client: fix out-of-bounds read in dfs_parse_target_referral()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/dfs.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143199"
+    ],
+    "kev": false,
+    "upstream": "44809e49177992b15708a150437d9aebc5beea9c",
+    "subject": "tcp: Drop any segments if DEFER_CONNECT is set.",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/tcp_input.c",
+      "net/ipv4/tcp_ipv4.c",
+      "net/ipv6/tcp_ipv6.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/ipv4/tcp_input.c\nnet/ipv4/tcp_input.c:6647:30: error: implicit declaration of function \u2018inet_test_bit\u2019; did you mean \u2018const_test_bit\u2019? [-Wimplicit-function-declaration]\nnet/ipv4/tcp_input.c:6647:44: error: \u2018DEFER_CONNECT\u2019 undeclared (first use in this function); did you mean \u2018SYS_CONNECT\u2019?\n## net/ipv4/tcp_ipv4.c\nnet/ipv4/tcp_ipv4.c:531:42: error: implicit declaration of function \u2018inet_test_bit\u2019; did you mean \u2018const_test_bit\u2019? [-Wimplicit-function-declaration]\nnet/ipv4/tcp_ipv4.c:531:56: error: \u2018DEFER_CONNECT\u2019 undeclared (first use in this function); did you mean \u2018SYS_CONNECT\u2019?\n## net/ipv6/tcp_ipv6.c\nnet/ipv6/tcp_ipv6.c:420:42: error: implicit declaration of function \u2018inet_test_bit\u2019; did you mean \u2018const_test_bit\u2019? [-Wimplicit-function-declaration]\nnet/ipv6/tcp_ipv6.c:420:56: error: \u2018DEFER_CONNECT\u2019 undeclared (first use in this function); did you mean \u2018SYS_CONNECT\u2019?"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143060"
+    ],
+    "kev": false,
+    "upstream": "20bed0d6ff62d985fe8222958825504b8aad4e88",
+    "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/server/mgmt/user_config.h",
+      "fs/smb/server/smb2pdu.c",
+      "fs/smb/server/smbacl.c",
+      "fs/smb/server/smbacl.h",
+      "fs/smb/server/tests/smbacl_kunit.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143150"
+    ],
+    "kev": false,
+    "upstream": "62754aad50d0b30938bd8ce30b43474ce502a2af",
+    "subject": "tcp: fix request_sock use-after-free during Fast Open accept()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/inet_connection_sock.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/ipv4/inet_connection_sock.c\nnet/ipv4/inet_connection_sock.c:687:28: error: \u2018struct tcp_sock\u2019 has no member named \u2018syn_fastopen_child\u2019; did you mean \u2018syn_fastopen_ch\u2019?"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143188"
+    ],
+    "kev": false,
+    "upstream": "201f0531e413d6cdd9673a77bea340839e1713ae",
+    "subject": "tls: Break the connection after a burst of empty data records",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/tls.h",
+      "net/tls/tls_sw.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143187"
+    ],
+    "kev": false,
+    "upstream": "db6a6c6863bd22b2543e313cb8e4807fdd33778b",
+    "subject": "tls: Consume empty data records in tls_sw_splice_read()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/tls/tls_sw.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143186"
+    ],
+    "kev": false,
+    "upstream": "3921fb102d78a6d7aa61b8d273e097a1a8026b90",
+    "subject": "nsh: limit recursion in nsh_gso_segment()",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/gso.h",
+      "net/nsh/nsh.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -11891,6 +15337,34 @@
       "f66c48af7a11 mac80211: support minimal EHT rate reporting on RX",
       "41ade47c1273 wifi: mac80211: add kernel-doc for EHT structure",
       "82253ddaff58 wifi: mac80211: drop extra 'e' from ieeee80211... name"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-98802"
+    ],
+    "kev": false,
+    "upstream": "8ae3f4067ba4ae3a15581392f6dac422e3d3def0",
+    "subject": "seg6: ensure packet data is writable before modifying SRH and IPv6 DA",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/seg6_local.c"
+    ],
+    "prerequisites": [
+      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
+      "525c65ff5696 seg6: factor out End lookup nexthop processing to a dedicated function",
+      "bdf3c0b9c10b seg6: add PSP flavor support for SRv6 End behavior",
+      "7458575a07f1 seg6: add NEXT-C-SID support for SRv6 End.X behavior",
+      "d1542d4ae4df seg6: Use nested-BH locking for seg6_bpf_srh_states.",
+      "50038bf38e65 net: ip: make ip_route_input() return drop reasons",
+      "01c411238c06 seg6: Extend seg6_lookup_any_nexthop() with an oif argument",
+      "3159671855d4 seg6: Call seg6_lookup_any_nexthop() from End.X behavior",
+      "a2840d4e2527 seg6: Allow End.X behavior to accept an oif",
+      "db3e2ceab3c7 seg6: fix lenghts typo in a comment",
+      "1caf27297215 ipv6: adopt dst_dev() helper"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
