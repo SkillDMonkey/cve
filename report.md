@@ -2,13 +2,13 @@
 
 **Events this run**
 
-- added 6.18: 1 patch(es)
+- added 6.18: 7 patch(es)
 
 ## 6.18 (base 6.18.66, `2c7bb1d0212c`)
 
 Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no longer needed: 10
 
-### Included (105)
+### Included (112)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -117,8 +117,15 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-99381 | `531aa4239b0d` | claude | smb: client: reject short or out-of-range FIND response parameters |
 |  | CVE-2026-99792 | `2ff3730998b0` | claude | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98799 | `17637e1a581a` | claude | bpf: Skip detached progs in trampoline images that are still in use |
+|  | CVE-2026-139085 | `608e0b7a675b` | claude | Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers |
+|  | CVE-2026-139085 | `79ff49a72c06` | claude | Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown() |
+|  | CVE-2026-139483 | `4c3cf4a8b150` | claude | wifi: mt76: serialize scan-link teardown with dev->mutex |
+|  | CVE-2026-139483 | `49701802948a` | claude | wifi: mt76: keep beacons from queueing the scan work during an abort |
+|  | CVE-2026-139435 | `b91a661514f3` | claude | block: unpin all pages of a bvec in bio_iov_iter_align_down() |
+|  | CVE-2026-99934 | `085bb18a0b91` | claude | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
+|  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
 
-### Needs a backport (84)
+### Needs a backport (79)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -136,7 +143,6 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-139738 | `4de5a8a0eddd` | mainline | wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry |
 |  | CVE-2026-142930 | `6c40719489c8` | mainline | wifi: ath12k: fix stale skb pointers after aligned TX payload shift |
 |  | CVE-2026-139671 | `f2751f8754ae` | mainline | accel/amdxdna: do not warn when a sync request is rejected |
-| does not build | CVE-2026-139085 | `79ff49a72c06` | mainline | Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown() |
 |  | CVE-2026-139084 | `a69dd52612ea` | mainline | Bluetooth: 6lowpan: use l2cap_chan_close_unlocked() |
 | does not build | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
 |  | CVE-2026-98118 | `fed0b33e6c58` | mainline | netfs: Fix readahead synchronisation issues by loading all folios upfront |
@@ -148,12 +154,10 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-139565 | `f1c3b87896e6` | mainline | ice: size ring stats arrays from the final queue count |
 |  | CVE-2026-139606 | `939bb6270ee3` | mainline | bpf: Leave out the hidden exit edge of a subprogram without an exit |
 |  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
-|  | CVE-2026-139483 | `49701802948a` | mainline | wifi: mt76: keep beacons from queueing the scan work during an abort |
 |  | CVE-2026-143299 | `e498eb93f961` | mainline | virtio_ring: use shadow flags when detaching split descriptors |
 |  | CVE-2026-139434 | `3e32932d3626` | mainline | accel/amdxdna: Reject device heap BO when dev_mem_size is not set |
 |  | CVE-2026-142815 | `c0632d2010ff` | mainline | ksmbd: track delivery of queued TCP writes |
 |  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
-|  | CVE-2026-139435 | `b91a661514f3` | mainline | block: unpin all pages of a bvec in bio_iov_iter_align_down() |
 |  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
 |  | CVE-2026-143250 | `78945c8c44bb` | mainline | drm/xe/guc: Protect timeout handling from device unplug |
 |  | CVE-2026-99873 | `1233dd17f99c` | mainline | drm/amdkfd: tear down KFD processes before early fini_sw on disconnect |
@@ -163,9 +167,7 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-139310 | `070a96b2a98f` | mainline | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-139304 | `3e6d7522af2c` | mainline | bpf: Check the maps that sleepable callbacks use |
 |  | CVE-2026-139296 | `f693030a187b` | mainline | bpf: Keep values of a dead owner for sleepable programs |
-|  | CVE-2026-99975 | `10463bcd4349` | mainline | fbcon: Include font geometry in the rotated font cache |
 |  | CVE-2026-139194 | `c0189e75d3b8` | mainline | cgroup/cpuset: Don't allow a child root partition under an isolated parent |
-|  | CVE-2026-99934 | `085bb18a0b91` | mainline | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
 |  | CVE-2026-143383 | `fe74d991f338` | mainline | wifi: ath12k: set MSDU payload correctly |
 |  | CVE-2026-139251 | `9b5ce4345bf4` | mainline | sched_ext: Use irq_work for deferred actions with proxy execution |
 |  | CVE-2026-143316 | `5d005ded2cb1` | mainline | Bluetooth: L2CAP: Hold incoming data until encryption key size is known |

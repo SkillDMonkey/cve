@@ -808,22 +808,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-139085"
-    ],
-    "kev": false,
-    "upstream": "79ff49a72c06abdf76872dccc687e2a83c4f407f",
-    "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
-    "verdict": "needs-backport",
-    "files": [
-      "net/bluetooth/l2cap_sock.c"
-    ],
-    "prerequisites": [],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1241:21: error: implicit declaration of function \u2018l2cap_chan_lock_conn\u2019; did you mean \u2018l2cap_chan_conn\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1271:9: error: implicit declaration of function \u2018l2cap_chan_unlock_conn\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1474:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-139084"
     ],
     "kev": false,
@@ -851,7 +835,7 @@
     ],
     "prerequisites": [],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1241:21: error: implicit declaration of function \u2018l2cap_chan_lock_conn\u2019; did you mean \u2018l2cap_chan_conn\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1271:9: error: implicit declaration of function \u2018l2cap_chan_unlock_conn\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1241:21: error: implicit declaration of function \u2018l2cap_chan_lock_conn\u2019; did you mean \u2018l2cap_chan_conn\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1271:9: error: implicit declaration of function \u2018l2cap_chan_unlock_conn\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1474:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.18",
@@ -1104,22 +1088,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-139483"
-    ],
-    "kev": false,
-    "upstream": "49701802948aadc573d84840853e04c9f1cf6777",
-    "subject": "wifi: mt76: keep beacons from queueing the scan work during an abort",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/wireless/mediatek/mt76/scan.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-143299"
     ],
     "kev": false,
@@ -1184,22 +1152,6 @@
       "fs/smb/server/oplock.c",
       "fs/smb/server/oplock.h",
       "fs/smb/server/vfs_cache.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-139435"
-    ],
-    "kev": false,
-    "upstream": "b91a661514f3a3ce5add42fc1f2eb17b61eacaca",
-    "subject": "block: unpin all pages of a bvec in bio_iov_iter_align_down()",
-    "verdict": "needs-backport",
-    "files": [
-      "block/bio.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -1360,23 +1312,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-99975"
-    ],
-    "kev": false,
-    "upstream": "10463bcd43495fb88ff667b2c5348200860f6bdc",
-    "subject": "fbcon: Include font geometry in the rotated font cache",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/video/fbdev/core/fbcon.h",
-      "drivers/video/fbdev/core/fbcon_rotate.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-139194"
     ],
     "kev": false,
@@ -1388,22 +1323,6 @@
       "kernel/cgroup/cpuset-internal.h",
       "kernel/cgroup/cpuset.c",
       "tools/testing/selftests/cgroup/test_cpuset_prs.sh"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-99934"
-    ],
-    "kev": false,
-    "upstream": "085bb18a0b91007f04ddca13af30277c78040157",
-    "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/scsi/sd.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",

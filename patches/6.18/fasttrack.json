@@ -2070,6 +2070,139 @@
       "backport": "CVE-2026-98799/6.18",
       "bug_commits": [],
       "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "608e0b7a675b2affbbf38167cad0fa63d8e064f7",
+      "subject": "Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139085"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0106-608e0b7a675b-bluetooth-l2cap-add-l2cap-chan-close-unlocked-and-lo.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139085/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "79ff49a72c06abdf76872dccc687e2a83c4f407f",
+      "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139085"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0107-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139085/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "4c3cf4a8b15090bfff518c09903bf7d3ff0ae110",
+      "subject": "wifi: mt76: serialize scan-link teardown with dev->mutex",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139483"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0108-4c3cf4a8b150-wifi-mt76-serialize-scan-link-teardown-with-dev-mute.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139483/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "49701802948aadc573d84840853e04c9f1cf6777",
+      "subject": "wifi: mt76: keep beacons from queueing the scan work during an abort",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139483"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0109-49701802948a-wifi-mt76-keep-beacons-from-queueing-the-scan-work-d.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139483/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "b91a661514f3a3ce5add42fc1f2eb17b61eacaca",
+      "subject": "block: unpin all pages of a bvec in bio_iov_iter_align_down()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139435"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0110-b91a661514f3-block-unpin-all-pages-of-a-bvec-in-bio-iov-iter-alig.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139435/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "085bb18a0b91007f04ddca13af30277c78040157",
+      "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99934"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0111-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99934/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "10463bcd43495fb88ff667b2c5348200860f6bdc",
+      "subject": "fbcon: Include font geometry in the rotated font cache",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99975"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0112-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99975/6.18",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

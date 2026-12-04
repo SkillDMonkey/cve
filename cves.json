@@ -6475,11 +6475,25 @@
   "CVE-2026-139085": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "79ff49a72c06",
         "source": "mainline",
         "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "608e0b7a675b",
+        "source": "claude",
+        "subject": "Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers",
+        "patch": "patches/6.18/0106-608e0b7a675b-bluetooth-l2cap-add-l2cap-chan-close-unlocked-and-lo.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "79ff49a72c06",
+        "source": "claude",
+        "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
+        "patch": "patches/6.18/0107-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch"
       }
     ],
     "6.12": [
@@ -7605,11 +7619,18 @@
   "CVE-2026-139435": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "b91a661514f3",
         "source": "mainline",
         "subject": "block: unpin all pages of a bvec in bio_iov_iter_align_down()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "b91a661514f3",
+        "source": "claude",
+        "subject": "block: unpin all pages of a bvec in bio_iov_iter_align_down()",
+        "patch": "patches/6.18/0110-b91a661514f3-block-unpin-all-pages-of-a-bvec-in-bio-iov-iter-alig.patch"
       }
     ]
   },
@@ -7795,11 +7816,25 @@
   "CVE-2026-139483": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "49701802948a",
         "source": "mainline",
         "subject": "wifi: mt76: keep beacons from queueing the scan work during an abort",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4c3cf4a8b150",
+        "source": "claude",
+        "subject": "wifi: mt76: serialize scan-link teardown with dev->mutex",
+        "patch": "patches/6.18/0108-4c3cf4a8b150-wifi-mt76-serialize-scan-link-teardown-with-dev-mute.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "49701802948a",
+        "source": "claude",
+        "subject": "wifi: mt76: keep beacons from queueing the scan work during an abort",
+        "patch": "patches/6.18/0109-49701802948a-wifi-mt76-keep-beacons-from-queueing-the-scan-work-d.patch"
       }
     ]
   },
@@ -27647,11 +27682,18 @@
   "CVE-2026-99934": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "085bb18a0b91",
         "source": "mainline",
         "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "085bb18a0b91",
+        "source": "claude",
+        "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
+        "patch": "patches/6.18/0111-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch"
       }
     ],
     "6.12": [
@@ -27709,11 +27751,18 @@
   "CVE-2026-99975": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "10463bcd4349",
         "source": "mainline",
         "subject": "fbcon: Include font geometry in the rotated font cache",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "10463bcd4349",
+        "source": "claude",
+        "subject": "fbcon: Include font geometry in the rotated font cache",
+        "patch": "patches/6.18/0112-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch"
       }
     ],
     "6.12": [
