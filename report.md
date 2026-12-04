@@ -1,12 +1,5 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- added 6.18: 10 patch(es)
-- added 6.12: 25 patch(es)
-- added 6.1: 221 patch(es)
-- retired 6.1: 1 patch(es) (landed upstream or superseded)
-
 ## 6.18 (base 6.18.66, `2c7bb1d0212c`)
 
 Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no longer needed: 10
@@ -255,7 +248,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.12 (base 6.12.120, `fa3ff5a9ce6f`)
 
-Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no longer needed: 7
+Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no longer needed: 8
 
 ### Included (208)
 
@@ -294,6 +287,7 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-63805 | `4e67f504ee9d` | stable-queue | crypto: nx - fix nx_crypto_ctx_exit argument |
 |  | CVE-2026-98427 | `7f4a5ec6258f` | stable-queue | net/sched: codel: bound the dropping loop per dequeue call |
 |  | CVE-2026-98598 | `0346ec2f080b` | stable-queue | ipv6: Prevent rt6_insert_exception() for dying fib6_info. |
+|  | CVE-2025-71117 | `935a20d1bebf` | stable-queue | block: Remove queue freezing from several sysfs store callbacks |
 |  | CVE-2025-71302 | `efe24898485c` | mainline | drm/panthor: fix for dma-fence safe access rules |
 |  | CVE-2026-43369 | `062ea905fff7` | mainline | drm/amd: Fix NULL pointer dereference in device cleanup |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
@@ -328,7 +322,6 @@ Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-98924 | `7459c0218742` | stable-list | fs: avoid repeated scans in evict_inodes() |
 |  | CVE-2026-99472 | `da260bcb56fe` | stable-list | KVM: pfncache: use a dedicated invalidation sequence for cache refresh |
 |  | CVE-2025-40025 | `c18ecd99e0c7` | claude | f2fs: fix to do sanity check on node footer for non inode dnode |
-|  | CVE-2025-71117 | `935a20d1bebf` | claude | block: Remove queue freezing from several sysfs store callbacks |
 |  | CVE-2025-68304 | `79a2d4678ba9` | claude | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
 |  | CVE-2026-23102 | `d2907cbe9ea0` | claude | arm64/fpsimd: signal: Fix restoration of SVE context |
 |  | CVE-2026-31537 | `34abd408c8ba` | claude | smb: server: make use of smbdirect_socket.send_io.bcredits |
