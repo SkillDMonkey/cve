@@ -1,10 +1,14 @@
 # Kernel security fast-track
 
+**Events this run**
+
+- added 6.18: 1 patch(es)
+
 ## 6.18 (base 6.18.66, `2c7bb1d0212c`)
 
 Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no longer needed: 10
 
-### Included (104)
+### Included (105)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -26,6 +30,7 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-143032 | `0e85145af984` | stable-queue | smb: client: don't write back through O_DIRECT handles |
 |  | CVE-2026-142961 | `bbe4f3f668ba` | stable-queue | iio: humidity: hid-sensor-humidity: Use per-instance callbacks |
 |  | CVE-2026-98788 | `f35e3b578422` | stable-queue | futex: Fix private hash use-after-free on resize |
+|  | CVE-2026-98310 | `985862be16c7` | stable-queue | drm/xe/shrinker: Take a runtime PM ref before shrinking non-system memory |
 |  | CVE-2026-46017 | `3bac01168982` | mainline | mm: fix deferred split queue races during migration |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
 |  | CVE-2026-98355 | `99c24a8968eb` | mainline | RDMA/rtrs: guard against null kobj name |
@@ -243,6 +248,14 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-98250 | `f76017a7663c` | mainline | nfsd: fix handling of NFSEXP_PNFS in the netlink codepath — nfsd_nl_parse_one_export() (912fc994b920) not in 6.18; svc_export_parse() already checks NFSEXP_PNFS |
 |  | CVE-2026-98983 | `0b6f31a3c0b1` | mainline | unshare: don't drop active namespace references that were never taken — active ns refcount (3a18f809184b) not in 6.18; put_nsproxy() is plain refcount |
 |  | CVE-2026-98938 | `9a7931e847f3` | mainline | rust: irq: pass RegistrationInner as cookie to request_irq — fix already in 6.18.y as 8f317daa50fe |
+
+### Not affected per CVE record (stable queued the fix) (3)
+
+| | CVE | Upstream | Source | Subject |
+|---|---|---|---|---|
+|  | CVE-2026-143039 | `adeb82ac4555` | stable-queue | smb: client: let umount -f abort retried reads and writes |
+|  | CVE-2026-143033 | `bb203c9af62a` | stable-queue | smb: client: don't retry failed writes forever regardless of mount options |
+|  | CVE-2026-143034 | `274dec866f08` | stable-queue | smb: client: don't give up writeback on the first replayable error |
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
