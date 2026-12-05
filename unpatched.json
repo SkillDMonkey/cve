@@ -808,38 +808,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-139084"
-    ],
-    "kev": false,
-    "upstream": "a69dd52612ea6c763f76553e355ee03b981b4ed4",
-    "subject": "Bluetooth: 6lowpan: use l2cap_chan_close_unlocked()",
-    "verdict": "needs-backport",
-    "files": [
-      "net/bluetooth/6lowpan.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-139082"
-    ],
-    "kev": false,
-    "upstream": "32d86e048d8efedb7aa6cbbd3c36c3c435401c92",
-    "subject": "Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer",
-    "verdict": "needs-backport",
-    "files": [
-      "net/bluetooth/l2cap_sock.c"
-    ],
-    "prerequisites": [],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## net/bluetooth/l2cap_sock.c\nnet/bluetooth/l2cap_sock.c:1241:21: error: implicit declaration of function \u2018l2cap_chan_lock_conn\u2019; did you mean \u2018l2cap_chan_conn\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1271:9: error: implicit declaration of function \u2018l2cap_chan_unlock_conn\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]\nnet/bluetooth/l2cap_sock.c:1474:9: error: implicit declaration of function \u2018l2cap_chan_close_unlocked\u2019; did you mean \u2018l2cap_chan_unlock\u2019? [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-143420"
     ],
     "kev": false,
@@ -6787,7 +6755,9 @@
     "upstream": "270f76c3b88c9cc3d6ca58c5c0c0f34c2373b27c",
     "subject": "USB: serial: io_edgeport: fix potential fifo corruption",
     "verdict": "needs-backport",
-    "files": [],
+    "files": [
+      "drivers/usb/serial/io_edgeport.c"
+    ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

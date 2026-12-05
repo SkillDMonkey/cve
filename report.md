@@ -2,13 +2,14 @@
 
 **Events this run**
 
-- added 6.1: 3 patch(es)
+- added 6.18: 2 patch(es)
+- retired 6.18: 1 patch(es) (landed upstream or superseded)
 
 ## 6.18 (base 6.18.66, `2c7bb1d0212c`)
 
-Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no longer needed: 10
+Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no longer needed: 11
 
-### Included (112)
+### Included (113)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -30,7 +31,6 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-143032 | `0e85145af984` | stable-queue | smb: client: don't write back through O_DIRECT handles |
 |  | CVE-2026-142961 | `bbe4f3f668ba` | stable-queue | iio: humidity: hid-sensor-humidity: Use per-instance callbacks |
 |  | CVE-2026-98788 | `f35e3b578422` | stable-queue | futex: Fix private hash use-after-free on resize |
-|  | CVE-2026-98310 | `985862be16c7` | stable-queue | drm/xe/shrinker: Take a runtime PM ref before shrinking non-system memory |
 |  | CVE-2026-46017 | `3bac01168982` | mainline | mm: fix deferred split queue races during migration |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
 |  | CVE-2026-98355 | `99c24a8968eb` | mainline | RDMA/rtrs: guard against null kobj name |
@@ -124,8 +124,10 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-139435 | `b91a661514f3` | claude | block: unpin all pages of a bvec in bio_iov_iter_align_down() |
 |  | CVE-2026-99934 | `085bb18a0b91` | claude | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
 |  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
+|  | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
+|  | CVE-2026-139084 | `a69dd52612ea` | claude | Bluetooth: 6lowpan: use l2cap_chan_close_unlocked() |
 
-### Needs a backport (80)
+### Needs a backport (78)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -143,8 +145,6 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-139738 | `4de5a8a0eddd` | mainline | wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry |
 |  | CVE-2026-142930 | `6c40719489c8` | mainline | wifi: ath12k: fix stale skb pointers after aligned TX payload shift |
 |  | CVE-2026-139671 | `f2751f8754ae` | mainline | accel/amdxdna: do not warn when a sync request is rejected |
-|  | CVE-2026-139084 | `a69dd52612ea` | mainline | Bluetooth: 6lowpan: use l2cap_chan_close_unlocked() |
-| does not build | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
 |  | CVE-2026-143420 | `26564d25cd81` | mainline | iommu/arm-smmu-v3-iommufd: Reject unsupported bits in invalidation commands |
 |  | CVE-2026-98118 | `fed0b33e6c58` | mainline | netfs: Fix readahead synchronisation issues by loading all folios upfront |
 |  | CVE-2026-139774 | `6a1f6cb7593a` | mainline | accel/amdxdna: Fix possible use-after-free when freeing device BO |
@@ -252,10 +252,11 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-98983 | `0b6f31a3c0b1` | mainline | unshare: don't drop active namespace references that were never taken — active ns refcount (3a18f809184b) not in 6.18; put_nsproxy() is plain refcount |
 |  | CVE-2026-98938 | `9a7931e847f3` | mainline | rust: irq: pass RegistrationInner as cookie to request_irq — fix already in 6.18.y as 8f317daa50fe |
 
-### Not affected per CVE record (stable queued the fix) (3)
+### Not affected per CVE record (stable queued the fix) (4)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
+| does not build | CVE-2026-98310 | `985862be16c7` | stable-queue | drm/xe/shrinker: Take a runtime PM ref before shrinking non-system memory |
 |  | CVE-2026-143039 | `adeb82ac4555` | stable-queue | smb: client: let umount -f abort retried reads and writes |
 |  | CVE-2026-143033 | `bb203c9af62a` | stable-queue | smb: client: don't retry failed writes forever regardless of mount options |
 |  | CVE-2026-143034 | `274dec866f08` | stable-queue | smb: client: don't give up writeback on the first replayable error |
