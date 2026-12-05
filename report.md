@@ -2,7 +2,7 @@
 
 **Events this run**
 
-- added 6.18: 7 patch(es)
+- retired 6.1: 1 patch(es) (landed upstream or superseded)
 
 ## 6.18 (base 6.18.66, `2c7bb1d0212c`)
 
@@ -707,7 +707,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no longer needed: 23
 
-### Included (817)
+### Included (816)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -745,7 +745,6 @@ Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no 
 |  | CVE-2026-143310 | `9ff737119177` | stable-queue | Bluetooth: hci_sync: Copy the resolving-list IRK under RCU |
 |  | CVE-2026-143309 | `a7c5c18b7cc3` | stable-queue | Bluetooth: hci_core: Initialize advertising RPA work only once |
 |  | CVE-2026-143300 | `3d8c5b714c18` | stable-queue | vhost-scsi: validate event queue descriptor direction |
-|  | CVE-2026-143295 | `7e3801d12eba` | stable-queue | block: partitions: reject GPT entries with starting_lba > ending_lba |
 |  | CVE-2026-143292 | `647b81ddefc6` | stable-queue | tcp: wait for TIME_WAIT teardown before freeing per-netns ehash |
 |  | CVE-2026-143290 | `34cc22a9ce6a` | stable-queue | net: ethernet: mediatek: preserve sibling PPE bindings |
 |  | CVE-2026-143285 | `000a9f4492ab` | stable-queue | nvmet-rdma: disconnect only established queues |
