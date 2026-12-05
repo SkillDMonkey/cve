@@ -16,11 +16,12 @@ data: data
 # instead; commits on that cut then need their patch downloaded.
 shallow: false
 
-# Only the tracked stable branches are cloned, not master. Mainline fixes older
-# than the newest series are already in its history; newer ones (landed after
-# v7.3) are downloaded from git.kernel.org as patches and cached. Those get no
+# Linus' tree, for mainline fixes newer than every stable branch: branch
+# mainline of armbian/linux (the master of linux-stable lags it by days).
+# Without it, those fixes are downloaded as patches; they then get no
 # prerequisite hints, and --adapt uses a 3-way `git apply` for them.
-mainline_branch: false
+mainline_branch: true
+mainline_ref: mainline
 
 # Where results go. "." is this repository: patches/, report.md, unpatched.json,
 # state.json are committed by CI. work/ (backport work packages) is git-ignored.
@@ -76,6 +77,9 @@ claude_cmd:
   - --output-format
   - json
 
-# Upstream URLs (vulns and stable_queue default to git.kernel.org).
+# Upstream URLs: Armbian's GitHub mirrors of the kernel.org trees, synced every
+# 15 minutes. Without an entry, a source defaults to git.kernel.org.
 sources:
   linux: https://github.com/armbian/linux.git
+  vulns: https://github.com/armbian/vulns.git
+  stable_queue: https://github.com/armbian/stable-queue.git

@@ -2,7 +2,10 @@
 
     vulns.git         kernel CNA CVE records (fix commits, per-series fixed-in)
     stable-queue.git  patches queued for the next point release of each series
-    linux.git         master (mainline) + linux-X.Y.y for each configured series
+    linux.git         mainline + linux-X.Y.y for each configured series
+
+GitHub mirrors of these repositories keep their sync workflow on their default
+branch, so the tool names the branch it reads (``master``), never HEAD.
     releases.json     kernel.org's latest release per series (staleness check)
     kev.json          CISA known-exploited catalogue (urgency only)
 
@@ -67,22 +70,32 @@ def _git(*args: str, cwd: Path | None = None) -> None:
     log.info("git %s: %.1fs", sub, time.monotonic() - t)
 
 
+BRANCH = "master"   # the branch of vulns.git and stable-queue.git that the tool reads
+
+
+def _origin(dest: Path, url: str) -> None:
+    """A cached clone follows a changed source URL."""
+    _git("-C", str(dest), "remote", "set-url", "origin", url)
+
+
 def _sparse_queue(url: str, dest: Path) -> None:
     """stable-queue, but only its queue-X.Y/ directories: the releases/ archive
     of every past patch is ~3 GB and never read."""
     if not (dest / ".git").is_dir():
-        _git("clone", "--quiet", "--depth", "1", "--no-checkout", url, str(dest))
+        _git("clone", "--quiet", "--depth", "1", "--no-checkout", "--branch", BRANCH, url, str(dest))
+    _origin(dest, url)
     _git("-C", str(dest), "sparse-checkout", "set", "--no-cone", "/queue-*/")
-    _git("-C", str(dest), "fetch", "--quiet", "--depth", "1", "origin", "HEAD")
+    _git("-C", str(dest), "fetch", "--quiet", "--depth", "1", "origin", BRANCH)
     _git("-C", str(dest), "reset", "--quiet", "--hard", "FETCH_HEAD")
 
 
 def _shallow(url: str, dest: Path) -> None:
     if (dest / ".git").is_dir():
-        _git("-C", str(dest), "fetch", "--quiet", "--depth", "1", "origin", "HEAD")
+        _origin(dest, url)
+        _git("-C", str(dest), "fetch", "--quiet", "--depth", "1", "origin", BRANCH)
         _git("-C", str(dest), "reset", "--quiet", "--hard", "FETCH_HEAD")
     else:
-        _git("clone", "--quiet", "--depth", "1", url, str(dest))
+        _git("clone", "--quiet", "--depth", "1", "--branch", BRANCH, url, str(dest))
 
 
 def _download(url: str, dest: Path) -> bool:
@@ -110,13 +123,17 @@ def shallow_boundary(series: list[str]) -> str:
 
 
 def fetch_linux(linux: Path, url: str, series: list[str], shallow: bool = True,
-                mainline: bool = True) -> None:
+                mainline: bool = True, mainline_ref: str = "master") -> None:
     """Bare mirror with origin/linux-X.Y.y (and origin/master when ``mainline``).
+    ``mainline_ref`` is the source branch with Linus' tree: ``master`` on
+    kernel.org, ``mainline`` on armbian/linux. It is stored as origin/master.
     First fetch decides depth."""
     fresh = not (linux / "objects").is_dir()
     if fresh:
         _git("init", "--quiet", "--bare", str(linux))
         _git("-C", str(linux), "remote", "add", "origin", url)
+    else:
+        _git("-C", str(linux), "remote", "set-url", "origin", url)
     # No git maintenance in the background: CI saves data/ to its cache when the
     # job ends, and a lock a background job holds then breaks every later run.
     for key, val in (("gc.auto", "0"), ("maintenance.auto", "false"), ("fetch.writeCommitGraph", "false")):
@@ -128,7 +145,12 @@ def fetch_linux(linux: Path, url: str, series: list[str], shallow: bool = True,
             lock.unlink()
     log.info("list heads on %s", url)
     heads = set(_retry(["git", "ls-remote", "--heads", url], capture_output=True, text=True).stdout.split())
-    refspecs = ["+refs/heads/master:refs/remotes/origin/master"] if mainline else []
+    refspecs = []
+    if mainline:
+        if f"refs/heads/{mainline_ref}" in heads:
+            refspecs.append(f"+refs/heads/{mainline_ref}:refs/remotes/origin/master")
+        else:
+            print(f"warn: {mainline_ref} not on {url}; mainline fixes are downloaded")
     for s in series:
         if f"refs/heads/linux-{s}.y" in heads:
             refspecs.append(f"+refs/heads/linux-{s}.y:refs/remotes/origin/linux-{s}.y")
@@ -151,7 +173,7 @@ def fetch_linux(linux: Path, url: str, series: list[str], shallow: bool = True,
 
 
 def sync(data: Path, series: list[str], urls: dict | None = None, shallow: bool = True,
-         mainline: bool = True, log=print) -> None:
+         mainline: bool = True, log=print, mainline_ref: str = "master") -> None:
     u = {**DEFAULTS, **(urls or {})}
     data.mkdir(parents=True, exist_ok=True)
 
@@ -160,9 +182,9 @@ def sync(data: Path, series: list[str], urls: dict | None = None, shallow: bool 
     log("==> stable-queue.git")
     _sparse_queue(u["stable_queue"], data / "stable-queue")
 
-    what = (["master"] if mainline else []) + [f"linux-{s}.y" for s in series]
+    what = ([mainline_ref] if mainline else []) + [f"linux-{s}.y" for s in series]
     log(f"==> linux.git ({' + '.join(what)}{', shallow' if shallow else ''})")
-    fetch_linux(data / "linux", u["linux"], series, shallow, mainline)
+    fetch_linux(data / "linux", u["linux"], series, shallow, mainline, mainline_ref)
 
     log("==> feeds")
     _download(u["releases"], data / "releases.json")
@@ -179,7 +201,7 @@ def fingerprint(series: list[str], urls: dict | None = None, extra: list[Path] =
 
     u = {**DEFAULTS, **(urls or {})}
     h = hashlib.sha256()
-    heads = [(u["vulns"], "HEAD"), (u["stable_queue"], "HEAD")] + \
+    heads = [(u["vulns"], f"refs/heads/{BRANCH}"), (u["stable_queue"], f"refs/heads/{BRANCH}")] + \
             [(u["linux"], f"refs/heads/linux-{s}.y") for s in series]
     for url, ref in heads:
         out = subprocess.run(["git", "ls-remote", url, ref], capture_output=True, text=True, timeout=120)

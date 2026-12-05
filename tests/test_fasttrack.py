@@ -1115,6 +1115,67 @@ class TestShallow(Fixture):
         sync.fetch_linux(mirror, f"file://{self.repo}", ["6.18", "7.3"], shallow=True)
 
 
+class TestMirrorSources(Fixture):
+    """GitHub mirrors: Linus' tree on branch mainline, the workflow on the default branch."""
+
+    def test_mainline_ref_is_stored_as_origin_master(self):
+        sh(self.repo, "git", "branch", "mainline", self.A)
+        mirror = self.tmp / "mirror"
+        sync.fetch_linux(mirror, f"file://{self.repo}", ["6.18"], shallow=False, mainline_ref="mainline")
+        self.assertEqual(sh(mirror, "git", "rev-parse", "refs/remotes/origin/master").strip(), self.A)
+
+    def test_missing_mainline_ref_only_warns(self):
+        mirror = self.tmp / "mirror"
+        sync.fetch_linux(mirror, f"file://{self.repo}", ["6.18"], shallow=False, mainline_ref="nope")
+        self.assertTrue(sh(mirror, "git", "rev-parse", "refs/remotes/origin/linux-6.18.y").strip())
+        self.assertNotIn("refs/remotes/origin/master", sh(mirror, "git", "for-each-ref"))
+
+    def test_master_is_read_not_the_default_branch(self):
+        def source(name, files):
+            r = self.tmp / name
+            r.mkdir()
+            sh(r, "git", "init", "-q", "-b", "master")
+            for f in files:
+                (r / f).parent.mkdir(parents=True, exist_ok=True)
+            commit(r, "data", **files)
+            sh(r, "git", "checkout", "-q", "--orphan", "armbian-mirror")
+            sh(r, "git", "rm", "-q", "-rf", ".")
+            commit(r, "workflow", **{"README.md": "mirror\n"})
+            return r
+        vulns = source("vulns-src", {"v.json": "{}\n"})
+        sync._shallow(f"file://{vulns}", self.tmp / "vulns")
+        self.assertTrue((self.tmp / "vulns" / "v.json").exists())
+        self.assertFalse((self.tmp / "vulns" / "README.md").exists())
+        queue = source("queue-src", {"queue-6.18/series": "a.patch\n", "releases/x": "old\n"})
+        sync._sparse_queue(f"file://{queue}", self.tmp / "queue")
+        self.assertTrue((self.tmp / "queue" / "queue-6.18" / "series").exists())
+        self.assertFalse((self.tmp / "queue" / "releases").exists())
+        # A cached clone follows a new source URL.
+        moved = self.tmp / "vulns-moved"
+        sh(self.tmp, "git", "clone", "-q", "--mirror", str(vulns), str(moved))
+        sh(vulns, "git", "checkout", "-q", "master")
+        commit(vulns, "more", **{"w.json": "{}\n"})
+        sh(vulns, "git", "push", "-q", str(moved), "master")
+        sync._shallow(f"file://{moved}", self.tmp / "vulns")
+        self.assertEqual(sh(self.tmp / "vulns", "git", "remote", "get-url", "origin").strip(), f"file://{moved}")
+        self.assertTrue((self.tmp / "vulns" / "w.json").exists())
+
+    def test_fingerprint_reads_master(self):
+        src = self.tmp / "fp-src"
+        src.mkdir()
+        sh(src, "git", "init", "-q", "-b", "master")
+        commit(src, "data", **{"v.json": "{}\n"})
+        sh(src, "git", "branch", "armbian-mirror")
+        sh(src, "git", "symbolic-ref", "HEAD", "refs/heads/armbian-mirror")
+        urls = {"vulns": str(src), "stable_queue": str(src), "linux": str(self.data / "linux"),
+                "kev": "file:///nonexistent", "releases": "file:///nonexistent"}
+        first = sync.fingerprint(["6.18"], urls, [self.cfg])
+        sh(src, "git", "checkout", "-q", "master")
+        commit(src, "new CVE", **{"w.json": "{}\n"})
+        sh(src, "git", "symbolic-ref", "HEAD", "refs/heads/armbian-mirror")
+        self.assertNotEqual(sync.fingerprint(["6.18"], urls, [self.cfg]), first)
+
+
 class TestSyncRetry(unittest.TestCase):
     """A network git command that fails once (HTTP 502) is retried."""
 
