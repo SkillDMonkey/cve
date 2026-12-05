@@ -840,6 +840,23 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-143420"
+    ],
+    "kev": false,
+    "upstream": "26564d25cd814dfd72a21a2c52b81e678cf02bae",
+    "subject": "iommu/arm-smmu-v3-iommufd: Reject unsupported bits in invalidation commands",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c",
+      "include/uapi/linux/iommufd.h"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-98118"
     ],
     "kev": false,
@@ -12443,6 +12460,22 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-143441"
+    ],
+    "kev": false,
+    "upstream": "a2d1c02c59f84e982179751bced5fb2fd5bb4212",
+    "subject": "wifi: mt76: mt7915: publish wcid before MCU add commands",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/wireless/mediatek/mt76/mt7915/main.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-90098"
     ],
     "kev": false,
@@ -12864,6 +12897,23 @@
     "verdict": "needs-backport",
     "files": [
       "drivers/md/md.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143448"
+    ],
+    "kev": false,
+    "upstream": "1894ed9a664d19c190ce1bd2146759efbae77e4b",
+    "subject": "RDMA/bnxt_re: Validate SRQ max_sge at create time",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/infiniband/hw/bnxt_re/ib_verbs.c",
+      "drivers/infiniband/hw/bnxt_re/qplib_sp.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",

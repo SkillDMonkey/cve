@@ -4,7 +4,7 @@ X-Fasttrack-Upstream: d350956d829f4b620faf294c86116de640f1518c
 X-Fasttrack-CVE: CVE-2026-138833
 From: Gregory Price <gourry@gourry.net>
 Date: Sat, 12 Sep 2026 08:28:22 -0400
-Subject: proc/task_mmu: handle special PMDs in clear_refs and pagemap
+Subject: [PATCH] proc/task_mmu: handle special PMDs in clear_refs and pagemap
 
 mshv_vtl_low can install a special PMD from a PFN supplied in the mmap file
 offset.  That PFN need not have a memmap entry.  Reading /proc/PID/pagemap
@@ -80,7 +80,7 @@ Cc: <stable@vger.kernel.org> # v6.19+
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index e671b4fd8dedd..78e00c6d4e2df 100644
+index e671b4fd8dedd9..78e00c6d4e2df7 100644
 --- a/fs/proc/task_mmu.c
 +++ b/fs/proc/task_mmu.c
 @@ -1704,7 +1704,9 @@ static int clear_refs_pte_range(pmd_t *pmd, unsigned long addr,
@@ -103,6 +103,3 @@ index e671b4fd8dedd..78e00c6d4e2df 100644
  
  		flags |= PM_PRESENT;
  		if (pmd_soft_dirty(pmd))
--- 
-cgit 1.3.1-korg
-

@@ -2,7 +2,7 @@
 
 **Events this run**
 
-- retired 6.1: 1 patch(es) (landed upstream or superseded)
+- added 6.1: 3 patch(es)
 
 ## 6.18 (base 6.18.66, `2c7bb1d0212c`)
 
@@ -125,7 +125,7 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-99934 | `085bb18a0b91` | claude | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
 |  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
 
-### Needs a backport (79)
+### Needs a backport (80)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -145,6 +145,7 @@ Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-139671 | `f2751f8754ae` | mainline | accel/amdxdna: do not warn when a sync request is rejected |
 |  | CVE-2026-139084 | `a69dd52612ea` | mainline | Bluetooth: 6lowpan: use l2cap_chan_close_unlocked() |
 | does not build | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
+|  | CVE-2026-143420 | `26564d25cd81` | mainline | iommu/arm-smmu-v3-iommufd: Reject unsupported bits in invalidation commands |
 |  | CVE-2026-98118 | `fed0b33e6c58` | mainline | netfs: Fix readahead synchronisation issues by loading all folios upfront |
 |  | CVE-2026-139774 | `6a1f6cb7593a` | mainline | accel/amdxdna: Fix possible use-after-free when freeing device BO |
 |  | CVE-2026-143390 | `843a011534b0` | mainline | wifi: ath12k: Fix failure to create ath12k_dp_peer on MLO reconnect |
@@ -707,7 +708,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no longer needed: 23
 
-### Included (816)
+### Included (819)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -793,6 +794,7 @@ Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no 
 |  | CVE-2026-99349 | `af208f36ae22` | stable-queue | rxrpc: Fix lack of short-send handling in rxrpc_kernel_send_data() |
 |  | CVE-2026-139051 | `669bb5af15d4` | stable-queue | fs: make sure to call fsnotify_inoderemove() only once when inode is dead |
 |  | CVE-2026-139038 | `00d87c379915` | stable-queue | media: microchip-isc: disable histogram and flush AWB work on teardown |
+|  | CVE-2026-143419 | `5d69ed4cd4f9` | stable-queue | crypto: omap-des - fix crypto engine cleanup |
 |  | CVE-2026-99939 | `cc0ce3fe8fac` | stable-queue | scsi: ufs: bsg: Complete the job on error |
 |  | CVE-2026-99928 | `d42032c0fe3c` | stable-queue | mm/hugetlb: don't clear the resv_map of a VMA whose lock is held |
 |  | CVE-2026-99881 | `493a77a9f20f` | stable-queue | ALSA: ua101: Bound packet copies by the PCM buffer size |
@@ -832,6 +834,8 @@ Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no 
 |  | CVE-2026-139538 | `2888520bdcbe` | stable-queue | iommu/arm-smmu-v3: Don't rb_erase() a never-inserted stream node |
 |  | CVE-2026-139527 | `77e3ffcf6906` | stable-queue | drm/msm/a5xx: don't read the GPMU registers on GPUs without a GPMU |
 |  | CVE-2026-139519 | `7f662eb1807e` | stable-queue | dlm: validate node weights before building member array |
+|  | CVE-2026-143443 | `57938e0c2a24` | stable-queue | dmaengine: ste_dma40: Fix logical channel bounds check |
+|  | CVE-2026-143442 | `e66a9dbe04c7` | stable-queue | dmaengine: ste_dma40: Fix event group bounds |
 |  | CVE-2026-139513 | `852c08d6a991` | stable-queue | ipv4: reserve one IP ID per segment for UDP GSO packets |
 |  | CVE-2026-142940 | `b8286bc7fe52` | stable-queue | wifi: mt76: mt7915: unregister thermal cooling device on hwmon failure |
 |  | CVE-2026-139493 | `158c1145fe7d` | stable-queue | wifi: mt76: fix wcid->pktid corruption in mt76_wcid_cleanup() |
@@ -1528,7 +1532,7 @@ Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no 
 |  | CVE-2026-98295 | `d236517c264e` | claude | Bluetooth: coredump: Quiesce dump work on unregister |
 |  | CVE-2024-53177 | `a9685b409a03` | claude | smb: prevent use-after-free due to open_cached_dir error paths |
 
-### Needs a backport (200)
+### Needs a backport (202)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1588,6 +1592,7 @@ Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no 
 |  | CVE-2026-89862 | `0fb52cc63246` | mainline | scsi: qla2xxx: Fix BSG job leak on validate flash image error path |
 |  | CVE-2026-138944 | `953439251b59` | mainline | media: venus: Fix iova allocation from restrict region |
 | does not build | CVE-2026-90129 | `7e17eef04600` | mainline | virtio_balloon: quiesce balloon work before device shutdown |
+|  | CVE-2026-143441 | `a2d1c02c59f8` | mainline | wifi: mt76: mt7915: publish wcid before MCU add commands |
 | does not build | CVE-2026-90098 | `b62793a7baee` | mainline | net: sparx5: fix sleep in atomic context in MAC table access |
 |  | CVE-2026-139706 | `4cf50332b538` | mainline | crypto: rsassa-pkcs1 - reject undersized keys when signing |
 |  | CVE-2026-142928 | `364e520095b2` | mainline | crypto: rsassa-pkcs1 - reject undersized keys when verifying |
@@ -1606,6 +1611,7 @@ Already in tree: 93 · Other architectures (not built): 20 · cve/ backports no 
 |  | CVE-2026-142926 | `96858e230843` | mainline | md/raid5: give the io_unit slab caches per-array names |
 |  | CVE-2026-139636 | `48c72318ef1e` | mainline | HID: Intel-thc-hid: Intel-quicki2c: Use hid_safe_input_report() |
 |  | CVE-2026-139539 | `4c90b76e0198` | mainline | md: Fix the null-ptr-deref of 'mddev->private' while submitting IO |
+|  | CVE-2026-143448 | `1894ed9a664d` | mainline | RDMA/bnxt_re: Validate SRQ max_sge at create time |
 |  | CVE-2026-143385 | `ff1baa01a6e1` | mainline | 9p: fall back to the normal open path for non-regular files |
 | does not build | CVE-2026-138922 | `780cd10c8e78` | mainline | crypto: sa2ul - Fix HMAC key preparation |
 |  | CVE-2026-143368 | `d6c18cadfc6c` | mainline | netfilter: nft_reject: prevent unbounded recursion in output hooks |
