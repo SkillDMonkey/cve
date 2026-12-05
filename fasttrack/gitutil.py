@@ -236,14 +236,17 @@ def stable_backports(repo: Path, ref: str) -> dict[str, str]:
 
 
 _DIFF_FILE = re.compile(r"^diff --git a/(\S+) b/(\S+)$", re.M)
+# Quilt format, as in stable-queue: no "diff --git" line, only the ---/+++ pair.
+# /dev/null stands for a new or a deleted file.
+_QUILT_FILE = re.compile(r"^--- (?:a/(\S+)|/dev/null)[^\n]*\n\+\+\+ (?:b/(\S+)|/dev/null)", re.M)
 
 
 def patch_files(patch: str) -> list[str]:
-    """Files a patch touches, in order, from its diff headers."""
+    """Files a patch touches, in order, from its diff headers (git or quilt format)."""
     out: list[str] = []
-    for a, b in _DIFF_FILE.findall(patch):
+    for a, b in _DIFF_FILE.findall(patch) + _QUILT_FILE.findall(patch):
         for f in (a, b):
-            if f not in out:
+            if f and f not in out:
                 out.append(f)
     return out
 

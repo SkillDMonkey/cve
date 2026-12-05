@@ -44,6 +44,8 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  # Start build-test after a merge with the built-in token (see "Commit patches and reports").
+  actions: write
 
 jobs:
   # A run is due when the fingerprint is new (no cache entry for it yet), or on demand.
@@ -295,6 +297,7 @@ jobs:
         env:
           # PRs, pushes and issues as armbianworker; built-in token when the secret is absent.
           GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER || github.token }}
+          WORKER_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER != '' }}
         run: |
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # One path at a time: a path that does not exist fails the whole `git add`.
@@ -304,7 +307,9 @@ jobs:
           # main needs a PR (ruleset), and GitHub Actions cannot bypass it.
           # The bot opens one and merges it at once; it needs no approval.
           if ! git diff --cached --quiet; then
-            git diff --cached --quiet -- patches || echo "PATCHES_CHANGED=1" >> "$GITHUB_ENV"
+            patches_changed=0
+            git diff --cached --quiet -- patches || patches_changed=1
+            [ "$patches_changed" = 0 ] || echo "PATCHES_CHANGED=1" >> "$GITHUB_ENV"
             br="fasttrack/patches-${GITHUB_RUN_ID}"
             msg="patches: $(date -u '+%F %H:%M')"
             git checkout -q -b "$br"
@@ -321,6 +326,11 @@ jobs:
               sleep 30
             done
             gh pr merge "$url" --squash --delete-branch --subject "$msg" --body "$body"
+            # A merge with the built-in token starts no workflow, so build-test does not
+            # run on main. A dispatch is allowed with that token: start it here.
+            if [ "$WORKER_TOKEN" != true ] && [ "$patches_changed" = 1 ]; then
+              gh workflow run build-test.yml --ref "$GITHUB_REF_NAME" || echo "::warning::build-test dispatch failed"
+            fi
             git checkout -q "$GITHUB_REF_NAME"
             git pull -q origin "$GITHUB_REF_NAME"
           fi

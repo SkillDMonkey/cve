@@ -277,6 +277,11 @@ def _verify_one(repo: Path, ref: str, wt: gitutil.Worktree, c: Candidate,
                 c.verdict, c.reason = MISSING, str(e)
                 return
         c.subject = gitutil.commit_subject(repo, c.upstream, c.patch) or c.subject
+    # The build check and other_arch read the files from the diff headers. A patch
+    # with hunks but no readable header would pass them unchecked.
+    if not gitutil.patch_files(c.patch) and re.search(r"^@@ ", c.patch, re.M):
+        c.verdict, c.reason = CONFLICT, "cannot read the changed files from the diff headers"
+        return
     if other_arch(gitutil.patch_files(c.patch), arches):
         c.verdict, c.reason = OTHER_ARCH, "touches only architectures we do not build"
         c.files = gitutil.patch_files(c.patch)

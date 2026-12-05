@@ -187,6 +187,18 @@ class TestVulns(Fixture):
         self.assertIsNone(vulns.find(self.data / "vulns", "CVE-2026-9999"))
 
 
+class TestPatchFiles(unittest.TestCase):
+    def test_git_and_quilt_headers(self):
+        from fasttrack import gitutil
+        git = "diff --git a/mm/a.c b/mm/a.c\nindex 1..2 100644\n--- a/mm/a.c\n+++ b/mm/a.c\n@@ -1 +1 @@\n"
+        # stable-queue patches have no "diff --git" line; /dev/null marks new and deleted files.
+        quilt = ("--- a/drivers/x.c\t2026-01-01\n+++ b/drivers/x.c\n@@ -1 +1 @@\n"
+                 "--- /dev/null\n+++ b/drivers/new.h\n@@ -0,0 +1 @@\n"
+                 "--- a/drivers/old.c\n+++ /dev/null\n@@ -1 +0,0 @@\n")
+        self.assertEqual(gitutil.patch_files(git), ["mm/a.c"])
+        self.assertEqual(gitutil.patch_files(quilt), ["drivers/x.c", "drivers/new.h", "drivers/old.c"])
+
+
 class TestQueue(Fixture):
     def test_upstream_marker(self):
         q = load_queue(self.data / "stable-queue", (6, 18))
@@ -699,6 +711,36 @@ class TestBuildCheck(Fixture):
         self.assertIn("foo.c:7:1: error: broken build", a.build_log)
         self.assertNotIn(str(self.tmp), a.build_log)
         self.assertEqual([c.upstream for c in res.accepted], [self.D])
+
+    def quilt_queue(self, name, sha, body):
+        """Queue ``body`` in quilt format, as stable-queue has it: no diff --git or index lines."""
+        body = "\n".join(l for l in body.splitlines() if not l.startswith(("diff --git ", "index ")))
+        q = self.data / "stable-queue" / "queue-6.18"
+        (q / name).write_text(body.replace("\n\n", f"\n\ncommit {sha} upstream.\n\n", 1) + "\n")
+        (q / "series").write_text((q / "series").read_text() + name + "\n")
+        (self.data / "vulns" / "cve" / "published" / "2026" / "CVE-2026-0005.sha1").write_text(sha + "\n")
+        self.records = list(vulns.iter_records(self.data / "vulns"))
+
+    def test_quilt_format_queue_patch_is_build_checked(self):
+        foo = (self.repo / "foo.c").read_text().replace("foo line 11", "foo line 11 BROKEN")
+        F = commit(self.repo, "foo: queued fix", **{"foo.c": foo})
+        self.quilt_queue("quilt.patch", F, sh(self.repo, "git", "format-patch", "-1", "--stdout", F))
+        res = engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {},
+                                {"6.18": "6.18.2"}, remote="none", builder=fake_builder("BROKEN"))
+        c = next(c for c in res.candidates if c.upstream == F)
+        self.assertEqual(c.verdict, engine.CONFLICT)
+        self.assertIn("broken build", c.build_log)
+        self.assertNotIn(F, [c.upstream for c in res.accepted])
+
+    def test_patch_without_readable_headers_is_rejected(self):
+        foo = (self.repo / "foo.c").read_text().replace("foo line 11", "foo line 11 FIXED")
+        F = commit(self.repo, "foo: queued fix", **{"foo.c": foo})
+        body = sh(self.repo, "git", "format-patch", "-1", "--stdout", F)
+        self.quilt_queue("noheader.patch", F, body.replace("--- a/foo.c", "--- foo.c"))
+        res = engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {},
+                                {"6.18": "6.18.2"}, remote="none", builder=fake_builder("BROKEN"))
+        c = next(c for c in res.candidates if c.upstream == F)
+        self.assertEqual((c.verdict, c.reason), (engine.CONFLICT, "cannot read the changed files from the diff headers"))
 
     def test_file_broken_at_base_is_not_an_error(self):
         res = engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {},
