@@ -1,18 +1,8 @@
 # Kernel security fast-track
 
-**Events this run**
+## 6.18 (base 6.18.67, `18432203ad73`)
 
-- new-stable 6.18: 6.18.66 → 6.18.67
-- retired 6.18: 26 patch(es) (landed upstream or superseded)
-- new-stable 6.12: 6.12.120 → 6.12.121
-- retired 6.12: 39 patch(es) (landed upstream or superseded)
-- new-stable 6.1: 6.1.193 → 6.1.194
-- retired 6.1: 354 patch(es) (landed upstream or superseded)
-- new-stable 7.3: 7.3.7 → 7.3.8
-
-## 6.18 (base 6.18.67, `18432203ad73`) — kernel.org says 6.18.66; mirror may be stale
-
-Already in tree: 160 · Other architectures (not built): 5 · cve/ backports no longer needed: 3
+Already in tree: 147 · Other architectures (not built): 5 · cve/ backports no longer needed: 3
 
 ### Included (87)
 
@@ -185,13 +175,11 @@ Already in tree: 160 · Other architectures (not built): 5 · cve/ backports no 
 |  | CVE-2026-99792 | `2ff3730998b0` | mainline | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 
-### cve/ backport does not apply on this base (11)
+### cve/ backport does not apply on this base (9)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-74314 | `a3a81d247651` | claude | bpf: Cancel special fields on map value recycle |
-|  | CVE-2026-93270 | `—` | claude | bpf: Introduce jit_required flag and remove bpf_prog_has_kfunc_call() |
-|  | CVE-2026-93270 | `7a0855e73757` | claude | bpf: Disallow interpreter fallback for BPF_ADDR_PERCPU insn |
 |  | CVE-2026-98288 | `15989abd74f1` | claude | net: stmmac: fix TSO header length truncation |
 |  | CVE-2026-98869 | `d977dca7d073` | claude | bpf: Extract is_addr_space_cast32() utility function |
 |  | CVE-2026-98869 | `ef1ddbfcfaef` | claude | bpf: Track upper 32-bit register halves' liveness in compute_live_registers() |
@@ -233,9 +221,9 @@ Already in tree: 160 · Other architectures (not built): 5 · cve/ backports no 
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
-## 6.12 (base 6.12.121, `9d1a0a88d90a`) — kernel.org says 6.12.120; mirror may be stale
+## 6.12 (base 6.12.121, `9d1a0a88d90a`)
 
-Already in tree: 141 · Other architectures (not built): 11 · cve/ backports no longer needed: 1
+Already in tree: 132 · Other architectures (not built): 11 · cve/ backports no longer needed: 1
 
 ### Included (168)
 
@@ -634,9 +622,9 @@ Already in tree: 141 · Other architectures (not built): 11 · cve/ backports no
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
-## 6.1 (base 6.1.194, `4560fa720c48`) — kernel.org says 6.1.193; mirror may be stale
+## 6.1 (base 6.1.194, `4560fa720c48`)
 
-Already in tree: 112 · Other architectures (not built): 18 · cve/ backports no longer needed: 10
+Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no longer needed: 9
 
 ### Included (464)
 
@@ -1498,7 +1486,7 @@ Already in tree: 112 · Other architectures (not built): 18 · cve/ backports no
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
-## 7.3 (base 7.3.8, `5c9866169944`) — kernel.org says 7.3.7; mirror may be stale
+## 7.3 (base 7.3.8, `5c9866169944`)
 
 Already in tree: 147
 

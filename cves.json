@@ -360,24 +360,6 @@
       }
     ]
   },
-  "CVE-2024-26890": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "7a6d793e9ca8",
-        "source": "claude",
-        "subject": "Bluetooth: hci_h5: Add ability to allocate memory for private data",
-        "reason": "change already in tree"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "de4e88ec58c4",
-        "source": "claude",
-        "subject": "Bluetooth: btrtl: fix out of bounds memory access",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2024-26913": {
     "6.1": [
       {
@@ -4430,24 +4412,6 @@
       }
     ]
   },
-  "CVE-2025-38264": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "",
-        "source": "claude",
-        "subject": "llist: add interface to check if a node is on a list.",
-        "reason": "change already in tree"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "0bf04c874fcb",
-        "source": "claude",
-        "subject": "nvme-tcp: sanitize request list handling",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2025-38311": {
     "6.12": [
       {
@@ -5893,17 +5857,6 @@
       }
     ]
   },
-  "CVE-2025-71117": {
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "935a20d1bebf",
-        "source": "claude",
-        "subject": "block: Remove queue freezing from several sysfs store callbacks",
-        "reason": "stable backport abdad52fd8b1"
-      }
-    ]
-  },
   "CVE-2025-71129": {
     "6.1": [
       {
@@ -6171,17 +6124,6 @@
         "source": "claude",
         "subject": "ACPI: platform: Use acpi_bus_get_primary_device()",
         "patch": "patches/6.1/0255-a9ba4dd2f18b-acpi-platform-use-acpi-bus-get-primary-device.patch"
-      }
-    ]
-  },
-  "CVE-2026-100073": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "46e8e31771f4",
-        "source": "claude",
-        "subject": "ext4: fix transaction overflow during writeback",
-        "reason": "stable backport e54ca778adda"
       }
     ]
   },
@@ -10976,17 +10918,6 @@
       }
     ]
   },
-  "CVE-2026-43042": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "629ec78ef860",
-        "source": "claude",
-        "subject": "mpls: add seqcount to protect the platform_label{,s} pair",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2026-43053": {
     "6.1": [
       {
@@ -11712,17 +11643,6 @@
       }
     ]
   },
-  "CVE-2026-43500": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "aa54b1d27fe0",
-        "source": "claude",
-        "subject": "rxrpc: Also unshare DATA/RESPONSE packets when paged frags are present",
-        "reason": "stable backport f385dd9eeaca"
-      }
-    ]
-  },
   "CVE-2026-45858": {
     "6.1": [
       {
@@ -12001,22 +11921,6 @@
     ]
   },
   "CVE-2026-46153": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "fc69decc811b",
-        "source": "claude",
-        "subject": "8021q: use RCU for egress QoS mappings",
-        "reason": "stable backport fb4510b016f4"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "7dddc74af369",
-        "source": "claude",
-        "subject": "8021q: delete cleared egress QoS mappings",
-        "reason": "change already in tree"
-      }
-    ],
     "6.12": [
       {
         "status": "backported",
@@ -12101,17 +12005,6 @@
         "source": "stable-list",
         "subject": "mm/alloc_tag: clear codetag for pages allocated before",
         "patch": "patches/6.12/0025-6b1842775a46-mm-alloc-tag-clear-codetag-for-pages-allocated-befor.patch"
-      }
-    ]
-  },
-  "CVE-2026-46282": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "aac0a51b1670",
-        "source": "claude",
-        "subject": "iio: frequency: admv1013: fix NULL pointer dereference on str",
-        "reason": "stable backport 3d43fa6ea30c"
       }
     ]
   },
@@ -12345,15 +12238,6 @@
     ]
   },
   "CVE-2026-53091": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "7fb4c1967011",
-        "source": "claude",
-        "subject": "net: pull headers in qdisc_pkt_len_segs_init()",
-        "reason": "stable backport 7004a99dc626"
-      }
-    ],
     "6.1": [
       {
         "status": "backported",
@@ -12685,17 +12569,6 @@
       }
     ]
   },
-  "CVE-2026-53178": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "88e994c57a79",
-        "source": "stable-list",
-        "subject": "staging: rtl8723bs: rtw_mlme: add bounds checks before ie_length subtraction",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2026-53179": {
     "6.1": [
       {
@@ -12722,20 +12595,6 @@
         "source": "mainline",
         "subject": "zram: fix use-after-free in zram_bvec_write_partial()",
         "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "4e3c87b9421d",
-        "source": "claude",
-        "subject": "zram: fix synchronous reads",
-        "reason": "stable backport 14ed2744f439"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "1e9460d132cc",
-        "source": "claude",
-        "subject": "zram: return errors from read_from_bdev_sync",
-        "reason": "stable backport ff2fe2437f5f"
       }
     ]
   },
@@ -12845,15 +12704,6 @@
     ]
   },
   "CVE-2026-63805": {
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "4e67f504ee9d",
-        "source": "claude",
-        "subject": "crypto: nx - fix nx_crypto_ctx_exit argument",
-        "reason": "change already in tree"
-      }
-    ],
     "6.1": [
       {
         "status": "backported",
@@ -14942,15 +14792,6 @@
     ]
   },
   "CVE-2026-74752": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "3dbb44d88b1e",
-        "source": "stable-list",
-        "subject": "sctp: validate cookie AUTH state before use",
-        "reason": "change already in tree"
-      }
-    ],
     "6.1": [
       {
         "status": "backported",
@@ -15884,17 +15725,6 @@
       }
     ]
   },
-  "CVE-2026-89935": {
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "d378fceaafd7",
-        "source": "claude",
-        "subject": "iio: light: apds9306: fix PM reference leak in apds9306_read_data()",
-        "reason": "stable backport 170cab04b01c"
-      }
-    ]
-  },
   "CVE-2026-89938": {
     "6.1": [
       {
@@ -16431,17 +16261,6 @@
       }
     ]
   },
-  "CVE-2026-90373": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "6486e11a6e2f",
-        "source": "stable-list",
-        "subject": "wifi: mt76: mt7915: clear wcid mask under mutex after RCU pointer clear",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2026-90379": {
     "6.12": [
       {
@@ -16629,26 +16448,6 @@
       }
     ]
   },
-  "CVE-2026-93044": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "34746b5a84ec",
-        "source": "claude",
-        "subject": "bpf: Disallow interpreter fallback for arena-related insns",
-        "reason": "stable backport ec1aacde17be"
-      }
-    ],
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "34746b5a84ec",
-        "source": "claude",
-        "subject": "bpf: Disallow interpreter fallback for arena-related insns",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2026-93047": {
     "6.18": [
       {
@@ -16777,40 +16576,6 @@
         "source": "claude",
         "subject": "fs/resctrl: Fix UAF from worker threads when domains are removed",
         "patch": "patches/6.1/0224-2566b5cd6a27-fs-resctrl-fix-uaf-from-worker-threads-when-domains.patch"
-      }
-    ]
-  },
-  "CVE-2026-93135": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "9a6df65d5c6a",
-        "source": "claude",
-        "subject": "bpf: Introduce jit_required flag and remove bpf_prog_has_kfunc_call()",
-        "reason": "stable backport 0e2203928bf9"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "f1c27922576e",
-        "source": "claude",
-        "subject": "bpf: Reject programs with inlined helpers if JIT is not available",
-        "reason": "change already in tree"
-      }
-    ],
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "9a6df65d5c6a",
-        "source": "claude",
-        "subject": "bpf: Introduce jit_required flag and remove bpf_prog_has_kfunc_call()",
-        "reason": "stable backport 370b6ca4c9ac"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "f1c27922576e",
-        "source": "claude",
-        "subject": "bpf: Reject programs with inlined helpers if JIT is not available",
-        "reason": "change already in tree"
       }
     ]
   },
@@ -17018,33 +16783,6 @@
         "source": "mainline",
         "subject": "s390/vfio-ap: fix potential use of uninitialized apm_filtered bitmap",
         "reason": "drivers/s390/crypto/vfio_ap_ops.c: vfio_ap_mdev_hot_plug_cfg() in 6.1 has no apm_filtered bitmap."
-      }
-    ]
-  },
-  "CVE-2026-93270": {
-    "6.18": [
-      {
-        "status": "backport-stale",
-        "upstream": "",
-        "source": "claude",
-        "subject": "bpf: Introduce jit_required flag and remove bpf_prog_has_kfunc_call()",
-        "reason": "another patch of CVE-2026-93270/6.18 does not apply or build"
-      },
-      {
-        "status": "backport-stale",
-        "upstream": "7a0855e73757",
-        "source": "claude",
-        "subject": "bpf: Disallow interpreter fallback for BPF_ADDR_PERCPU insn",
-        "reason": "another patch of CVE-2026-93270/6.18 does not apply or build"
-      }
-    ],
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "7a0855e73757",
-        "source": "claude",
-        "subject": "bpf: Disallow interpreter fallback for BPF_ADDR_PERCPU insn",
-        "reason": "change already in tree"
       }
     ]
   },
@@ -17320,17 +17058,6 @@
         "source": "claude",
         "subject": "vxlan: initialize _md in vxlan_xmit_one()",
         "patch": "patches/6.1/0306-be83178bfc44-vxlan-initialize-md-in-vxlan-xmit-one.patch"
-      }
-    ]
-  },
-  "CVE-2026-97975": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "9b851b09b392",
-        "source": "claude",
-        "subject": "Bluetooth: hci_sysfs: Fix NULL pointer dereference in device_del()",
-        "reason": "change already in tree"
       }
     ]
   },
@@ -18556,15 +18283,6 @@
     ]
   },
   "CVE-2026-98284": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "ceac0de741bf",
-        "source": "claude",
-        "subject": "netlink: do not free nlk->groups while lockless readers can use it",
-        "reason": "change already in tree"
-      }
-    ],
     "6.12": [
       {
         "status": "backported",
@@ -19383,13 +19101,6 @@
         "source": "mainline",
         "subject": "RDMA/erdma: Use IRQ-safe XArray helpers for QP and CQ tables",
         "reason": "stable backport 8f1619c8c4c8"
-      },
-      {
-        "status": "superseded",
-        "upstream": "00baeade709f",
-        "source": "claude",
-        "subject": "RDMA/erdma: Use IRQ-safe XArray helpers for QP and CQ tables",
-        "reason": "the mainline fix applies unchanged or is in tree"
       }
     ],
     "7.3": [
@@ -19666,35 +19377,6 @@
       }
     ]
   },
-  "CVE-2026-98427": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "7f4a5ec6258f",
-        "source": "claude",
-        "subject": "net/sched: codel: bound the dropping loop per dequeue call",
-        "reason": "stable backport ed745a8f0c8a"
-      }
-    ],
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "7f4a5ec6258f",
-        "source": "claude",
-        "subject": "net/sched: codel: bound the dropping loop per dequeue call",
-        "reason": "stable backport 03020043996a"
-      }
-    ],
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "7f4a5ec6258f",
-        "source": "claude",
-        "subject": "net/sched: codel: bound the dropping loop per dequeue call",
-        "reason": "stable backport 6c827d04ba59"
-      }
-    ]
-  },
   "CVE-2026-98431": {
     "6.18": [
       {
@@ -19915,15 +19597,6 @@
     ]
   },
   "CVE-2026-98558": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "06e3f54e8b22",
-        "source": "stable-list",
-        "subject": "net: flush skb_defer_nodes in dev_cpu_dead()",
-        "reason": "change already in tree"
-      }
-    ],
     "6.12": [
       {
         "status": "backported",
@@ -20040,26 +19713,6 @@
         "source": "claude",
         "subject": "bpf: Reject pkt arguments in mutating subprogs",
         "patch": "patches/6.1/0335-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch"
-      }
-    ]
-  },
-  "CVE-2026-98598": {
-    "6.12": [
-      {
-        "status": "in-tree",
-        "upstream": "0346ec2f080b",
-        "source": "claude",
-        "subject": "ipv6: Prevent rt6_insert_exception() for dying fib6_info.",
-        "reason": "stable backport 4678c9d4ecd1"
-      }
-    ],
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "0346ec2f080b",
-        "source": "claude",
-        "subject": "ipv6: Prevent rt6_insert_exception() for dying fib6_info.",
-        "reason": "stable backport 2ac94a62ccf6"
       }
     ]
   },
@@ -20400,17 +20053,6 @@
         "source": "claude",
         "subject": "serial: core: fix NULL pointer dereference in serial_core_unregister_port()",
         "patch": "patches/6.12/0120-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch"
-      }
-    ]
-  },
-  "CVE-2026-98788": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "f35e3b578422",
-        "source": "claude",
-        "subject": "futex: Fix private hash use-after-free on resize",
-        "reason": "change already in tree"
       }
     ]
   },
@@ -21192,17 +20834,6 @@
       }
     ]
   },
-  "CVE-2026-98834": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "26300879cd8e",
-        "source": "claude",
-        "subject": "mtd: core: avoid double-free of OTP NVMEM device",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2026-98839": {
     "6.12": [
       {
@@ -21956,17 +21587,6 @@
       }
     ]
   },
-  "CVE-2026-98959": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "858bee1c7785",
-        "source": "claude",
-        "subject": "btrfs: fix xattr replace when multiple xattrs are packed in the same item",
-        "reason": "change already in tree"
-      }
-    ]
-  },
   "CVE-2026-98960": {
     "6.18": [
       {
@@ -22444,17 +22064,6 @@
       }
     ]
   },
-  "CVE-2026-99275": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "4d8930afa344",
-        "source": "claude",
-        "subject": "smb: client: reject short SESSION_SETUP responses",
-        "reason": "stable backport ec1d86a69a99"
-      }
-    ]
-  },
   "CVE-2026-99285": {
     "6.1": [
       {
@@ -22803,17 +22412,6 @@
       }
     ]
   },
-  "CVE-2026-99573": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "a1b4bd2c2c26",
-        "source": "claude",
-        "subject": "KVM: arm64: vgic: Stop the target vcpu when disabling LPIs",
-        "reason": "stable backport 8824385bbc5e"
-      }
-    ]
-  },
   "CVE-2026-99576": {
     "6.1": [
       {
@@ -22882,17 +22480,6 @@
       }
     ]
   },
-  "CVE-2026-99643": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "eadce52a9ef6",
-        "source": "claude",
-        "subject": "khugepaged: fix readahead lock inversion in collapse_file()",
-        "reason": "stable backport 1e3832ff4bfa"
-      }
-    ]
-  },
   "CVE-2026-99652": {
     "6.12": [
       {
@@ -22951,17 +22538,6 @@
         "source": "claude",
         "subject": "net: restore refcount ordering for lockless socket access",
         "patch": "patches/6.1/0457-5b5d8f351dd9-net-restore-refcount-ordering-for-lockless-socket-ac.patch"
-      }
-    ]
-  },
-  "CVE-2026-99701": {
-    "6.1": [
-      {
-        "status": "in-tree",
-        "upstream": "990d6c2194a9",
-        "source": "claude",
-        "subject": "mm/ksm: fix userfaultfd protection during merge and unmerge",
-        "reason": "stable backport eacdf038ba20"
       }
     ]
   },
