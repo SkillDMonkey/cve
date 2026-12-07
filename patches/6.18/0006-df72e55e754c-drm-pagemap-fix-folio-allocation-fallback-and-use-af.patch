@@ -1,21 +1,14 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: claude
+From 9361214927b22db267cd5dce6aa35bbd202236ac Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: df72e55e754c8d449321ddddad19a8bd3cb8d032
 X-Fasttrack-CVE: CVE-2026-89805
-X-Fasttrack-Backport: cve/CVE-2026-89805/6.18
+From: Sasha Levin <sashal@kernel.org>
+Date: Sat, 5 Dec 2026 18:15:07 +0000
+Subject: drm/pagemap: Fix folio allocation fallback and use-after-put
+
 From: Matthew Brost <matthew.brost@intel.com>
-Date: Sat, 31 Oct 2026 02:37:27 +0100
-Subject: [PATCH] drm/pagemap: Fix folio allocation fallback and use-after-put
 
 commit df72e55e754c8d449321ddddad19a8bd3cb8d032 upstream.
-
-[ Backport: only the use-after-put fix in the free_pages error path is
-  applied (compute order before put_page()). 6.18 lacks large zone device
-  private folios (d245f9b4ab80) and MIGRATE_PFN_COMPOUND, so source device
-  pages are always order 0: the higher-order allocation never happens and
-  the __GFP_NOWARN/order-0 fallback, the WARN_ON_ONCE and
-  drm_pagemap_migrate_populate_src_pages() are dropped as unreachable.
-  Both callers here already populate every entry of the source page array. ]
 
 drm_pagemap_migrate_populate_ram_pfn() had two issues when populating
 RAM PFNs with higher-order folios:
@@ -58,13 +51,15 @@ Assisted-by: GitHub_Copilot:claude-opus-5
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 Link: https://patch.msgid.link/20260902063504.3024362-2-matthew.brost@intel.com
-Signed-off-by: Igor Pecovnik <igor@armbian.com>
+[ adapted to 6.18.y: only the use-after-put hunk; no large device folios ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/gpu/drm/drm_pagemap.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/drm_pagemap.c b/drivers/gpu/drm/drm_pagemap.c
-index 4cd5182f8205..59459adf84cc 100644
+index 4cd5182f82051..59459adf84cc3 100644
 --- a/drivers/gpu/drm/drm_pagemap.c
 +++ b/drivers/gpu/drm/drm_pagemap.c
 @@ -532,11 +532,11 @@ static int drm_pagemap_migrate_populate_ram_pfn(struct vm_area_struct *vas,
@@ -81,3 +76,6 @@ index 4cd5182f8205..59459adf84cc 100644
  next_put:
  		i += NR_PAGES(order);
  	}
+-- 
+2.53.0
+
