@@ -5470,23 +5470,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-139452"
-    ],
-    "kev": false,
-    "upstream": "7a78c18bffc6e09016720681d791b799feb61783",
-    "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/hda/common/bind.c",
-      "sound/hda/common/codec.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-100053"
     ],
     "kev": false,
@@ -7569,6 +7552,23 @@
     "verdict": "needs-backport",
     "files": [
       "sound/core/timer.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-139452"
+    ],
+    "kev": false,
+    "upstream": "7a78c18bffc6e09016720681d791b799feb61783",
+    "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
+    "verdict": "needs-backport",
+    "files": [
+      "sound/hda/common/bind.c",
+      "sound/hda/common/codec.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -13847,25 +13847,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-143650"
-    ],
-    "kev": false,
-    "upstream": "37820a7c716636b6ea499cc73875617886f4377f",
-    "subject": "drm/amdkfd: Acquire buffers in CRIU queue restore (again)",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c",
-      "drivers/gpu/drm/amd/amdkfd/kfd_priv.h",
-      "drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c",
-      "drivers/gpu/drm/amd/amdkfd/kfd_queue.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-139636"
     ],
     "kev": false,
@@ -14514,25 +14495,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-143655"
-    ],
-    "kev": false,
-    "upstream": "566ed98e48be75a76eea34745815a51ba36687a8",
-    "subject": "drm/amdgpu: fix TLB invalidation fence handling v4",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-142815"
     ],
     "kev": false,
@@ -15070,25 +15032,6 @@
     "verdict": "needs-backport",
     "files": [
       "drivers/gpu/drm/amd/amdkfd/kfd_migrate.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143545"
-    ],
-    "kev": false,
-    "upstream": "018fe0700c569b50465b27d68deee7e9157e8e5f",
-    "subject": "riscv: signal: protect regs->status RMW from concurrent preemption",
-    "verdict": "needs-backport",
-    "files": [
-      "arch/riscv/include/asm/switch_to.h",
-      "arch/riscv/include/asm/vector.h",
-      "arch/riscv/kernel/kernel_mode_fpu.c",
-      "arch/riscv/kernel/signal.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -16176,25 +16119,6 @@
       "net/ipv4/esp4_offload.c",
       "net/ipv4/udp_offload.c",
       "net/ipv6/esp6_offload.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143649"
-    ],
-    "kev": false,
-    "upstream": "86aa8332ab2b2296cda98cde189e2ec539c4e1b3",
-    "subject": "drm/amdkfd: Acquire cwsr buffer during CRIU resume",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c",
-      "drivers/gpu/drm/amd/amdkfd/kfd_priv.h",
-      "drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c",
-      "drivers/gpu/drm/amd/amdkfd/kfd_queue.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",

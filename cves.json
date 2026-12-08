@@ -9772,15 +9772,6 @@
         "subject": "riscv: signal: protect regs->status RMW from concurrent preemption",
         "patch": "patches/6.12/0015-018fe0700c56-riscv-signal-protect-regs-status-rmw-from-concurrent.patch"
       }
-    ],
-    "6.1": [
-      {
-        "status": "needs-backport",
-        "upstream": "018fe0700c56",
-        "source": "mainline",
-        "subject": "riscv: signal: protect regs->status RMW from concurrent preemption",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
     ]
   },
   "CVE-2026-143546": {
@@ -10279,17 +10270,6 @@
       }
     ]
   },
-  "CVE-2026-143649": {
-    "6.1": [
-      {
-        "status": "needs-backport",
-        "upstream": "86aa8332ab2b",
-        "source": "mainline",
-        "subject": "drm/amdkfd: Acquire cwsr buffer during CRIU resume",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ]
-  },
   "CVE-2026-143650": {
     "6.18": [
       {
@@ -10301,15 +10281,6 @@
       }
     ],
     "6.12": [
-      {
-        "status": "needs-backport",
-        "upstream": "37820a7c7166",
-        "source": "mainline",
-        "subject": "drm/amdkfd: Acquire buffers in CRIU queue restore (again)",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.1": [
       {
         "status": "needs-backport",
         "upstream": "37820a7c7166",
@@ -10399,15 +10370,6 @@
       }
     ],
     "6.12": [
-      {
-        "status": "needs-backport",
-        "upstream": "566ed98e48be",
-        "source": "mainline",
-        "subject": "drm/amdgpu: fix TLB invalidation fence handling v4",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.1": [
       {
         "status": "needs-backport",
         "upstream": "566ed98e48be",

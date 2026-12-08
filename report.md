@@ -1,11 +1,5 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- added 6.18: 1 patch(es)
-- added 6.12: 19 patch(es)
-- added 6.1: 23 patch(es)
-
 ## 6.18 (base 6.18.67, `18432203ad73`)
 
 Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no longer needed: 6
@@ -510,7 +504,6 @@ Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-142815 | `c0632d2010ff` | mainline | ksmbd: track delivery of queued TCP writes |
 |  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
 |  | CVE-2026-139226 | `228e21764b38` | mainline | Drivers: hv: Run VMBus kexec cleanup from syscore shutdown |
-|  | CVE-2026-139452 | `7a78c18bffc6` | mainline | ALSA: hda: Disable unsol event handling at error and shutdown paths |
 |  | CVE-2026-100053 | `c8b349f9daf6` | mainline | ublk: let STOP_DEV cancel the server's commands before its release |
 |  | CVE-2026-143302 | `1f5bc40e33d8` | mainline | vhost-scsi: do not count PI bytes in the data length |
 |  | CVE-2026-100085 | `8276a44f0a0b` | mainline | serial: 8250_omap: set priv->line before enabling the IRQ |
@@ -636,6 +629,7 @@ Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-143679 | `b3a433f20f0a` | mainline | bpf, sockmap: Keep the parser and sk_data_ready in sync |
 |  | CVE-2026-143484 | `5a6fcabe156e` | mainline | ALSA: usb-audio: Don't queue playback URBs after stop |
 |  | CVE-2026-143483 | `8e324d767bdc` | mainline | ALSA: timer: Protect the slave instance flags with the timer lock |
+|  | CVE-2026-139452 | `7a78c18bffc6` | mainline | ALSA: hda: Disable unsol event handling at error and shutdown paths |
 |  | CVE-2025-68304 | `79a2d4678ba9` | mainline | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
 |  | CVE-2026-74314 | `a3a81d247651` | mainline | bpf: Cancel special fields on map value recycle |
 |  | CVE-2026-98288 | `15989abd74f1` | mainline | net: stmmac: fix TSO header length truncation |
@@ -1225,7 +1219,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-98295 | `d236517c264e` | claude | Bluetooth: coredump: Quiesce dump work on unregister |
 |  | CVE-2024-53177 | `a9685b409a03` | claude | smb: prevent use-after-free due to open_cached_dir error paths |
 
-### Needs a backport (257)
+### Needs a backport (253)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1288,7 +1282,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-138841 | `18e3e9798267` | mainline | mailbox: mtk-cmdq: Fix runtime PM leak in cmdq_mbox_flush() |
 |  | CVE-2026-143330 | `c9c1c1b7b31f` | mainline | vhost-vdpa: drop the parent's vq callback before the call fd is released |
 |  | CVE-2026-142926 | `96858e230843` | mainline | md/raid5: give the io_unit slab caches per-array names |
-|  | CVE-2026-143650 | `37820a7c7166` | mainline | drm/amdkfd: Acquire buffers in CRIU queue restore (again) |
 |  | CVE-2026-139636 | `48c72318ef1e` | mainline | HID: Intel-thc-hid: Intel-quicki2c: Use hid_safe_input_report() |
 |  | CVE-2026-139539 | `4c90b76e0198` | mainline | md: Fix the null-ptr-deref of 'mddev->private' while submitting IO |
 |  | CVE-2026-143448 | `1894ed9a664d` | mainline | RDMA/bnxt_re: Validate SRQ max_sge at create time |
@@ -1312,7 +1305,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
 |  | CVE-2026-143299 | `e498eb93f961` | mainline | virtio_ring: use shadow flags when detaching split descriptors |
 | does not build | CVE-2026-100057 | `2d36ec73836e` | mainline | net: erspan: set lltx to avoid sch_direct_xmit deadlock |
-|  | CVE-2026-143655 | `566ed98e48be` | mainline | drm/amdgpu: fix TLB invalidation fence handling v4 |
 |  | CVE-2026-142815 | `c0632d2010ff` | mainline | ksmbd: track delivery of queued TCP writes |
 |  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
 |  | CVE-2026-139226 | `228e21764b38` | mainline | Drivers: hv: Run VMBus kexec cleanup from syscore shutdown |
@@ -1342,7 +1334,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-99874 | `90d91a192751` | mainline | drm/amdkfd: Validate the control stack of a restored queue |
 |  | CVE-2026-99934 | `085bb18a0b91` | mainline | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
 |  | CVE-2026-143647 | `8cd5429d429e` | mainline | drm/amdkfd: Don't reuse a VRAM page that is still referenced |
-|  | CVE-2026-143545 | `018fe0700c56` | mainline | riscv: signal: protect regs->status RMW from concurrent preemption |
 |  | CVE-2026-99792 | `2ff3730998b0` | mainline | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-143316 | `5d005ded2cb1` | mainline | Bluetooth: L2CAP: Hold incoming data until encryption key size is known |
 |  | CVE-2026-142936 | `e21a6f39aa6d` | mainline | quota: initialize dquot cache before mounting rootfs |
@@ -1408,7 +1399,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143566 | `d369ba5a46c6` | mainline | mm/memfd: handle GUP pins more reliably when write-sealing |
 |  | CVE-2026-143223 | `d5f898d4c472` | mainline | af_unix: Convert unsigned long to u64 for GC. |
 |  | CVE-2026-143136 | `98d949a15ff9` | mainline | net: gro: invalidate frag0 after a pull |
-|  | CVE-2026-143649 | `86aa8332ab2b` | mainline | drm/amdkfd: Acquire cwsr buffer during CRIU resume |
 |  | CVE-2026-143220 | `908561cc4b4d` | mainline | net/mlx5: Use only loaded devices for PTP clock operations |
 |  | CVE-2026-143235 | `e5c463e5074a` | mainline | ublk: publish a new device by its id only once it is set up |
 |  | CVE-2026-142988 | `2f2fe3201029` | mainline | usb: xhci: disable the correct slot on alloc_dev failure |

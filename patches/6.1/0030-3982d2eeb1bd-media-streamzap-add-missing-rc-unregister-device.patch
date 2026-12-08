@@ -4,7 +4,7 @@ X-Fasttrack-Upstream: 3982d2eeb1bdf7a9c14e4ff69015cb456f11da51
 X-Fasttrack-CVE: CVE-2026-139071
 From: Sean Young <sean@mess.org>
 Date: Mon, 6 Jul 2026 12:25:43 +0100
-Subject: media: streamzap: Add missing rc_unregister_device()
+Subject: [PATCH] media: streamzap: Add missing rc_unregister_device()
 
 If usb_submit_urb() fails during probe, then the error path is missing a
 call to rc_unregister_device(), which will leak various things like the
@@ -19,7 +19,7 @@ Reviewed-by: Hans Verkuil <hverkuil+cisco@kernel.org>
  1 file changed, 1 insertion(+)
 
 diff --git a/drivers/media/rc/streamzap.c b/drivers/media/rc/streamzap.c
-index 307985d74fe8a..41195ad82734f 100644
+index 307985d74fe8a2..41195ad82734f2 100644
 --- a/drivers/media/rc/streamzap.c
 +++ b/drivers/media/rc/streamzap.c
 @@ -365,6 +365,7 @@ static int streamzap_probe(struct usb_interface *intf,
@@ -30,6 +30,3 @@ index 307985d74fe8a..41195ad82734f 100644
  	rc_free_device(sz->rdev);
  	usb_set_intfdata(intf, NULL);
  rc_dev_fail:
--- 
-cgit 1.3.1-korg
-
