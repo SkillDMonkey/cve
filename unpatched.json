@@ -5470,6 +5470,23 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-139452"
+    ],
+    "kev": false,
+    "upstream": "7a78c18bffc6e09016720681d791b799feb61783",
+    "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
+    "verdict": "needs-backport",
+    "files": [
+      "sound/hda/common/bind.c",
+      "sound/hda/common/codec.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-100053"
     ],
     "kev": false,
@@ -7552,23 +7569,6 @@
     "verdict": "needs-backport",
     "files": [
       "sound/core/timer.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139452"
-    ],
-    "kev": false,
-    "upstream": "7a78c18bffc6e09016720681d791b799feb61783",
-    "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/hda/common/bind.c",
-      "sound/hda/common/codec.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
