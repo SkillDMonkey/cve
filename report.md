@@ -2,18 +2,14 @@
 
 **Events this run**
 
-- added 6.18: 48 patch(es)
-- retired 6.18: 1 patch(es) (landed upstream or superseded)
-- added 6.12: 78 patch(es)
-- retired 6.12: 7 patch(es) (landed upstream or superseded)
-- added 6.1: 100 patch(es)
-- retired 6.1: 2 patch(es) (landed upstream or superseded)
+- added 6.18: 1 patch(es)
+- added 6.12: 1 patch(es)
 
 ## 6.18 (base 6.18.67, `18432203ad73`)
 
 Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no longer needed: 6
 
-### Included (134)
+### Included (135)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -71,6 +67,7 @@ Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-143470 | `d4e4cd04de2c` | stable-queue | ipvs: avoid stack overflow from recursive connection expiration |
 |  | CVE-2026-143316 | `5d005ded2cb1` | stable-queue | Bluetooth: L2CAP: Hold incoming data until encryption key size is known |
 |  | CVE-2026-143700 | `80184a7381c1` | stable-queue | bpf: Check that a program and a struct_ops map are for the same struct |
+|  | CVE-2026-80725 | `81be30c1f5f2` | stable-queue | net/ipv6: Drop HBH for BIG TCP on RX side |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
 |  | CVE-2026-98355 | `99c24a8968eb` | mainline | RDMA/rtrs: guard against null kobj name |
 |  | CVE-2026-98332 | `6f0a100df853` | mainline | wifi: mac80211: only operate on TDLS peers in the TDLS code |
@@ -275,7 +272,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no longer needed: 2
 
-### Included (257)
+### Included (258)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -378,6 +375,7 @@ Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-143470 | `d4e4cd04de2c` | stable-queue | ipvs: avoid stack overflow from recursive connection expiration |
 |  | CVE-2026-98364 | `9fa903b24b1f` | stable-queue | xfrm: hold net_device reference under RCU in bundle creation |
 |  | CVE-2026-89518 | `3dd52416e44a` | stable-queue | sched_ext: Fix this_rq() assumptions in dispatch kfuncs |
+|  | CVE-2026-80725 | `81be30c1f5f2` | stable-queue | net/ipv6: Drop HBH for BIG TCP on RX side |
 |  | CVE-2025-71302 | `efe24898485c` | mainline | drm/panthor: fix for dma-fence safe access rules |
 |  | CVE-2026-43369 | `062ea905fff7` | mainline | drm/amd: Fix NULL pointer dereference in device cleanup |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
