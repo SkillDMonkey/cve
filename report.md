@@ -2,8 +2,7 @@
 
 **Events this run**
 
-- added 6.18: 1 patch(es)
-- added 6.12: 1 patch(es)
+- added 6.1: 1 patch(es)
 
 ## 6.18 (base 6.18.67, `18432203ad73`)
 
@@ -750,7 +749,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no longer needed: 9
 
-### Included (585)
+### Included (586)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -879,6 +878,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143470 | `d4e4cd04de2c` | stable-queue | ipvs: avoid stack overflow from recursive connection expiration |
 |  | CVE-2026-143069 | `a155ef2ef795` | stable-queue | wifi: mac80211: fix use-after-free when MLO link setup is rolled back |
 |  | CVE-2026-98364 | `9fa903b24b1f` | stable-queue | xfrm: hold net_device reference under RCU in bundle creation |
+|  | CVE-2026-145921 | `7de69da15088` | stable-queue | gve: Fix race between stats query and queue reconfig |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
 |  | CVE-2025-68781 | `41ca62e3e21e` | mainline | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
@@ -1340,7 +1340,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-98295 | `d236517c264e` | claude | Bluetooth: coredump: Quiesce dump work on unregister |
 |  | CVE-2024-53177 | `a9685b409a03` | claude | smb: prevent use-after-free due to open_cached_dir error paths |
 
-### Needs a backport (155)
+### Needs a backport (154)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1475,7 +1475,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139788 | `1f2c5183fc09` | mainline | cipso: stop modifying live ip_options_rcu |
 |  | CVE-2026-143060 | `20bed0d6ff62` | mainline | ksmbd: evaluate the DACL in order for explicit access requests |
 |  | CVE-2026-143574 | `5367e14e92bb` | mainline | ipvs: wait grace period before reusing destinations |
-|  | CVE-2026-145921 | `7de69da15088` | mainline | gve: Fix race between stats query and queue reconfig |
 |  | CVE-2026-143761 | `348597b22005` | mainline | HID: magicmouse: disable the multitouch work on removal |
 | does not build | CVE-2026-143150 | `62754aad50d0` | mainline | tcp: fix request_sock use-after-free during Fast Open accept() |
 |  | CVE-2026-143186 | `3921fb102d78` | mainline | nsh: limit recursion in nsh_gso_segment() |
@@ -1697,6 +1696,12 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-99093 | `2fb552b0bee7` | mainline | mm: don't schedule deferred kernel page table freeing while booting — pagetable_free_kernel() and deferred kernel page-table freeing do not exist in 6.1. |
 |  | CVE-2026-99570 | `e74476ad8162` | mainline | f2fs: fix to invalidate curseg if change_curseg() fails — change_curseg() returns void in 6.1; error paths (245930617c9b) not in 6.1 |
 |  | CVE-2026-99151 | `55a67aa89342` | mainline | drm/amd/display: Fix NULL sink dereference in USB4 bandwidth functions — 8fa813b7fd1e brings the bug; 6.1 lacks it and the USB4 bandwidth code. |
+
+### Not affected per CVE record (stable queued the fix) (1)
+
+| | CVE | Upstream | Source | Subject |
+|---|---|---|---|---|
+| does not build | CVE-2026-89692 | `b036727d334b` | stable-queue | nfsd: clear CALLBACK_RUNNING on failed delegation recall queue |
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 

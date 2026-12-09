@@ -13611,23 +13611,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-145921"
-    ],
-    "kev": false,
-    "upstream": "7de69da15088ac2add08eb2b5f5c0a79fd461c1e",
-    "subject": "gve: Fix race between stats query and queue reconfig",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/ethernet/google/gve/gve.h",
-      "drivers/net/ethernet/google/gve/gve_main.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-143761"
     ],
     "kev": false,
