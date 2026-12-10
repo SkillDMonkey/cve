@@ -1,11 +1,14 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: mainline
+From 593980175389a05793f6060aa20e626330960395 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: 593980175389a05793f6060aa20e626330960395
 X-Fasttrack-CVE: CVE-2026-98376
 From: Guannan Wang <wgnbuaa@gmail.com>
 Date: Thu, 14 May 2026 15:44:54 +0800
-Subject: [PATCH] bpf: Use array_map_meta_equal for percpu array inner map
- replacement
+Subject: bpf: Use array_map_meta_equal for percpu array inner map replacement
+
+From: Guannan Wang <wgnbuaa@gmail.com>
+
+commit 593980175389a05793f6060aa20e626330960395 upstream.
 
 percpu_array_map_ops.map_meta_equal points to the generic
 bpf_map_meta_equal(), which does not compare max_entries.  When a
@@ -25,17 +28,16 @@ Signed-off-by: Guannan Wang <wgnbuaa@gmail.com>
 Acked-by: Mykyta Yatsenko <yatsenko@meta.com>
 Link: https://lore.kernel.org/r/20260514074454.77491-1-wgnbuaa@gmail.com
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/bpf/arraymap.c                         |  2 +-
- .../bpf/prog_tests/percpu_array_inner_map.c   | 57 +++++++++++++++++++
+ kernel/bpf/arraymap.c                                           |    2 
+ tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c |   57 ++++++++++
  2 files changed, 58 insertions(+), 1 deletion(-)
  create mode 100644 tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c
 
-diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
-index 5e25e0353509..dfb2110ab733 100644
 --- a/kernel/bpf/arraymap.c
 +++ b/kernel/bpf/arraymap.c
-@@ -827,7 +827,7 @@ const struct bpf_map_ops array_map_ops = {
+@@ -817,7 +817,7 @@ const struct bpf_map_ops array_map_ops =
  };
  
  const struct bpf_map_ops percpu_array_map_ops = {
@@ -44,9 +46,6 @@ index 5e25e0353509..dfb2110ab733 100644
  	.map_alloc_check = array_map_alloc_check,
  	.map_alloc = array_map_alloc,
  	.map_free = array_map_free,
-diff --git a/tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c b/tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c
-new file mode 100644
-index 000000000000..2a8b2381306b
 --- /dev/null
 +++ b/tools/testing/selftests/bpf/prog_tests/percpu_array_inner_map.c
 @@ -0,0 +1,57 @@

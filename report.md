@@ -2,13 +2,16 @@
 
 **Events this run**
 
-- added 6.1: 1 patch(es)
+- added 6.18: 5 patch(es)
+- added 6.12: 5 patch(es)
+- added 6.1: 5 patch(es)
+- added 7.3: 5 patch(es)
 
 ## 6.18 (base 6.18.67, `18432203ad73`)
 
 Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no longer needed: 6
 
-### Included (135)
+### Included (140)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -67,7 +70,13 @@ Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-143316 | `5d005ded2cb1` | stable-queue | Bluetooth: L2CAP: Hold incoming data until encryption key size is known |
 |  | CVE-2026-143700 | `80184a7381c1` | stable-queue | bpf: Check that a program and a struct_ops map are for the same struct |
 |  | CVE-2026-80725 | `81be30c1f5f2` | stable-queue | net/ipv6: Drop HBH for BIG TCP on RX side |
-|  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
+|  | CVE-2026-145923 | `d03e35d8317a` | stable-queue | xen/events: take xenbus device reference for events |
+|  | CVE-2026-145927 | `9a4a429a9682` | stable-queue | xen/blkback: avoid freeing xenbus-device before end of use |
+|  | CVE-2026-145924 | `dfcc1c2997ba` | stable-queue | xen/pciback: fix config space access validation |
+|  | CVE-2026-145925 | `eefd1a52182c` | stable-queue | xen-netback: serialise multicast filter list updates across queues |
+|  | CVE-2026-145926 | `d369d8cad458` | stable-queue | xen-netback: reset the hash configuration when the control ring goes away |
+|  | CVE-2026-98376 | `593980175389` | stable-queue | bpf: Use array_map_meta_equal for percpu array inner map replacement |
+|  | CVE-2026-98966 | `184b5ddf82d4` | stable-queue | bonding: fix the program leak when XDP is replaced |
 |  | CVE-2026-98355 | `99c24a8968eb` | mainline | RDMA/rtrs: guard against null kobj name |
 |  | CVE-2026-98332 | `6f0a100df853` | mainline | wifi: mac80211: only operate on TDLS peers in the TDLS code |
 |  | CVE-2026-138833 | `d350956d829f` | mainline | proc/task_mmu: handle special PMDs in clear_refs and pagemap |
@@ -75,7 +84,6 @@ Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-98824 | `6bdcdb31318c` | mainline | wifi: mac80211: validate TX status rate metadata |
 |  | CVE-2026-98551 | `24b620729e53` | mainline | perf/core: Fill branch entries with a single assignment |
 |  | CVE-2026-98810 | `6f63e919fe1e` | mainline | wifi: mac80211: fix slab-out-of-bounds read in ieee80211_monitor_select_queue() |
-|  | CVE-2026-98966 | `184b5ddf82d4` | mainline | bonding: fix the program leak when XDP is replaced |
 |  | CVE-2026-43174 | `5d540e450895` | claude | io_uring/zcrx: fix post open error handling |
 |  | CVE-2026-43326 | `415cb193bb97` | claude | sched_ext: Fix SCX_KICK_WAIT deadlock by deferring wait to balance callback |
 |  | CVE-2026-53106 | `350de5b8a9be` | claude | bpf: Do not allow deleting local storage in NMI |
@@ -271,7 +279,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no longer needed: 2
 
-### Included (258)
+### Included (263)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -375,6 +383,11 @@ Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-98364 | `9fa903b24b1f` | stable-queue | xfrm: hold net_device reference under RCU in bundle creation |
 |  | CVE-2026-89518 | `3dd52416e44a` | stable-queue | sched_ext: Fix this_rq() assumptions in dispatch kfuncs |
 |  | CVE-2026-80725 | `81be30c1f5f2` | stable-queue | net/ipv6: Drop HBH for BIG TCP on RX side |
+|  | CVE-2026-145923 | `d03e35d8317a` | stable-queue | xen/events: take xenbus device reference for events |
+|  | CVE-2026-145927 | `9a4a429a9682` | stable-queue | xen/blkback: avoid freeing xenbus-device before end of use |
+|  | CVE-2026-145924 | `dfcc1c2997ba` | stable-queue | xen/pciback: fix config space access validation |
+|  | CVE-2026-145925 | `eefd1a52182c` | stable-queue | xen-netback: serialise multicast filter list updates across queues |
+|  | CVE-2026-145926 | `d369d8cad458` | stable-queue | xen-netback: reset the hash configuration when the control ring goes away |
 |  | CVE-2025-71302 | `efe24898485c` | mainline | drm/panthor: fix for dma-fence safe access rules |
 |  | CVE-2026-43369 | `062ea905fff7` | mainline | drm/amd: Fix NULL pointer dereference in device cleanup |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
@@ -749,7 +762,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no longer needed: 9
 
-### Included (586)
+### Included (591)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -879,6 +892,11 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143069 | `a155ef2ef795` | stable-queue | wifi: mac80211: fix use-after-free when MLO link setup is rolled back |
 |  | CVE-2026-98364 | `9fa903b24b1f` | stable-queue | xfrm: hold net_device reference under RCU in bundle creation |
 |  | CVE-2026-145921 | `7de69da15088` | stable-queue | gve: Fix race between stats query and queue reconfig |
+|  | CVE-2026-145923 | `d03e35d8317a` | stable-queue | xen/events: take xenbus device reference for events |
+|  | CVE-2026-145927 | `9a4a429a9682` | stable-queue | xen/blkback: avoid freeing xenbus-device before end of use |
+|  | CVE-2026-145924 | `dfcc1c2997ba` | stable-queue | xen/pciback: fix config space access validation |
+|  | CVE-2026-145925 | `eefd1a52182c` | stable-queue | xen-netback: serialise multicast filter list updates across queues |
+|  | CVE-2026-145926 | `d369d8cad458` | stable-queue | xen-netback: reset the hash configuration when the control ring goes away |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
 |  | CVE-2025-68781 | `41ca62e3e21e` | mainline | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
@@ -1709,10 +1727,15 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 147
 
-### Included (1)
+### Included (6)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
+|  | CVE-2026-145923 | `d03e35d8317a` | stable-queue | xen/events: take xenbus device reference for events |
+|  | CVE-2026-145927 | `9a4a429a9682` | stable-queue | xen/blkback: avoid freeing xenbus-device before end of use |
+|  | CVE-2026-145924 | `dfcc1c2997ba` | stable-queue | xen/pciback: fix config space access validation |
+|  | CVE-2026-145925 | `eefd1a52182c` | stable-queue | xen-netback: serialise multicast filter list updates across queues |
+|  | CVE-2026-145926 | `d369d8cad458` | stable-queue | xen-netback: reset the hash configuration when the control ring goes away |
 |  | CVE-2026-98941 | `40554d1221e3` | mainline | ext4: don't enable large folios on encrypted inodes |
 
 ### Not affected (reviewed) (7)
