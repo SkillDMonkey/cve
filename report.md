@@ -1,12 +1,5 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- added 6.18: 5 patch(es)
-- added 6.12: 5 patch(es)
-- added 6.1: 5 patch(es)
-- added 7.3: 5 patch(es)
-
 ## 6.18 (base 6.18.67, `18432203ad73`)
 
 Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no longer needed: 6
@@ -755,6 +748,13 @@ Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-98839 | `39495ef5d6f8` | mainline | vt: selection: Fix unsigned underflow and slab-out-of-bounds read in paste_selection() — 6.12 checks buf_len > pasted under the lock in the loop |
 |  | CVE-2026-98983 | `0b6f31a3c0b1` | mainline | unshare: don't drop active namespace references that were never taken — active ns refs (3a18f809184b) not in 6.12; put_nsproxy() only drops refs the new nsproxy owns |
 |  | CVE-2026-99093 | `2fb552b0bee7` | mainline | mm: don't schedule deferred kernel page table freeing while booting — no deferred kernel page-table freeing (pagetable_free_kernel()) in 6.12 |
+
+### Not affected per CVE record (stable queued the fix) (2)
+
+| | CVE | Upstream | Source | Subject |
+|---|---|---|---|---|
+|  | CVE-2026-90059 | `23680bf5f8c6` | stable-queue | net: stmmac: restore NET_IP_ALIGN in the RX DMA offset — stmmac zero-copy RX (df542f669307) not in 6.12 |
+|  | CVE-2026-98571 | `0a7822e34a0b` | stable-queue | net: stmmac: clear stale buf->page after recycling on skb build failure — stmmac zero-copy RX (df542f669307) not in 6.12 |
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
@@ -1715,11 +1715,12 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-99570 | `e74476ad8162` | mainline | f2fs: fix to invalidate curseg if change_curseg() fails — change_curseg() returns void in 6.1; error paths (245930617c9b) not in 6.1 |
 |  | CVE-2026-99151 | `55a67aa89342` | mainline | drm/amd/display: Fix NULL sink dereference in USB4 bandwidth functions — 8fa813b7fd1e brings the bug; 6.1 lacks it and the USB4 bandwidth code. |
 
-### Not affected per CVE record (stable queued the fix) (1)
+### Not affected per CVE record (stable queued the fix) (2)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 | does not build | CVE-2026-89692 | `b036727d334b` | stable-queue | nfsd: clear CALLBACK_RUNNING on failed delegation recall queue |
+|  | CVE-2025-38240 | `106a6de46cf4` | stable-queue | drm/mediatek: dp: drm_err => dev_err in HPD path to avoid NULL ptr |
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 

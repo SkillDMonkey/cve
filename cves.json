@@ -4412,6 +4412,17 @@
       }
     ]
   },
+  "CVE-2025-38240": {
+    "6.1": [
+      {
+        "status": "not-affected-record",
+        "upstream": "106a6de46cf4",
+        "source": "stable-queue",
+        "subject": "drm/mediatek: dp: drm_err => dev_err in HPD path to avoid NULL ptr",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ]
+  },
   "CVE-2025-38311": {
     "6.12": [
       {
@@ -17943,6 +17954,17 @@
       }
     ]
   },
+  "CVE-2026-90059": {
+    "6.12": [
+      {
+        "status": "not-affected-record",
+        "upstream": "23680bf5f8c6",
+        "source": "stable-queue",
+        "subject": "net: stmmac: restore NET_IP_ALIGN in the RX DMA offset",
+        "reason": "stmmac zero-copy RX (df542f669307) not in 6.12"
+      }
+    ]
+  },
   "CVE-2026-90098": {
     "6.18": [
       {
@@ -21838,6 +21860,17 @@
         "source": "claude",
         "subject": "net: dsa: mt7530: fix NULL dereference on unbind of MT7531 and MT7621",
         "patch": "patches/6.1/0466-c2cdef41e0b4-net-dsa-mt7530-fix-null-dereference-on-unbind-of-mt7.patch"
+      }
+    ]
+  },
+  "CVE-2026-98571": {
+    "6.12": [
+      {
+        "status": "not-affected-record",
+        "upstream": "0a7822e34a0b",
+        "source": "stable-queue",
+        "subject": "net: stmmac: clear stale buf->page after recycling on skb build failure",
+        "reason": "stmmac zero-copy RX (df542f669307) not in 6.12"
       }
     ]
   },
