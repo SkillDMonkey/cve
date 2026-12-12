@@ -1164,6 +1164,154 @@
       "run": null
     }
   },
+  "CVE-2026-139235": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139237": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139239": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139402": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139403": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139434": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139550": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: FBNIC (Meta server NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139671": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139774": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139795": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: MICROSOFT_MANA (Azure NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-142898": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-143640": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_VC4 is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs); bcm2711 builds it on raspberrypi/linux, a vendor kernel this repository does not cover",
+      "run": null
+    }
+  },
+  "CVE-2026-143641": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_VC4 is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs); bcm2711 builds it on raspberrypi/linux, a vendor kernel this repository does not cover",
+      "run": null
+    }
+  },
+  "CVE-2026-143643": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_VC4 is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs); bcm2711 builds it on raspberrypi/linux, a vendor kernel this repository does not cover",
+      "run": null
+    }
+  },
   "CVE-2026-22983": {
     "6.1": {
       "cost": null,
