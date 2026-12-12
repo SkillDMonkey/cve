@@ -1252,6 +1252,16 @@
       "run": null
     }
   },
+  "CVE-2026-139738": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: ATH12K is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
   "CVE-2026-139774": {
     "6.18": {
       "cost": null,
@@ -1279,6 +1289,16 @@
       "head": "6.12.121",
       "outcome": "unpatched",
       "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-142930": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: ATH12K is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
       "run": null
     }
   },
@@ -3435,6 +3455,16 @@
       "date": "2026-10-31",
       "head": "6.18.60",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-97515": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "The false SLVSTART is a quirk of the Nuvoton NPCM845 I3C controller (SVC_I3C_QUIRK_FALSE_SLVSTART); svc-i3c-master in 6.1 only supports silvaco,i3c-master, without NPCM845",
       "run": null
     }
   },
