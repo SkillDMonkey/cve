@@ -2,8 +2,7 @@
 
 **Events this run**
 
-- retired 6.12: 1 patch(es) (landed upstream or superseded)
-- retired 6.1: 1 patch(es) (landed upstream or superseded)
+- added 6.12: 1 patch(es)
 
 ## 6.18 (base 6.18.67, `18432203ad73`)
 
@@ -264,12 +263,13 @@ Already in tree: 147 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-98983 | `0b6f31a3c0b1` | mainline | unshare: don't drop active namespace references that were never taken — active ns refcount (3a18f809184b) not in 6.18; put_nsproxy() is plain refcount |
 |  | CVE-2026-98938 | `9a7931e847f3` | mainline | rust: irq: pass RegistrationInner as cookie to request_irq — fix already in 6.18.y as 8f317daa50fe |
 
-### Not affected per CVE record (stable queued the fix) (2)
+### Not affected per CVE record (stable queued the fix) (3)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-68094 | `18d62044cda7` | stable-queue | sched_ext: Preserve rq tracking across local DSQ dispatch |
 |  | CVE-2026-89518 | `3dd52416e44a` | stable-queue | sched_ext: Fix this_rq() assumptions in dispatch kfuncs |
+|  | CVE-2026-72401 | `26490a375cb9` | stable-queue | bpf: Fix insn_aux_data leak on verifier err_free_env path |
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
@@ -277,7 +277,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no longer needed: 2
 
-### Included (262)
+### Included (263)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -385,6 +385,7 @@ Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-145924 | `dfcc1c2997ba` | stable-queue | xen/pciback: fix config space access validation |
 |  | CVE-2026-145925 | `eefd1a52182c` | stable-queue | xen-netback: serialise multicast filter list updates across queues |
 |  | CVE-2026-145926 | `d369d8cad458` | stable-queue | xen-netback: reset the hash configuration when the control ring goes away |
+|  | CVE-2026-74702 | `42bc45df5905` | stable-queue | vhost-scsi: reject feature changes after endpoint |
 |  | CVE-2025-71302 | `efe24898485c` | mainline | drm/panthor: fix for dma-fence safe access rules |
 |  | CVE-2026-43369 | `062ea905fff7` | mainline | drm/amd: Fix NULL pointer dereference in device cleanup |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
@@ -754,12 +755,13 @@ Already in tree: 132 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-98983 | `0b6f31a3c0b1` | mainline | unshare: don't drop active namespace references that were never taken — active ns refs (3a18f809184b) not in 6.12; put_nsproxy() only drops refs the new nsproxy owns |
 |  | CVE-2026-99093 | `2fb552b0bee7` | mainline | mm: don't schedule deferred kernel page table freeing while booting — no deferred kernel page-table freeing (pagetable_free_kernel()) in 6.12 |
 
-### Not affected per CVE record (stable queued the fix) (2)
+### Not affected per CVE record (stable queued the fix) (3)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-90059 | `23680bf5f8c6` | stable-queue | net: stmmac: restore NET_IP_ALIGN in the RX DMA offset — stmmac zero-copy RX (df542f669307) not in 6.12 |
 |  | CVE-2026-98571 | `0a7822e34a0b` | stable-queue | net: stmmac: clear stale buf->page after recycling on skb build failure — stmmac zero-copy RX (df542f669307) not in 6.12 |
+|  | CVE-2026-45951 | `ccd2d799ed44` | stable-queue | bpf: Fix a potential use-after-free of BTF object |
 
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
