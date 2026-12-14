@@ -1,0 +1,170 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: cf533b4d3630b229d78ad55567c5db2f365052a2
+X-Fasttrack-CVE: CVE-2026-138919
+X-Fasttrack-Backport: cve/CVE-2026-138919/6.1
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Sun, 13 Dec 2026 06:43:10 +0000
+Subject: [PATCH] KVM: arm64: Validate the host vCPU's VM before reading it
+ under pKVM
+
+commit cf533b4d3630b229d78ad55567c5db2f365052a2 upstream.
+
+[ Backport:
+- Upstream declares pkvm_vcpu_get_kvm()/pkvm_vcpu_put_kvm() in
+  arch/arm64/kvm/hyp/include/nvhe/pkvm.h; that file does not exist in this
+  series, so the declarations go into nvhe/trap_handler.h, which already
+  declares the EL2 helper of pkvm.c (__pkvm_vcpu_init_traps), and
+  adjust_pc.h includes it under __KVM_NVHE_HYPERVISOR__ together with
+  asm/kvm_mmu.h, which provides kern_hyp_va() in this series.
+- The loaded-vCPU branch of upstream's pkvm_vcpu_get_kvm() (the hyp VM of
+  the vCPU, via pkvm_get_loaded_hyp_vm()/pkvm_get_loaded_hyp_vcpu()) has
+  no counterpart here: the pKVM of this series has no pkvm_hyp_vcpu/
+  pkvm_hyp_vm objects and no loaded-vCPU tracking.
+- The pin/unpin path (hyp_pin_shared_mem()/hyp_unpin_shared_mem()) does
+  not exist either: the struct kvm of the host is directly mapped in the
+  EL2 linear map, so the pointer the host passes cannot be validated,
+  only avoided.
+- pkvm_vcpu_get_kvm() therefore always returns NULL and
+  pkvm_vcpu_put_kvm() does nothing: enter_exception64 keeps the upstream
+  fail-safe (a NULL VM leaves TCO clear) instead of dereferencing the
+  host-writable pointer. MTE VMs running under pKVM on this series do not
+  get PSR_TCO set on injected exceptions, the same consequence the
+  upstream fail-safe has for a pointer the host never shared.
+]
+
+On an MTE-capable host under pKVM, enter_exception64() reads the VM's
+MTE flag through vcpu->kvm, which for a host vCPU is a host-writable
+pointer nothing validates. The host can point it at any address in the
+hyp linear map and read back bit 1 of that word through PSR_TCO in the
+vCPU's CPSR, or panic the hypervisor with an unmapped one.
+
+Get the VM through a get/put pair around the read: a loaded vCPU's is
+the hyp VM, an unloaded host vCPU's is read once and pinned, and a
+pointer the host never shared leaves TCO clear.
+
+Fixes: ea7fc1bb1cd1b ("KVM: arm64: Introduce MTE VM feature")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/20260914070536.877D91F000FF@smtp.kernel.org/
+Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
+Reviewed-by: Joey Gouly <joey.gouly@arm.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261001135711.1640520-3-fuad.tabba@linux.dev
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+---
+ arch/arm64/kvm/hyp/exception.c                |  5 +++-
+ arch/arm64/kvm/hyp/include/hyp/adjust_pc.h    | 29 +++++++++++++++++++
+ .../arm64/kvm/hyp/include/nvhe/trap_handler.h |  2 ++
+ arch/arm64/kvm/hyp/nvhe/pkvm.c                | 22 ++++++++++++++
+ 4 files changed, 57 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/kvm/hyp/exception.c b/arch/arm64/kvm/hyp/exception.c
+index 791d3de76771..46e7a2028697 100644
+--- a/arch/arm64/kvm/hyp/exception.c
++++ b/arch/arm64/kvm/hyp/exception.c
+@@ -82,6 +82,7 @@ static void enter_exception64(struct kvm_vcpu *vcpu, unsigned long target_mode,
+ 			      enum exception_type type)
+ {
+ 	unsigned long sctlr, vbar, old, new, mode;
++	struct kvm *kvm;
+ 	u64 exc_offset;
+ 
+ 	mode = *vcpu_cpsr(vcpu) & (PSR_MODE_MASK | PSR_MODE32_BIT);
+@@ -116,8 +117,10 @@ static void enter_exception64(struct kvm_vcpu *vcpu, unsigned long target_mode,
+ 	new |= (old & PSR_C_BIT);
+ 	new |= (old & PSR_V_BIT);
+ 
+-	if (kvm_has_mte(kern_hyp_va(vcpu->kvm)))
++	kvm = vcpu_get_kvm(vcpu);
++	if (kvm && kvm_has_mte(kvm))
+ 		new |= PSR_TCO_BIT;
++	vcpu_put_kvm(vcpu, kvm);
+ 
+ 	new |= (old & PSR_DIT_BIT);
+ 
+diff --git a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
+index 4fdfeabefeb4..7d0719cc7a2d 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
++++ b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
+@@ -13,6 +13,35 @@
+ #include <asm/kvm_emulate.h>
+ #include <asm/kvm_host.h>
+ 
++#ifdef __KVM_NVHE_HYPERVISOR__
++#include <asm/kvm_mmu.h>
++#include <nvhe/trap_handler.h>
++
++/* Under pKVM a host vCPU's ->kvm is host-writable. */
++static inline struct kvm *vcpu_get_kvm(struct kvm_vcpu *vcpu)
++{
++	if (is_protected_kvm_enabled())
++		return pkvm_vcpu_get_kvm(vcpu);
++
++	return kern_hyp_va(vcpu->kvm);
++}
++
++static inline void vcpu_put_kvm(struct kvm_vcpu *vcpu, struct kvm *kvm)
++{
++	if (is_protected_kvm_enabled())
++		pkvm_vcpu_put_kvm(vcpu, kvm);
++}
++#else
++static inline struct kvm *vcpu_get_kvm(struct kvm_vcpu *vcpu)
++{
++	return vcpu->kvm;
++}
++
++static inline void vcpu_put_kvm(struct kvm_vcpu *vcpu, struct kvm *kvm)
++{
++}
++#endif
++
+ static inline void kvm_skip_instr(struct kvm_vcpu *vcpu)
+ {
+ 	if (vcpu_mode_is_32bit(vcpu)) {
+diff --git a/arch/arm64/kvm/hyp/include/nvhe/trap_handler.h b/arch/arm64/kvm/hyp/include/nvhe/trap_handler.h
+index 45a84f0ade04..aebcf791ea1b 100644
+--- a/arch/arm64/kvm/hyp/include/nvhe/trap_handler.h
++++ b/arch/arm64/kvm/hyp/include/nvhe/trap_handler.h
+@@ -16,5 +16,7 @@
+ 				type name = (type)cpu_reg(ctxt, (reg))
+ 
+ void __pkvm_vcpu_init_traps(struct kvm_vcpu *vcpu);
++struct kvm *pkvm_vcpu_get_kvm(struct kvm_vcpu *vcpu);
++void pkvm_vcpu_put_kvm(struct kvm_vcpu *vcpu, struct kvm *kvm);
+ 
+ #endif /* __ARM64_KVM_NVHE_TRAP_HANDLER_H__ */
+diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+index 6042cdd3d887..fc5367dd3366 100644
+--- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
++++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+@@ -11,6 +11,28 @@
+ 
+ unsigned int kvm_host_sve_max_vl;
+ 
++/*
++ * Get the VM of a vCPU for reading under pKVM, and put it back afterwards.
++ *
++ * Upstream returns the hyp VM of a loaded vCPU, or pins the host's struct
++ * kvm once for an unloaded one, and returns NULL when the pointer was never
++ * shared. None of that machinery exists in this series: the pKVM here has no
++ * pkvm_hyp_vcpu/pkvm_hyp_vm objects, no loaded-vCPU tracking
++ * (pkvm_get_loaded_hyp_vcpu) and no shared-memory pinning
++ * (hyp_pin_shared_mem), and the struct kvm the host passes is directly
++ * mapped in the EL2 linear map with nothing able to validate it. Fail safe
++ * like upstream does for a pointer the host never shared: return NULL, so
++ * callers leave TCO clear instead of dereferencing a host-writable pointer.
++ */
++struct kvm *pkvm_vcpu_get_kvm(struct kvm_vcpu *vcpu)
++{
++	return NULL;
++}
++
++void pkvm_vcpu_put_kvm(struct kvm_vcpu *vcpu, struct kvm *kvm)
++{
++}
++
+ /*
+  * Set trap register values based on features in ID_AA64PFR0.
+  */

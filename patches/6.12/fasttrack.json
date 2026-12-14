@@ -237,7 +237,11 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "5623eb1ed035f01dfa620366a82b667545b10c82"
+        "49178fcbe9dc4603b66ca0b5c5e811f302b23460",
+        "5623eb1ed035f01dfa620366a82b667545b10c82",
+        "6e6305cd63e502d323a6e4c9ee4c62fdb40cdafb",
+        "8c9c12d51e32fa9902ca45d86e91685ed3e9cfb8",
+        "effc52db2d9679e34799634b21413d86917cff4c"
       ],
       "unaffected": true
     },
@@ -2241,6 +2245,8 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
+        "29a12d1473883144cd9480f59f76d79056b9d3df",
+        "722a953a43798f6cf66c94f2f6022aa5a118cfd7",
         "bf2d650391be508dd8b5e188b65ed32300cf3489"
       ],
       "unaffected": true
@@ -5302,6 +5308,234 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90040/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "8276a44f0a0b68c07b2331cc0058036ac4c4190d",
+      "subject": "serial: 8250_omap: set priv->line before enabling the IRQ",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-100085"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0264-8276a44f0a0b-serial-8250-omap-set-priv-line-before-enabling-the-i.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-100085/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "780cd10c8e78f97ed768be229acff0ffd5483477",
+      "subject": "crypto: sa2ul - Fix HMAC key preparation",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-138922"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0265-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-138922/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "415ad9147484a9994ad7963c46aaf56e14dd3b49",
+      "subject": "ocfs2: reject inconsistent local xattr entries",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139080"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0266-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139080/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "79ff49a72c06abdf76872dccc687e2a83c4f407f",
+      "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139085"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0267-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139085/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "c6dc0a288d4e787c578d7ab0464b9c943ad88ecc",
+      "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139321"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0268-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139321/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "309f7a5585aeaf77d3d7c27304ac97e515447dac",
+      "subject": "libfs: walk offset directories in offset order",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143261"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0269-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143261/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "050f2adb60434a2b4dee2cf3350269379a32cf72",
+      "subject": "ipv6: gro: limit the number of extension headers",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143579"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0270-050f2adb6043-ipv6-gro-limit-the-number-of-extension-headers.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143579/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "700e5c063fd765fd09c1007ec8a927bddd82798b",
+      "subject": "fgraph: Allocate shadow stacks inline with GFP_NOWAIT",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143612"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0271-700e5c063fd7-fgraph-allocate-shadow-stacks-inline-with-gfp-nowait.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143612/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "8ae3f4067ba4ae3a15581392f6dac422e3d3def0",
+      "subject": "seg6: ensure packet data is writable before modifying SRH and IPv6 DA",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98802"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0272-8ae3f4067ba4-seg6-ensure-packet-data-is-writable-before-modifying.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98802/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "085bb18a0b91007f04ddca13af30277c78040157",
+      "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99934"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0273-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99934/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "4cf50332b5384ea13f6f896d5cf84e05b5b6484a",
+      "subject": "crypto: rsassa-pkcs1 - reject undersized keys when signing",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139706"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0274-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139706/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "68c11eed4f8097ef1b71c30679e96eb654df29e0",
+      "subject": "KVM: arm64: Sanitise ID_AA64MMFR3_EL1.S1P[IO]E",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99906"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0275-68c11eed4f80-kvm-arm64-sanitise-id-aa64mmfr3-el1-s1p-io-e.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99906/6.12",
       "bug_commits": [],
       "unaffected": false
     }

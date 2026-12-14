@@ -1,0 +1,295 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 20bed0d6ff62d985fe8222958825504b8aad4e88
+X-Fasttrack-CVE: CVE-2026-143060
+X-Fasttrack-Backport: cve/CVE-2026-143060/6.18
+From: Ian Bridges <icb@fastmail.org>
+Date: Sat, 12 Dec 2026 15:44:24 +0000
+Subject: [PATCH] ksmbd: evaluate the DACL in order for explicit access
+ requests
+
+commit 20bed0d6ff62d985fe8222958825504b8aad4e88 upstream.
+
+[ Backport:
+- 6.18's smb_check_perm_dacl has no strict parameter, so the signature only gains authenticated
+- 6.18 has no group ACE (member), grp_granted/grp_allowed/grp_denied or object ACE (obj_deny) handling, so exact SID matching covers only the caller, Everyone and Authenticated Users; the tree's OWNER RIGHTS ACEs are not counted as grants as upstream counts them, they only keep suppressing the owner's implicit READ_CONTROL and WRITE_DAC through or_ace, and the single-ACE keep for object deny ACEs does not apply
+- 6.18 evaluates MAXIMUM_ALLOWED in its own block and the explicit request in its own ordered loop instead of one shared loop; the MAXIMUM_ALLOWED block and its ACE lookup loop are left unchanged
+- or_ace is tracked in the ordered loop for explicit requests, because the old ACE lookup loop now runs only for MAXIMUM_ALLOWED requests
+- authusers = authenticated || maximal collapses to authenticated because the ordered loop runs only for explicit requests
+- the other two smb2pdu.c call sites (app_instance, query_dir) do not exist in 6.18; only the smb2_create call site is updated
+- fs/smb/server/tests/smbacl_kunit.c does not exist in 6.18, so its hunk is dropped
+]
+
+For requests without MAXIMUM_ALLOWED, smb_check_perm_dacl() selects one
+ACE instead of evaluating the DACL in order. When the selected ACE is a
+deny ACE, the function grants the complement of its mask, and deny ACEs
+before it are ignored. The selected ACE can also be inherit-only,
+unsupported, or an NFS mode ACE.
+
+Guest and anonymous sessions also match Authenticated Users. These bugs
+can grant read or write access that the stored DACL does not grant. For
+example, a deny of FILE_READ_DATA grants FILE_WRITE_DATA, and guests can
+read files granted only to Authenticated Users.
+
+Evaluate explicit requests in DACL order. Use exact SID matching for the
+caller, Everyone, Authenticated Users, OWNER RIGHTS and the caller's
+groups. Match Authenticated Users only for authenticated sessions, and
+ignore the NFS mode SID.
+
+An Authenticated Users ACE must still prevent the POSIX ACL fallback
+from replacing the DACL result for guest and anonymous sessions. The ACE
+does not grant them access.
+
+Keep the existing single-ACE behavior when a non-inherit-only object
+deny ACE is present because ksmbd does not parse those ACEs. Guest and
+anonymous sessions do not match Authenticated Users there either.
+MAXIMUM_ALLOWED behavior is unchanged.
+
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: cc2f133e80eb ("ksmbd: fix maximum allowed access checks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+---
+ fs/smb/server/mgmt/user_config.h |   5 ++
+ fs/smb/server/smb2pdu.c          |   3 +-
+ fs/smb/server/smbacl.c           | 146 ++++++++++++++++++++++---------
+ fs/smb/server/smbacl.h           |   3 +-
+ 4 files changed, 113 insertions(+), 44 deletions(-)
+
+diff --git a/fs/smb/server/mgmt/user_config.h b/fs/smb/server/mgmt/user_config.h
+index 8c227b8d4954..3670b539a749 100644
+--- a/fs/smb/server/mgmt/user_config.h
++++ b/fs/smb/server/mgmt/user_config.h
+@@ -67,4 +67,9 @@ struct ksmbd_user *ksmbd_alloc_user(struct ksmbd_login_response *resp,
+ void ksmbd_free_user(struct ksmbd_user *user);
+ int ksmbd_anonymous_user(struct ksmbd_user *user);
+ bool ksmbd_compare_user(struct ksmbd_user *u1, struct ksmbd_user *u2);
++
++static inline bool ksmbd_user_authenticated(struct ksmbd_user *user)
++{
++	return user && !user_guest(user) && !ksmbd_anonymous_user(user);
++}
+ #endif /* __USER_CONFIG_MANAGEMENT_H__ */
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index f1c167bcd99b..e562b452f7a7 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3410,7 +3410,8 @@ int smb2_open(struct ksmbd_work *work)
+ 	if (file_present && !(req->CreateOptions & FILE_DELETE_ON_CLOSE_LE)) {
+ 		rc = smb_check_perm_dacl(conn, &path, &daccess,
+ 					 req->DesiredAccess,
+-					 sess->user->uid);
++					 sess->user->uid,
++					 ksmbd_user_authenticated(sess->user));
+ 		if (rc)
+ 			goto err_out;
+ 	}
+diff --git a/fs/smb/server/smbacl.c b/fs/smb/server/smbacl.c
+index 1bd816153e54..26fa86d251d8 100644
+--- a/fs/smb/server/smbacl.c
++++ b/fs/smb/server/smbacl.c
+@@ -117,6 +117,12 @@ int compare_sids(const struct smb_sid *ctsid, const struct smb_sid *cwsid)
+ 	return 0; /* sids compare/match */
+ }
+ 
++/* Whether two SIDs are the same SID */
++static bool smb_sid_equal(const struct smb_sid *a, const struct smb_sid *b)
++{
++	return a->num_subauth == b->num_subauth && !compare_sids(a, b);
++}
++
+ static void smb_copy_sid(struct smb_sid *dst, const struct smb_sid *src)
+ {
+ 	int i;
+@@ -1460,7 +1466,8 @@ bool smb_inherit_flags(int flags, bool is_dir)
+ }
+ 
+ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+-			__le32 *pdaccess, __le32 raw_daccess, int uid)
++			__le32 *pdaccess, __le32 raw_daccess, int uid,
++			bool authenticated)
+ {
+ 	struct mnt_idmap *idmap = mnt_idmap(path->mnt);
+ 	struct smb_ntsd *pntsd = NULL;
+@@ -1477,6 +1484,7 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 	unsigned int access_bits = 0, denied = 0;
+ 	struct smb_ace *others_ace = NULL;
+ 	bool or_ace = false;
++	bool au_ace = false;
+ 	struct posix_acl_entry *pa_entry;
+ 	unsigned int sid_type = SIDOWNER;
+ 	unsigned short ace_size;
+@@ -1578,44 +1586,110 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		    (access_bits & GENERIC_READ_FLAGS) == GENERIC_READ_FLAGS)
+ 			access_bits |= FILE_EXECUTE;
+ 		granted = requested | access_bits;
++	} else {
++		/*
++		 * Evaluate the DACL in order (MS-DTYP 2.5.3.2) for requests
++		 * without MAXIMUM_ALLOWED: access_bits collects the grants of
++		 * the ACEs that apply to the caller and denied the denials of
++		 * the bits granted so far; the result is the grants minus the
++		 * denials.
++		 */
++		ace = (struct smb_ace *)((char *)pdacl + sizeof(struct smb_acl));
++		aces_size = pdacl_size - sizeof(struct smb_acl);
++		for (i = 0; i < le16_to_cpu(pdacl->num_aces); i++) {
++			if (aces_size < offsetof(struct smb_ace, sid) +
++			    CIFS_SID_BASE_SIZE)
++				break;
++			ace_size = le16_to_cpu(ace->size);
++			if (ace_size > aces_size ||
++			    ace_size < offsetof(struct smb_ace, sid) +
++				       CIFS_SID_BASE_SIZE)
++				break;
++			aces_size -= ace_size;
++
++			if (ace->sid.num_subauth > SID_MAX_SUB_AUTHORITIES ||
++			    ace_size < offsetof(struct smb_ace, sid) +
++				      CIFS_SID_BASE_SIZE +
++				      sizeof(__le32) * ace->sid.num_subauth)
++				break;
++
++			if (!compare_sids(&sid_authusers, &ace->sid))
++				au_ace = true;
++			if (!compare_sids(&sid_owner_rights, &ace->sid) &&
++			    !(ace->flags & INHERIT_ONLY_ACE))
++				or_ace = true;
++			if (ace->flags & INHERIT_ONLY_ACE ||
++			    !compare_sids(&sid_unix_NFS_mode, &ace->sid))
++				goto next_ace2;
++			/* An explicit request counts only SIDs that match exactly */
++			if (!smb_sid_equal(&sid, &ace->sid) &&
++			    !smb_sid_equal(&sid_everyone, &ace->sid) &&
++			    !(authenticated &&
++			      smb_sid_equal(&sid_authusers, &ace->sid)))
++				goto next_ace2;
++			found = 1;
++
++			switch (ace->type) {
++			case ACCESS_ALLOWED_ACE_TYPE:
++				access_bits |= le32_to_cpu(ace->access_req);
++				break;
++			case ACCESS_DENIED_ACE_TYPE:
++			case ACCESS_DENIED_CALLBACK_ACE_TYPE:
++				denied |= ~access_bits &
++					le32_to_cpu(ace->access_req);
++				break;
++			}
++next_ace2:
++			ace = (struct smb_ace *)((char *)ace + le16_to_cpu(ace->size));
++		}
++		access_bits &= ~denied;
+ 	}
+ 
+-	ace = (struct smb_ace *)((char *)pdacl + sizeof(struct smb_acl));
+-	aces_size = pdacl_size - sizeof(struct smb_acl);
+-	for (i = 0; i < le16_to_cpu(pdacl->num_aces); i++) {
+-		if (aces_size < offsetof(struct smb_ace, sid) +
+-		    CIFS_SID_BASE_SIZE)
+-			break;
+-		ace_size = le16_to_cpu(ace->size);
+-		if (ace_size > aces_size ||
+-		    ace_size < offsetof(struct smb_ace, sid) +
+-			       CIFS_SID_BASE_SIZE)
+-			break;
+-		aces_size -= ace_size;
++	if (*pdaccess & FILE_MAXIMAL_ACCESS_LE) {
++		ace = (struct smb_ace *)((char *)pdacl + sizeof(struct smb_acl));
++		aces_size = pdacl_size - sizeof(struct smb_acl);
++		for (i = 0; i < le16_to_cpu(pdacl->num_aces); i++) {
++			if (aces_size < offsetof(struct smb_ace, sid) +
++			    CIFS_SID_BASE_SIZE)
++				break;
++			ace_size = le16_to_cpu(ace->size);
++			if (ace_size > aces_size ||
++			    ace_size < offsetof(struct smb_ace, sid) +
++				       CIFS_SID_BASE_SIZE)
++				break;
++			aces_size -= ace_size;
+ 
+-		if (ace->sid.num_subauth > SID_MAX_SUB_AUTHORITIES ||
+-		    ace_size < offsetof(struct smb_ace, sid) + CIFS_SID_BASE_SIZE +
+-			      sizeof(__le32) * ace->sid.num_subauth)
+-			break;
++			if (ace->sid.num_subauth > SID_MAX_SUB_AUTHORITIES ||
++			    ace_size < offsetof(struct smb_ace, sid) +
++				      CIFS_SID_BASE_SIZE +
++				      sizeof(__le32) * ace->sid.num_subauth)
++				break;
+ 
+-		if (!compare_sids(&sid, &ace->sid) ||
+-		    !compare_sids(&sid_unix_NFS_mode, &ace->sid)) {
+-			found = 1;
+-			break;
++			if (!compare_sids(&sid, &ace->sid) ||
++			    !compare_sids(&sid_unix_NFS_mode, &ace->sid)) {
++				found = 1;
++				break;
++			}
++			if (!compare_sids(&sid_owner_rights, &ace->sid) &&
++			    !(ace->flags & INHERIT_ONLY_ACE))
++				or_ace = true;
++			if (!compare_sids(&sid_everyone, &ace->sid) ||
++			    !compare_sids(&sid_authusers, &ace->sid))
++				others_ace = ace;
++
++			ace = (struct smb_ace *)((char *)ace +
++						  le16_to_cpu(ace->size));
+ 		}
+-		if (!compare_sids(&sid_owner_rights, &ace->sid) &&
+-		    !(ace->flags & INHERIT_ONLY_ACE))
+-			or_ace = true;
+-		if (!compare_sids(&sid_everyone, &ace->sid) ||
+-		    !compare_sids(&sid_authusers, &ace->sid))
+-			others_ace = ace;
+-
+-		ace = (struct smb_ace *)((char *)ace + le16_to_cpu(ace->size));
+ 	}
+ 
+ 	if (IS_ENABLED(CONFIG_FS_POSIX_ACL)) {
+ 		posix_acls = get_inode_acl(d_inode(path->dentry), ACL_TYPE_ACCESS);
+-		if (!IS_ERR_OR_NULL(posix_acls) && !found && !others_ace) {
++		/*
++		 * An Authenticated Users ACE keeps the POSIX ACL from deciding,
++		 * also for sessions that it does not match.
++		 */
++		if (!IS_ERR_OR_NULL(posix_acls) && !found && !others_ace &&
++		    !au_ace) {
+ 			unsigned int id = -1;
+ 
+ 			pa_entry = posix_acls->a_entries;
+@@ -1671,18 +1745,6 @@ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		}
+ 	}
+ 
+-	if (!(*pdaccess & FILE_MAXIMAL_ACCESS_LE)) {
+-		switch (ace->type) {
+-		case ACCESS_ALLOWED_ACE_TYPE:
+-			access_bits = le32_to_cpu(ace->access_req);
+-			break;
+-		case ACCESS_DENIED_ACE_TYPE:
+-		case ACCESS_DENIED_CALLBACK_ACE_TYPE:
+-			access_bits = le32_to_cpu(~ace->access_req);
+-			break;
+-		}
+-	}
+-
+ check_access_bits:
+ 	if (granted &
+ 	    ~(access_bits | FILE_READ_ATTRIBUTES | READ_CONTROL | WRITE_DAC | DELETE)) {
+diff --git a/fs/smb/server/smbacl.h b/fs/smb/server/smbacl.h
+index bf0312bfa040..807785ed44cc 100644
+--- a/fs/smb/server/smbacl.h
++++ b/fs/smb/server/smbacl.h
+@@ -95,7 +95,8 @@ bool smb_inherit_flags(int flags, bool is_dir);
+ int smb_inherit_dacl(struct ksmbd_conn *conn, const struct path *path,
+ 		     unsigned int uid, unsigned int gid);
+ int smb_check_perm_dacl(struct ksmbd_conn *conn, const struct path *path,
+-			__le32 *pdaccess, __le32 raw_daccess, int uid);
++			__le32 *pdaccess, __le32 raw_daccess, int uid,
++			bool authenticated);
+ int set_info_sec(struct ksmbd_conn *conn, struct ksmbd_tree_connect *tcon,
+ 		 const struct path *path, struct smb_ntsd *pntsd, int ntsd_len,
+ 		 bool type_check, bool get_write);

@@ -1,0 +1,60 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 4cf50332b5384ea13f6f896d5cf84e05b5b6484a
+X-Fasttrack-CVE: CVE-2026-139706
+X-Fasttrack-Backport: cve/CVE-2026-139706/6.1
+From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
+Date: Sat, 12 Dec 2026 18:11:15 +0000
+Subject: [PATCH] crypto: rsassa-pkcs1 - reject undersized keys when signing
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+commit 4cf50332b5384ea13f6f896d5cf84e05b5b6484a upstream.
+
+[ Backport: crypto/rsassa-pkcs1.c and rsassa_pkcs1_sign() do not exist in
+the 6.1 series (the upstream split of the RSA padding algorithms is not in
+this history); the identical key-size check is in pkcs1pad_sign() in
+crypto/rsa-pkcs1pad.c, so the same one-line change is applied there ]
+
+rsassa_pkcs1_sign() subtracts 11 from the unsigned key size before
+checking that the key is large enough for PKCS#1 v1.5 padding:
+
+	if (slen + hash_prefix->size > ctx->key_size - 11)
+		return -EOVERFLOW;
+
+If the RSA modulus is shorter than 11 bytes, the subtraction wraps.
+With a one-byte key and hash=none, the padding memset() writes past
+the output buffer.
+
+KASAN reports:
+
+    BUG: KASAN: slab-out-of-bounds in rsassa_pkcs1_sign+0x1ad/0x3b0
+    Write of size 4294967294 at addr ...
+    The buggy address is located 0 bytes to the right of
+     allocated 1-byte region [...]
+
+Reject keys shorter than the minimum encoded message size.
+
+Fixes: 3d5b1ecdea6f ("crypto: rsa - RSA padding algorithm")
+Assisted-by: Codex:gpt-5
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Reviewed-by: Sudhakar Kuppusamy <sudhakar@linux.ibm.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+---
+ crypto/rsa-pkcs1pad.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/crypto/rsa-pkcs1pad.c b/crypto/rsa-pkcs1pad.c
+index 5d732977bba0..14713d2b37a7 100644
+--- a/crypto/rsa-pkcs1pad.c
++++ b/crypto/rsa-pkcs1pad.c
+@@ -384,7 +384,7 @@ static int pkcs1pad_sign(struct akcipher_request *req)
+ 	int err;
+ 	unsigned int ps_end, digest_info_size = 0;
+ 
+-	if (!ctx->key_size)
++	if (ctx->key_size < 11)
+ 		return -EINVAL;
+ 
+ 	if (digest_info)

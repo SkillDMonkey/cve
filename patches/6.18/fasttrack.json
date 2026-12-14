@@ -106,7 +106,11 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "5623eb1ed035f01dfa620366a82b667545b10c82"
+        "49178fcbe9dc4603b66ca0b5c5e811f302b23460",
+        "5623eb1ed035f01dfa620366a82b667545b10c82",
+        "6e6305cd63e502d323a6e4c9ee4c62fdb40cdafb",
+        "8c9c12d51e32fa9902ca45d86e91685ed3e9cfb8",
+        "effc52db2d9679e34799634b21413d86917cff4c"
       ],
       "unaffected": true
     },
@@ -2972,6 +2976,120 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-143738/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "4de5a8a0edddc453f1a4c93b6d9f09013a23b72e",
+      "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139738"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0149-4de5a8a0eddd-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-r.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139738/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "6c40719489c8d799798989b15bc07b0700c132f8",
+      "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142930"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0150-6c40719489c8-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142930/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "c6dc0a288d4e787c578d7ab0464b9c943ad88ecc",
+      "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139321"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0151-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139321/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "09351db90a28ee6a82dc873609edfde02da5415d",
+      "subject": "sched/core: Don't proxy-exec unmatched cookie lock owners",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139772"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0152-09351db90a28-sched-core-don-t-proxy-exec-unmatched-cookie-lock-ow.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139772/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "309f7a5585aeaf77d3d7c27304ac97e515447dac",
+      "subject": "libfs: walk offset directories in offset order",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143261"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0153-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143261/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "20bed0d6ff62d985fe8222958825504b8aad4e88",
+      "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143060"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0154-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143060/6.18",
       "bug_commits": [],
       "unaffected": false
     }

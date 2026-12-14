@@ -388,7 +388,11 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "5623eb1ed035f01dfa620366a82b667545b10c82"
+        "49178fcbe9dc4603b66ca0b5c5e811f302b23460",
+        "5623eb1ed035f01dfa620366a82b667545b10c82",
+        "6e6305cd63e502d323a6e4c9ee4c62fdb40cdafb",
+        "8c9c12d51e32fa9902ca45d86e91685ed3e9cfb8",
+        "effc52db2d9679e34799634b21413d86917cff4c"
       ],
       "unaffected": true
     },
@@ -11644,6 +11648,407 @@
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2024-53177/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "2d36ec73836e83175deb467fd494c61006107e5d",
+      "subject": "net: erspan: set lltx to avoid sch_direct_xmit deadlock",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-100057"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0591-2d36ec73836e-net-erspan-set-lltx-to-avoid-sch-direct-xmit-deadloc.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-100057/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "780cd10c8e78f97ed768be229acff0ffd5483477",
+      "subject": "crypto: sa2ul - Fix HMAC key preparation",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-138922"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0592-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-138922/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "415ad9147484a9994ad7963c46aaf56e14dd3b49",
+      "subject": "ocfs2: reject inconsistent local xattr entries",
+      "source": "mainline",
+      "cves": [
+        "CVE-2026-139080"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0593-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "199799a3609f6d5bb231a75c2e702afaac805431"
+      ],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "79ff49a72c06abdf76872dccc687e2a83c4f407f",
+      "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139085"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0594-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139085/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "fc9577079df8a44ccbf39d2f06634017d286e4f0",
+      "subject": "minix: reject rmdir of a directory with a corrupted link count",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139087"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0595-fc9577079df8-minix-reject-rmdir-of-a-directory-with-a-corrupted-l.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139087/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "c31bb839fb829958101250ee5acfa4f94fdb7ecd",
+      "subject": "mm/memory_hotplug: fix missing rollback in __add_pages()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139553"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0596-c31bb839fb82-mm-memory-hotplug-fix-missing-rollback-in-add-pages.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139553/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "4fe2c2baad01da64d47f1a0c8fc093df994bcef5",
+      "subject": "dm snapshot: split discards on chunk boundaries",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143020"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0597-4fe2c2baad01-dm-snapshot-split-discards-on-chunk-boundaries.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143020/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "62754aad50d0b30938bd8ce30b43474ce502a2af",
+      "subject": "tcp: fix request_sock use-after-free during Fast Open accept()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143150"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0598-62754aad50d0-tcp-fix-request-sock-use-after-free-during-fast-open.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143150/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "1894ed9a664d19c190ce1bd2146759efbae77e4b",
+      "subject": "RDMA/bnxt_re: Validate SRQ max_sge at create time",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143448"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0599-1894ed9a664d-rdma-bnxt-re-validate-srq-max-sge-at-create-time.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143448/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "348597b22005a8f20d267cdcc503a41dcc658acf",
+      "subject": "HID: magicmouse: disable the multitouch work on removal",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143761"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0600-348597b22005-hid-magicmouse-disable-the-multitouch-work-on-remova.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143761/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "2b66c83ff1751d6bd3201b3017206262ab46dc05",
+      "subject": "Bluetooth: L2CAP: use proto_lock for l2cap_data to fix l2cap_disconn_ind",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-90256"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0601-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-90256/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "bb061d3de41707415269be75ebf700efb03ec212",
+      "subject": "netfilter: nft_byteorder: remove multi-register support",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99285"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0602-bb061d3de417-netfilter-nft-byteorder-remove-multi-register-suppor.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99285/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "085bb18a0b91007f04ddca13af30277c78040157",
+      "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99934"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0603-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99934/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "20bed0d6ff62d985fe8222958825504b8aad4e88",
+      "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143060"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0604-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143060/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "065c79df595af21d6d1b27d642860faa1d938774",
+      "subject": "wifi: mt76: mt7915: fix list corruption after hardware restart",
+      "source": "claude",
+      "cves": [
+        "CVE-2025-39862"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0605-065c79df595a-wifi-mt76-mt7915-fix-list-corruption-after-hardware.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2025-39862/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "ebc2164a4cd4314503f1a0c8e7aaf76d7e5fa211",
+      "subject": "RDMA/mlx5: Fix UMR hang in LAG error state unload",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-45973"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0606-ebc2164a4cd4-rdma-mlx5-fix-umr-hang-in-lag-error-state-unload.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-45973/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "cf533b4d3630b229d78ad55567c5db2f365052a2",
+      "subject": "KVM: arm64: Validate the host vCPU's VM before reading it under pKVM",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-138919"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0607-cf533b4d3630-kvm-arm64-validate-the-host-vcpu-s-vm-before-reading.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-138919/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "4cf50332b5384ea13f6f896d5cf84e05b5b6484a",
+      "subject": "crypto: rsassa-pkcs1 - reject undersized keys when signing",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139706"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0608-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139706/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "41425f96d7aa59bc865f60f5dda3d7697b555677",
+      "subject": "dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape",
+      "source": "claude",
+      "cves": [
+        "CVE-2024-26962"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0609-41425f96d7aa-dm-raid456-md-raid456-fix-a-deadlock-for-dm-raid456.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2024-26962/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "d7fd1f98607f2cd358e583f9548bdf0173090a86",
+      "subject": "ksmbd: follow SMB2 session expiration semantics",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98420"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0610-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98420/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "2ff3730998b015b5b0a3f28330bee16c648dd114",
+      "subject": "smb/server: prevent file publication after tree disconnect",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99792"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0611-2ff3730998b0-smb-server-prevent-file-publication-after-tree-disco.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99792/6.1",
       "bug_commits": [],
       "unaffected": false
     }

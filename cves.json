@@ -403,11 +403,18 @@
   "CVE-2024-26962": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "41425f96d7aa",
         "source": "mainline",
         "subject": "dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "41425f96d7aa",
+        "source": "claude",
+        "subject": "dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape",
+        "patch": "patches/6.1/0609-41425f96d7aa-dm-raid456-md-raid456-fix-a-deadlock-for-dm-raid456.patch"
       }
     ]
   },
@@ -1599,11 +1606,11 @@
   "CVE-2024-46698": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "b49420d6a1ae",
         "source": "mainline",
         "subject": "video/aperture: optionally match the device in sysfb_disable()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "6.1 aperture_remove_conflicting_pci_devices() still calls the argument-less sysfb_disable() on the ROM-shadow primary device (drivers/video/aperture.c:327), so there is no sysfb parent device that b49420d6a1ae could match"
       }
     ]
   },
@@ -4468,22 +4475,22 @@
   "CVE-2025-38372": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "2c6b640ea08b",
         "source": "mainline",
         "subject": "RDMA/mlx5: Fix unsafe xarray access in implicit ODP handling",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "The unlocked __xa_store()/__xa_erase() on odp_mkeys that 2c6b640ea08b fixes come with the mem_page_fault ODP scheme, not in 6.1: there, implicit child MRs are stored only in imr->implicit_children under its own xa_lock (drivers/infiniband/hw/mlx5/odp.c)"
       }
     ]
   },
   "CVE-2025-38373": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "2ed25aa7f771",
         "source": "mainline",
         "subject": "IB/mlx5: Fix potential deadlock in MR deregistration",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "mlx5_revoke_mr() and cache_ent_find_and_store(), where 2ed25aa7f771 drops umem_mutex before taking the cache lock, do not exist in 6.1 (drivers/infiniband/hw/mlx5)"
       }
     ]
   },
@@ -4945,11 +4952,18 @@
   "CVE-2025-39862": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "065c79df595a",
         "source": "mainline",
         "subject": "wifi: mt76: mt7915: fix list corruption after hardware restart",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "065c79df595a",
+        "source": "claude",
+        "subject": "wifi: mt76: mt7915: fix list corruption after hardware restart",
+        "patch": "patches/6.1/0605-065c79df595a-wifi-mt76-mt7915-fix-list-corruption-after-hardware.patch"
       }
     ]
   },
@@ -6112,11 +6126,18 @@
   "CVE-2026-100057": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "2d36ec73836e",
         "source": "mainline",
         "subject": "net: erspan: set lltx to avoid sch_direct_xmit deadlock",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "2d36ec73836e",
+        "source": "claude",
+        "subject": "net: erspan: set lltx to avoid sch_direct_xmit deadlock",
+        "patch": "patches/6.1/0591-2d36ec73836e-net-erspan-set-lltx-to-avoid-sch-direct-xmit-deadloc.patch"
       }
     ]
   },
@@ -6141,11 +6162,18 @@
   "CVE-2026-100085": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "8276a44f0a0b",
         "source": "mainline",
         "subject": "serial: 8250_omap: set priv->line before enabling the IRQ",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "8276a44f0a0b",
+        "source": "claude",
+        "subject": "serial: 8250_omap: set priv->line before enabling the IRQ",
+        "patch": "patches/6.12/0264-8276a44f0a0b-serial-8250-omap-set-priv-line-before-enabling-the-i.patch"
       }
     ]
   },
@@ -6194,31 +6222,52 @@
   "CVE-2026-138919": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "cf533b4d3630",
         "source": "mainline",
         "subject": "KVM: arm64: Validate the host vCPU's VM before reading it under pKVM",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "cf533b4d3630",
+        "source": "claude",
+        "subject": "KVM: arm64: Validate the host vCPU's VM before reading it under pKVM",
+        "patch": "patches/6.1/0607-cf533b4d3630-kvm-arm64-validate-the-host-vcpu-s-vm-before-reading.patch"
       }
     ]
   },
   "CVE-2026-138922": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "780cd10c8e78",
         "source": "mainline",
         "subject": "crypto: sa2ul - Fix HMAC key preparation",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "780cd10c8e78",
+        "source": "claude",
+        "subject": "crypto: sa2ul - Fix HMAC key preparation",
+        "patch": "patches/6.12/0265-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "780cd10c8e78",
         "source": "mainline",
         "subject": "crypto: sa2ul - Fix HMAC key preparation",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "780cd10c8e78",
+        "source": "claude",
+        "subject": "crypto: sa2ul - Fix HMAC key preparation",
+        "patch": "patches/6.1/0592-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch"
       }
     ]
   },
@@ -6330,20 +6379,34 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "415ad9147484",
         "source": "mainline",
         "subject": "ocfs2: reject inconsistent local xattr entries",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "415ad9147484",
+        "source": "claude",
+        "subject": "ocfs2: reject inconsistent local xattr entries",
+        "patch": "patches/6.12/0266-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "included",
         "upstream": "415ad9147484",
         "source": "mainline",
         "subject": "ocfs2: reject inconsistent local xattr entries",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "patch": "patches/6.1/0593-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch"
+      },
+      {
+        "status": "superseded",
+        "upstream": "415ad9147484",
+        "source": "claude",
+        "subject": "ocfs2: reject inconsistent local xattr entries",
+        "reason": "the mainline fix applies unchanged or is in tree"
       }
     ]
   },
@@ -6427,31 +6490,52 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "79ff49a72c06",
         "source": "mainline",
         "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "79ff49a72c06",
+        "source": "claude",
+        "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
+        "patch": "patches/6.12/0267-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "79ff49a72c06",
         "source": "mainline",
         "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "79ff49a72c06",
+        "source": "claude",
+        "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
+        "patch": "patches/6.1/0594-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch"
       }
     ]
   },
   "CVE-2026-139087": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "fc9577079df8",
         "source": "mainline",
         "subject": "minix: reject rmdir of a directory with a corrupted link count",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "fc9577079df8",
+        "source": "claude",
+        "subject": "minix: reject rmdir of a directory with a corrupted link count",
+        "patch": "patches/6.1/0595-fc9577079df8-minix-reject-rmdir-of-a-directory-with-a-corrupted-l.patch"
       }
     ]
   },
@@ -6913,20 +6997,34 @@
   "CVE-2026-139321": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "c6dc0a288d4e",
         "source": "mainline",
         "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "c6dc0a288d4e",
+        "source": "claude",
+        "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
+        "patch": "patches/6.18/0151-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "c6dc0a288d4e",
         "source": "mainline",
         "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "c6dc0a288d4e",
+        "source": "claude",
+        "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
+        "patch": "patches/6.12/0268-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch"
       }
     ],
     "6.1": [
@@ -7242,11 +7340,18 @@
   "CVE-2026-139553": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "c31bb839fb82",
         "source": "mainline",
         "subject": "mm/memory_hotplug: fix missing rollback in __add_pages()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "c31bb839fb82",
+        "source": "claude",
+        "subject": "mm/memory_hotplug: fix missing rollback in __add_pages()",
+        "patch": "patches/6.1/0596-c31bb839fb82-mm-memory-hotplug-fix-missing-rollback-in-add-pages.patch"
       }
     ]
   },
@@ -7315,29 +7420,29 @@
   "CVE-2026-139606": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "939bb6270ee3",
         "source": "mainline",
         "subject": "bpf: Leave out the hidden exit edge of a subprogram without an exit",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "The hidden exit edge that 939bb6270ee3 leaves out comes from the 2025 verifier CFG rework, which is not in 6.18: the CFG in kernel/bpf/verifier.c only builds the normal edge for LD_ABS/LD_IND"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "939bb6270ee3",
         "source": "mainline",
         "subject": "bpf: Leave out the hidden exit edge of a subprogram without an exit",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "The hidden exit edge that 939bb6270ee3 leaves out comes from the 2025 verifier CFG rework, which is not in 6.12: the CFG in kernel/bpf/verifier.c only builds the normal edge for LD_ABS/LD_IND"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "939bb6270ee3",
         "source": "mainline",
         "subject": "bpf: Leave out the hidden exit edge of a subprogram without an exit",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "The hidden exit edge that 939bb6270ee3 leaves out comes from the 2025 verifier CFG rework, which is not in 6.1: the CFG in kernel/bpf/verifier.c only builds the normal edge for LD_ABS/LD_IND"
       }
     ]
   },
@@ -7355,20 +7460,20 @@
   "CVE-2026-139636": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "48c72318ef1e",
         "source": "mainline",
         "subject": "HID: Intel-thc-hid: Intel-quicki2c: Use hid_safe_input_report()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "The Intel THC QuickI2C driver that 48c72318ef1e fixes (drivers/hid/intel-thc-hid/) does not exist in 6.12"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "48c72318ef1e",
         "source": "mainline",
         "subject": "HID: Intel-thc-hid: Intel-quicki2c: Use hid_safe_input_report()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "The Intel THC QuickI2C driver that 48c72318ef1e fixes (drivers/hid/intel-thc-hid/) does not exist in 6.1"
       }
     ]
   },
@@ -7397,31 +7502,52 @@
   "CVE-2026-139706": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4cf50332b538",
         "source": "mainline",
         "subject": "crypto: rsassa-pkcs1 - reject undersized keys when signing",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4cf50332b538",
+        "source": "claude",
+        "subject": "crypto: rsassa-pkcs1 - reject undersized keys when signing",
+        "patch": "patches/6.12/0274-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4cf50332b538",
         "source": "mainline",
         "subject": "crypto: rsassa-pkcs1 - reject undersized keys when signing",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4cf50332b538",
+        "source": "claude",
+        "subject": "crypto: rsassa-pkcs1 - reject undersized keys when signing",
+        "patch": "patches/6.1/0608-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch"
       }
     ]
   },
   "CVE-2026-139738": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4de5a8a0eddd",
         "source": "mainline",
         "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4de5a8a0eddd",
+        "source": "claude",
+        "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
+        "patch": "patches/6.18/0149-4de5a8a0eddd-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-r.patch"
       }
     ],
     "6.12": [
@@ -7459,11 +7585,18 @@
   "CVE-2026-139772": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "09351db90a28",
         "source": "mainline",
         "subject": "sched/core: Don't proxy-exec unmatched cookie lock owners",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "09351db90a28",
+        "source": "claude",
+        "subject": "sched/core: Don't proxy-exec unmatched cookie lock owners",
+        "patch": "patches/6.18/0152-09351db90a28-sched-core-don-t-proxy-exec-unmatched-cookie-lock-ow.patch"
       }
     ]
   },
@@ -7663,11 +7796,18 @@
   "CVE-2026-142930": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "6c40719489c8",
         "source": "mainline",
         "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "6c40719489c8",
+        "source": "claude",
+        "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
+        "patch": "patches/6.18/0150-6c40719489c8-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx.patch"
       }
     ],
     "6.12": [
@@ -7736,11 +7876,18 @@
   "CVE-2026-143020": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4fe2c2baad01",
         "source": "mainline",
         "subject": "dm snapshot: split discards on chunk boundaries",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4fe2c2baad01",
+        "source": "claude",
+        "subject": "dm snapshot: split discards on chunk boundaries",
+        "patch": "patches/6.1/0597-4fe2c2baad01-dm-snapshot-split-discards-on-chunk-boundaries.patch"
       }
     ]
   },
@@ -7831,11 +7978,18 @@
   "CVE-2026-143060": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "20bed0d6ff62",
         "source": "mainline",
         "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "20bed0d6ff62",
+        "source": "claude",
+        "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+        "patch": "patches/6.18/0154-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch"
       }
     ],
     "6.12": [
@@ -7849,11 +8003,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "20bed0d6ff62",
         "source": "mainline",
         "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "20bed0d6ff62",
+        "source": "claude",
+        "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+        "patch": "patches/6.1/0604-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch"
       }
     ]
   },
@@ -7973,11 +8134,18 @@
   "CVE-2026-143150": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "62754aad50d0",
         "source": "mainline",
         "subject": "tcp: fix request_sock use-after-free during Fast Open accept()",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "62754aad50d0",
+        "source": "claude",
+        "subject": "tcp: fix request_sock use-after-free during Fast Open accept()",
+        "patch": "patches/6.1/0598-62754aad50d0-tcp-fix-request-sock-use-after-free-during-fast-open.patch"
       }
     ]
   },
@@ -8500,20 +8668,34 @@
   "CVE-2026-143261": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "309f7a5585ae",
         "source": "mainline",
         "subject": "libfs: walk offset directories in offset order",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "309f7a5585ae",
+        "source": "claude",
+        "subject": "libfs: walk offset directories in offset order",
+        "patch": "patches/6.18/0153-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "309f7a5585ae",
         "source": "mainline",
         "subject": "libfs: walk offset directories in offset order",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "309f7a5585ae",
+        "source": "claude",
+        "subject": "libfs: walk offset directories in offset order",
+        "patch": "patches/6.12/0269-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch"
       }
     ]
   },
@@ -9390,11 +9572,18 @@
   "CVE-2026-143448": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "1894ed9a664d",
         "source": "mainline",
         "subject": "RDMA/bnxt_re: Validate SRQ max_sge at create time",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "1894ed9a664d",
+        "source": "claude",
+        "subject": "RDMA/bnxt_re: Validate SRQ max_sge at create time",
+        "patch": "patches/6.1/0599-1894ed9a664d-rdma-bnxt-re-validate-srq-max-sge-at-create-time.patch"
       }
     ]
   },
@@ -9580,6 +9769,17 @@
         "source": "stable-queue",
         "subject": "vhost: reject used ring batches larger than the ring",
         "patch": "patches/6.1/0023-700737df3b82-vhost-reject-used-ring-batches-larger-than-the-ring.patch"
+      }
+    ]
+  },
+  "CVE-2026-143494": {
+    "6.1": [
+      {
+        "status": "needs-backport",
+        "upstream": "56ce4ed6316c",
+        "source": "mainline",
+        "subject": "tracing: Ignore .function on the function trace event",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
   },
@@ -9991,11 +10191,18 @@
   "CVE-2026-143579": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "050f2adb6043",
         "source": "stable-queue",
         "subject": "ipv6: gro: limit the number of extension headers",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "050f2adb6043",
+        "source": "claude",
+        "subject": "ipv6: gro: limit the number of extension headers",
+        "patch": "patches/6.12/0270-050f2adb6043-ipv6-gro-limit-the-number-of-extension-headers.patch"
       }
     ]
   },
@@ -10084,11 +10291,18 @@
   "CVE-2026-143612": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "700e5c063fd7",
         "source": "stable-queue",
         "subject": "fgraph: Allocate shadow stacks inline with GFP_NOWAIT",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "700e5c063fd7",
+        "source": "claude",
+        "subject": "fgraph: Allocate shadow stacks inline with GFP_NOWAIT",
+        "patch": "patches/6.12/0271-700e5c063fd7-fgraph-allocate-shadow-stacks-inline-with-gfp-nowait.patch"
       }
     ],
     "6.1": [
@@ -11127,11 +11341,18 @@
   "CVE-2026-143761": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "348597b22005",
         "source": "mainline",
         "subject": "HID: magicmouse: disable the multitouch work on removal",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "348597b22005",
+        "source": "claude",
+        "subject": "HID: magicmouse: disable the multitouch work on removal",
+        "patch": "patches/6.1/0600-348597b22005-hid-magicmouse-disable-the-multitouch-work-on-remova.patch"
       }
     ]
   },
@@ -13904,11 +14125,18 @@
   "CVE-2026-45973": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "ebc2164a4cd4",
         "source": "mainline",
         "subject": "RDMA/mlx5: Fix UMR hang in LAG error state unload",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "ebc2164a4cd4",
+        "source": "claude",
+        "subject": "RDMA/mlx5: Fix UMR hang in LAG error state unload",
+        "patch": "patches/6.1/0606-ebc2164a4cd4-rdma-mlx5-fix-umr-hang-in-lag-error-state-unload.patch"
       }
     ]
   },
@@ -16245,11 +16473,11 @@
         "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
       },
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "18760a74ef7c",
         "source": "mainline",
         "subject": "ntfs: fix off-by-one in mapping pairs decoding bounds checks",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "18760a74ef7c fixes fs/ntfs/runlist.c of the classic NTFS driver, which is not in 6.12; the ntfs3 decoder (fs/ntfs3/run.c) already checks the remaining bytes after the run header"
       }
     ]
   },
@@ -17938,11 +18166,11 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "0fb52cc63246",
         "source": "mainline",
         "subject": "scsi: qla2xxx: Fix BSG job leak on validate flash image error path",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "qla28xx_validate_flash_image(), the function 0fb52cc63246 fixes, does not exist in 6.1 (drivers/scsi/qla2xxx)"
       }
     ]
   },
@@ -18340,11 +18568,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "2b66c83ff175",
         "source": "mainline",
         "subject": "Bluetooth: L2CAP: use proto_lock for l2cap_data to fix l2cap_disconn_ind",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "2b66c83ff175",
+        "source": "claude",
+        "subject": "Bluetooth: L2CAP: use proto_lock for l2cap_data to fix l2cap_disconn_ind",
+        "patch": "patches/6.1/0601-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch"
       }
     ]
   },
@@ -18980,6 +19215,15 @@
         "reason": "the mainline fix applies unchanged or is in tree"
       }
     ],
+    "6.12": [
+      {
+        "status": "in-tree",
+        "upstream": "90f095b816e2",
+        "source": "mainline",
+        "subject": "mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()",
+        "reason": "stable backport a4c940ab3f79"
+      }
+    ],
     "6.1": [
       {
         "status": "backported",
@@ -19174,11 +19418,11 @@
   "CVE-2026-97515": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "1effa3adfe53",
         "source": "mainline",
         "subject": "i3c: master: svc: Prevent IRQ storm from false SLVSTART on NPCM845",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "The false SLVSTART is a quirk of the Nuvoton NPCM845 I3C controller (SVC_I3C_QUIRK_FALSE_SLVSTART); svc-i3c-master in 6.1 only supports silvaco,i3c-master, without NPCM845"
       }
     ]
   },
@@ -19761,11 +20005,11 @@
   "CVE-2026-98085": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "not-affected-needs-review",
         "upstream": "387b1baefbb7",
         "source": "mainline",
         "subject": "bpf: backtrack_insn(): Handle ld_{abs,ind} subprog exit edge",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "kernel/bpf/backtrack.c and the subprogram exit handling that 387b1baefbb7 fixes do not exist in 6.1: backtracking is the older mask-based code in kernel/bpf/verifier.c"
       }
     ]
   },
@@ -21596,11 +21840,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "d7fd1f98607f",
         "source": "mainline",
         "subject": "ksmbd: follow SMB2 session expiration semantics",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "d7fd1f98607f",
+        "source": "claude",
+        "subject": "ksmbd: follow SMB2 session expiration semantics",
+        "patch": "patches/6.1/0610-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch"
       }
     ]
   },
@@ -22598,11 +22849,18 @@
   "CVE-2026-98802": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "8ae3f4067ba4",
         "source": "mainline",
         "subject": "seg6: ensure packet data is writable before modifying SRH and IPv6 DA",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "8ae3f4067ba4",
+        "source": "claude",
+        "subject": "seg6: ensure packet data is writable before modifying SRH and IPv6 DA",
+        "patch": "patches/6.12/0272-8ae3f4067ba4-seg6-ensure-packet-data-is-writable-before-modifying.patch"
       }
     ],
     "6.1": [
@@ -24357,11 +24615,18 @@
   "CVE-2026-99285": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "bb061d3de417",
         "source": "mainline",
         "subject": "netfilter: nft_byteorder: remove multi-register support",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "bb061d3de417",
+        "source": "claude",
+        "subject": "netfilter: nft_byteorder: remove multi-register support",
+        "patch": "patches/6.1/0602-bb061d3de417-netfilter-nft-byteorder-remove-multi-register-suppor.patch"
       }
     ]
   },
@@ -24895,11 +25160,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "2ff3730998b0",
         "source": "mainline",
         "subject": "smb/server: prevent file publication after tree disconnect",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "2ff3730998b0",
+        "source": "claude",
+        "subject": "smb/server: prevent file publication after tree disconnect",
+        "patch": "patches/6.1/0611-2ff3730998b0-smb-server-prevent-file-publication-after-tree-disco.patch"
       }
     ]
   },
@@ -24997,11 +25269,18 @@
   "CVE-2026-99906": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "68c11eed4f80",
         "source": "mainline",
         "subject": "KVM: arm64: Sanitise ID_AA64MMFR3_EL1.S1P[IO]E",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "68c11eed4f80",
+        "source": "claude",
+        "subject": "KVM: arm64: Sanitise ID_AA64MMFR3_EL1.S1P[IO]E",
+        "patch": "patches/6.12/0275-68c11eed4f80-kvm-arm64-sanitise-id-aa64mmfr3-el1-s1p-io-e.patch"
       }
     ]
   },
@@ -25046,20 +25325,34 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "085bb18a0b91",
         "source": "mainline",
         "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "085bb18a0b91",
+        "source": "claude",
+        "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
+        "patch": "patches/6.12/0273-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "085bb18a0b91",
         "source": "mainline",
         "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "085bb18a0b91",
+        "source": "claude",
+        "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
+        "patch": "patches/6.1/0603-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch"
       }
     ]
   },
