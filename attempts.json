@@ -260,6 +260,16 @@
       "run": null
     }
   },
+  "CVE-2024-46698": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 aperture_remove_conflicting_pci_devices() still calls the argument-less sysfb_disable() on the ROM-shadow primary device (drivers/video/aperture.c:327), so there is no sysfb parent device that b49420d6a1ae could match",
+      "run": null
+    }
+  },
   "CVE-2024-46712": {
     "6.1": {
       "cost": null,
@@ -815,6 +825,26 @@
       "run": null
     }
   },
+  "CVE-2025-38372": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "The unlocked __xa_store()/__xa_erase() on odp_mkeys that 2c6b640ea08b fixes come with the mem_page_fault ODP scheme, not in 6.1: there, implicit child MRs are stored only in imr->implicit_children under its own xa_lock (drivers/infiniband/hw/mlx5/odp.c)",
+      "run": null
+    }
+  },
+  "CVE-2025-38373": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "mlx5_revoke_mr() and cache_ent_find_and_store(), where 2ed25aa7f771 drops umem_mutex before taking the cache lock, do not exist in 6.1 (drivers/infiniband/hw/mlx5)",
+      "run": null
+    }
+  },
   "CVE-2025-38379": {
     "6.1": {
       "cost": null,
@@ -1172,6 +1202,168 @@
       "date": "2026-10-31",
       "head": "6.18.60",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-139235": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139237": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139239": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139402": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139403": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139434": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139550": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: FBNIC (Meta server NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139606": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "The hidden exit edge that 939bb6270ee3 leaves out comes from the 2025 verifier CFG rework, which is not in 6.1: the CFG in kernel/bpf/verifier.c only builds the normal edge for LD_ABS/LD_IND",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.12.121",
+      "outcome": "not-affected-needs-review",
+      "reason": "The hidden exit edge that 939bb6270ee3 leaves out comes from the 2025 verifier CFG rework, which is not in 6.12: the CFG in kernel/bpf/verifier.c only builds the normal edge for LD_ABS/LD_IND",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.18.67",
+      "outcome": "not-affected-needs-review",
+      "reason": "The hidden exit edge that 939bb6270ee3 leaves out comes from the 2025 verifier CFG rework, which is not in 6.18: the CFG in kernel/bpf/verifier.c only builds the normal edge for LD_ABS/LD_IND",
+      "run": null
+    }
+  },
+  "CVE-2026-139636": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "The Intel THC QuickI2C driver that 48c72318ef1e fixes (drivers/hid/intel-thc-hid/) does not exist in 6.1",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.12.121",
+      "outcome": "not-affected-needs-review",
+      "reason": "The Intel THC QuickI2C driver that 48c72318ef1e fixes (drivers/hid/intel-thc-hid/) does not exist in 6.12",
+      "run": null
+    }
+  },
+  "CVE-2026-139671": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139774": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.18.67",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139795": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: MICROSOFT_MANA (Azure NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-142898": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.12.121",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
       "run": null
     }
   },
@@ -2409,6 +2601,14 @@
     }
   },
   "CVE-2026-72210": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.12.121",
+      "outcome": "not-affected-needs-review",
+      "reason": "18760a74ef7c fixes fs/ntfs/runlist.c of the classic NTFS driver, which is not in 6.12; the ntfs3 decoder (fs/ntfs3/run.c) already checks the remaining bytes after the run header",
+      "run": null
+    },
     "6.18": {
       "cost": null,
       "date": "2026-12-10",
@@ -3040,6 +3240,14 @@
     }
   },
   "CVE-2026-89862": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "qla28xx_validate_flash_image(), the function 0fb52cc63246 fixes, does not exist in 6.1 (drivers/scsi/qla2xxx)",
+      "run": null
+    },
     "6.12": {
       "cost": 0.433461,
       "date": "2026-11-15",
@@ -3312,6 +3520,16 @@
       "run": null
     }
   },
+  "CVE-2026-97515": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-12",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "The false SLVSTART is a quirk of the Nuvoton NPCM845 I3C controller (SVC_I3C_QUIRK_FALSE_SLVSTART); svc-i3c-master in 6.1 only supports silvaco,i3c-master, without NPCM845",
+      "run": null
+    }
+  },
   "CVE-2026-97538": {
     "6.18": {
       "cost": 0.41173880000000007,
@@ -3367,6 +3585,16 @@
       "date": "2026-11-02",
       "head": "6.1.191",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-98085": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-13",
+      "head": "6.1.194",
+      "outcome": "not-affected-needs-review",
+      "reason": "kernel/bpf/backtrack.c and the subprogram exit handling that 387b1baefbb7 fixes do not exist in 6.1: backtracking is the older mask-based code in kernel/bpf/verifier.c",
       "run": null
     }
   },
