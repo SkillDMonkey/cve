@@ -4,7 +4,7 @@ X-Fasttrack-Upstream: a691c54986412e1fa87f036d2577d5a78a75e658
 X-Fasttrack-CVE: CVE-2026-139047
 From: Fan Wu <fanwu01@zju.edu.cn>
 Date: Wed, 29 Jul 2026 07:26:13 +0000
-Subject: [PATCH] media: cx231xx-audio: drain wq_trigger before audio fini
+Subject: media: cx231xx-audio: drain wq_trigger before audio fini
 
 audio_trigger() is deferred work (dev->wq_trigger) armed from
 snd_cx231xx_capture_trigger() on every PCM START/STOP; it dereferences
@@ -31,7 +31,7 @@ Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
  1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/media/usb/cx231xx/cx231xx-audio.c b/drivers/media/usb/cx231xx/cx231xx-audio.c
-index b24ceef497e4cc..af04fb104cc4e5 100644
+index b24ceef497e4c..af04fb104cc4e 100644
 --- a/drivers/media/usb/cx231xx/cx231xx-audio.c
 +++ b/drivers/media/usb/cx231xx/cx231xx-audio.c
 @@ -581,12 +581,19 @@ static int cx231xx_audio_init(struct cx231xx *dev)
@@ -84,3 +84,6 @@ index b24ceef497e4cc..af04fb104cc4e5 100644
  	if (dev->adev.sndcard) {
  		snd_card_free_when_closed(dev->adev.sndcard);
  		kfree(dev->adev.alt_max_pkt_size);
+-- 
+cgit 1.3.1-korg
+
