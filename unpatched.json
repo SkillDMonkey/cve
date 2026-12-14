@@ -2,38 +2,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-143299"
-    ],
-    "kev": false,
-    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
-    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/virtio/virtio_ring.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-143261"
-    ],
-    "kev": false,
-    "upstream": "309f7a5585aeaf77d3d7c27304ac97e515447dac",
-    "subject": "libfs: walk offset directories in offset order",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/libfs.c"
-    ],
-    "prerequisites": [],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## fs/libfs.c\nfs/libfs.c:495:54: error: \u2018DCACHE_PERSISTENT\u2019 undeclared (first use in this function)"
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-143207"
     ],
     "kev": false,
@@ -1144,6 +1112,22 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-143299"
+    ],
+    "kev": false,
+    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/virtio/virtio_ring.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-139434"
     ],
     "kev": false,
@@ -1494,6 +1478,22 @@
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-143261"
+    ],
+    "kev": false,
+    "upstream": "309f7a5585aeaf77d3d7c27304ac97e515447dac",
+    "subject": "libfs: walk offset directories in offset order",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/libfs.c"
+    ],
+    "prerequisites": [],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## fs/libfs.c\nfs/libfs.c:495:54: error: \u2018DCACHE_PERSISTENT\u2019 undeclared (first use in this function)"
   },
   {
     "series": "6.18",
@@ -4739,6 +4739,22 @@
       "include/sound/hdaudio.h",
       "sound/hda/common/bind.c",
       "sound/hda/core/bus.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-143299"
+    ],
+    "kev": false,
+    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/virtio/virtio_ring.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
@@ -12604,6 +12620,22 @@
       "include/sound/hdaudio.h",
       "sound/hda/common/bind.c",
       "sound/hda/core/bus.c"
+    ],
+    "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-143299"
+    ],
+    "kev": false,
+    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/virtio/virtio_ring.c"
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",

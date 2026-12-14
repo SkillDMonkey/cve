@@ -70,7 +70,8 @@ def cmd_fingerprint(args) -> int:
 def cmd_sync(args) -> int:
     cfg = _cfg(args)
     sync.sync(Path(cfg["data"]), [str(s) for s in cfg["series"]], cfg.get("sources"),
-              shallow=bool(cfg.get("shallow", True)), mainline=bool(cfg.get("mainline_branch", True)))
+              shallow=bool(cfg.get("shallow", True)), mainline=bool(cfg.get("mainline_branch", True)),
+              mainline_ref=str(cfg.get("mainline_ref", "master")))
     return 0
 
 

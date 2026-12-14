@@ -1185,6 +1185,17 @@
       "run": null
     }
   },
+  "CVE-2026-100007": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-10",
+      "head": "6.18.67",
+      "outcome": "not-affected-needs-review",
+      "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9",
+      "reviewed": "2026-12-10",
+      "run": null
+    }
+  },
   "CVE-2026-100073": {
     "6.18": {
       "cost": 0.49747659999999994,
@@ -2650,10 +2661,11 @@
     },
     "6.18": {
       "cost": null,
-      "date": "2026-12-13",
+      "date": "2026-12-10",
       "head": "6.18.67",
       "outcome": "not-affected-needs-review",
-      "reason": "18760a74ef7c fixes fs/ntfs/runlist.c of the classic NTFS driver, which is not in 6.18; the ntfs3 decoder (fs/ntfs3/run.c) already checks the remaining bytes after the run header",
+      "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9",
+      "reviewed": "2026-12-10",
       "run": null
     }
   },

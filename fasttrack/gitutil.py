@@ -65,10 +65,12 @@ def makefile_version(repo: Path, ref: str) -> tuple[int, int, int]:
     return tuple(vals)  # type: ignore[return-value]
 
 
-# Where to get a commit's patch when its parent is not in the shallow mirror.
+# Where to get a commit's patch when the local mirror lacks it: GitHub first,
+# because git.kernel.org often answers 503 to many requests.
 PATCH_URLS = [
-    "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id={sha}",
+    "https://github.com/armbian/linux/commit/{sha}.patch",
     "https://github.com/torvalds/linux/commit/{sha}.patch",
+    "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id={sha}",
 ]
 
 
