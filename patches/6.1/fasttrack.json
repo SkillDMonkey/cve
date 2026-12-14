@@ -2932,34 +2932,6 @@
     },
     {
       "series": "6.1",
-      "upstream": "3982d2eeb1bdf7a9c14e4ff69015cb456f11da51",
-      "subject": "media: streamzap: Add missing rc_unregister_device()",
-      "source": "mainline",
-      "cves": [
-        "CVE-2026-139071"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0137-3982d2eeb1bd-media-streamzap-add-missing-rc-unregister-device.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "",
-      "bug_commits": [
-        "0f635923fbf752a9b1f23da0782bc32000372844",
-        "3def7870039d0ac8a601068632f6f4dcd8fa0cf3",
-        "42844992664f03ef9f930e64f7370fa481e9c267",
-        "5b7471dce523f31f8325cc7f9cdfd290e6c94e88",
-        "6ccf389d181f2e609425fdfb834c804d6672137c",
-        "70f179c3cb018856bcde61a01471b83817c437fc",
-        "a3f16a2ffda337ad50093b9b778f70327aaa1a09",
-        "ecd0c501bd630696244af69eb6a51f6b012a549c"
-      ],
-      "unaffected": false
-    },
-    {
-      "series": "6.1",
       "upstream": "1b0d946d6f08bd39211385bc703a440911b41e46",
       "subject": "Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled",
       "source": "mainline",
@@ -2969,7 +2941,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0138-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch",
+      "filename": "0137-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2997,7 +2969,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0139-04cc4aa3617b-drm-amdgpu-fix-lifetime-issue-of-amdgpu-vm-get-task.patch",
+      "filename": "0138-04cc4aa3617b-drm-amdgpu-fix-lifetime-issue-of-amdgpu-vm-get-task.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -3020,7 +2992,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0140-2224b622260b-firmware-arm-scmi-roll-back-partial-protocol-table-r.patch",
+      "filename": "0139-2224b622260b-firmware-arm-scmi-roll-back-partial-protocol-table-r.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -3029,27 +3001,6 @@
         "1294e1d50d96a3990dd115fda90bb120ec53f329",
         "2858f6e5f06440d6b9e9c3f57bc68915344830a9",
         "41714150f3d148fbcd7a947869c85531b53c50d4"
-      ],
-      "unaffected": false
-    },
-    {
-      "series": "6.1",
-      "upstream": "a691c54986412e1fa87f036d2577d5a78a75e658",
-      "subject": "media: cx231xx-audio: drain wq_trigger before audio fini",
-      "source": "mainline",
-      "cves": [
-        "CVE-2026-139047"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0141-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "",
-      "bug_commits": [
-        "61b04cb24a129f2483d5110e119fc2e365177741"
       ],
       "unaffected": false
     },
@@ -3064,34 +3015,13 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0142-95e647d2a530-fbdev-clear-fb-info-mode-before-deleting-a-videomode.patch",
+      "filename": "0140-95e647d2a530-fbdev-clear-fb-info-mode-before-deleting-a-videomode.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
-      ],
-      "unaffected": false
-    },
-    {
-      "series": "6.1",
-      "upstream": "af452b9e01331b5338a1e5141624f17607239207",
-      "subject": "media: redrat3: fix UAF in probe error path leaving rc device registered",
-      "source": "mainline",
-      "cves": [
-        "CVE-2026-99464"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0143-af452b9e0133-media-redrat3-fix-uaf-in-probe-error-path-leaving-rc.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "",
-      "bug_commits": [
-        "2154be651b90ab0e6b5e9b9cf127a75429f9e90c"
       ],
       "unaffected": false
     },
@@ -3106,7 +3036,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0144-20fd9f64c005-fs-ntfs3-reject-out-of-range-evcn-in-mi-enum-attr.patch",
+      "filename": "0141-20fd9f64c005-fs-ntfs3-reject-out-of-range-evcn-in-mi-enum-attr.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -3130,13 +3060,62 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0145-c644a2f8fef5-nvdimm-pmem-keep-preflush-before-data-writes.patch",
+      "filename": "0142-c644a2f8fef5-nvdimm-pmem-keep-preflush-before-data-writes.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
         "c5d4355d10d414a96ca870b731756b89d068d57a"
+      ],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "3982d2eeb1bdf7a9c14e4ff69015cb456f11da51",
+      "subject": "media: streamzap: Add missing rc_unregister_device()",
+      "source": "mainline",
+      "cves": [
+        "CVE-2026-139071"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0143-3982d2eeb1bd-media-streamzap-add-missing-rc-unregister-device.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "0f635923fbf752a9b1f23da0782bc32000372844",
+        "3def7870039d0ac8a601068632f6f4dcd8fa0cf3",
+        "42844992664f03ef9f930e64f7370fa481e9c267",
+        "5b7471dce523f31f8325cc7f9cdfd290e6c94e88",
+        "6ccf389d181f2e609425fdfb834c804d6672137c",
+        "70f179c3cb018856bcde61a01471b83817c437fc",
+        "a3f16a2ffda337ad50093b9b778f70327aaa1a09",
+        "ecd0c501bd630696244af69eb6a51f6b012a549c"
+      ],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "af452b9e01331b5338a1e5141624f17607239207",
+      "subject": "media: redrat3: fix UAF in probe error path leaving rc device registered",
+      "source": "mainline",
+      "cves": [
+        "CVE-2026-99464"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0144-af452b9e0133-media-redrat3-fix-uaf-in-probe-error-path-leaving-rc.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "2154be651b90ab0e6b5e9b9cf127a75429f9e90c"
       ],
       "unaffected": false
     },
@@ -3151,7 +3130,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0146-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch",
+      "filename": "0145-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -3172,13 +3151,34 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0147-d05524794240-bpf-mark-syscall-helpers-as-sleepable.patch",
+      "filename": "0146-d05524794240-bpf-mark-syscall-helpers-as-sleepable.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
         "79a7f8bdb159d9914b58740f3d31d602a6e4aca8"
+      ],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "a691c54986412e1fa87f036d2577d5a78a75e658",
+      "subject": "media: cx231xx-audio: drain wq_trigger before audio fini",
+      "source": "mainline",
+      "cves": [
+        "CVE-2026-139047"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0147-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "61b04cb24a129f2483d5110e119fc2e365177741"
       ],
       "unaffected": false
     },
@@ -3331,24 +3331,22 @@
     },
     {
       "series": "6.1",
-      "upstream": "ca552e3140e736ed6704fe5d47439d8f2d40b42e",
-      "subject": "ASoC: codecs: rt5682s: disable jack detection work on shutdown",
+      "upstream": "8189ab688f5a2c745dc90b63374da02f213d6994",
+      "subject": "namei: don't reveal overmounted entries in refwalk",
       "source": "mainline",
       "cves": [
-        "CVE-2026-138902"
+        "CVE-2026-98980"
       ],
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0155-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch",
+      "filename": "0155-8189ab688f5a-namei-don-t-reveal-overmounted-entries-in-refwalk.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "6865b5a7c5c033fa78ff6c0ac3b32a2108505000",
-        "bb0446cbe0ee812d557b743b6193d1cd33e9b80d",
-        "c07ac3ee76e5e5506bca9c03fbbb15e40ab28430"
+        "8ed936b5671bfb33d89bc60bdcc7cf0470ba52fe"
       ],
       "unaffected": false
     },
@@ -3375,43 +3373,24 @@
     },
     {
       "series": "6.1",
-      "upstream": "8189ab688f5a2c745dc90b63374da02f213d6994",
-      "subject": "namei: don't reveal overmounted entries in refwalk",
+      "upstream": "ca552e3140e736ed6704fe5d47439d8f2d40b42e",
+      "subject": "ASoC: codecs: rt5682s: disable jack detection work on shutdown",
       "source": "mainline",
       "cves": [
-        "CVE-2026-98980"
+        "CVE-2026-138902"
       ],
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0157-8189ab688f5a-namei-don-t-reveal-overmounted-entries-in-refwalk.patch",
+      "filename": "0157-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "8ed936b5671bfb33d89bc60bdcc7cf0470ba52fe"
-      ],
-      "unaffected": false
-    },
-    {
-      "series": "6.1",
-      "upstream": "49184daab01674ca400cbef58ee101dba6dbbb9d",
-      "subject": "exportfs: Release the get_name() directory file synchronously",
-      "source": "mainline",
-      "cves": [
-        "CVE-2026-99953"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0158-49184daab016-exportfs-release-the-get-name-directory-file-synchro.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "",
-      "bug_commits": [
-        "4a9d4b024a3102fc083c925c242d98ac27b1c5f6"
+        "6865b5a7c5c033fa78ff6c0ac3b32a2108505000",
+        "bb0446cbe0ee812d557b743b6193d1cd33e9b80d",
+        "c07ac3ee76e5e5506bca9c03fbbb15e40ab28430"
       ],
       "unaffected": false
     },
@@ -3426,13 +3405,34 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0159-83d0d5e0ca22-smb-client-validate-nt-transaction-response-layout-a.patch",
+      "filename": "0158-83d0d5e0ca22-smb-client-validate-nt-transaction-response-layout-a.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
         "0a4b92c05ed02ad7abdd165823eaf4bbcb33ae5c"
+      ],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "49184daab01674ca400cbef58ee101dba6dbbb9d",
+      "subject": "exportfs: Release the get_name() directory file synchronously",
+      "source": "mainline",
+      "cves": [
+        "CVE-2026-99953"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0159-49184daab016-exportfs-release-the-get-name-directory-file-synchro.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "4a9d4b024a3102fc083c925c242d98ac27b1c5f6"
       ],
       "unaffected": false
     },

@@ -1,4 +1,4 @@
-From 5c1c602463d597c5189ddc5a73dece588ba2c57a Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 X-Fasttrack-Source: mainline
 X-Fasttrack-Upstream: 5c1c602463d597c5189ddc5a73dece588ba2c57a
 X-Fasttrack-CVE: CVE-2026-99444
@@ -37,7 +37,7 @@ Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
  1 file changed, 11 insertions(+)
 
 diff --git a/drivers/power/supply/sbs-battery.c b/drivers/power/supply/sbs-battery.c
-index 501c8e06975510..6714313bb3a3f1 100644
+index 501c8e069755..6714313bb3a3 100644
 --- a/drivers/power/supply/sbs-battery.c
 +++ b/drivers/power/supply/sbs-battery.c
 @@ -1068,6 +1068,13 @@ static void sbs_alert(struct i2c_client *client, enum i2c_alert_protocol prot,

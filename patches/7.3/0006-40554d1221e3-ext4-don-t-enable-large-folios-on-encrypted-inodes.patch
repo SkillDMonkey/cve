@@ -34,7 +34,7 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index a33629b397b060..32f79f48a9dda0 100644
+index a33629b397b06..32f79f48a9dda 100644
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
 @@ -5287,7 +5287,8 @@ void ext4_set_inode_mapping_order(struct inode *inode)

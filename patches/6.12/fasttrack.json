@@ -2467,27 +2467,6 @@
     },
     {
       "series": "6.12",
-      "upstream": "242757d109bd5c9b8fb7194fb4d44625be0b859a",
-      "subject": "ARM: imx: Fix suspend/resume crash with Clang CFI",
-      "source": "mainline",
-      "cves": [
-        "CVE-2026-139055"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0116-242757d109bd-arm-imx-fix-suspend-resume-crash-with-clang-cfi.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "",
-      "bug_commits": [
-        "1a4fec49efe5273eb2fcf575175a117745f76f97"
-      ],
-      "unaffected": false
-    },
-    {
-      "series": "6.12",
       "upstream": "99c24a8968ebef0573825b5cb89d5985d51635b9",
       "subject": "RDMA/rtrs: guard against null kobj name",
       "source": "mainline",
@@ -2497,13 +2476,34 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0117-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch",
+      "filename": "0116-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "",
       "bug_commits": [
         "5a93929d9f9a1d82946ddd49e260b6dd1756ad6d"
+      ],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "242757d109bd5c9b8fb7194fb4d44625be0b859a",
+      "subject": "ARM: imx: Fix suspend/resume crash with Clang CFI",
+      "source": "mainline",
+      "cves": [
+        "CVE-2026-139055"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0117-242757d109bd-arm-imx-fix-suspend-resume-crash-with-clang-cfi.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "1a4fec49efe5273eb2fcf575175a117745f76f97"
       ],
       "unaffected": false
     },

@@ -1,4 +1,4 @@
-From 49184daab01674ca400cbef58ee101dba6dbbb9d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 X-Fasttrack-Source: mainline
 X-Fasttrack-Upstream: 49184daab01674ca400cbef58ee101dba6dbbb9d
 X-Fasttrack-CVE: CVE-2026-99953
@@ -48,7 +48,7 @@ Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
  1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/fs/exportfs/expfs.c b/fs/exportfs/expfs.c
-index eafd99507afee4..b5768f94fbb59d 100644
+index eafd99507afe..b5768f94fbb5 100644
 --- a/fs/exportfs/expfs.c
 +++ b/fs/exportfs/expfs.c
 @@ -336,7 +336,11 @@ static int get_name(const struct path *path, char *name, struct dentry *child)
