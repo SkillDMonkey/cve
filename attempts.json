@@ -1337,16 +1337,6 @@
       "run": null
     }
   },
-  "CVE-2026-139738": {
-    "6.12": {
-      "cost": null,
-      "date": "2026-12-12",
-      "head": "6.12.121",
-      "outcome": "unpatched",
-      "reason": "Not worth a backport: ATH12K is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
-      "run": null
-    }
-  },
   "CVE-2026-139774": {
     "6.18": {
       "cost": null,
@@ -1374,46 +1364,6 @@
       "head": "6.12.121",
       "outcome": "unpatched",
       "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
-      "run": null
-    }
-  },
-  "CVE-2026-142930": {
-    "6.12": {
-      "cost": null,
-      "date": "2026-12-12",
-      "head": "6.12.121",
-      "outcome": "unpatched",
-      "reason": "Not worth a backport: ATH12K is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
-      "run": null
-    }
-  },
-  "CVE-2026-143640": {
-    "6.12": {
-      "cost": null,
-      "date": "2026-12-12",
-      "head": "6.12.121",
-      "outcome": "unpatched",
-      "reason": "Not worth a backport: DRM_VC4 is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs); bcm2711 builds it on raspberrypi/linux, a vendor kernel this repository does not cover",
-      "run": null
-    }
-  },
-  "CVE-2026-143641": {
-    "6.12": {
-      "cost": null,
-      "date": "2026-12-12",
-      "head": "6.12.121",
-      "outcome": "unpatched",
-      "reason": "Not worth a backport: DRM_VC4 is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs); bcm2711 builds it on raspberrypi/linux, a vendor kernel this repository does not cover",
-      "run": null
-    }
-  },
-  "CVE-2026-143643": {
-    "6.12": {
-      "cost": null,
-      "date": "2026-12-12",
-      "head": "6.12.121",
-      "outcome": "unpatched",
-      "reason": "Not worth a backport: DRM_VC4 is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs); bcm2711 builds it on raspberrypi/linux, a vendor kernel this repository does not cover",
       "run": null
     }
   },
