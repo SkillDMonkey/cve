@@ -612,40 +612,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-98118"
-    ],
-    "kev": false,
-    "upstream": "fed0b33e6c584986ba70018ec9f9787a98216e64",
-    "subject": "netfs: Fix readahead synchronisation issues by loading all folios upfront",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/netfs/buffered_read.c",
-      "fs/netfs/internal.h",
-      "fs/netfs/misc.c",
-      "fs/netfs/read_collect.c",
-      "fs/netfs/read_retry.c",
-      "fs/netfs/rolling_buffer.c",
-      "include/linux/netfs.h",
-      "include/linux/rolling_buffer.h",
-      "include/trace/events/netfs.h"
-    ],
-    "prerequisites": [
-      "b4dbfd8653b3 Coccinelle-based conversion to use ->i_state accessors",
-      "2408900d408a netfs: Use folio_next_pos()",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "5a3d5928b1a4 vfs: widen trace event i_ino fields to u64",
-      "2c8f4742bb76 netfs: Fix potential for tearing in ->remote_i_size and ->zero_point",
-      "fa746e23d109 netfs: Fix kdoc warning",
-      "41376400c471 netfs: Replace wb_lock with a bit lock for asynchronicity",
-      "949eb95d5bcc cachefiles,netfs: sunset ondemand mode"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-139774"
     ],
     "kev": false,
@@ -6036,38 +6002,6 @@
       "31f7efcdca4d drm/amdgpu: enable eviction fence",
       "8639d2f5ca27 drm/amdgpu: fix call to amdgpu_eviction_fence_detach",
       "ad6c120f6888 drm/amdgpu: fix the memleak caused by fence not released"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-143467"
-    ],
-    "kev": false,
-    "upstream": "5570a998b884c988dbe105430d7e2d8e9411e37e",
-    "subject": "vhost: split out-of-order used ring batches at every wrap",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/vhost/vhost.c"
-    ],
-    "prerequisites": [
-      "41cff026cff5 vhost: modify vhost_log_write() for broader users",
-      "333c515d1896 vhost-net: allow configuring extended features",
-      "8a0d18a9348f vhost: Fix typos",
-      "67a873df0c41 vhost: basic in order support",
-      "6a20f9fca30c vhost: initialize vq->nheads properly",
-      "779bcdd4b9ae vhost: rewind next_avail_head while discarding descriptors",
-      "3b34d6324d1f vhost: use \"checked\" versions of get_user() and put_user()",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "b20b0867f2b3 vhost: remove unnecessary module_init/exit functions",
-      "9059c62f1197 vhost: reject zero-size IOTLB INVALIDATE",
-      "84cd1f879968 vhost: limit outstanding IOTLB misses per virtqueue",
-      "5efd97e6f0c7 vhost: synchronize with RCU readers when freeing workers"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14665,38 +14599,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-143581"
-    ],
-    "kev": false,
-    "upstream": "e8a71f284ba7eeddd9475bb0b65200e95428b497",
-    "subject": "maple_tree: fix rcu reader NULL dereference after the tree is emptied",
-    "verdict": "needs-backport",
-    "files": [
-      "lib/maple_tree.c"
-    ],
-    "prerequisites": [
-      "6e7ba8b5e238 maple_tree: mte_set_full() and mte_clear_full() clang-analyzer clean up",
-      "d98c86b9f7a4 maple_tree: fix mas_find_rev() comment",
-      "831978e37e93 maple_tree: remove extra space and blank line",
-      "d56c593c8e12 maple_tree: remove extra return statement",
-      "bd592703b81a maple_tree: use mt_node_max() instead of direct operations mt_max[]",
-      "84fd3e1ee395 maple_tree: use macro MA_ROOT_PARENT instead of number",
-      "e11cb683b2eb maple_tree: refine mab_calc_split function",
-      "c5d5546ea065 maple_tree: remove the parameter entry of mas_preallocate",
-      "f942b0f0528d maple_tree: fix comment of mte_destroy_walk",
-      "44081c77e8a4 maple_tree: reduce stack usage with gcc-9 and earlier",
-      "5c63a7c32a94 maple_tree: export symbol mas_preallocate()",
-      "97f7e09481f3 maple_tree: simplify mas_wr_node_walk()",
-      "fb20e99a74f8 maple_tree: use correct variable type in sizeof",
-      "afc754c651b8 maple_tree: clean up mas_parent_enum() and rename to mas_parent_type()",
-      "633769c9267f maple_tree: avoid unnecessary ascending"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-143206"
     ],
     "kev": false,
@@ -14860,38 +14762,6 @@
       "f4e5ceb6c1a6 smb: client: reduce stack usage in smb2_set_ea()",
       "09ee7a3bf866 [SMB3] send channel sequence number in SMB3 requests after reconnects",
       "b3773b19d43f SMB3: rename macro CIFS_SERVER_IS_CHAN to avoid confusion"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143467"
-    ],
-    "kev": false,
-    "upstream": "5570a998b884c988dbe105430d7e2d8e9411e37e",
-    "subject": "vhost: split out-of-order used ring batches at every wrap",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/vhost/vhost.c"
-    ],
-    "prerequisites": [
-      "e3bf3df82467 [vhost] fix 'direction' argument of iov_iter_{init,bvec}()",
-      "759aba1e6e7d vhost: remove unused paramete",
-      "05bfb338fa8d vhost: Fix livepatch timeouts in vhost_worker()",
-      "1a5f8090c6de vhost: move worker thread fields to new struct",
-      "6e890c5d5021 vhost: use vhost_tasks for worker threads",
-      "ff61f0791ce9 docs: move x86 documentation into Documentation/arch/",
-      "e4be66e5f36b vhost: use struct_size and size_add to compute flex array sizes",
-      "f9010dbdce91 fork, vhost: Use CLONE_THREAD to fix freezer/ps regression",
-      "a284f09effea vhost: Fix crash during early vhost_transport_send_pkt calls",
-      "4b13cbef7970 vhost: Fix worker hangs due to missed wake up calls",
-      "3e11c6eb6ab0 vhost: create worker at end of vhost_dev_set_owner",
-      "c011bb669ddc vhost: dynamically allocate vhost_worker",
-      "737bdb643c4f vhost: add vhost_worker pointer to vhost_virtqueue",
-      "9784df151a60 vhost, vhost_net: add helper to check if vq has work",
-      "0921dddcb589 vhost: take worker or vq instead of dev for queueing"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

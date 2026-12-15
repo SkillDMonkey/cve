@@ -1,15 +1,14 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: claude
+From 9421f6a99cef924e2d27c636320ea26a2ec6e5dc Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: fd8662823caa114a63f07222d2aa448f6ac5e864
 X-Fasttrack-CVE: CVE-2026-99208
-X-Fasttrack-Backport: cve/CVE-2026-99208/6.12
+From: Sasha Levin <sashal@kernel.org>
+Date: Mon, 14 Dec 2026 05:44:59 +0000
+Subject: drm/xe/oa: Zero OA buffer at allocation
+
 From: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
-Date: Sun, 1 Nov 2026 00:42:16 +0100
-Subject: [PATCH] drm/xe/oa: Zero OA buffer at allocation
 
 commit fd8662823caa114a63f07222d2aa448f6ac5e864 upstream.
-
-[ Backport: use bo->size; 6.12 has no xe_bo_size(). Context differs: 6.12 has no bounce buffer. ]
 
 ttm_bo_type_kernel BOs are not guaranteed to be zeroed on allocation and
 may contain data from previously freed pages. Since the OA buffer is
@@ -34,12 +33,15 @@ Link: https://patch.msgid.link/20261006020314.2711762-1-krishnaiah.bommu@intel.c
 Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
 (cherry picked from commit 126c4c5388f9311a390b9b254a835b0cf0f55331)
 Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+[ adapted to 6.12.y: use bo->size ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/gpu/drm/xe/xe_oa.c | 7 +++++++
  1 file changed, 7 insertions(+)
 
 diff --git a/drivers/gpu/drm/xe/xe_oa.c b/drivers/gpu/drm/xe/xe_oa.c
-index 58af9556bf2c..f55cbb52f6de 100644
+index 58af9556bf2cb..f55cbb52f6dee 100644
 --- a/drivers/gpu/drm/xe/xe_oa.c
 +++ b/drivers/gpu/drm/xe/xe_oa.c
 @@ -869,6 +869,13 @@ static int xe_oa_alloc_oa_buffer(struct xe_oa_stream *stream)
@@ -56,3 +58,6 @@ index 58af9556bf2c..f55cbb52f6de 100644
  	stream->oa_buffer.bo = bo;
  	/* mmap implementation requires OA buffer to be in system memory */
  	xe_assert(stream->oa->xe, bo->vmap.is_iomem == 0);
+-- 
+2.53.0
+
