@@ -1768,6 +1768,44 @@
       "backport": "CVE-2026-143060/6.18",
       "bug_commits": [],
       "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "a43e0718a4abed7f859a67bd7b154acf213589fa",
+      "subject": "ksmbd: avoid races between named-pipe operations",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139165"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0091-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139165/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "9bdd5e7f5d8313fa1f3a210621b4007bb5ad0ec6",
+      "subject": "bpf: Forbid sleeping in hash map for_each callbacks",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139325"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0092-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139325/6.18",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

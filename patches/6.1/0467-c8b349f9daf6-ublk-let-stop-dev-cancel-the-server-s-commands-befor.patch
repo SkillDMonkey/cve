@@ -1,0 +1,326 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: c8b349f9daf6d88ff21033028167d00e819dafb6
+X-Fasttrack-CVE: CVE-2026-100053
+X-Fasttrack-Backport: cve/CVE-2026-100053/6.1
+From: Ming Lei <tom.leiming@gmail.com>
+Date: Tue, 15 Dec 2026 11:22:23 +0000
+Subject: [PATCH] ublk: let STOP_DEV cancel the server's commands before its
+ release
+
+commit c8b349f9daf6d88ff21033028167d00e819dafb6 upstream.
+
+[ Backport:
+- UB_STATE_STOPPING takes bit 2 here: this series has no UB_STATE_DELETED,
+  the only bits in use are UB_STATE_OPEN (0) and UB_STATE_USED (1)
+  (drivers/block/ublk_drv.c:152-153).
+- file_ref_get() does not exist in 6.1: ublk_get_ch_file() takes the
+  reference with get_file_rcu(), which here is atomic_long_inc_not_zero()
+  on file->f_count (include/linux/fs.h:1003), the counter fput()
+  (fs/file_table.c:369) consumes, so it has the same "fail if the file is
+  already being released" semantics as file_ref_get() on the file ref
+  upstream; the same idiom is already used in the tree
+  (drivers/gpu/drm/i915/gem/i915_gem_mman.c:953).
+- 6.1 has no ublk_stop_dev_unlocked(): the stop body stays inline in
+  ublk_stop_dev() and the UBLK_S_DEV_DEAD early exit becomes a goto to the
+  ch_file grab (:1243, label :1254), so the file is taken and STOPPING set
+  on every path, as upstream does.
+- Drop the reference with fput() instead of upstream's __fput_sync(): in
+  this series __fput_sync() BUG_ON()s when the caller is not a kernel
+  thread and this is the last reference (fs/file_table.c:398-405), and
+  ublk_stop_dev() runs from the UBLK_CMD_STOP_DEV command in the
+  submitting user process (ublk_ctrl_stop_dev() :1926-1928, dispatched at
+  :2157) and from module exit (ublk_remove() :1621-1623, ublk_exit()
+  :2238); upstream can use __fput_sync() because from 6.6 it no longer
+  has that check. fput() is safe in every context: task_work when the
+  caller is a user process, delayed fput otherwise (fs/file_table.c:
+  369-390). The deferred release still clears STOPPING and ch_file
+  (ublk_ch_release() :965-968), and 6.1 has no DEL_DEV wait for the
+  device to be freed that the upstream message warns about:
+  ublk_ctrl_del_dev() only waits for the idr removal (:1911) and
+  ublk_ch_release() does not free the device (:961-970).
+- 6.1 has no partition_scan_work: cancel_work_sync(&ub->partition_scan_work)
+  has no counterpart, and the pre-existing cancel_delayed_work_sync(&ub->monitor_work)
+  stays after ublk_cancel_dev() (:1272) and runs on the no-server path too
+  (:1266-1267), because unlike upstream's scan work it is not canceled under
+  ub->mutex, so the upstream early return there would drop it.
+- The upstream wake-up has no safe counterpart in 6.1 and is not brought
+  over: 6.1 waits for the device with struct completion
+  (wait_for_completion_interruptible() at :1656 in ublk_ctrl_start_dev()
+  and at :2098 in ublk_ctrl_end_recovery()), not wait_var_event() on
+  nr_queue_ready, and complete_all(&ub->completion) would be a no-op on a
+  started device (its completion is already complete_all()ed at :1289) and
+  on a device that was not started it would break the invariant that the
+  device starts only after all queues fetched (complete_all() at :1288-1289
+  runs only when nr_queues_ready == nr_hw_queues, and ubq_daemon is set
+  only there, at :1281): the completion is re-armed only in
+  ublk_init_queues() (:1499) and ublk_ctrl_start_recovery() (:2081), so the
+  spurious completion would stay and a later START_DEV would pass :1656
+  with queues whose ubq_daemon is still NULL, schedule monitor_work (:1659)
+  and go live over them; ublk_daemon_monitor_work() (:1075) and
+  ublk_queue_rq() (:912) would then call ubq_daemon_is_dying(), which
+  dereferences the NULL ubq_daemon (:606-608). The wake-up does not close a
+  race: the file reference plus the STOPPING gates do. Waiters wake when
+  the queues get ready (:1289) or on signal (both waits interruptible) and
+  turn away with their own checks (STOPPING -> -EBUSY at :1667-1670,
+  state != UBLK_S_DEV_QUIESCED -> -EBUSY at :2108 in
+  ublk_ctrl_end_recovery()). The smp_mb__after_atomic() upstream pairs with
+  that lockless wake is dropped with it.
+- 6.1 has no ublk_reset_ch_dev(): the clear_bit(UB_STATE_STOPPING) upstream
+  does there goes into ublk_ch_release() (:968), the 6.1 server release,
+  next to the ch_file clear (:965-967): upstream's message says the reset in
+  the server's release clears STOPPING, and here the release is that reset.
+- 6.1 has no separate __ublk_fetch(): the FETCH gate goes right after the io
+  lookup in __ublk_ch_uring_cmd() (:1333-1337), because the out: path prints
+  io->flags and io is assigned only there; it is tested with cmd_op ==
+  UBLK_IO_FETCH_REQ like the switch below does (:1354) and completes the
+  command with UBLK_IO_RES_ABORT through out: (:1404), which is -ENODEV here
+  (include/uapi/linux/ublk_cmd.h:49), the same constant ublk_cancel_queue()
+  completes aborted commands with (:1121). It gates FETCH only, like
+  upstream; UBLK_U_IO_PREP_IO_CMDS does not exist in 6.1. The gate is a plain
+  test_bit: the 6.1 FETCH path does not hold ub->mutex (it takes it later in
+  ublk_mark_io_ready()), so a FETCH that reads STOPPING stale can only leave
+  commands of this same stopping server behind, on a device that is being
+  stopped; ublk_cancel_dev() aborts the ACTIVE commands while the file
+  reference is held, and no new server can attach (UB_STATE_OPEN holds until
+  the release) and no START_DEV can go live (STOPPING) over them, which is
+  what the upstream patch prevents.
+- The ublk_stop_dev() comment drops the upstream sentence about uring_lock:
+  in this tree io_uring_cmd_done() takes no lock on the cancel path
+  (io_uring/uring_cmd.c:46-62, it ends with __io_req_complete() ->
+  io_req_complete_post(), io_uring/io_uring.c:894-897) and the 6.1 FETCH
+  path takes ub->mutex in ublk_mark_io_ready(), so the comment names only
+  the locks 6.1 actually takes.
+- cancel_mutex and ch_file are added to struct ublk_device next to mutex
+  (:159-162), the 6.1 counterpart of the upstream placement; cancel_mutex is
+  initialized in ublk_ctrl_add_dev() (:1802) and destroyed in ublk_cdev_rel()
+  (:1562) and in the add_dev error path (:1873), like mutex.
+- Documentation: the added paragraph (Documentation/block/ublk.rst:129-135)
+  drops the UBLK_U_IO_PREP_IO_CMDS mention, the command does not exist in 6.1.
+]
+
+STOP_DEV cancels the fetched commands after dropping ub->mutex, so
+START_DEV and FETCH can run in between:
+
+  STOP_DEV                          START_DEV / FETCH
+  lock ub->mutex
+    ublk_stop_dev_unlocked()        (not started: does nothing)
+  unlock ub->mutex
+                                    START_DEV goes live, schedules scan
+                                    FETCH publishes a new command
+  cancel_work_sync(scan)            cancels the new disk's scan
+  ublk_cancel_dev()                 takes the new command: NULL io->cmd
+                                    on a queue which isn't canceling
+
+A START_DEV after STOP_DEV also goes live over the canceled commands.
+
+Hold a reference on the server's /dev/ublkcN while canceling:
+
+  STOP_DEV
+  lock ub->mutex
+    ublk_stop_dev_unlocked()
+    cancel_work_sync(scan)
+    server attached: take a reference on its file, set STOPPING
+  unlock ub->mutex
+  ublk_cancel_dev()
+  drop the reference
+
+ - STOPPING makes FETCH and PREP get UBLK_IO_RES_ABORT and START_DEV
+   -EBUSY; a START_DEV or END_USER_RECOVERY waiting for the device
+   to get ready wakes up too; the reset in the server's release
+   clears it
+ - the release can't run before the reference is dropped, so no new
+   server can attach, and the cancel only meets this server's commands
+ - the cancel still runs after the unlock: io_uring_cmd_done() may take
+   uring_lock, under which FETCH takes ub->mutex
+
+ublk_ch_open() saves the file in ->ch_file and ublk_ch_release() clears
+it, under cancel_mutex. The release runs after the last reference is
+gone, so take ours with file_ref_get(). Drop it with __fput_sync(): if
+it is the last one, fput() would defer the release to this task, which
+DEL_DEV then makes wait for the device to be freed.
+
+A server which opened the device but hasn't fetched is stopped too.
+Document what a server sees after STOP_DEV in ublk.rst.
+
+Fixes: 85248d670b71 ("ublk: move ublk_cancel_dev() out of ub->mutex")
+Cc: stable@vger.kernel.org
+Reported-by: Josef Bacik <josef@toxicpanda.com>
+Closes: https://lore.kernel.org/linux-block/20260928-b4-ublk-cancel-stop-v1-0-4a4360232a46@toxicpanda.com/
+Tested-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261011063555.1142277-8-tom.leiming@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+---
+ Documentation/block/ublk.rst |  7 ++++
+ drivers/block/ublk_drv.c     | 66 ++++++++++++++++++++++++++++++++++--
+ 2 files changed, 71 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/block/ublk.rst b/Documentation/block/ublk.rst
+index ba45c46cc0da..858f6c7a3562 100644
+--- a/Documentation/block/ublk.rst
++++ b/Documentation/block/ublk.rst
+@@ -126,6 +126,13 @@ managing and controlling ublk devices with help of several control commands:
+   ublk server will release resources (such as destroying per-queue pthread &
+   io_uring).
+ 
++  If a server has ``/dev/ublkc*`` open, its fetched I/O commands complete with
++  ``UBLK_IO_RES_ABORT``. Until it closes ``/dev/ublkc*``, new
++  ``UBLK_IO_FETCH_REQ`` commands complete with ``UBLK_IO_RES_ABORT`` too, and
++  ``UBLK_CMD_START_DEV`` fails with ``-EBUSY``, even if the server hadn't
++  fetched anything. The device can be started again by a server that opens
++  ``/dev/ublkc*`` after that.
++
+ - ``UBLK_CMD_DEL_DEV``
+ 
+   Remove ``/dev/ublkc*``. When this command returns, the allocated ublk device
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 1f17afb84bcf..8cd418bc195d 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -151,10 +151,15 @@ struct ublk_device {
+ 
+ #define UB_STATE_OPEN		0
+ #define UB_STATE_USED		1
++/* STOP_DEV canceled the server's commands, until its release */
++#define UB_STATE_STOPPING	2
+ 	unsigned long		state;
+ 	int			ub_number;
+ 
+ 	struct mutex		mutex;
++	struct mutex		cancel_mutex;
++	/* the open /dev/ublkcN, protected by cancel_mutex */
++	struct file		*ch_file;
+ 
+ 	spinlock_t		mm_lock;
+ 	struct mm_struct	*mm;
+@@ -947,6 +952,9 @@ static int ublk_ch_open(struct inode *inode, struct file *filp)
+ 	if (test_and_set_bit(UB_STATE_OPEN, &ub->state))
+ 		return -EBUSY;
+ 	filp->private_data = ub;
++	mutex_lock(&ub->cancel_mutex);
++	ub->ch_file = filp;
++	mutex_unlock(&ub->cancel_mutex);
+ 	return 0;
+ }
+ 
+@@ -954,6 +962,10 @@ static int ublk_ch_release(struct inode *inode, struct file *filp)
+ {
+ 	struct ublk_device *ub = filp->private_data;
+ 
++	mutex_lock(&ub->cancel_mutex);
++	ub->ch_file = NULL;
++	mutex_unlock(&ub->cancel_mutex);
++	clear_bit(UB_STATE_STOPPING, &ub->state);
+ 	clear_bit(UB_STATE_OPEN, &ub->state);
+ 	return 0;
+ }
+@@ -1202,11 +1214,33 @@ static void ublk_unquiesce_dev(struct ublk_device *ub)
+ 	blk_mq_kick_requeue_list(ub->ub_disk->queue);
+ }
+ 
++static struct file *ublk_get_ch_file(struct ublk_device *ub)
++{
++	struct file *file;
++
++	mutex_lock(&ub->cancel_mutex);
++	file = ub->ch_file;
++	if (file && !get_file_rcu(file))
++		file = NULL;
++	mutex_unlock(&ub->cancel_mutex);
++	return file;
++}
++
+ static void ublk_stop_dev(struct ublk_device *ub)
+ {
++	struct file *file;
++
++	/*
++	 * START_DEV takes ub->mutex for its checks, and FETCH takes it in
++	 * ublk_mark_io_ready(). If a server has /dev/ublkcN open, set
++	 * STOPPING, which turns it away, and hold a reference on the file:
++	 * the server's release, which clears STOPPING and lets a new server
++	 * attach, can't run before we drop it. So the cancel can run after
++	 * the unlock and only meets this server's commands.
++	 */
+ 	mutex_lock(&ub->mutex);
+ 	if (ub->dev_info.state == UBLK_S_DEV_DEAD)
+-		goto unlock;
++		goto get_ch_file;
+ 	if (ublk_can_use_recovery(ub)) {
+ 		if (ub->dev_info.state == UBLK_S_DEV_LIVE)
+ 			__ublk_quiesce_dev(ub);
+@@ -1217,9 +1251,24 @@ static void ublk_stop_dev(struct ublk_device *ub)
+ 	ub->dev_info.ublksrv_pid = -1;
+ 	put_disk(ub->ub_disk);
+ 	ub->ub_disk = NULL;
+- unlock:
++ get_ch_file:
++	file = ublk_get_ch_file(ub);
++	if (file) {
++		/*
++		 * The server has to close /dev/ublkcN before this device can
++		 * be started again: its release clears STOPPING.
++		 */
++		set_bit(UB_STATE_STOPPING, &ub->state);
++	}
+ 	mutex_unlock(&ub->mutex);
++
++	/* no server: nothing to cancel */
++	if (!file)
++		goto cancel_monitor;
++
+ 	ublk_cancel_dev(ub);
++	fput(file);
++ cancel_monitor:
+ 	cancel_delayed_work_sync(&ub->monitor_work);
+ }
+ 
+@@ -1281,6 +1330,12 @@ static int __ublk_ch_uring_cmd(struct io_uring_cmd *cmd,
+ 
+ 	io = &ubq->ios[tag];
+ 
++	if (cmd_op == UBLK_IO_FETCH_REQ &&
++	    test_bit(UB_STATE_STOPPING, &ub->state)) {
++		ret = UBLK_IO_RES_ABORT;
++		goto out;
++	}
++
+ 	/* there is pending io cmd, something must be wrong */
+ 	if (io->flags & UBLK_IO_FLAG_ACTIVE) {
+ 		ret = -EBUSY;
+@@ -1504,6 +1559,7 @@ static void ublk_cdev_rel(struct device *dev)
+ 	ublk_deinit_queues(ub);
+ 	ublk_free_dev_number(ub);
+ 	mutex_destroy(&ub->mutex);
++	mutex_destroy(&ub->cancel_mutex);
+ 	kfree(ub);
+ }
+ 
+@@ -1608,6 +1664,10 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub, struct io_uring_cmd *cmd)
+ 		ret = -EEXIST;
+ 		goto out_unlock;
+ 	}
++	if (test_bit(UB_STATE_STOPPING, &ub->state)) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 
+ 	disk = blk_mq_alloc_disk(&ub->tag_set, ub);
+ 	if (IS_ERR(disk)) {
+@@ -1739,6 +1799,7 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
+ 	if (!ub)
+ 		goto out_unlock;
+ 	mutex_init(&ub->mutex);
++	mutex_init(&ub->cancel_mutex);
+ 	spin_lock_init(&ub->mm_lock);
+ 	INIT_WORK(&ub->quiesce_work, ublk_quiesce_work_fn);
+ 	INIT_WORK(&ub->stop_work, ublk_stop_work_fn);
+@@ -1809,6 +1870,7 @@ static int ublk_ctrl_add_dev(struct io_uring_cmd *cmd)
+ 	ublk_free_dev_number(ub);
+ out_free_ub:
+ 	mutex_destroy(&ub->mutex);
++	mutex_destroy(&ub->cancel_mutex);
+ 	kfree(ub);
+ out_unlock:
+ 	mutex_unlock(&ublk_ctl_mutex);

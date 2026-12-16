@@ -2,16 +2,15 @@
 
 **Events this run**
 
-- added 6.18: 1 patch(es)
-- retired 6.18: 1 patch(es) (landed upstream or superseded)
-- added 6.1: 1 patch(es)
-- retired 6.1: 3 patch(es) (landed upstream or superseded)
+- added 6.18: 2 patch(es)
+- added 6.12: 12 patch(es)
+- added 6.1: 14 patch(es)
 
 ## 6.18 (base 6.18.68, `a3c82e3f4eda`)
 
 Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no longer needed: 11
 
-### Included (90)
+### Included (92)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -105,8 +104,10 @@ Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-139772 | `09351db90a28` | claude | sched/core: Don't proxy-exec unmatched cookie lock owners |
 |  | CVE-2026-143261 | `309f7a5585ae` | claude | libfs: walk offset directories in offset order |
 |  | CVE-2026-143060 | `20bed0d6ff62` | claude | ksmbd: evaluate the DACL in order for explicit access requests |
+|  | CVE-2026-139165 | `a43e0718a4ab` | claude | ksmbd: avoid races between named-pipe operations |
+|  | CVE-2026-139325 | `9bdd5e7f5d83` | claude | bpf: Forbid sleeping in hash map for_each callbacks |
 
-### Needs a backport (35)
+### Needs a backport (33)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -119,7 +120,6 @@ Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
 |  | CVE-2026-139434 | `3e32932d3626` | mainline | accel/amdxdna: Reject device heap BO when dev_mem_size is not set |
 |  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
-|  | CVE-2026-139325 | `9bdd5e7f5d83` | mainline | bpf: Forbid sleeping in hash map for_each callbacks |
 |  | CVE-2026-139310 | `070a96b2a98f` | mainline | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
 |  | CVE-2026-139304 | `3e6d7522af2c` | mainline | bpf: Check the maps that sleepable callbacks use |
@@ -129,7 +129,6 @@ Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
 |  | CVE-2026-139204 | `d09c2aa3109f` | mainline | bpf: Track borrowed iterator results by default |
 |  | CVE-2026-99873 | `1233dd17f99c` | mainline | drm/amdkfd: tear down KFD processes before early fini_sw on disconnect |
-|  | CVE-2026-139165 | `a43e0718a4ab` | mainline | ksmbd: avoid races between named-pipe operations |
 |  | CVE-2026-143367 | `91068ed2d3ee` | mainline | bpf, x86: Fix bpf_throw() in a prog with a private stack |
 |  | CVE-2026-143085 | `9ce6fca02867` | mainline | sched_ext: Fix stale pick when the donor changes during dispatch |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
@@ -207,7 +206,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no longer needed: 13
 
-### Included (167)
+### Included (179)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -378,12 +377,23 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-99934 | `085bb18a0b91` | claude | scsi: sd: Mark the disk dead if runtime resume fails in sd_remove() |
 |  | CVE-2026-139706 | `4cf50332b538` | claude | crypto: rsassa-pkcs1 - reject undersized keys when signing |
 |  | CVE-2026-99906 | `68c11eed4f80` | claude | KVM: arm64: Sanitise ID_AA64MMFR3_EL1.S1P[IO]E |
+|  | CVE-2026-100053 | `c8b349f9daf6` | claude | ublk: let STOP_DEV cancel the server's commands before its release |
+|  | CVE-2026-139079 | `33154da9f780` | claude | media: saa7134: Specify rc type at rc_allocate_type() |
+|  | CVE-2026-139082 | `32d86e048d8e` | claude | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
+|  | CVE-2026-139104 | `db2c610df81e` | claude | eth: bnxt: recycle agg buffers when Rx head buffer allocation fails |
+|  | CVE-2026-139120 | `4fcc499ea9bc` | claude | blk-mq: set up a queue under tag_list_lock |
+|  | CVE-2026-139138 | `d5d859a6efff` | claude | ice: use reference counting and SRCU for PTP port access |
+|  | CVE-2026-139165 | `a43e0718a4ab` | claude | ksmbd: avoid races between named-pipe operations |
+|  | CVE-2026-139188 | `c6648c9f3b51` | claude | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
+|  | CVE-2026-139325 | `9bdd5e7f5d83` | claude | bpf: Forbid sleeping in hash map for_each callbacks |
+|  | CVE-2026-143060 | `20bed0d6ff62` | claude | ksmbd: evaluate the DACL in order for explicit access requests |
+|  | CVE-2026-99860 | `6fb4e32f2ce3` | claude | inet: frags: prevent acceptance of partially authenticated reassembly |
+|  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
 
-### Needs a backport (78)
+### Needs a backport (66)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
-|  | CVE-2026-139120 | `4fcc499ea9bc` | stable-queue | blk-mq: set up a queue under tag_list_lock |
 |  | CVE-2025-38311 | `120f28a6f314` | mainline | iavf: get rid of the crit lock |
 |  | CVE-2025-40146 | `b86433721f46` | mainline | blk-mq: fix potential deadlock while nr_requests grown |
 |  | CVE-2025-71315 | `02e2681ffe1a` | mainline | drm/vkms: Convert to DRM's vblank timer |
@@ -392,7 +402,6 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-80899 | `c37460cd9b2f` | mainline | erofs: remove fscache backend entirely |
 |  | CVE-2026-90401 | `3fe5b7c9fb72` | mainline | md: remove REQ_NOWAIT support from raid1/10/456 |
 | does not build | CVE-2026-90098 | `b62793a7baee` | mainline | net: sparx5: fix sleep in atomic context in MAC table access |
-|  | CVE-2026-139079 | `33154da9f780` | mainline | media: saa7134: Specify rc type at rc_allocate_type() |
 |  | CVE-2026-139738 | `4de5a8a0eddd` | mainline | wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry |
 |  | CVE-2026-142930 | `6c40719489c8` | mainline | wifi: ath12k: fix stale skb pointers after aligned TX payload shift |
 |  | CVE-2026-142928 | `364e520095b2` | mainline | crypto: rsassa-pkcs1 - reject undersized keys when verifying |
@@ -409,10 +418,7 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-138833 | `d350956d829f` | mainline | proc/task_mmu: handle special PMDs in clear_refs and pagemap |
 |  | CVE-2026-139403 | `e1d2d60b1f50` | mainline | hisi_acc_vfio_pci: fix NULL dereference in reset_prepare on PF passthrough |
 |  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
-|  | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
-|  | CVE-2026-100053 | `c8b349f9daf6` | mainline | ublk: let STOP_DEV cancel the server's commands before its release |
 |  | CVE-2026-99447 | `0b591332a2bd` | mainline | spi: spi-pci1xxxx: quiesce DMA engines on transfer timeout |
-|  | CVE-2026-139325 | `9bdd5e7f5d83` | mainline | bpf: Forbid sleeping in hash map for_each callbacks |
 |  | CVE-2026-139310 | `070a96b2a98f` | mainline | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
 |  | CVE-2026-139304 | `3e6d7522af2c` | mainline | bpf: Check the maps that sleepable callbacks use |
@@ -420,7 +426,6 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-139296 | `f693030a187b` | mainline | bpf: Keep values of a dead owner for sleepable programs |
 |  | CVE-2026-139270 | `db27a748a399` | mainline | cgroup/cpuset: Properly disabling partition when partition state switching fails |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
-|  | CVE-2026-99975 | `10463bcd4349` | mainline | fbcon: Include font geometry in the rotated font cache |
 |  | CVE-2026-139239 | `95811c873d1b` | mainline | ibmveth: do not close twice after a failed reopen |
 |  | CVE-2026-142898 | `c9b95adc755f` | mainline | ibmveth: step past bad RX correlators instead of spinning or oopsing |
 |  | CVE-2026-139237 | `fd052c6823b3` | mainline | ibmveth: release the pool kobjects when probe fails |
@@ -431,17 +436,11 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-139204 | `d09c2aa3109f` | mainline | bpf: Track borrowed iterator results by default |
 |  | CVE-2026-139193 | `69a75e4f3776` | mainline | cgroup/cpuset: Properly compute effective xcpus in update_parent_effective_cpumask() |
 |  | CVE-2026-139192 | `d3873b45bea4` | mainline | cgroup/cpuset: Fix incorrect effective_cpus bug in update_cpumasks_hier() |
-|  | CVE-2026-139188 | `c6648c9f3b51` | mainline | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
 |  | CVE-2026-99873 | `1233dd17f99c` | mainline | drm/amdkfd: tear down KFD processes before early fini_sw on disconnect |
-|  | CVE-2026-139165 | `a43e0718a4ab` | mainline | ksmbd: avoid races between named-pipe operations |
-|  | CVE-2026-99860 | `6fb4e32f2ce3` | mainline | inet: frags: prevent acceptance of partially authenticated reassembly |
-|  | CVE-2026-139138 | `d5d859a6efff` | mainline | ice: use reference counting and SRCU for PTP port access |
-|  | CVE-2026-139104 | `db2c610df81e` | mainline | eth: bnxt: recycle agg buffers when Rx head buffer allocation fails |
 |  | CVE-2026-143085 | `9ce6fca02867` | mainline | sched_ext: Fix stale pick when the donor changes during dispatch |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
 |  | CVE-2026-143299 | `e498eb93f961` | mainline | virtio_ring: use shadow flags when detaching split descriptors |
 |  | CVE-2026-143279 | `e6f50e602e37` | mainline | cpufreq: Hold the policy write lock when changing boost state |
-|  | CVE-2026-143060 | `20bed0d6ff62` | mainline | ksmbd: evaluate the DACL in order for explicit access requests |
 |  | CVE-2026-143233 | `94ae1259175f` | mainline | xsk: fix list corruption in xsk_buff_add_frag() |
 |  | CVE-2026-143220 | `908561cc4b4d` | mainline | net/mlx5: Use only loaded devices for PTP clock operations |
 |  | CVE-2026-143109 | `32e564e222b7` | mainline | dcache: let umount find a disconnected ex-mountpoint |
@@ -568,9 +567,9 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.1 (base 6.1.195, `69b5e7ce35d0`)
 
-Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no longer needed: 24
+Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no longer needed: 25
 
-### Included (466)
+### Included (480)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -590,6 +589,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2025-38039 | `689805dcc474` | stable-queue | net/mlx5e: Avoid WARN_ON when configuring MQPRIO with HTB offload enabled |
 |  | CVE-2026-90119 | `d736eba9c453` | stable-queue | ALSA: ice1712: Fix the card leak at probe error with the auto-cleanup |
 |  | CVE-2026-143581 | `e8a71f284ba7` | stable-queue | maple_tree: fix rcu reader NULL dereference after the tree is emptied |
+|  | CVE-2026-74752 | `3dbb44d88b1e` | stable-queue | sctp: validate cookie AUTH state before use |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
 |  | CVE-2025-68781 | `41ca62e3e21e` | mainline | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
@@ -977,7 +977,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2024-26944 | `1ec17ef59168` | claude | btrfs: zoned: fix use-after-free in do_zone_finish() |
 |  | CVE-2026-98126 | `88972e357507` | claude | smb/client: validate new EOF for zero range |
 |  | CVE-2025-38207 | `2b12d06c37fd` | claude | mm: fix uprobe pte be overwritten when expanding vma |
-|  | CVE-2026-74752 | `3dbb44d88b1e` | claude | sctp: validate cookie AUTH state before use |
 |  | CVE-2026-98114 | `c61dc7b1b4a3` | claude | ksmbd: propagate DACL parsing errors |
 |  | CVE-2026-98081 | `a18a6b93a284` | claude | btrfs: zoned: finish active block group cleanup if call_zone_finish() fails |
 |  | CVE-2026-98125 | `01261a6fa48b` | claude | smb/client: fix stale page cache in insert/collapse range |
@@ -1040,8 +1039,22 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2024-26962 | `41425f96d7aa` | claude | dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape |
 |  | CVE-2026-98420 | `d7fd1f98607f` | claude | ksmbd: follow SMB2 session expiration semantics |
 |  | CVE-2026-99792 | `2ff3730998b0` | claude | smb/server: prevent file publication after tree disconnect |
+|  | CVE-2026-100053 | `c8b349f9daf6` | claude | ublk: let STOP_DEV cancel the server's commands before its release |
+|  | CVE-2026-139079 | `33154da9f780` | claude | media: saa7134: Specify rc type at rc_allocate_type() |
+|  | CVE-2026-139082 | `32d86e048d8e` | claude | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
+|  | CVE-2026-139104 | `db2c610df81e` | claude | eth: bnxt: recycle agg buffers when Rx head buffer allocation fails |
+|  | CVE-2026-139120 | `4fcc499ea9bc` | claude | blk-mq: set up a queue under tag_list_lock |
+|  | CVE-2026-139126 | `24974185999f` | claude | blk-mq: don't trust the cookie in blk_mq_poll() |
+|  | CVE-2026-139139 | `0de4e69cd021` | claude | ppp: linearize and segment bridged packets when required |
+|  | CVE-2026-139142 | `1c1f51c3ee9c` | claude | net: bcmgenet: recover from a failed resume |
+|  | CVE-2026-139188 | `c6648c9f3b51` | claude | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
+|  | CVE-2026-139325 | `9bdd5e7f5d83` | claude | bpf: Forbid sleeping in hash map for_each callbacks |
+|  | CVE-2026-143368 | `d6c18cadfc6c` | claude | netfilter: nft_reject: prevent unbounded recursion in output hooks |
+|  | CVE-2026-99860 | `6fb4e32f2ce3` | claude | inet: frags: prevent acceptance of partially authenticated reassembly |
+|  | CVE-2026-99932 | `7cfdfdd65579` | claude | scsi: ufs: core: Remove completed-without-interrupt path in ufshcd_abort() |
+|  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
 
-### Needs a backport (121)
+### Needs a backport (107)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1063,7 +1076,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-90401 | `3fe5b7c9fb72` | mainline | md: remove REQ_NOWAIT support from raid1/10/456 |
 | does not build | CVE-2026-90129 | `7e17eef04600` | mainline | virtio_balloon: quiesce balloon work before device shutdown |
 | does not build | CVE-2026-90098 | `b62793a7baee` | mainline | net: sparx5: fix sleep in atomic context in MAC table access |
-|  | CVE-2026-139079 | `33154da9f780` | mainline | media: saa7134: Specify rc type at rc_allocate_type() |
 |  | CVE-2026-139355 | `19881618ffa4` | mainline | RDMA/rxe: Hold netdev reference for transmit skbs |
 |  | CVE-2026-142933 | `00f623647c33` | mainline | wifi: mac80211: don't seed an S1G sta's last_rate |
 |  | CVE-2026-139759 | `a48daf145fed` | mainline | wifi: mac80211: don't send encap offload frames unencrypted |
@@ -1093,10 +1105,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139403 | `e1d2d60b1f50` | mainline | hisi_acc_vfio_pci: fix NULL dereference in reset_prepare on PF passthrough |
 |  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
 |  | CVE-2026-142910 | `d5096bb9beac` | mainline | ALSA: pcm: Protect delay DMA sync in forward and rewind, too |
-|  | CVE-2026-139082 | `32d86e048d8e` | mainline | Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer |
-|  | CVE-2026-100053 | `c8b349f9daf6` | mainline | ublk: let STOP_DEV cancel the server's commands before its release |
 |  | CVE-2026-142796 | `088bfdc0d794` | mainline | mm/slab: sample slab_state once in kmem_cache_destroy() |
-|  | CVE-2026-139325 | `9bdd5e7f5d83` | mainline | bpf: Forbid sleeping in hash map for_each callbacks |
 |  | CVE-2026-139321 | `c6dc0a288d4e` | mainline | bpf: Forbid sleeping in bpf_find_vma() callbacks |
 |  | CVE-2026-139323 | `ccb88db8dac8` | mainline | bpf: Don't hand out a linked element as extra element |
 |  | CVE-2026-139310 | `070a96b2a98f` | mainline | bpf: Hold the socket in the sk_storage map iterator |
@@ -1106,7 +1115,6 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139299 | `5bdd61e98da5` | mainline | bpf: Free what map_free() unlinks for sleepable readers |
 |  | CVE-2026-139296 | `f693030a187b` | mainline | bpf: Keep values of a dead owner for sleepable programs |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
-|  | CVE-2026-99975 | `10463bcd4349` | mainline | fbcon: Include font geometry in the rotated font cache |
 |  | CVE-2026-99973 | `ed1d71e41c7b` | mainline | PCI: qcom-ep: Deinitialize endpoint on remove |
 |  | CVE-2026-139239 | `95811c873d1b` | mainline | ibmveth: do not close twice after a failed reopen |
 |  | CVE-2026-142898 | `c9b95adc755f` | mainline | ibmveth: step past bad RX correlators instead of spinning or oopsing |
@@ -1115,20 +1123,11 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-142815 | `c0632d2010ff` | mainline | ksmbd: track delivery of queued TCP writes |
 |  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
 |  | CVE-2026-139226 | `228e21764b38` | mainline | Drivers: hv: Run VMBus kexec cleanup from syscore shutdown |
-|  | CVE-2026-99932 | `7cfdfdd65579` | mainline | scsi: ufs: core: Remove completed-without-interrupt path in ufshcd_abort() |
 |  | CVE-2026-142936 | `e21a6f39aa6d` | mainline | quota: initialize dquot cache before mounting rootfs |
-|  | CVE-2026-139188 | `c6648c9f3b51` | mainline | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
 |  | CVE-2026-99874 | `90d91a192751` | mainline | drm/amdkfd: Validate the control stack of a restored queue |
 |  | CVE-2026-139165 | `a43e0718a4ab` | mainline | ksmbd: avoid races between named-pipe operations |
-|  | CVE-2026-99860 | `6fb4e32f2ce3` | mainline | inet: frags: prevent acceptance of partially authenticated reassembly |
-|  | CVE-2026-139142 | `1c1f51c3ee9c` | mainline | net: bcmgenet: recover from a failed resume |
-|  | CVE-2026-139139 | `0de4e69cd021` | mainline | ppp: linearize and segment bridged packets when required |
 |  | CVE-2026-139134 | `d2bfe74a8fe2` | mainline | net: mctp: free reassembly head skb when key_add fails on SOM |
-|  | CVE-2026-139126 | `24974185999f` | mainline | blk-mq: don't trust the cookie in blk_mq_poll() |
-|  | CVE-2026-139120 | `4fcc499ea9bc` | mainline | blk-mq: set up a queue under tag_list_lock |
-|  | CVE-2026-139104 | `db2c610df81e` | mainline | eth: bnxt: recycle agg buffers when Rx head buffer allocation fails |
 |  | CVE-2026-143377 | `1cd28b5354ab` | mainline | bpf: Drop percpu_counter from the htab element count |
-|  | CVE-2026-143368 | `d6c18cadfc6c` | mainline | netfilter: nft_reject: prevent unbounded recursion in output hooks |
 |  | CVE-2026-99823 | `cf27412f19c9` | mainline | x86/bugs: Mitigate TSA on AMD Zen5 |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
 |  | CVE-2026-143299 | `e498eb93f961` | mainline | virtio_ring: use shadow flags when detaching split descriptors |

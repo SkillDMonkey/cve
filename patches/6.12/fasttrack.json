@@ -3267,6 +3267,234 @@
       "backport": "CVE-2026-99906/6.12",
       "bug_commits": [],
       "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "c8b349f9daf6d88ff21033028167d00e819dafb6",
+      "subject": "ublk: let STOP_DEV cancel the server's commands before its release",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-100053"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0168-c8b349f9daf6-ublk-let-stop-dev-cancel-the-server-s-commands-befor.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-100053/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "33154da9f78041edd93f0895a7d697c67994d75b",
+      "subject": "media: saa7134: Specify rc type at rc_allocate_type()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139079"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0169-33154da9f780-media-saa7134-specify-rc-type-at-rc-allocate-type.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139079/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "32d86e048d8efedb7aa6cbbd3c36c3c435401c92",
+      "subject": "Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139082"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0170-32d86e048d8e-bluetooth-l2cap-hold-conn-lock-for-l2cap-ecred-conn.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139082/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "db2c610df81e34d497f49b68a0a1681c3f203bdb",
+      "subject": "eth: bnxt: recycle agg buffers when Rx head buffer allocation fails",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139104"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0171-db2c610df81e-eth-bnxt-recycle-agg-buffers-when-rx-head-buffer-all.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139104/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "4fcc499ea9bc31b02393904a1903e794d146f5f7",
+      "subject": "blk-mq: set up a queue under tag_list_lock",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139120"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0172-4fcc499ea9bc-blk-mq-set-up-a-queue-under-tag-list-lock.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139120/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "d5d859a6efff473d799d35999a35aa764dcc185b",
+      "subject": "ice: use reference counting and SRCU for PTP port access",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139138"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0173-d5d859a6efff-ice-use-reference-counting-and-srcu-for-ptp-port-acc.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139138/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "a43e0718a4abed7f859a67bd7b154acf213589fa",
+      "subject": "ksmbd: avoid races between named-pipe operations",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139165"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0174-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139165/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "c6648c9f3b51c5a8a3df470c1542b2aa378d88f9",
+      "subject": "net: harden qdisc_pkt_len_segs_init() against malicious GSO packets",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139188"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0175-c6648c9f3b51-net-harden-qdisc-pkt-len-segs-init-against-malicious.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139188/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "9bdd5e7f5d8313fa1f3a210621b4007bb5ad0ec6",
+      "subject": "bpf: Forbid sleeping in hash map for_each callbacks",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139325"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0176-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139325/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "20bed0d6ff62d985fe8222958825504b8aad4e88",
+      "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143060"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0177-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143060/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "6fb4e32f2ce3234ae0c416872e911706a3484430",
+      "subject": "inet: frags: prevent acceptance of partially authenticated reassembly",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99860"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0178-6fb4e32f2ce3-inet-frags-prevent-acceptance-of-partially-authentic.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99860/6.12",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.12",
+      "upstream": "10463bcd43495fb88ff667b2c5348200860f6bdc",
+      "subject": "fbcon: Include font geometry in the rotated font cache",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99975"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0179-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99975/6.12",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

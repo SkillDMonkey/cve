@@ -1,0 +1,348 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: d5d859a6efff473d799d35999a35aa764dcc185b
+X-Fasttrack-CVE: CVE-2026-139138
+X-Fasttrack-Backport: cve/CVE-2026-139138/6.12
+From: Jacob Keller <jacob.e.keller@intel.com>
+Date: Tue, 15 Dec 2026 11:40:42 +0000
+Subject: [PATCH] ice: use reference counting and SRCU for PTP port access
+
+commit d5d859a6efff473d799d35999a35aa764dcc185b upstream.
+
+[ Backport:
+- ice_ptp_tx_tstamp_owner() in 6.12 returns enum ice_tx_tstamp_work and reads the per-quad Tx ready status after the port loop; only the port list iteration is converted to SRCU and kref, the rest of the function is untouched.
+- ice_ptp_cleanup_pf() in 6.12 guards the list removal with ice_get_phy_model(&pf->hw) != ICE_PHY_UNSUP instead of the upstream pf->hw.mac_type == ICE_MAC_UNKNOWN check; the series condition is kept and the kref and SRCU teardown goes inside it.
+- The hunks for ice_any_port_has_timestamps() and ice_ptp_prepare_rebuild_sec() are dropped: neither function exists in 6.12, both were added upstream later; git grep on the series shows the port list iterations were only ice_ptp_tx_tstamp_owner(), ice_ptp_flush_all_tx_tracker(), ice_ptp_restart_all_phy(), ice_ptp_setup_pf() and ice_ptp_cleanup_pf(), all of them converted.
+]
+
+The ice adapter structure maintains a list of ports associated with the
+adapter. This is used for supporting PTP, where the clock owner must handle
+many operations that require access to the PTP port structures of the
+associated PFs.
+
+This is implemented using a linked list and a mutex. This sort of works,
+but a few places within the code do not acquire the mutex when iterating
+the list. This includes ice_ptp_flush_all_tx_tracker(),
+ice_ptp_restart_all_phy(), and ice_ptp_prepare_rebuild_sec().
+
+Fixing this is tricky, especially since it is not clear if we can simply
+acquire the lock around the complete iterations.
+
+The pattern of use for the port list is read-mostly with modifications only
+happening during PF initialization when elements are inserted. This
+typically only happens during early boot, though a PF could in principle be
+removed or loaded at arbitrary times via bind and unbind operations.
+
+The use of a mutex does mean the driver can sleep while holding it, but it
+still creates complicates with lock ordering and prevents iterating the
+list in any code path that *can't* sleep.
+
+Instead, use SRCU primitives for the port linked list, along with a
+reference count on the port. The kref reference counter ensures that a PF
+will have a valid lifetime and not be removed until the reference is
+released. Note that this change focuses solely on the port list and does
+not make an effort to resolve access to ctrl_pf, which is currently being
+investigated by another developer.
+
+Use of sleepable RCU is required because we often iterate the PTP port list
+and perform operations that might sleep. Attempts at implementing regular
+RCU have thus far not proven to be acceptable.
+
+The remove path first removes the port from the list, and we use
+kref_get_unless_zero to ensure that such ports are skipped when iterating
+the list. This ensures that once a port starts removing we will drop
+references and no longer be able to acquire new ones. This avoids loop
+iterations chaining together to indefinitely block removal.
+
+The ice_ptp_release_port_srcu() function is used as the release function
+for the kref_put() call. This uses wake_up_var() to wake the removing
+thread. The waiting thread will block until the final reference has been
+removed, then it will use synchronize_srcu() to ensure any outstanding SRCU
+critical sections have had the necessary grace period.
+
+This flow ensures that accesses to ports via the adapter port list will
+remain valid until both the SRCU critical sections have ended and all the
+references to the ports have been dropped. Strictly speaking, SRCU alone
+might be sufficient for existing code paths, but the reference count allows
+the option for passing a pointer to the port on to other functions if
+necessary in the future.
+
+Fixes: e800654e85b5 ("ice: Use ice_adapter for PTP shared data instead of auxdev")
+Reviewed-by: Maciek Machnikowski <maciej.machnikowski@intel.com>
+Signed-off-by: Jacob Keller <jacob.e.keller@intel.com>
+Link: https://patch.msgid.link/20261027-reduction-v1-1-81237c67a361@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+---
+ drivers/net/ethernet/intel/ice/ice_adapter.c | 17 ++++-
+ drivers/net/ethernet/intel/ice/ice_adapter.h | 17 +++--
+ drivers/net/ethernet/intel/ice/ice_ptp.c     | 78 +++++++++++++++-----
+ drivers/net/ethernet/intel/ice/ice_ptp.h     |  4 +
+ 4 files changed, 89 insertions(+), 27 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.c b/drivers/net/ethernet/intel/ice/ice_adapter.c
+index cc4798026182..2e2b0a6a1194 100644
+--- a/drivers/net/ethernet/intel/ice/ice_adapter.c
++++ b/drivers/net/ethernet/intel/ice/ice_adapter.c
+@@ -6,6 +6,7 @@
+ #include <linux/pci.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
++#include <linux/srcu.h>
+ #include <linux/xarray.h>
+ #include "ice_adapter.h"
+ #include "ice.h"
+@@ -54,25 +55,33 @@ static unsigned long ice_adapter_xa_index(struct pci_dev *pdev)
+ static struct ice_adapter *ice_adapter_new(struct pci_dev *pdev)
+ {
+ 	struct ice_adapter *adapter;
++	int err;
+ 
+ 	adapter = kzalloc(sizeof(*adapter), GFP_KERNEL);
+ 	if (!adapter)
+ 		return NULL;
+ 
++	err = init_srcu_struct(&adapter->ports.srcu);
++	if (err) {
++		kfree(adapter);
++		return NULL;
++	}
++
+ 	adapter->index = ice_adapter_index(pdev);
+ 	spin_lock_init(&adapter->ptp_gltsyn_time_lock);
+ 	refcount_set(&adapter->refcount, 1);
+ 
+-	mutex_init(&adapter->ports.lock);
+-	INIT_LIST_HEAD(&adapter->ports.ports);
++	spin_lock_init(&adapter->ports.lock);
++	INIT_LIST_HEAD(&adapter->ports.list);
+ 
+ 	return adapter;
+ }
+ 
+ static void ice_adapter_free(struct ice_adapter *adapter)
+ {
+-	WARN_ON(!list_empty(&adapter->ports.ports));
+-	mutex_destroy(&adapter->ports.lock);
++	WARN_ON(!list_empty(&adapter->ports.list));
++
++	cleanup_srcu_struct(&adapter->ports.srcu);
+ 
+ 	kfree(adapter);
+ }
+diff --git a/drivers/net/ethernet/intel/ice/ice_adapter.h b/drivers/net/ethernet/intel/ice/ice_adapter.h
+index 409467847c75..74c4780fde7f 100644
+--- a/drivers/net/ethernet/intel/ice/ice_adapter.h
++++ b/drivers/net/ethernet/intel/ice/ice_adapter.h
+@@ -5,6 +5,7 @@
+ #define _ICE_ADAPTER_H_
+ 
+ #include <linux/types.h>
++#include <linux/srcu.h>
+ #include <linux/spinlock_types.h>
+ #include <linux/refcount_types.h>
+ 
+@@ -14,15 +15,19 @@ struct ice_pf;
+ /**
+  * struct ice_port_list - data used to store the list of adapter ports
+  *
+- * This structure contains data used to maintain a list of adapter ports
++ * This structure contains data used to maintain a list of adapter ports.
++ * Writers modifying the list *must* acquire the lock, and use SRCU safe list
++ * operations. Readers should use srcu_read_lock() on the provided domain.
+  *
+- * @ports: list of ports
+- * @lock: protect access to the ports list
++ * @list: list of ports
++ * @lock: protect write access to the list
++ * @srcu: Sleepable RCU domain for this adapter
+  */
+ struct ice_port_list {
+-	struct list_head ports;
+-	/* To synchronize the ports list operations */
+-	struct mutex lock;
++	struct list_head list;
++	/* To synchronize write operations on the port list */
++	spinlock_t lock;
++	struct srcu_struct srcu;
+ };
+ 
+ /**
+diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
+index 1d0e8d5fccb6..a5c141444e55 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ptp.c
++++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
+@@ -1,6 +1,9 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Copyright (C) 2021, Intel Corporation. */
+ 
++#include <linux/rculist.h>
++#include <linux/srcu.h>
++#include <linux/wait_bit.h>
+ #include "ice.h"
+ #include "ice_lib.h"
+ #include "ice_trace.h"
+@@ -809,25 +812,42 @@ static void ice_ptp_process_tx_tstamp(struct ice_ptp_tx *tx)
+ 	}
+ }
+ 
++static void ice_ptp_release_port_srcu(struct kref *ref)
++{
++	/* wake_up_var() requires full ordering but kref_put only provides
++	 * release ordering.
++	 */
++	smp_mb__after_atomic();
++	wake_up_var(ref);
++}
++
+ /**
+  * ice_ptp_tx_tstamp_owner - Process Tx timestamps for all ports on the device
+  * @pf: Board private structure
+  */
+ static enum ice_tx_tstamp_work ice_ptp_tx_tstamp_owner(struct ice_pf *pf)
+ {
++	struct ice_port_list *ports = &pf->adapter->ports;
+ 	struct ice_ptp_port *port;
+ 	unsigned int i;
++	int srcu_idx;
+ 
+-	mutex_lock(&pf->adapter->ports.lock);
+-	list_for_each_entry(port, &pf->adapter->ports.ports, list_node) {
++	srcu_idx = srcu_read_lock(&ports->srcu);
++	list_for_each_entry_srcu(port, &ports->list, list_node,
++				 srcu_read_lock_held(&ports->srcu)) {
+ 		struct ice_ptp_tx *tx = &port->tx;
+ 
+-		if (!tx || !tx->init)
++		if (!tx->init)
++			continue;
++
++		if (!kref_get_unless_zero(&port->ref))
+ 			continue;
+ 
+ 		ice_ptp_process_tx_tstamp(tx);
++
++		kref_put(&port->ref, ice_ptp_release_port_srcu);
+ 	}
+-	mutex_unlock(&pf->adapter->ports.lock);
++	srcu_read_unlock(&ports->srcu, srcu_idx);
+ 
+ 	for (i = 0; i < ICE_GET_QUAD_NUM(pf->hw.ptp.num_lports); i++) {
+ 		u64 tstamp_ready;
+@@ -990,10 +1010,19 @@ ice_ptp_mark_tx_tracker_stale(struct ice_ptp_tx *tx)
+ static void
+ ice_ptp_flush_all_tx_tracker(struct ice_pf *pf)
+ {
++	struct ice_port_list *ports = &pf->adapter->ports;
+ 	struct ice_ptp_port *port;
++	int srcu_idx;
+ 
+-	list_for_each_entry(port, &pf->adapter->ports.ports, list_node)
++	srcu_idx = srcu_read_lock(&ports->srcu);
++	list_for_each_entry_srcu(port, &ports->list, list_node,
++				 srcu_read_lock_held(&ports->srcu)) {
++		if (!kref_get_unless_zero(&port->ref))
++			continue;
+ 		ice_ptp_flush_tx_tracker(ptp_port_to_pf(port), &port->tx);
++		kref_put(&port->ref, ice_ptp_release_port_srcu);
++	}
++	srcu_read_unlock(&ports->srcu, srcu_idx);
+ }
+ 
+ /**
+@@ -1597,16 +1626,22 @@ static void ice_ptp_reset_phy_timestamping(struct ice_pf *pf)
+  */
+ static void ice_ptp_restart_all_phy(struct ice_pf *pf)
+ {
+-	struct list_head *entry;
++	struct ice_port_list *ports = &pf->adapter->ports;
++	struct ice_ptp_port *port;
++	int srcu_idx;
+ 
+-	list_for_each(entry, &pf->adapter->ports.ports) {
+-		struct ice_ptp_port *port = list_entry(entry,
+-						       struct ice_ptp_port,
+-						       list_node);
++	srcu_idx = srcu_read_lock(&ports->srcu);
++	list_for_each_entry_srcu(port, &ports->list, list_node,
++				 srcu_read_lock_held(&ports->srcu)) {
++		if (!kref_get_unless_zero(&port->ref))
++			continue;
+ 
+ 		if (port->link_up)
+ 			ice_ptp_port_phy_restart(port);
++
++		kref_put(&port->ref, ice_ptp_release_port_srcu);
+ 	}
++	srcu_read_unlock(&ports->srcu, srcu_idx);
+ }
+ 
+ /**
+@@ -2969,23 +3004,32 @@ static int ice_ptp_setup_pf(struct ice_pf *pf)
+ 		return -ENODEV;
+ 
+ 	INIT_LIST_HEAD(&ptp->port.list_node);
+-	mutex_lock(&pf->adapter->ports.lock);
++	kref_init(&ptp->port.ref);
+ 
+-	list_add(&ptp->port.list_node,
+-		 &pf->adapter->ports.ports);
+-	mutex_unlock(&pf->adapter->ports.lock);
++	spin_lock(&pf->adapter->ports.lock);
++	list_add_rcu(&ptp->port.list_node, &pf->adapter->ports.list);
++	spin_unlock(&pf->adapter->ports.lock);
+ 
+ 	return 0;
+ }
+ 
+ static void ice_ptp_cleanup_pf(struct ice_pf *pf)
+ {
++	struct ice_port_list *ports = &pf->adapter->ports;
+ 	struct ice_ptp *ptp = &pf->ptp;
++	struct kref *ref;
+ 
+ 	if (ice_get_phy_model(&pf->hw) != ICE_PHY_UNSUP) {
+-		mutex_lock(&pf->adapter->ports.lock);
+-		list_del(&ptp->port.list_node);
+-		mutex_unlock(&pf->adapter->ports.lock);
++		spin_lock(&ports->lock);
++		list_del_rcu(&ptp->port.list_node);
++		spin_unlock(&ports->lock);
++
++		ref = &ptp->port.ref;
++		kref_put(ref, ice_ptp_release_port_srcu);
++
++		wait_var_event(ref, !kref_read(ref));
++
++		synchronize_srcu(&ports->srcu);
+ 	}
+ }
+ /**
+diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.h b/drivers/net/ethernet/intel/ice/ice_ptp.h
+index 5842fdadf094..09b923b03018 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ptp.h
++++ b/drivers/net/ethernet/intel/ice/ice_ptp.h
+@@ -5,6 +5,8 @@
+ #define _ICE_PTP_H_
+ 
+ #include <linux/ptp_clock_kernel.h>
++#include <linux/rculist.h>
++#include <linux/kref.h>
+ #include <linux/kthread.h>
+ 
+ #include "ice_ptp_hw.h"
+@@ -170,6 +172,7 @@ struct ice_ptp_tx {
+  * and determine when the port's PHY offset is valid.
+  *
+  * @list_node: list member structure
++ * @ref: reference counter for use with adapter ports list
+  * @tx: Tx timestamp tracking for this port
+  * @aux_dev: auxiliary device associated with this port
+  * @ov_work: delayed work task for tracking when PHY offset is valid
+@@ -180,6 +183,7 @@ struct ice_ptp_tx {
+  */
+ struct ice_ptp_port {
+ 	struct list_head list_node;
++	struct kref ref;
+ 	struct ice_ptp_tx tx;
+ 	struct auxiliary_device aux_dev;
+ 	struct kthread_delayed_work ov_work;

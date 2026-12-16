@@ -1,19 +1,17 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: claude
+From 052bdb4263d2a49568afa0922fb35e6567cbac7a Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: 3dbb44d88b1e94dd31fe43588af7437b34b44d56
 X-Fasttrack-CVE: CVE-2026-74752
-X-Fasttrack-Backport: cve/CVE-2026-74752/6.1
-From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>
-Date: Sun, 29 Nov 2026 03:56:13 +0100
-Subject: [PATCH] sctp: validate cookie AUTH state before use
+From: Sasha Levin <sashal@kernel.org>
+Date: Tue, 15 Dec 2026 01:00:10 +0000
+Subject: sctp: validate cookie AUTH state before use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit 3dbb44d88b1e94dd31fe43588af7437b34b44d56 upstream.
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-[ Backport: 6.1 has no cookie_auth_enable; cookie auth is off when sctp_sk()->hmac is NULL. ]
-[ Backport: add sctp_hmac_supported() from bf40785fa437, which 6.1 does not have. ]
+[ Upstream commit 3dbb44d88b1e94dd31fe43588af7437b34b44d56 ]
 
 When cookie authentication is disabled, COOKIE_ECHO restores fixed-size
 AUTH fields directly from peer-controlled cookie bytes.  A forged RANDOM
@@ -37,24 +35,35 @@ Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Acked-by: Xin Long <lucien.xin@gmail.com>
 Link: https://patch.msgid.link/20260804200042.2412009-1-Jeremy.Jean@oss.cyber.gouv.fr
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ - bf40785fa437 ("sctp: Use HMAC-SHA1 and HMAC-SHA256 library for chunk
+    authentication") is not backported because it moves SCTP-AUTH from
+    crypto_shash to the HMAC library in 9 files, so the ID is checked
+    against SCTP_AUTH_NUM_HMACS and sctp_hmac_list.
+  - 2f3dd6ec901f ("sctp: Convert cookie authentication to use
+    HMAC-SHA256") is not backported because it switches cookie
+    authentication to HMAC-SHA256 with a new Kconfig, so a NULL
+    sctp_sk()->hmac means cookie authentication is disabled.
+  - Context differs due to commit: 6.1 abe7fd5461f1 ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  include/net/sctp/auth.h  |  3 ++
- net/sctp/auth.c          | 81 ++++++++++++++++++++++++++++++++++++++++
+ net/sctp/auth.c          | 76 ++++++++++++++++++++++++++++++++++++++++
  net/sctp/sm_make_chunk.c |  3 ++
- 3 files changed, 87 insertions(+)
+ 3 files changed, 82 insertions(+)
 
 diff --git a/include/net/sctp/auth.h b/include/net/sctp/auth.h
-index d4b3b2dcd15b73..c557643123647e 100644
+index d4b3b2dcd15b7..c2399fb178890 100644
 --- a/include/net/sctp/auth.h
 +++ b/include/net/sctp/auth.h
-@@ -22,6 +22,7 @@ struct sctp_endpoint;
- struct sctp_association;
+@@ -23,6 +23,7 @@ struct sctp_association;
  struct sctp_authkey;
  struct sctp_hmacalgo;
-+struct sctp_cookie;
  struct crypto_shash;
++struct sctp_cookie;
  
  /*
+  * Define a generic struct that will hold all the info
 @@ -77,6 +78,8 @@ struct sctp_shared_key *sctp_auth_get_shkey(
  int sctp_auth_asoc_copy_shkeys(const struct sctp_endpoint *ep,
  				struct sctp_association *asoc,
@@ -65,19 +74,13 @@ index d4b3b2dcd15b73..c557643123647e 100644
  void sctp_auth_destroy_hmacs(struct crypto_shash *auth_hmacs[]);
  struct sctp_hmac *sctp_auth_get_hmac(__u16 hmac_id);
 diff --git a/net/sctp/auth.c b/net/sctp/auth.c
-index a983f96bb0c395..1992d40458833d 100644
+index a983f96bb0c39..e6445aece76fd 100644
 --- a/net/sctp/auth.c
 +++ b/net/sctp/auth.c
-@@ -376,6 +376,87 @@ int sctp_auth_asoc_copy_shkeys(const struct sctp_endpoint *ep,
+@@ -376,6 +376,82 @@ int sctp_auth_asoc_copy_shkeys(const struct sctp_endpoint *ep,
  	return -ENOMEM;
  }
  
-+static bool sctp_hmac_supported(__u16 hmac_id)
-+{
-+	return hmac_id < ARRAY_SIZE(sctp_hmac_list) &&
-+	       sctp_hmac_list[hmac_id].hmac_len != 0;
-+}
-+
 +static bool sctp_auth_chunk_id_forbidden(__u8 chunk_id)
 +{
 +	switch (chunk_id) {
@@ -129,7 +132,8 @@ index a983f96bb0c395..1992d40458833d 100644
 +	for (i = 0; i < n_hmacs; i++) {
 +		u16 hmac_id = ntohs(hmacs->hmac_ids[i]);
 +
-+		if (!sctp_hmac_supported(hmac_id))
++		if (hmac_id >= SCTP_AUTH_NUM_HMACS ||
++		    !sctp_hmac_list[hmac_id].hmac_name)
 +			return false;
 +		if (hmac_id == SCTP_AUTH_HMAC_ID_SHA1)
 +			has_sha1 = true;
@@ -157,7 +161,7 @@ index a983f96bb0c395..1992d40458833d 100644
  /* Public interface to create the association shared key.
   * See code above for the algorithm.
 diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
-index 7fa56f7e62ab7c..818ba01a4cba1d 100644
+index 9ffe650d070a0..3f6a134243b0f 100644
 --- a/net/sctp/sm_make_chunk.c
 +++ b/net/sctp/sm_make_chunk.c
 @@ -1898,6 +1898,9 @@ struct sctp_association *sctp_unpack_cookie(
@@ -170,3 +174,6 @@ index 7fa56f7e62ab7c..818ba01a4cba1d 100644
  	/* Populate the association from the cookie.  */
  	memcpy(&retval->c, bear_cookie, sizeof(*bear_cookie));
  	retval->c.peer_addr = paddr;
+-- 
+2.53.0
+

@@ -1,0 +1,245 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: d6c18cadfc6c7a88e9e07e0a1b5ead37c0ddf866
+X-Fasttrack-CVE: CVE-2026-143368
+X-Fasttrack-Backport: cve/CVE-2026-143368/6.1
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+Date: Tue, 15 Dec 2026 01:45:32 +0000
+Subject: [PATCH] netfilter: nft_reject: prevent unbounded recursion in output
+ hooks
+
+commit d6c18cadfc6c7a88e9e07e0a1b5ead37c0ddf866 upstream.
+
+[ Backport:
+- include/linux/netdevice_xmit.h (struct netdev_xmit in softnet_data,
+  field nf_xmit_skb_recursion) does not exist in 6.1: the shared xmit
+  recursion counter here is the standalone per-CPU symbol
+  nf_dup_skb_recursion, so the new include/net/netfilter/nf_recursion.h
+  reads that counter and keeps its name; the upstream rename to
+  nf_xmit_skb_recursion is cosmetic, and the symbol stays exported to
+  modules.
+- Upstream widens the counter availability from CONFIG_NF_DUP_NETDEV to
+  CONFIG_NETFILTER (the netdevice_xmit.h hunk) so the reject paths work
+  without nf_dup_netdev; here the counter was defined in the tristate
+  nf_dup_netdev.ko, so DEFINE_PER_CPU/EXPORT_PER_CPU_SYMBOL_GPL move to
+  net/netfilter/core.c, which is built in whenever CONFIG_NETFILTER is
+  on (NF_REJECT_IPV4 and NF_REJECT_IPV6 both depend on NETFILTER),
+  keeping a single shared counter for all paths.
+- The CONFIG_PREEMPT_RT branch of upstream (current->net_xmit) has no
+  counterpart in 6.1 (no netdevice_xmit.h, no current->net_xmit in the
+  tree); the counter is per-CPU only here, as its existing users
+  nf_dup_netdev.c and nft_fwd_netdev.c already use it.
+- NF_RECURSION_LIMIT, DECLARE_PER_CPU(nf_dup_skb_recursion) and
+  nf_get_nf_dup_skb_recursion() move from include/net/netfilter/
+  nf_dup_netdev.h to the new nf_recursion.h, mirroring the upstream
+  removal from nf_dup_netdev.h; nf_dup_netdev.c and nft_fwd_netdev.c
+  gain the nf_recursion.h include exactly as upstream does.
+- The nf_send_reset()/nf_send_reset6() hunks (local_bh_disable,
+  recursion check, inc/dec around ip_local_out/ip6_local_out) apply
+  unchanged; the IPv6 one frees with kfree_skb()+return because
+  nf_send_reset6() has no free_nskb label, exactly as upstream.
+]
+nftables payload-mangling rules can rewrite packet contents (such as TCP
+flags) before they are evaluated by reject targets. This defeats the
+content-based loop guards, allowing unbounded hook recursion that leads
+to kernel stack exhaustion and panics.
+
+Fix this by extracting the per-CPU xmit recursion limit previously used
+by the netdev duplication/forwarding paths into a shared header, and
+apply it to the inet and inet6 reject transmit functions. It disables BH
+while transmitting the skb to address a possible migration to different
+CPU leading to imbalanced decrementation of the recursion counters.
+
+Note that the dev_queue_xmit() path used when CONFIG_BRIDGE_NETFILTER is
+enabled does not require this recursion guard. In that scenario, the
+generated reset packet is transmitted directly at Layer 2. Because the
+packet egresses from a different hook, it cannot synchronously loop. In
+addition nf_send_unreach() and nf_send_unreach6() are safe as the ICMP
+transmit functions are protected against recursion by the
+icmp_xmit_lock() and icmpv6_xmit_lock() guards.
+
+Reported-by: Yu Junzhe <junzheyu1@gmail.com>
+Closes: https://lore.kernel.org/netfilter-devel/20260921061320.543-1-junzheyu1@gmail.com/
+Fixes: bee11dc78fc8 ("netfilter: nft_reject: support for IPv6 and TCP reset")
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+---
+ include/net/netfilter/nf_dup_netdev.h |  9 --------
+ include/net/netfilter/nf_recursion.h  | 31 +++++++++++++++++++++++++++
+ net/ipv4/netfilter/nf_reject_ipv4.c   | 12 +++++++++++
+ net/ipv6/netfilter/nf_reject_ipv6.c   | 13 +++++++++++
+ net/netfilter/core.c                  |  4 ++++
+ net/netfilter/nf_dup_netdev.c         |  4 +---
+ net/netfilter/nft_fwd_netdev.c        |  1 +
+ 7 files changed, 62 insertions(+), 12 deletions(-)
+ create mode 100644 include/net/netfilter/nf_recursion.h
+
+diff --git a/include/net/netfilter/nf_dup_netdev.h b/include/net/netfilter/nf_dup_netdev.h
+index 25181beb10be..756a8d052970 100644
+--- a/include/net/netfilter/nf_dup_netdev.h
++++ b/include/net/netfilter/nf_dup_netdev.h
+@@ -8,15 +8,6 @@
+ void nf_dup_netdev_egress(const struct nft_pktinfo *pkt, int oif);
+ void nf_fwd_netdev_egress(const struct nft_pktinfo *pkt, int oif);
+ 
+-#define NF_RECURSION_LIMIT	2
+-
+-DECLARE_PER_CPU(u8, nf_dup_skb_recursion);
+-
+-static inline u8 *nf_get_nf_dup_skb_recursion(void)
+-{
+-	return this_cpu_ptr(&nf_dup_skb_recursion);
+-}
+-
+ struct nft_offload_ctx;
+ struct nft_flow_rule;
+ 
+diff --git a/include/net/netfilter/nf_recursion.h b/include/net/netfilter/nf_recursion.h
+new file mode 100644
+index 000000000000..35ee5047fe58
+--- /dev/null
++++ b/include/net/netfilter/nf_recursion.h
+@@ -0,0 +1,31 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _NF_RECURSION_H_
++#define _NF_RECURSION_H_
++
++#include <linux/percpu.h>
++
++#define NF_RECURSION_LIMIT	2
++
++DECLARE_PER_CPU(u8, nf_dup_skb_recursion);
++
++static inline u8 *nf_get_nf_dup_skb_recursion(void)
++{
++	return this_cpu_ptr(&nf_dup_skb_recursion);
++}
++
++static inline bool nf_dev_xmit_recursion(void)
++{
++	return unlikely(__this_cpu_read(nf_dup_skb_recursion) > NF_RECURSION_LIMIT);
++}
++
++static inline void nf_dev_xmit_recursion_inc(void)
++{
++	__this_cpu_inc(nf_dup_skb_recursion);
++}
++
++static inline void nf_dev_xmit_recursion_dec(void)
++{
++	__this_cpu_dec(nf_dup_skb_recursion);
++}
++
++#endif /* _NF_RECURSION_H_ */
+diff --git a/net/ipv4/netfilter/nf_reject_ipv4.c b/net/ipv4/netfilter/nf_reject_ipv4.c
+index 68ad416a47c8..43b4bc155beb 100644
+--- a/net/ipv4/netfilter/nf_reject_ipv4.c
++++ b/net/ipv4/netfilter/nf_reject_ipv4.c
+@@ -10,6 +10,7 @@
+ #include <net/dst.h>
+ #include <net/dst_metadata.h>
+ #include <net/netfilter/ipv4/nf_reject.h>
++#include <net/netfilter/nf_recursion.h>
+ #include <linux/netfilter_ipv4.h>
+ #include <linux/netfilter_bridge.h>
+ 
+@@ -329,7 +330,18 @@ void nf_send_reset(struct net *net, struct sock *sk, struct sk_buff *oldskb,
+ 		dev_queue_xmit(nskb);
+ 	} else
+ #endif
++	{
++		local_bh_disable();
++		if (nf_dev_xmit_recursion()) {
++			local_bh_enable();
++			goto free_nskb;
++		}
++
++		nf_dev_xmit_recursion_inc();
+ 		ip_local_out(net, nskb->sk, nskb);
++		nf_dev_xmit_recursion_dec();
++		local_bh_enable();
++	}
+ 
+ 	return;
+ 
+diff --git a/net/ipv6/netfilter/nf_reject_ipv6.c b/net/ipv6/netfilter/nf_reject_ipv6.c
+index 76e7e13c7e5c..638ef5f8eab4 100644
+--- a/net/ipv6/netfilter/nf_reject_ipv6.c
++++ b/net/ipv6/netfilter/nf_reject_ipv6.c
+@@ -10,6 +10,7 @@
+ #include <net/ip6_checksum.h>
+ #include <net/dst_metadata.h>
+ #include <net/netfilter/ipv6/nf_reject.h>
++#include <net/netfilter/nf_recursion.h>
+ #include <linux/netfilter_ipv6.h>
+ #include <linux/netfilter_bridge.h>
+ 
+@@ -396,7 +397,19 @@ void nf_send_reset6(struct net *net, struct sock *sk, struct sk_buff *oldskb,
+ 		dev_queue_xmit(nskb);
+ 	} else
+ #endif
++	{
++		local_bh_disable();
++		if (nf_dev_xmit_recursion()) {
++			local_bh_enable();
++			kfree_skb(nskb);
++			return;
++		}
++
++		nf_dev_xmit_recursion_inc();
+ 		ip6_local_out(net, sk, nskb);
++		nf_dev_xmit_recursion_dec();
++		local_bh_enable();
++	}
+ }
+ EXPORT_SYMBOL_GPL(nf_send_reset6);
+ 
+diff --git a/net/netfilter/core.c b/net/netfilter/core.c
+index 028e62d17482..01a699077772 100644
+--- a/net/netfilter/core.c
++++ b/net/netfilter/core.c
+@@ -24,6 +24,7 @@
+ #include <linux/rcupdate.h>
+ #include <net/net_namespace.h>
+ #include <net/netfilter/nf_queue.h>
++#include <net/netfilter/nf_recursion.h>
+ #include <net/sock.h>
+ 
+ #include "nf_internals.h"
+@@ -34,6 +35,9 @@ EXPORT_SYMBOL_GPL(nf_ipv6_ops);
+ DEFINE_PER_CPU(bool, nf_skb_duplicated);
+ EXPORT_SYMBOL_GPL(nf_skb_duplicated);
+ 
++DEFINE_PER_CPU(u8, nf_dup_skb_recursion);
++EXPORT_PER_CPU_SYMBOL_GPL(nf_dup_skb_recursion);
++
+ #ifdef CONFIG_JUMP_LABEL
+ struct static_key nf_hooks_needed[NFPROTO_NUMPROTO][NF_MAX_HOOKS];
+ EXPORT_SYMBOL(nf_hooks_needed);
+diff --git a/net/netfilter/nf_dup_netdev.c b/net/netfilter/nf_dup_netdev.c
+index d5914519088a..89d2915f0902 100644
+--- a/net/netfilter/nf_dup_netdev.c
++++ b/net/netfilter/nf_dup_netdev.c
+@@ -12,9 +12,7 @@
+ #include <net/netfilter/nf_tables.h>
+ #include <net/netfilter/nf_tables_offload.h>
+ #include <net/netfilter/nf_dup_netdev.h>
+-
+-DEFINE_PER_CPU(u8, nf_dup_skb_recursion);
+-EXPORT_PER_CPU_SYMBOL_GPL(nf_dup_skb_recursion);
++#include <net/netfilter/nf_recursion.h>
+ 
+ static void nf_do_netdev_egress(struct sk_buff *skb, struct net_device *dev,
+ 				enum nf_dev_hooks hook)
+diff --git a/net/netfilter/nft_fwd_netdev.c b/net/netfilter/nft_fwd_netdev.c
+index 905d96954d9f..e6890f35640d 100644
+--- a/net/netfilter/nft_fwd_netdev.c
++++ b/net/netfilter/nft_fwd_netdev.c
+@@ -14,6 +14,7 @@
+ #include <net/netfilter/nf_tables.h>
+ #include <net/netfilter/nf_tables_offload.h>
+ #include <net/netfilter/nf_dup_netdev.h>
++#include <net/netfilter/nf_recursion.h>
+ #include <net/neighbour.h>
+ #include <net/ip.h>
+ 

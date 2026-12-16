@@ -1,0 +1,83 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 10463bcd43495fb88ff667b2c5348200860f6bdc
+X-Fasttrack-CVE: CVE-2026-99975
+X-Fasttrack-Backport: cve/CVE-2026-99975/6.12
+From: Yao Yiqi <yaoyiqi3@huawei.com>
+Date: Mon, 14 Dec 2026 22:16:11 +0000
+Subject: [PATCH] fbcon: Include font geometry in the rotated font cache
+
+commit 10463bcd43495fb88ff667b2c5348200860f6bdc upstream.
+
+[ Backport:
+- The rotated font cache is flat in struct fbcon_par in this series (fontbuffer, fontdata and fd_size in drivers/video/fbdev/core/fbcon.h) rather than a "rotated" sub-struct under CONFIG_FRAMEBUFFER_CONSOLE_ROTATION as upstream, so buf_width, buf_height and buf_charcount are added there unconditionally, next to the existing cache fields.
+- fbcon_rotate_font() keys its cache on vc->vc_font.data/par->fontdata, par->p->con_rotate/par->cur_rotate and a par->fontbuffer non-NULL check (drivers/video/fbdev/core/fbcon_rotate.c) instead of the upstream par->p->fontdata/par->rotate pair; the three geometry comparisons are added to that existing key and the geometry is recorded next to the existing par->fontdata/par->cur_rotate assignments.
+]
+
+fbcon_rotate_font() caches a rotated copy of the console font and
+skips the rebuild when the fontdata pointer and the rotation match.
+Raw font data carries no geometry, though: width, height and
+charcount live in vc->vc_font. fbcon_set_font() deduplicates uploads
+by byte equality, so the same bytes re-uploaded with different
+dimensions keep the fontdata pointer while the geometry changes, and
+the early-out skips the rebuild.
+
+The rotated cell size depends on the geometry (rotation swaps width
+and height), so the stale buffer is indexed with the new cell size.
+Re-uploading a 4x16 font as 16x8 on a CW-rotated console, for
+example, doubles the rotated cell size and reads past the end of the
+old buffer.
+
+Record the geometry the buffer was built from and compare it in the
+early-out. The pointer-only key used to be backed by an explicit
+width check in the deduplication, which commit 1e3c49aa03fb
+("lib/fonts: Compare font data for equality with font_data_is_equal()")
+dropped.
+
+Fixes: 6cc50e1c5b57 ("[PATCH] fbcon: Console Rotation - Add support to rotate font bitmap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yao Yiqi <yaoyiqi3@huawei.com>
+Acked-by: Thomas Zimmermann <tzimmermann@suse.de>
+Signed-off-by: Helge Deller <deller@gmx.de>
+---
+ drivers/video/fbdev/core/fbcon.h        | 3 +++
+ drivers/video/fbdev/core/fbcon_rotate.c | 8 +++++++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/video/fbdev/core/fbcon.h b/drivers/video/fbdev/core/fbcon.h
+index b583a5338d8f..6d71dcf60dda 100644
+--- a/drivers/video/fbdev/core/fbcon.h
++++ b/drivers/video/fbdev/core/fbcon.h
+@@ -86,6 +86,9 @@ struct fbcon_par {
+ 	u8    *cursor_src;
+ 	u32    cursor_size;
+ 	u32    fd_size;
++	unsigned int buf_width;      /* geometry of source font */
++	unsigned int buf_height;
++	unsigned int buf_charcount;
+ };
+     /*
+      *  Attribute Decoding
+diff --git a/drivers/video/fbdev/core/fbcon_rotate.c b/drivers/video/fbdev/core/fbcon_rotate.c
+index 3105682075c8..4d3378058f01 100644
+--- a/drivers/video/fbdev/core/fbcon_rotate.c
++++ b/drivers/video/fbdev/core/fbcon_rotate.c
+@@ -28,11 +28,17 @@ static int fbcon_rotate_font(struct fb_info *info, struct vc_data *vc)
+ 
+ 	if (vc->vc_font.data == par->fontdata &&
+ 	    par->p->con_rotate == par->cur_rotate &&
+-	    par->fontbuffer)
++	    par->fontbuffer &&
++	    vc->vc_font.width == par->buf_width &&
++	    vc->vc_font.height == par->buf_height &&
++	    vc->vc_font.charcount == par->buf_charcount)
+ 		goto finished;
+ 
+ 	src = par->fontdata = vc->vc_font.data;
+ 	par->cur_rotate = par->p->con_rotate;
++	par->buf_width = vc->vc_font.width;
++	par->buf_height = vc->vc_font.height;
++	par->buf_charcount = vc->vc_font.charcount;
+ 	len = vc->vc_font.charcount;
+ 	s_cellsize = ((vc->vc_font.width + 7)/8) *
+ 		vc->vc_font.height;
