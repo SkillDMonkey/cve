@@ -1206,6 +1206,14 @@
     }
   },
   "CVE-2026-139235": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-16",
+      "head": "6.1.195",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet) depends on PPC_PSERIES, and Armbian builds no powerpc kernel",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-12-12",
@@ -1216,6 +1224,14 @@
     }
   },
   "CVE-2026-139237": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-16",
+      "head": "6.1.195",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet) depends on PPC_PSERIES, and Armbian builds no powerpc kernel",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-12-12",
@@ -1226,12 +1242,40 @@
     }
   },
   "CVE-2026-139239": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-16",
+      "head": "6.1.195",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet) depends on PPC_PSERIES, and Armbian builds no powerpc kernel",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
       "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "run": null
+    }
+  },
+  "CVE-2026-139251": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-16",
+      "head": "6.18.68",
+      "outcome": "not-affected-needs-review",
+      "reason": "In 6.18.68 find_proxy_task() (kernel/sched/core.c:6643-6751) does not drop the rq lock; zap_balance_callbacks() and proxy_release_rq_lock() are not there",
+      "run": null
+    }
+  },
+  "CVE-2026-139270": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-16",
+      "head": "6.12.122",
+      "outcome": "not-affected-needs-review",
+      "reason": "In 6.12.122 update_prstate() has no error path in the root<->isolated switch: no nohz_full or disable_partition handling, prstate_housekeeping_conflict() takes 2 arguments (kernel/cgroup/cpuset.c:1632), and enable failures return before subpartitions or isolated CPUs are touched",
       "run": null
     }
   },
@@ -1358,6 +1402,14 @@
     }
   },
   "CVE-2026-142898": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-16",
+      "head": "6.1.195",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet) depends on PPC_PSERIES, and Armbian builds no powerpc kernel",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-12-12",
