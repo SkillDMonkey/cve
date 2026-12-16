@@ -865,6 +865,30 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-145952"
+    ],
+    "kev": false,
+    "upstream": "dbde656f2f7a8dced33413c83a0cb6b634bfb26e",
+    "subject": "NFSv4/flexfiles: Hold a device node reference for layoutstats encoding",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/nfs/flexfilelayout/flexfilelayout.c",
+      "fs/nfs/flexfilelayout/flexfilelayout.h"
+    ],
+    "prerequisites": [
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "0b2600f81cef treewide: change inode->i_ino from unsigned long to u64",
+      "2026c8a96afe nfs: replace NFS_FILEID() and nfsi->fileid with inode->i_ino",
+      "b5d62810ca21 NFSv4/flexfiles: allocate the per-mirror stripe array with kvzalloc_objs",
+      "e85acae4cda8 NFSv4/flexfiles: Reference the device node across DS setup",
+      "9be31883a2e5 NFSv4/flexfiles: Carry the device node reference across each I/O"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-98938"
     ],
     "kev": false,
@@ -4357,6 +4381,39 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-145952"
+    ],
+    "kev": false,
+    "upstream": "dbde656f2f7a8dced33413c83a0cb6b634bfb26e",
+    "subject": "NFSv4/flexfiles: Hold a device node reference for layoutstats encoding",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/nfs/flexfilelayout/flexfilelayout.c",
+      "fs/nfs/flexfilelayout/flexfilelayout.h"
+    ],
+    "prerequisites": [
+      "86e00412254a nfs: cache all open LOCALIO nfsd_file(s) in client",
+      "8c9f0df7a82a pNFS/flexfiles: Treat ENETUNREACH errors as fatal in containers",
+      "bead8b4953f4 pNFS/flexfiles: Record the RPC errors in the I/O tracepoints",
+      "e3e3775392f3 flexfiles/pNFS: update stats on NFS4ERR_DELAY for v4.1 DSes",
+      "4b7c3b4c673d NFS: Update the flexfilelayout driver to use xdr_set_scratch_folio()",
+      "a1491919c880 NFSv4/flexfiles: Update low level helper functions to be DS stripe aware.",
+      "4934ccbeaed3 NFSv4/flexfiles: Read path updates for striped layouts",
+      "8a8729db6763 NFSv4/flexfiles: Commit path updates for striped layouts",
+      "06d157d6fc40 NFSv4/flexfiles: Write path updates for striped layouts",
+      "8a8e0f5566ed NFSv4/flexfiles: Update layout stats & error paths for striped layouts",
+      "20b1d75fb840 NFSv4/flexfiles: Add support for striped layouts",
+      "8db4a1d146f8 NFSv4/flexfiles: fix to allocate mirror->dss before use",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "0b2600f81cef treewide: change inode->i_ino from unsigned long to u64",
+      "2026c8a96afe nfs: replace NFS_FILEID() and nfsi->fileid with inode->i_ino"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-99093"
     ],
     "kev": false,
@@ -5480,6 +5537,40 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-145989"
+    ],
+    "kev": false,
+    "upstream": "59d223256f5912263a1a8d2b5b0c5abf9542cf7d",
+    "subject": "smb: client: retry writeback after losing the connection, share or handle",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/cifsglob.h",
+      "fs/smb/client/cifssmb.c",
+      "fs/smb/client/file.c"
+    ],
+    "prerequisites": [
+      "6c9903c330ab cifs: Remove pre-historic unused CIFSSMBCopy",
+      "b2fe4a8fa0f6 smb: client: get rid of @nlsc param in cifs_tree_connect()",
+      "e1481075981d smb: client: allow reconnect when sending ioctl",
+      "4acb665cf4f3 netfs: Work around recursion by abandoning retry if nothing read",
+      "e2d46f2ec332 netfs: Change the read result collector to only use one work item",
+      "b8ea3b1ff544 smb: enable reuse of deferred file handles for write operations",
+      "b8ed9da102be cifs: support reconnect with alternate password for SMB1",
+      "0e8ae9b953bc smb: client: parse av pair type 4 in CHALLENGE_MESSAGE",
+      "ad46faff1afc smb: client: fix DFS mount against old servers with NTLMSSP",
+      "0a9b00e5e5c5 smb: client: get rid of TCP_Server_Info::refpath_lock",
+      "660618dde2b4 cifs: Add mount option -o symlink= for choosing symlink create type",
+      "78f69467cbbf cifs: Add mount option -o reparse=none",
+      "021840c1426c cifs: Fix struct FILE_ALL_INFO",
+      "7330195e6018 smb: client, common: Avoid multiple -Wflex-array-member-not-at-end warnings",
+      "66cb85c441cd cifs: Fix the smb1 readv callback to correctly call netfs"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-145909"
     ],
     "kev": false,
@@ -5608,6 +5699,39 @@
       "09b71fb45946 ipvs: no_cport and dropentry counters can be per-net",
       "b655388111cf ipvs: add resizable hash tables",
       "840aac3d900d ipvs: use resizable hash table for services"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-145970"
+    ],
+    "kev": false,
+    "upstream": "1eaa31fa41125db78a50abef7f0a35aa22af40d0",
+    "subject": "x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/x86/Makefile",
+      "rust/Makefile"
+    ],
+    "prerequisites": [
+      "8d3f50795ac2 rust: enable macros::module! tests",
+      "169484ab6677 rust: add arch_static_branch",
+      "8af7a5016783 rust: jump_label: skip formatting generated file",
+      "13b25489b6f8 kbuild: change working directory to external module directory with M=",
+      "2a87f8b075ea rust: kbuild: run Clippy for `rusttest` code",
+      "0730422bced5 rust: use host dylib naming convention to support macOS",
+      "ceff0757f5da kbuild: rust: add PROCMACROLDFLAGS",
+      "ac61506bf2d1 rust: Use gendwarfksyms + extended modversions for CONFIG_MODVERSIONS",
+      "b1749432a52d rust: kbuild: use host dylib naming in rusttestlib-kernel",
+      "0e446e314501 rust: kbuild: do not export generated KASAN ODR symbols",
+      "80d47defddc0 x86/stackprotector/64: Convert to normal per-CPU variable",
+      "fc2d5cbe5410 x86/build: Rework CONFIG_GENERIC_CPU compiler flags",
+      "f388f60ca904 x86/cpu: Drop configuration options for early 64-bit CPUs",
+      "16cb16e0d285 x86/build: Remove -ffreestanding on i386 with GCC",
+      "d70da12453ac hardening: Enable i386 FORTIFY_SOURCE on Clang 16+"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -12202,6 +12326,39 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-145952"
+    ],
+    "kev": false,
+    "upstream": "dbde656f2f7a8dced33413c83a0cb6b634bfb26e",
+    "subject": "NFSv4/flexfiles: Hold a device node reference for layoutstats encoding",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/nfs/flexfilelayout/flexfilelayout.c",
+      "fs/nfs/flexfilelayout/flexfilelayout.h"
+    ],
+    "prerequisites": [
+      "5a17f040fa33 cred: Do not default to init_cred in prepare_kernel_cred()",
+      "1c674013547d NFS/flexfiles: Annotate struct nfs4_ff_layout_segment with __counted_by",
+      "a01b077a8743 pNFS: rework pnfs_generic_pg_check_layout to check IO range",
+      "5468fc8298a9 NFSv4/pNFS: Do layout state recovery upon reboot",
+      "1545e488b1f9 nfs: factor out {encode,decode}_opaque_fixed to nfs_xdr.h",
+      "df24c483e28f nfs: pass struct nfsd_file to nfs_init_pgio and nfs_init_commit",
+      "d488b9d01fbc pnfs/flexfiles: enable localio support",
+      "86e00412254a nfs: cache all open LOCALIO nfsd_file(s) in client",
+      "8c9f0df7a82a pNFS/flexfiles: Treat ENETUNREACH errors as fatal in containers",
+      "bead8b4953f4 pNFS/flexfiles: Record the RPC errors in the I/O tracepoints",
+      "e3e3775392f3 flexfiles/pNFS: update stats on NFS4ERR_DELAY for v4.1 DSes",
+      "4b7c3b4c673d NFS: Update the flexfilelayout driver to use xdr_set_scratch_folio()",
+      "fec80afc41af NFSv4/flexfiles: Remove cred local variable dependency",
+      "d442670c0f63 NFSv4/flexfiles: Add data structure support for striped layouts",
+      "a1491919c880 NFSv4/flexfiles: Update low level helper functions to be DS stripe aware."
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139514"
     ],
     "kev": false,
@@ -14010,6 +14167,39 @@
       "643bb5dbaef7 ipvs: add READ_ONCE barrier for ipvs->sysctl_amemthresh",
       "2b696a2a101d ipvs: allow some sysctls in non-init user namespaces",
       "0a9f788fdde4 ipvs: constify ctl_table arguments of utility functions"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-145970"
+    ],
+    "kev": false,
+    "upstream": "1eaa31fa41125db78a50abef7f0a35aa22af40d0",
+    "subject": "x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/x86/Makefile",
+      "rust/Makefile"
+    ],
+    "prerequisites": [
+      "bea75b33895f x86/Kconfig: Introduce function padding",
+      "931ab63664f0 x86/ibt: Implement FineIBT",
+      "ecaa6ddff2fd rust: add `build_error` crate",
+      "fccb3d3eda8d kbuild: add test-{ge,gt,le,lt} macros",
+      "8909a80e3f68 rust: alloc: remove the `borrow` module (`ToOwned`, `Cow`)",
+      "cb7d9defdafb rust: compiler_builtins: make stubs non-global",
+      "2185242faddd kbuild: remove sed commands after rustc rules",
+      "c83b16cefd78 kbuild: rust: move rust/target.json to scripts/",
+      "f9bb7f6a7eb0 x86/build: Make 64-bit defconfig the default",
+      "1c5f054f0b12 rust: build: Fix grep warning",
+      "d966c3cab924 rust: allow to use INIT_STACK_ALL_ZERO",
+      "4e1746656839 rust: uapi: Add UAPI crate",
+      "b9f174c811e3 x86/unwind/orc: Add ELF section with ORC version identifier",
+      "a66d733da801 rust: support running Rust documentation tests as KUnit ones",
+      "48fadf440075 docs: Move rustdoc output, cross-reference it"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

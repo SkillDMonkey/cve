@@ -3,14 +3,13 @@
 **Events this run**
 
 - added 6.18: 2 patch(es)
-- added 6.12: 12 patch(es)
-- added 6.1: 14 patch(es)
+- added 6.12: 1 patch(es)
 
 ## 6.18 (base 6.18.68, `a3c82e3f4eda`)
 
-Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no longer needed: 11
+Already in tree: 148 · Other architectures (not built): 7 · cve/ backports no longer needed: 11
 
-### Included (92)
+### Included (94)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -26,6 +25,8 @@ Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-98972 | `e06b678e3b4e` | stable-queue | cgroup/cpuset: Don't access cpuset_cgrp_subsys.root in is_in_v2_mode() |
 |  | CVE-2026-98318 | `23c240d9509e` | stable-queue | smb: client: validate absolute native symlink targets before NT fixups |
 |  | CVE-2026-98118 | `fed0b33e6c58` | stable-queue | netfs: Fix readahead synchronisation issues by loading all folios upfront |
+|  | CVE-2026-98540 | `1d653a183973` | stable-queue | fprobe: Terminate the fgraph_data list when the reservation is not filled |
+|  | CVE-2026-145929 | `a6b49d27c179` | mainline | KVM: arm64: Validate the offset to the mem access descriptor |
 |  | CVE-2026-98355 | `99c24a8968eb` | mainline | RDMA/rtrs: guard against null kobj name |
 |  | CVE-2026-98292 | `8879e3e0a84a` | mainline | Bluetooth: btmtksdio, btmtkuart: validate WMT event length before struct access |
 |  | CVE-2026-98824 | `6bdcdb31318c` | mainline | wifi: mac80211: validate TX status rate metadata |
@@ -107,7 +108,7 @@ Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-139165 | `a43e0718a4ab` | claude | ksmbd: avoid races between named-pipe operations |
 |  | CVE-2026-139325 | `9bdd5e7f5d83` | claude | bpf: Forbid sleeping in hash map for_each callbacks |
 
-### Needs a backport (33)
+### Needs a backport (34)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -117,6 +118,7 @@ Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-139547 | `c7cd8be3d72f` | mainline | bpf: arena: Allocate the fault-in page outside the lock |
 |  | CVE-2026-139566 | `66444f06a9fe` | mainline | ice: rebuild ring stats arrays instead of reallocating them in place |
 |  | CVE-2026-139565 | `f1c3b87896e6` | mainline | ice: size ring stats arrays from the final queue count |
+|  | CVE-2026-145952 | `dbde656f2f7a` | mainline | NFSv4/flexfiles: Hold a device node reference for layoutstats encoding |
 |  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
 |  | CVE-2026-139434 | `3e32932d3626` | mainline | accel/amdxdna: Reject device heap BO when dev_mem_size is not set |
 |  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
@@ -200,13 +202,19 @@ Already in tree: 148 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-98938 | `9a7931e847f3` | mainline | rust: irq: pass RegistrationInner as cookie to request_irq — fix already in 6.18.y as 8f317daa50fe |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits — fs/ntfs (classic) not in 6.18; removed in 6.9 |
 
+### Not affected per CVE record (stable queued the fix) (1)
+
+| | CVE | Upstream | Source | Subject |
+|---|---|---|---|---|
+|  | CVE-2026-98530 | `5bfa9f1a9dcb` | stable-queue | kprobes: Fix permanent hang when flushing the kprobe optimizer |
+
 Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).
 
 ## 6.12 (base 6.12.122, `d55bde465369`)
 
 Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no longer needed: 13
 
-### Included (179)
+### Included (180)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -232,6 +240,7 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2025-71302 | `efe24898485c` | mainline | drm/panthor: fix for dma-fence safe access rules |
 |  | CVE-2026-43369 | `062ea905fff7` | mainline | drm/amd: Fix NULL pointer dereference in device cleanup |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
+|  | CVE-2026-145929 | `a6b49d27c179` | mainline | KVM: arm64: Validate the offset to the mem access descriptor |
 |  | CVE-2026-80544 | `0864a163783b` | mainline | s390/zcrypt: Improve EP11 CPRB domain handling with ASN.1 parsing |
 |  | CVE-2026-80545 | `17ac0bc866fc` | mainline | s390/zcrypt: Improve EP11 CPRB length and overflow checks |
 |  | CVE-2026-80546 | `35ac6754ba6d` | mainline | s390/zcrypt: Improve CCA CPRB length and overflow checks |
@@ -390,7 +399,7 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-99860 | `6fb4e32f2ce3` | claude | inet: frags: prevent acceptance of partially authenticated reassembly |
 |  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
 
-### Needs a backport (66)
+### Needs a backport (69)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -411,6 +420,7 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-139565 | `f1c3b87896e6` | mainline | ice: size ring stats arrays from the final queue count |
 |  | CVE-2026-139555 | `98421ba5925f` | mainline | soundwire: debugfs: replace writable string helper |
 |  | CVE-2026-139550 | `d261a371e3b7` | mainline | fbnic: Rework the BMC state pulled from the capabilities message |
+|  | CVE-2026-145952 | `dbde656f2f7a` | mainline | NFSv4/flexfiles: Hold a device node reference for layoutstats encoding |
 |  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
 |  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
 |  | CVE-2026-139454 | `bcda00c78d07` | mainline | cxl/port: Attach endpoints to a dport under the lock that pins it |
@@ -445,10 +455,12 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-143220 | `908561cc4b4d` | mainline | net/mlx5: Use only loaded devices for PTP clock operations |
 |  | CVE-2026-143109 | `32e564e222b7` | mainline | dcache: let umount find a disconnected ex-mountpoint |
 |  | CVE-2026-143038 | `fb39fbd782bc` | mainline | smb: client: retry writeback on interrupts and allocation failures |
+|  | CVE-2026-145989 | `59d223256f59` | mainline | smb: client: retry writeback after losing the connection, share or handle |
 |  | CVE-2026-145909 | `9bd8ee0c1614` | mainline | smb: client: don't replay handle reopens inside SMB2_open() |
 |  | CVE-2026-143655 | `566ed98e48be` | mainline | drm/amdgpu: fix TLB invalidation fence handling v4 |
 |  | CVE-2026-143400 | `29dfa436bc48` | mainline | virtio_net: check RX buffer length before DMA sync |
 |  | CVE-2026-143574 | `5367e14e92bb` | mainline | ipvs: wait grace period before reusing destinations |
+|  | CVE-2026-145970 | `1eaa31fa4112` | mainline | x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds |
 |  | CVE-2025-68304 | `79a2d4678ba9` | mainline | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
 |  | CVE-2026-74354 | `80b89d0226a0` | mainline | bpf: Take mmap_lock in zap_pages() |
 |  | CVE-2026-74314 | `a3a81d247651` | mainline | bpf: Cancel special fields on map value recycle |
@@ -1054,7 +1066,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-99932 | `7cfdfdd65579` | claude | scsi: ufs: core: Remove completed-without-interrupt path in ufshcd_abort() |
 |  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
 
-### Needs a backport (107)
+### Needs a backport (109)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1092,6 +1104,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139539 | `4c90b76e0198` | mainline | md: Fix the null-ptr-deref of 'mddev->private' while submitting IO |
 |  | CVE-2026-99369 | `bbfa823f624d` | mainline | NFSD: Destroy a recalled delegation the client does not hold |
 |  | CVE-2026-99495 | `5e9b339f3232` | mainline | s390/zcrypt: Fix and improve zcrypt reply message verification checks |
+|  | CVE-2026-145952 | `dbde656f2f7a` | mainline | NFSv4/flexfiles: Hold a device node reference for layoutstats encoding |
 |  | CVE-2026-139514 | `f2baf04a695d` | mainline | dmaengine: ste_dma40: Fix memcpy channel parsing |
 |  | CVE-2026-139515 | `ffd583a734dc` | mainline | dmaengine: ste_dma40: Init hardware before registration |
 |  | CVE-2026-143441 | `a2d1c02c59f8` | mainline | wifi: mt76: mt7915: publish wcid before MCU add commands |
@@ -1144,6 +1157,7 @@ Already in tree: 93 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143557 | `2d9bcd380585` | mainline | mm/gup: limit pagecache folio refcount when grabbing references |
 |  | CVE-2026-143558 | `c6c9a4c1c9a1` | mainline | mm: limit pagecache folio refcount when splicing into pipes |
 |  | CVE-2026-143574 | `5367e14e92bb` | mainline | ipvs: wait grace period before reusing destinations |
+|  | CVE-2026-145970 | `1eaa31fa4112` | mainline | x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds |
 |  | CVE-2026-143784 | `5beb86f98c3d` | mainline | Bluetooth: L2CAP: return LE credits from recvmsg under the conn lock |
 |  | CVE-2026-143641 | `12a321af56c4` | mainline | drm/vc4: Complete async page flips from an ordered workqueue |
 |  | CVE-2026-143494 | `56ce4ed6316c` | mainline | tracing: Ignore .function on the function trace event |

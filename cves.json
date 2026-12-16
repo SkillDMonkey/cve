@@ -5227,7 +5227,7 @@
         "upstream": "c18ecd99e0c7",
         "source": "claude",
         "subject": "f2fs: fix to do sanity check on node footer for non inode dnode",
-        "patch": "patches/6.12/0045-c18ecd99e0c7-f2fs-fix-to-do-sanity-check-on-node-footer-for-non-i.patch"
+        "patch": "patches/6.12/0046-c18ecd99e0c7-f2fs-fix-to-do-sanity-check-on-node-footer-for-non-i.patch"
       }
     ],
     "6.1": [
@@ -6106,7 +6106,7 @@
         "upstream": "c8b349f9daf6",
         "source": "claude",
         "subject": "ublk: let STOP_DEV cancel the server's commands before its release",
-        "patch": "patches/6.12/0168-c8b349f9daf6-ublk-let-stop-dev-cancel-the-server-s-commands-befor.patch"
+        "patch": "patches/6.12/0169-c8b349f9daf6-ublk-let-stop-dev-cancel-the-server-s-commands-befor.patch"
       }
     ],
     "6.1": [
@@ -6176,7 +6176,7 @@
         "upstream": "8276a44f0a0b",
         "source": "claude",
         "subject": "serial: 8250_omap: set priv->line before enabling the IRQ",
-        "patch": "patches/6.12/0159-8276a44f0a0b-serial-8250-omap-set-priv-line-before-enabling-the-i.patch"
+        "patch": "patches/6.12/0160-8276a44f0a0b-serial-8250-omap-set-priv-line-before-enabling-the-i.patch"
       }
     ]
   },
@@ -6187,7 +6187,7 @@
         "upstream": "d350956d829f",
         "source": "mainline",
         "subject": "proc/task_mmu: handle special PMDs in clear_refs and pagemap",
-        "patch": "patches/6.18/0018-d350956d829f-proc-task-mmu-handle-special-pmds-in-clear-refs-and.patch"
+        "patch": "patches/6.18/0020-d350956d829f-proc-task-mmu-handle-special-pmds-in-clear-refs-and.patch"
       }
     ],
     "6.12": [
@@ -6254,7 +6254,7 @@
         "upstream": "780cd10c8e78",
         "source": "claude",
         "subject": "crypto: sa2ul - Fix HMAC key preparation",
-        "patch": "patches/6.12/0160-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch"
+        "patch": "patches/6.12/0161-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch"
       }
     ],
     "6.1": [
@@ -6312,7 +6312,7 @@
         "upstream": "242757d109bd",
         "source": "mainline",
         "subject": "ARM: imx: Fix suspend/resume crash with Clang CFI",
-        "patch": "patches/6.12/0029-242757d109bd-arm-imx-fix-suspend-resume-crash-with-clang-cfi.patch"
+        "patch": "patches/6.12/0030-242757d109bd-arm-imx-fix-suspend-resume-crash-with-clang-cfi.patch"
       }
     ]
   },
@@ -6341,7 +6341,7 @@
         "upstream": "33154da9f780",
         "source": "claude",
         "subject": "media: saa7134: Specify rc type at rc_allocate_type()",
-        "patch": "patches/6.18/0080-33154da9f780-media-saa7134-specify-rc-type-at-rc-allocate-type.patch"
+        "patch": "patches/6.18/0082-33154da9f780-media-saa7134-specify-rc-type-at-rc-allocate-type.patch"
       }
     ],
     "6.12": [
@@ -6357,7 +6357,7 @@
         "upstream": "33154da9f780",
         "source": "claude",
         "subject": "media: saa7134: Specify rc type at rc_allocate_type()",
-        "patch": "patches/6.12/0169-33154da9f780-media-saa7134-specify-rc-type-at-rc-allocate-type.patch"
+        "patch": "patches/6.12/0170-33154da9f780-media-saa7134-specify-rc-type-at-rc-allocate-type.patch"
       }
     ],
     "6.1": [
@@ -6384,7 +6384,7 @@
         "upstream": "415ad9147484",
         "source": "mainline",
         "subject": "ocfs2: reject inconsistent local xattr entries",
-        "patch": "patches/6.18/0079-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch"
+        "patch": "patches/6.18/0081-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch"
       },
       {
         "status": "superseded",
@@ -6407,7 +6407,7 @@
         "upstream": "415ad9147484",
         "source": "claude",
         "subject": "ocfs2: reject inconsistent local xattr entries",
-        "patch": "patches/6.12/0161-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch"
+        "patch": "patches/6.12/0162-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch"
       }
     ],
     "6.1": [
@@ -6434,7 +6434,7 @@
         "upstream": "32d86e048d8e",
         "source": "mainline",
         "subject": "Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer",
-        "patch": "patches/6.18/0077-32d86e048d8e-bluetooth-l2cap-hold-conn-lock-for-l2cap-ecred-conn.patch"
+        "patch": "patches/6.18/0079-32d86e048d8e-bluetooth-l2cap-hold-conn-lock-for-l2cap-ecred-conn.patch"
       },
       {
         "status": "superseded",
@@ -6457,7 +6457,7 @@
         "upstream": "32d86e048d8e",
         "source": "claude",
         "subject": "Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer",
-        "patch": "patches/6.12/0170-32d86e048d8e-bluetooth-l2cap-hold-conn-lock-for-l2cap-ecred-conn.patch"
+        "patch": "patches/6.12/0171-32d86e048d8e-bluetooth-l2cap-hold-conn-lock-for-l2cap-ecred-conn.patch"
       }
     ],
     "6.1": [
@@ -6491,7 +6491,7 @@
         "upstream": "a69dd52612ea",
         "source": "claude",
         "subject": "Bluetooth: 6lowpan: use l2cap_chan_close_unlocked()",
-        "patch": "patches/6.18/0078-a69dd52612ea-bluetooth-6lowpan-use-l2cap-chan-close-unlocked.patch"
+        "patch": "patches/6.18/0080-a69dd52612ea-bluetooth-6lowpan-use-l2cap-chan-close-unlocked.patch"
       }
     ]
   },
@@ -6509,14 +6509,14 @@
         "upstream": "608e0b7a675b",
         "source": "claude",
         "subject": "Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers",
-        "patch": "patches/6.18/0070-608e0b7a675b-bluetooth-l2cap-add-l2cap-chan-close-unlocked-and-lo.patch"
+        "patch": "patches/6.18/0072-608e0b7a675b-bluetooth-l2cap-add-l2cap-chan-close-unlocked-and-lo.patch"
       },
       {
         "status": "included",
         "upstream": "79ff49a72c06",
         "source": "claude",
         "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
-        "patch": "patches/6.18/0071-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch"
+        "patch": "patches/6.18/0073-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch"
       }
     ],
     "6.12": [
@@ -6532,7 +6532,7 @@
         "upstream": "79ff49a72c06",
         "source": "claude",
         "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
-        "patch": "patches/6.12/0162-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch"
+        "patch": "patches/6.12/0163-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch"
       }
     ],
     "6.1": [
@@ -6584,7 +6584,7 @@
         "upstream": "db2c610df81e",
         "source": "claude",
         "subject": "eth: bnxt: recycle agg buffers when Rx head buffer allocation fails",
-        "patch": "patches/6.12/0171-db2c610df81e-eth-bnxt-recycle-agg-buffers-when-rx-head-buffer-all.patch"
+        "patch": "patches/6.12/0172-db2c610df81e-eth-bnxt-recycle-agg-buffers-when-rx-head-buffer-all.patch"
       }
     ],
     "6.1": [
@@ -6618,7 +6618,7 @@
         "upstream": "4fcc499ea9bc",
         "source": "claude",
         "subject": "blk-mq: set up a queue under tag_list_lock",
-        "patch": "patches/6.12/0172-4fcc499ea9bc-blk-mq-set-up-a-queue-under-tag-list-lock.patch"
+        "patch": "patches/6.12/0173-4fcc499ea9bc-blk-mq-set-up-a-queue-under-tag-list-lock.patch"
       }
     ],
     "6.1": [
@@ -6681,7 +6681,7 @@
         "upstream": "d5d859a6efff",
         "source": "claude",
         "subject": "ice: use reference counting and SRCU for PTP port access",
-        "patch": "patches/6.12/0173-d5d859a6efff-ice-use-reference-counting-and-srcu-for-ptp-port-acc.patch"
+        "patch": "patches/6.12/0174-d5d859a6efff-ice-use-reference-counting-and-srcu-for-ptp-port-acc.patch"
       }
     ]
   },
@@ -6735,7 +6735,7 @@
         "upstream": "a43e0718a4ab",
         "source": "claude",
         "subject": "ksmbd: avoid races between named-pipe operations",
-        "patch": "patches/6.18/0091-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch"
+        "patch": "patches/6.18/0093-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch"
       }
     ],
     "6.12": [
@@ -6751,7 +6751,7 @@
         "upstream": "a43e0718a4ab",
         "source": "claude",
         "subject": "ksmbd: avoid races between named-pipe operations",
-        "patch": "patches/6.12/0174-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch"
+        "patch": "patches/6.12/0175-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch"
       }
     ],
     "6.1": [
@@ -6778,7 +6778,7 @@
         "upstream": "c6648c9f3b51",
         "source": "claude",
         "subject": "net: harden qdisc_pkt_len_segs_init() against malicious GSO packets",
-        "patch": "patches/6.12/0175-c6648c9f3b51-net-harden-qdisc-pkt-len-segs-init-against-malicious.patch"
+        "patch": "patches/6.12/0176-c6648c9f3b51-net-harden-qdisc-pkt-len-segs-init-against-malicious.patch"
       }
     ],
     "6.1": [
@@ -7123,7 +7123,7 @@
         "upstream": "c6dc0a288d4e",
         "source": "claude",
         "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
-        "patch": "patches/6.18/0087-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch"
+        "patch": "patches/6.18/0089-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch"
       }
     ],
     "6.12": [
@@ -7139,7 +7139,7 @@
         "upstream": "c6dc0a288d4e",
         "source": "claude",
         "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
-        "patch": "patches/6.12/0163-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch"
+        "patch": "patches/6.12/0164-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch"
       }
     ],
     "6.1": [
@@ -7177,7 +7177,7 @@
         "upstream": "9bdd5e7f5d83",
         "source": "claude",
         "subject": "bpf: Forbid sleeping in hash map for_each callbacks",
-        "patch": "patches/6.18/0092-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch"
+        "patch": "patches/6.18/0094-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch"
       }
     ],
     "6.12": [
@@ -7193,7 +7193,7 @@
         "upstream": "9bdd5e7f5d83",
         "source": "claude",
         "subject": "bpf: Forbid sleeping in hash map for_each callbacks",
-        "patch": "patches/6.12/0176-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch"
+        "patch": "patches/6.12/0177-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch"
       }
     ],
     "6.1": [
@@ -7298,7 +7298,7 @@
         "upstream": "b91a661514f3",
         "source": "claude",
         "subject": "block: unpin all pages of a bvec in bio_iov_iter_align_down()",
-        "patch": "patches/6.18/0074-b91a661514f3-block-unpin-all-pages-of-a-bvec-in-bio-iov-iter-alig.patch"
+        "patch": "patches/6.18/0076-b91a661514f3-block-unpin-all-pages-of-a-bvec-in-bio-iov-iter-alig.patch"
       }
     ]
   },
@@ -7407,14 +7407,14 @@
         "upstream": "4c3cf4a8b150",
         "source": "claude",
         "subject": "wifi: mt76: serialize scan-link teardown with dev->mutex",
-        "patch": "patches/6.18/0072-4c3cf4a8b150-wifi-mt76-serialize-scan-link-teardown-with-dev-mute.patch"
+        "patch": "patches/6.18/0074-4c3cf4a8b150-wifi-mt76-serialize-scan-link-teardown-with-dev-mute.patch"
       },
       {
         "status": "included",
         "upstream": "49701802948a",
         "source": "claude",
         "subject": "wifi: mt76: keep beacons from queueing the scan work during an abort",
-        "patch": "patches/6.18/0073-49701802948a-wifi-mt76-keep-beacons-from-queueing-the-scan-work-d.patch"
+        "patch": "patches/6.18/0075-49701802948a-wifi-mt76-keep-beacons-from-queueing-the-scan-work-d.patch"
       }
     ]
   },
@@ -7649,7 +7649,7 @@
         "upstream": "4cf50332b538",
         "source": "claude",
         "subject": "crypto: rsassa-pkcs1 - reject undersized keys when signing",
-        "patch": "patches/6.12/0166-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch"
+        "patch": "patches/6.12/0167-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch"
       }
     ],
     "6.1": [
@@ -7683,7 +7683,7 @@
         "upstream": "4de5a8a0eddd",
         "source": "claude",
         "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
-        "patch": "patches/6.18/0085-4de5a8a0eddd-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-r.patch"
+        "patch": "patches/6.18/0087-4de5a8a0eddd-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-r.patch"
       }
     ],
     "6.12": [
@@ -7732,7 +7732,7 @@
         "upstream": "09351db90a28",
         "source": "claude",
         "subject": "sched/core: Don't proxy-exec unmatched cookie lock owners",
-        "patch": "patches/6.18/0088-09351db90a28-sched-core-don-t-proxy-exec-unmatched-cookie-lock-ow.patch"
+        "patch": "patches/6.18/0090-09351db90a28-sched-core-don-t-proxy-exec-unmatched-cookie-lock-ow.patch"
       }
     ]
   },
@@ -7943,7 +7943,7 @@
         "upstream": "6c40719489c8",
         "source": "claude",
         "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
-        "patch": "patches/6.18/0086-6c40719489c8-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx.patch"
+        "patch": "patches/6.18/0088-6c40719489c8-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx.patch"
       }
     ],
     "6.12": [
@@ -8052,7 +8052,7 @@
         "upstream": "20bed0d6ff62",
         "source": "claude",
         "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
-        "patch": "patches/6.18/0090-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch"
+        "patch": "patches/6.18/0092-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch"
       }
     ],
     "6.12": [
@@ -8068,7 +8068,7 @@
         "upstream": "20bed0d6ff62",
         "source": "claude",
         "subject": "ksmbd: evaluate the DACL in order for explicit access requests",
-        "patch": "patches/6.12/0177-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch"
+        "patch": "patches/6.12/0178-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch"
       }
     ],
     "6.1": [
@@ -8233,7 +8233,7 @@
         "upstream": "309f7a5585ae",
         "source": "claude",
         "subject": "libfs: walk offset directories in offset order",
-        "patch": "patches/6.18/0089-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch"
+        "patch": "patches/6.18/0091-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch"
       }
     ],
     "6.12": [
@@ -8249,7 +8249,7 @@
         "upstream": "309f7a5585ae",
         "source": "claude",
         "subject": "libfs: walk offset directories in offset order",
-        "patch": "patches/6.12/0164-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch"
+        "patch": "patches/6.12/0165-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch"
       }
     ]
   },
@@ -8369,14 +8369,14 @@
         "upstream": "773f2b9e3670",
         "source": "claude",
         "subject": "iommu/arm-smmu-v3: Support IDR5.DS and widen the TLBI SCALE field",
-        "patch": "patches/6.18/0081-773f2b9e3670-iommu-arm-smmu-v3-support-idr5-ds-and-widen-the-tlbi.patch"
+        "patch": "patches/6.18/0083-773f2b9e3670-iommu-arm-smmu-v3-support-idr5-ds-and-widen-the-tlbi.patch"
       },
       {
         "status": "included",
         "upstream": "26564d25cd81",
         "source": "claude",
         "subject": "iommu/arm-smmu-v3-iommufd: Reject unsupported bits in invalidation commands",
-        "patch": "patches/6.18/0082-26564d25cd81-iommu-arm-smmu-v3-iommufd-reject-unsupported-bits-in.patch"
+        "patch": "patches/6.18/0084-26564d25cd81-iommu-arm-smmu-v3-iommufd-reject-unsupported-bits-in.patch"
       }
     ]
   },
@@ -8571,7 +8571,7 @@
         "upstream": "5beb86f98c3d",
         "source": "claude",
         "subject": "Bluetooth: L2CAP: return LE credits from recvmsg under the conn lock",
-        "patch": "patches/6.18/0084-5beb86f98c3d-bluetooth-l2cap-return-le-credits-from-recvmsg-under.patch"
+        "patch": "patches/6.18/0086-5beb86f98c3d-bluetooth-l2cap-return-le-credits-from-recvmsg-under.patch"
       }
     ],
     "6.1": [
@@ -8600,6 +8600,86 @@
         "upstream": "9bd8ee0c1614",
         "source": "mainline",
         "subject": "smb: client: don't replay handle reopens inside SMB2_open()",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ]
+  },
+  "CVE-2026-145929": {
+    "6.18": [
+      {
+        "status": "included",
+        "upstream": "a6b49d27c179",
+        "source": "mainline",
+        "subject": "KVM: arm64: Validate the offset to the mem access descriptor",
+        "patch": "patches/6.18/0014-a6b49d27c179-kvm-arm64-validate-the-offset-to-the-mem-access-desc.patch"
+      }
+    ],
+    "6.12": [
+      {
+        "status": "included",
+        "upstream": "a6b49d27c179",
+        "source": "mainline",
+        "subject": "KVM: arm64: Validate the offset to the mem access descriptor",
+        "patch": "patches/6.12/0023-a6b49d27c179-kvm-arm64-validate-the-offset-to-the-mem-access-desc.patch"
+      }
+    ]
+  },
+  "CVE-2026-145952": {
+    "6.18": [
+      {
+        "status": "needs-backport",
+        "upstream": "dbde656f2f7a",
+        "source": "mainline",
+        "subject": "NFSv4/flexfiles: Hold a device node reference for layoutstats encoding",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ],
+    "6.12": [
+      {
+        "status": "needs-backport",
+        "upstream": "dbde656f2f7a",
+        "source": "mainline",
+        "subject": "NFSv4/flexfiles: Hold a device node reference for layoutstats encoding",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ],
+    "6.1": [
+      {
+        "status": "needs-backport",
+        "upstream": "dbde656f2f7a",
+        "source": "mainline",
+        "subject": "NFSv4/flexfiles: Hold a device node reference for layoutstats encoding",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ]
+  },
+  "CVE-2026-145970": {
+    "6.12": [
+      {
+        "status": "needs-backport",
+        "upstream": "1eaa31fa4112",
+        "source": "mainline",
+        "subject": "x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ],
+    "6.1": [
+      {
+        "status": "needs-backport",
+        "upstream": "1eaa31fa4112",
+        "source": "mainline",
+        "subject": "x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ]
+  },
+  "CVE-2026-145989": {
+    "6.12": [
+      {
+        "status": "needs-backport",
+        "upstream": "59d223256f59",
+        "source": "mainline",
+        "subject": "smb: client: retry writeback after losing the connection, share or handle",
         "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
@@ -8842,7 +8922,7 @@
         "upstream": "d2907cbe9ea0",
         "source": "claude",
         "subject": "arm64/fpsimd: signal: Fix restoration of SVE context",
-        "patch": "patches/6.12/0046-d2907cbe9ea0-arm64-fpsimd-signal-fix-restoration-of-sve-context.patch"
+        "patch": "patches/6.12/0047-d2907cbe9ea0-arm64-fpsimd-signal-fix-restoration-of-sve-context.patch"
       }
     ]
   },
@@ -9097,14 +9177,14 @@
         "upstream": "50ac3ecd8e05",
         "source": "claude",
         "subject": "f2fs: fix to do sanity check on node footer in {read,write}_end_io",
-        "patch": "patches/6.12/0060-50ac3ecd8e05-f2fs-fix-to-do-sanity-check-on-node-footer-in-read-w.patch"
+        "patch": "patches/6.12/0061-50ac3ecd8e05-f2fs-fix-to-do-sanity-check-on-node-footer-in-read-w.patch"
       },
       {
         "status": "included",
         "upstream": "7b9161a605e9",
         "source": "claude",
         "subject": "f2fs: fix to avoid uninit-value access in",
-        "patch": "patches/6.12/0061-7b9161a605e9-f2fs-fix-to-avoid-uninit-value-access-in.patch"
+        "patch": "patches/6.12/0062-7b9161a605e9-f2fs-fix-to-avoid-uninit-value-access-in.patch"
       }
     ],
     "6.1": [
@@ -9369,28 +9449,28 @@
         "upstream": "",
         "source": "claude",
         "subject": "cxl: Move devm_cxl_add_nvdimm_bridge() to cxl_pmem.ko",
-        "patch": "patches/6.12/0049-q-cxl-move-devm-cxl-add-nvdimm-bridge-to-cxl-pmem-ko.patch"
+        "patch": "patches/6.12/0050-q-cxl-move-devm-cxl-add-nvdimm-bridge-to-cxl-pmem-ko.patch"
       },
       {
         "status": "included",
         "upstream": "96a1fd0d84b1",
         "source": "claude",
         "subject": "cxl: Fix race of nvdimm_bus object when creating nvdimm objects",
-        "patch": "patches/6.12/0050-96a1fd0d84b1-cxl-fix-race-of-nvdimm-bus-object-when-creating-nvdi.patch"
+        "patch": "patches/6.12/0051-96a1fd0d84b1-cxl-fix-race-of-nvdimm-bus-object-when-creating-nvdi.patch"
       },
       {
         "status": "included",
         "upstream": "",
         "source": "claude",
         "subject": "cxl/acpi: Fix CXL_ACPI and CXL_PMEM Kconfig tristate mismatch",
-        "patch": "patches/6.12/0051-q-cxl-acpi-fix-cxl-acpi-and-cxl-pmem-kconfig-tristate.patch"
+        "patch": "patches/6.12/0052-q-cxl-acpi-fix-cxl-acpi-and-cxl-pmem-kconfig-tristate.patch"
       },
       {
         "status": "included",
         "upstream": "",
         "source": "claude",
         "subject": "cxl: Adjust the startup priority of cxl_pmem to be higher than that of cxl_acpi",
-        "patch": "patches/6.12/0052-q-cxl-adjust-the-startup-priority-of-cxl-pmem-to-be-hi.patch"
+        "patch": "patches/6.12/0053-q-cxl-adjust-the-startup-priority-of-cxl-pmem-to-be-hi.patch"
       }
     ],
     "6.1": [
@@ -9836,14 +9916,14 @@
         "upstream": "34abd408c8ba",
         "source": "claude",
         "subject": "smb: server: make use of smbdirect_socket.send_io.bcredits",
-        "patch": "patches/6.12/0047-34abd408c8ba-smb-server-make-use-of-smbdirect-socket-send-io-bcre.patch"
+        "patch": "patches/6.12/0048-34abd408c8ba-smb-server-make-use-of-smbdirect-socket-send-io-bcre.patch"
       },
       {
         "status": "included",
         "upstream": "84ff995ae826",
         "source": "claude",
         "subject": "smb: server: avoid double-free in smb_direct_free_sendmsg",
-        "patch": "patches/6.12/0048-84ff995ae826-smb-server-avoid-double-free-in-smb-direct-free-send.patch"
+        "patch": "patches/6.12/0049-84ff995ae826-smb-server-avoid-double-free-in-smb-direct-free-send.patch"
       }
     ],
     "6.1": [
@@ -9951,7 +10031,7 @@
         "upstream": "cb923ee6a80f",
         "source": "claude",
         "subject": "KVM: SEV: Lock all vCPUs when synchronzing VMSAs for SNP launch finish",
-        "patch": "patches/6.12/0059-cb923ee6a80f-kvm-sev-lock-all-vcpus-when-synchronzing-vmsas-for-s.patch"
+        "patch": "patches/6.12/0060-cb923ee6a80f-kvm-sev-lock-all-vcpus-when-synchronzing-vmsas-for-s.patch"
       }
     ]
   },
@@ -9980,7 +10060,7 @@
         "upstream": "7b735ef81286",
         "source": "claude",
         "subject": "rtnetlink: add missing netlink_ns_capable() check for peer netns",
-        "patch": "patches/6.12/0057-7b735ef81286-rtnetlink-add-missing-netlink-ns-capable-check-for-p.patch"
+        "patch": "patches/6.12/0058-7b735ef81286-rtnetlink-add-missing-netlink-ns-capable-check-for-p.patch"
       }
     ],
     "6.1": [
@@ -10112,7 +10192,7 @@
         "upstream": "277c6960d4dd",
         "source": "claude",
         "subject": "ALSA: ctxfi: Check the error for index mapping",
-        "patch": "patches/6.12/0055-277c6960d4dd-alsa-ctxfi-check-the-error-for-index-mapping.patch"
+        "patch": "patches/6.12/0056-277c6960d4dd-alsa-ctxfi-check-the-error-for-index-mapping.patch"
       }
     ],
     "6.1": [
@@ -10449,7 +10529,7 @@
         "upstream": "707104682e3c",
         "source": "claude",
         "subject": "ceph: do not propagate page array emplacement errors as batch errors",
-        "patch": "patches/6.12/0141-707104682e3c-ceph-do-not-propagate-page-array-emplacement-errors.patch"
+        "patch": "patches/6.12/0142-707104682e3c-ceph-do-not-propagate-page-array-emplacement-errors.patch"
       }
     ]
   },
@@ -10608,7 +10688,7 @@
         "upstream": "415cb193bb97",
         "source": "claude",
         "subject": "sched_ext: Fix SCX_KICK_WAIT deadlock by deferring wait to balance callback",
-        "patch": "patches/6.18/0019-415cb193bb97-sched-ext-fix-scx-kick-wait-deadlock-by-deferring-wa.patch"
+        "patch": "patches/6.18/0021-415cb193bb97-sched-ext-fix-scx-kick-wait-deadlock-by-deferring-wa.patch"
       }
     ],
     "6.12": [
@@ -10624,7 +10704,7 @@
         "upstream": "415cb193bb97",
         "source": "claude",
         "subject": "sched_ext: Fix SCX_KICK_WAIT deadlock by deferring wait to balance callback",
-        "patch": "patches/6.12/0056-415cb193bb97-sched-ext-fix-scx-kick-wait-deadlock-by-deferring-wa.patch"
+        "patch": "patches/6.12/0057-415cb193bb97-sched-ext-fix-scx-kick-wait-deadlock-by-deferring-wa.patch"
       }
     ]
   },
@@ -10669,7 +10749,7 @@
         "upstream": "72ecb1dae727",
         "source": "claude",
         "subject": "drm/amd: Fix a few more NULL pointer dereference in device cleanup",
-        "patch": "patches/6.12/0053-72ecb1dae727-drm-amd-fix-a-few-more-null-pointer-dereference-in-d.patch"
+        "patch": "patches/6.12/0054-72ecb1dae727-drm-amd-fix-a-few-more-null-pointer-dereference-in-d.patch"
       }
     ],
     "6.1": [
@@ -11014,7 +11094,7 @@
         "upstream": "3bac01168982",
         "source": "claude",
         "subject": "mm: fix deferred split queue races during migration",
-        "patch": "patches/6.12/0058-3bac01168982-mm-fix-deferred-split-queue-races-during-migration.patch"
+        "patch": "patches/6.12/0059-3bac01168982-mm-fix-deferred-split-queue-races-during-migration.patch"
       }
     ],
     "6.1": [
@@ -11157,14 +11237,14 @@
         "upstream": "fc69decc811b",
         "source": "claude",
         "subject": "8021q: use RCU for egress QoS mappings",
-        "patch": "patches/6.12/0063-fc69decc811b-8021q-use-rcu-for-egress-qos-mappings.patch"
+        "patch": "patches/6.12/0064-fc69decc811b-8021q-use-rcu-for-egress-qos-mappings.patch"
       },
       {
         "status": "included",
         "upstream": "7dddc74af369",
         "source": "claude",
         "subject": "8021q: delete cleared egress QoS mappings",
-        "patch": "patches/6.12/0064-7dddc74af369-8021q-delete-cleared-egress-qos-mappings.patch"
+        "patch": "patches/6.12/0065-7dddc74af369-8021q-delete-cleared-egress-qos-mappings.patch"
       }
     ],
     "6.1": [
@@ -11227,7 +11307,7 @@
         "upstream": "6b1842775a46",
         "source": "stable-list",
         "subject": "mm/alloc_tag: clear codetag for pages allocated before",
-        "patch": "patches/6.12/0037-6b1842775a46-mm-alloc-tag-clear-codetag-for-pages-allocated-befor.patch"
+        "patch": "patches/6.12/0038-6b1842775a46-mm-alloc-tag-clear-codetag-for-pages-allocated-befor.patch"
       }
     ]
   },
@@ -11389,7 +11469,7 @@
         "upstream": "a6dea58d8625",
         "source": "stable-list",
         "subject": "iommu/vt-d: Fix oops due to out of scope access",
-        "patch": "patches/6.12/0038-a6dea58d8625-iommu-vt-d-fix-oops-due-to-out-of-scope-access.patch"
+        "patch": "patches/6.12/0039-a6dea58d8625-iommu-vt-d-fix-oops-due-to-out-of-scope-access.patch"
       }
     ]
   },
@@ -11407,7 +11487,7 @@
         "upstream": "544576f0f05c",
         "source": "mainline",
         "subject": "ceph: put folios not suitable for writeback",
-        "patch": "patches/6.12/0039-544576f0f05c-ceph-put-folios-not-suitable-for-writeback.patch"
+        "patch": "patches/6.12/0040-544576f0f05c-ceph-put-folios-not-suitable-for-writeback.patch"
       }
     ]
   },
@@ -11520,7 +11600,7 @@
         "upstream": "350de5b8a9be",
         "source": "claude",
         "subject": "bpf: Do not allow deleting local storage in NMI",
-        "patch": "patches/6.18/0020-350de5b8a9be-bpf-do-not-allow-deleting-local-storage-in-nmi.patch"
+        "patch": "patches/6.18/0022-350de5b8a9be-bpf-do-not-allow-deleting-local-storage-in-nmi.patch"
       }
     ],
     "6.12": [
@@ -11536,7 +11616,7 @@
         "upstream": "350de5b8a9be",
         "source": "claude",
         "subject": "bpf: Do not allow deleting local storage in NMI",
-        "patch": "patches/6.12/0054-350de5b8a9be-bpf-do-not-allow-deleting-local-storage-in-nmi.patch"
+        "patch": "patches/6.12/0055-350de5b8a9be-bpf-do-not-allow-deleting-local-storage-in-nmi.patch"
       }
     ],
     "6.1": [
@@ -11570,14 +11650,14 @@
         "upstream": "a57f35fc19ad",
         "source": "claude",
         "subject": "wifi: libertas: use USB anchors for tracking in-flight URBs",
-        "patch": "patches/6.12/0142-a57f35fc19ad-wifi-libertas-use-usb-anchors-for-tracking-in-flight.patch"
+        "patch": "patches/6.12/0143-a57f35fc19ad-wifi-libertas-use-usb-anchors-for-tracking-in-flight.patch"
       },
       {
         "status": "included",
         "upstream": "7c5c2b661bdb",
         "source": "claude",
         "subject": "wifi: libertas: don't kill URBs in interrupt context",
-        "patch": "patches/6.12/0143-7c5c2b661bdb-wifi-libertas-don-t-kill-urbs-in-interrupt-context.patch"
+        "patch": "patches/6.12/0144-7c5c2b661bdb-wifi-libertas-don-t-kill-urbs-in-interrupt-context.patch"
       }
     ],
     "6.1": [
@@ -11987,7 +12067,7 @@
         "upstream": "8712353ed80f",
         "source": "claude",
         "subject": "f2fs: fix to do sanity check on f2fs_get_node_folio_ra()",
-        "patch": "patches/6.12/0079-8712353ed80f-f2fs-fix-to-do-sanity-check-on-f2fs-get-node-folio-r.patch"
+        "patch": "patches/6.12/0080-8712353ed80f-f2fs-fix-to-do-sanity-check-on-f2fs-get-node-folio-r.patch"
       }
     ],
     "6.1": [
@@ -12021,7 +12101,7 @@
         "upstream": "10f79dbd7719",
         "source": "claude",
         "subject": "netfilter: nf_tables: add hook transactions for device deletions",
-        "patch": "patches/6.12/0062-10f79dbd7719-netfilter-nf-tables-add-hook-transactions-for-device.patch"
+        "patch": "patches/6.12/0063-10f79dbd7719-netfilter-nf-tables-add-hook-transactions-for-device.patch"
       }
     ],
     "6.1": [
@@ -12131,7 +12211,7 @@
         "upstream": "837263307489",
         "source": "claude",
         "subject": "KVM: arm64: Correctly cap ZCR_EL2 provided by a guest hypervisor",
-        "patch": "patches/6.12/0074-837263307489-kvm-arm64-correctly-cap-zcr-el2-provided-by-a-guest.patch"
+        "patch": "patches/6.12/0075-837263307489-kvm-arm64-correctly-cap-zcr-el2-provided-by-a-guest.patch"
       }
     ]
   },
@@ -12149,14 +12229,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "dpll: export __dpll_device_change_ntf() for use under dpll_lock",
-        "patch": "patches/6.18/0021-q-dpll-export-dpll-device-change-ntf-for-use-under-dpl.patch"
+        "patch": "patches/6.18/0023-q-dpll-export-dpll-device-change-ntf-for-use-under-dpl.patch"
       },
       {
         "status": "included",
         "upstream": "d733f519f644",
         "source": "claude",
         "subject": "dpll: zl3073x: use __dpll_device_change_ntf() and remove change_work",
-        "patch": "patches/6.18/0022-d733f519f644-dpll-zl3073x-use-dpll-device-change-ntf-and-remove-c.patch"
+        "patch": "patches/6.18/0024-d733f519f644-dpll-zl3073x-use-dpll-device-change-ntf-and-remove-c.patch"
       }
     ]
   },
@@ -12312,7 +12392,7 @@
         "upstream": "8a8c0cfdf465",
         "source": "claude",
         "subject": "netfs: Fix netfs_read_to_pagecache() to pause on subreq failure",
-        "patch": "patches/6.12/0076-8a8c0cfdf465-netfs-fix-netfs-read-to-pagecache-to-pause-on-subreq.patch"
+        "patch": "patches/6.12/0077-8a8c0cfdf465-netfs-fix-netfs-read-to-pagecache-to-pause-on-subreq.patch"
       }
     ]
   },
@@ -12330,7 +12410,7 @@
         "upstream": "b5782e2d462c",
         "source": "claude",
         "subject": "netfs: Fix missing barriers when accessing stream->subrequests locklessly",
-        "patch": "patches/6.12/0077-b5782e2d462c-netfs-fix-missing-barriers-when-accessing-stream-sub.patch"
+        "patch": "patches/6.12/0078-b5782e2d462c-netfs-fix-missing-barriers-when-accessing-stream-sub.patch"
       }
     ]
   },
@@ -12348,14 +12428,14 @@
         "upstream": "527d6931473b",
         "source": "claude",
         "subject": "netfilter: x_tables: add and use xt_unregister_table_pre_exit",
-        "patch": "patches/6.12/0069-527d6931473b-netfilter-x-tables-add-and-use-xt-unregister-table-p.patch"
+        "patch": "patches/6.12/0070-527d6931473b-netfilter-x-tables-add-and-use-xt-unregister-table-p.patch"
       },
       {
         "status": "included",
         "upstream": "b4597d5fd7d2",
         "source": "claude",
         "subject": "netfilter: x_tables: add and use xtables_unregister_table_exit",
-        "patch": "patches/6.12/0070-b4597d5fd7d2-netfilter-x-tables-add-and-use-xtables-unregister-ta.patch"
+        "patch": "patches/6.12/0071-b4597d5fd7d2-netfilter-x-tables-add-and-use-xtables-unregister-ta.patch"
       }
     ],
     "6.1": [
@@ -12747,14 +12827,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "firmware: arm_ffa: Fix big-endian support in __ffa_partition_info_regs_get()",
-        "patch": "patches/6.12/0065-q-firmware-arm-ffa-fix-big-endian-support-in-ffa-parti.patch"
+        "patch": "patches/6.12/0066-q-firmware-arm-ffa-fix-big-endian-support-in-ffa-parti.patch"
       },
       {
         "status": "included",
         "upstream": "3974ea193840",
         "source": "claude",
         "subject": "firmware: arm_ffa: Bound PARTITION_INFO_GET_REGS copies",
-        "patch": "patches/6.12/0066-3974ea193840-firmware-arm-ffa-bound-partition-info-get-regs-copie.patch"
+        "patch": "patches/6.12/0067-3974ea193840-firmware-arm-ffa-bound-partition-info-get-regs-copie.patch"
       }
     ]
   },
@@ -12846,14 +12926,14 @@
         "upstream": "a609b6278bf3",
         "source": "claude",
         "subject": "drm/amdgpu: reject mapping a reserved doorbell to a new queue",
-        "patch": "patches/6.18/0023-a609b6278bf3-drm-amdgpu-reject-mapping-a-reserved-doorbell-to-a-n.patch"
+        "patch": "patches/6.18/0025-a609b6278bf3-drm-amdgpu-reject-mapping-a-reserved-doorbell-to-a-n.patch"
       },
       {
         "status": "included",
         "upstream": "",
         "source": "claude",
         "subject": "drm/amdgpu: free queue when userq fence driver alloc fails",
-        "patch": "patches/6.18/0024-q-drm-amdgpu-free-queue-when-userq-fence-driver-alloc.patch"
+        "patch": "patches/6.18/0026-q-drm-amdgpu-free-queue-when-userq-fence-driver-alloc.patch"
       }
     ]
   },
@@ -13083,7 +13163,7 @@
         "upstream": "426ffae6ecc7",
         "source": "claude",
         "subject": "drm/amdkfd: clamp v9 CRIU control stack checkpoint copy to BO size",
-        "patch": "patches/6.18/0025-426ffae6ecc7-drm-amdkfd-clamp-v9-criu-control-stack-checkpoint-co.patch"
+        "patch": "patches/6.18/0027-426ffae6ecc7-drm-amdkfd-clamp-v9-criu-control-stack-checkpoint-co.patch"
       }
     ],
     "6.1": [
@@ -13320,7 +13400,7 @@
         "upstream": "0f0e4ae6975c",
         "source": "claude",
         "subject": "net/mlx5: LAG, Fix off-by-one in single-FDB error rollback",
-        "patch": "patches/6.12/0144-0f0e4ae6975c-net-mlx5-lag-fix-off-by-one-in-single-fdb-error-roll.patch"
+        "patch": "patches/6.12/0145-0f0e4ae6975c-net-mlx5-lag-fix-off-by-one-in-single-fdb-error-roll.patch"
       }
     ]
   },
@@ -13338,7 +13418,7 @@
         "upstream": "5c6ce05e4065",
         "source": "claude",
         "subject": "netfs: Fix barriering when walking subrequest list",
-        "patch": "patches/6.12/0078-5c6ce05e4065-netfs-fix-barriering-when-walking-subrequest-list.patch"
+        "patch": "patches/6.12/0079-5c6ce05e4065-netfs-fix-barriering-when-walking-subrequest-list.patch"
       }
     ]
   },
@@ -13407,7 +13487,7 @@
         "upstream": "81e985b4c3a6",
         "source": "claude",
         "subject": "afs: Remove setting of AS_RELEASE_ALWAYS for symlinks and mountpoints",
-        "patch": "patches/6.18/0064-81e985b4c3a6-afs-remove-setting-of-as-release-always-for-symlinks.patch"
+        "patch": "patches/6.18/0066-81e985b4c3a6-afs-remove-setting-of-as-release-always-for-symlinks.patch"
       }
     ]
   },
@@ -13482,7 +13562,7 @@
         "upstream": "650716f23eac",
         "source": "claude",
         "subject": "i3c: mipi-i3c-hci: Fix race in i3c_hci_addr_to_dev()",
-        "patch": "patches/6.12/0075-650716f23eac-i3c-mipi-i3c-hci-fix-race-in-i3c-hci-addr-to-dev.patch"
+        "patch": "patches/6.12/0076-650716f23eac-i3c-mipi-i3c-hci-fix-race-in-i3c-hci-addr-to-dev.patch"
       }
     ],
     "6.1": [
@@ -13552,7 +13632,7 @@
         "upstream": "4dd86ca99ffc",
         "source": "claude",
         "subject": "cxl/region: Resolve region deletion races",
-        "patch": "patches/6.18/0026-4dd86ca99ffc-cxl-region-resolve-region-deletion-races.patch"
+        "patch": "patches/6.18/0028-4dd86ca99ffc-cxl-region-resolve-region-deletion-races.patch"
       }
     ],
     "6.1": [
@@ -13689,7 +13769,7 @@
         "upstream": "80b89d0226a0",
         "source": "claude",
         "subject": "bpf: Take mmap_lock in zap_pages()",
-        "patch": "patches/6.18/0027-80b89d0226a0-bpf-take-mmap-lock-in-zap-pages.patch"
+        "patch": "patches/6.18/0029-80b89d0226a0-bpf-take-mmap-lock-in-zap-pages.patch"
       }
     ],
     "6.12": [
@@ -13741,7 +13821,7 @@
         "upstream": "6e87001fe19f",
         "source": "claude",
         "subject": "accel/amdxdna: Adjust size for copy_to_user()",
-        "patch": "patches/6.18/0028-6e87001fe19f-accel-amdxdna-adjust-size-for-copy-to-user.patch"
+        "patch": "patches/6.18/0030-6e87001fe19f-accel-amdxdna-adjust-size-for-copy-to-user.patch"
       }
     ]
   },
@@ -13792,7 +13872,7 @@
         "upstream": "af24e338bf5d",
         "source": "claude",
         "subject": "Bluetooth: ISO: fix race of kfree vs kref_get_unless_zero",
-        "patch": "patches/6.18/0029-af24e338bf5d-bluetooth-iso-fix-race-of-kfree-vs-kref-get-unless-z.patch"
+        "patch": "patches/6.18/0031-af24e338bf5d-bluetooth-iso-fix-race-of-kfree-vs-kref-get-unless-z.patch"
       }
     ]
   },
@@ -13828,7 +13908,7 @@
         "upstream": "a3c8382ebce4",
         "source": "claude",
         "subject": "xsk: fix buffer leak in xsk_drop_skb() for AF_XDP multi-buffer Tx",
-        "patch": "patches/6.12/0091-a3c8382ebce4-xsk-fix-buffer-leak-in-xsk-drop-skb-for-af-xdp-multi.patch"
+        "patch": "patches/6.12/0092-a3c8382ebce4-xsk-fix-buffer-leak-in-xsk-drop-skb-for-af-xdp-multi.patch"
       }
     ]
   },
@@ -14084,7 +14164,7 @@
         "upstream": "eb3632544724",
         "source": "mainline",
         "subject": "s390/zcrypt: Pad trailing CCA or EP11 message with zeros",
-        "patch": "patches/6.12/0026-eb3632544724-s390-zcrypt-pad-trailing-cca-or-ep11-message-with-ze.patch"
+        "patch": "patches/6.12/0027-eb3632544724-s390-zcrypt-pad-trailing-cca-or-ep11-message-with-ze.patch"
       }
     ]
   },
@@ -14095,7 +14175,7 @@
         "upstream": "0864a163783b",
         "source": "mainline",
         "subject": "s390/zcrypt: Improve EP11 CPRB domain handling with ASN.1 parsing",
-        "patch": "patches/6.12/0023-0864a163783b-s390-zcrypt-improve-ep11-cprb-domain-handling-with-a.patch"
+        "patch": "patches/6.12/0024-0864a163783b-s390-zcrypt-improve-ep11-cprb-domain-handling-with-a.patch"
       }
     ]
   },
@@ -14106,7 +14186,7 @@
         "upstream": "17ac0bc866fc",
         "source": "mainline",
         "subject": "s390/zcrypt: Improve EP11 CPRB length and overflow checks",
-        "patch": "patches/6.12/0024-17ac0bc866fc-s390-zcrypt-improve-ep11-cprb-length-and-overflow-ch.patch"
+        "patch": "patches/6.12/0025-17ac0bc866fc-s390-zcrypt-improve-ep11-cprb-length-and-overflow-ch.patch"
       }
     ]
   },
@@ -14117,7 +14197,7 @@
         "upstream": "35ac6754ba6d",
         "source": "mainline",
         "subject": "s390/zcrypt: Improve CCA CPRB length and overflow checks",
-        "patch": "patches/6.12/0025-35ac6754ba6d-s390-zcrypt-improve-cca-cprb-length-and-overflow-che.patch"
+        "patch": "patches/6.12/0026-35ac6754ba6d-s390-zcrypt-improve-cca-cprb-length-and-overflow-che.patch"
       }
     ]
   },
@@ -14247,7 +14327,7 @@
         "upstream": "5484b43a0ec8",
         "source": "stable-list",
         "subject": "perf tools: Use perf_env__get_cpu_topology() in machine__resolve()",
-        "patch": "patches/6.12/0040-5484b43a0ec8-perf-tools-use-perf-env-get-cpu-topology-in-machine.patch"
+        "patch": "patches/6.12/0041-5484b43a0ec8-perf-tools-use-perf-env-get-cpu-topology-in-machine.patch"
       }
     ],
     "6.1": [
@@ -14429,14 +14509,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "firmware_loader: Add cancel helper for async requests",
-        "patch": "patches/6.12/0067-q-firmware-loader-add-cancel-helper-for-async-requests.patch"
+        "patch": "patches/6.12/0068-q-firmware-loader-add-cancel-helper-for-async-requests.patch"
       },
       {
         "status": "included",
         "upstream": "5367e2ad14f0",
         "source": "claude",
         "subject": "ALSA: hda/tas2781: Cancel async firmware request at unbind",
-        "patch": "patches/6.12/0068-5367e2ad14f0-alsa-hda-tas2781-cancel-async-firmware-request-at-un.patch"
+        "patch": "patches/6.12/0069-5367e2ad14f0-alsa-hda-tas2781-cancel-async-firmware-request-at-un.patch"
       }
     ]
   },
@@ -14492,7 +14572,7 @@
         "upstream": "c37460cd9b2f",
         "source": "claude",
         "subject": "erofs: remove fscache backend entirely",
-        "patch": "patches/6.18/0030-c37460cd9b2f-erofs-remove-fscache-backend-entirely.patch"
+        "patch": "patches/6.18/0032-c37460cd9b2f-erofs-remove-fscache-backend-entirely.patch"
       }
     ],
     "6.12": [
@@ -14555,14 +14635,14 @@
         "upstream": "14b007e17881",
         "source": "claude",
         "subject": "block: validate user space vectors during extraction",
-        "patch": "patches/6.18/0031-14b007e17881-block-validate-user-space-vectors-during-extraction.patch"
+        "patch": "patches/6.18/0033-14b007e17881-block-validate-user-space-vectors-during-extraction.patch"
       },
       {
         "status": "included",
         "upstream": "b0d8d56b7c93",
         "source": "claude",
         "subject": "block: Fix start and length check added to",
-        "patch": "patches/6.18/0032-b0d8d56b7c93-block-fix-start-and-length-check-added-to.patch"
+        "patch": "patches/6.18/0034-b0d8d56b7c93-block-fix-start-and-length-check-added-to.patch"
       }
     ]
   },
@@ -14751,7 +14831,7 @@
         "upstream": "dc76258d0132",
         "source": "claude",
         "subject": "PCI/sysfs: Fix out-of-bounds read in pci_write_legacy_io()",
-        "patch": "patches/6.12/0084-dc76258d0132-pci-sysfs-fix-out-of-bounds-read-in-pci-write-legacy.patch"
+        "patch": "patches/6.12/0085-dc76258d0132-pci-sysfs-fix-out-of-bounds-read-in-pci-write-legacy.patch"
       }
     ],
     "6.1": [
@@ -14785,7 +14865,7 @@
         "upstream": "5376c9db4536",
         "source": "claude",
         "subject": "btrfs: write-protect folios during data writeback",
-        "patch": "patches/6.18/0033-5376c9db4536-btrfs-write-protect-folios-during-data-writeback.patch"
+        "patch": "patches/6.18/0035-5376c9db4536-btrfs-write-protect-folios-during-data-writeback.patch"
       }
     ]
   },
@@ -14796,7 +14876,7 @@
         "upstream": "5258572aa5fd",
         "source": "claude",
         "subject": "ksmbd: fix share_conf UAF in tree_conn disconnect",
-        "patch": "patches/6.18/0034-5258572aa5fd-ksmbd-fix-share-conf-uaf-in-tree-conn-disconnect.patch"
+        "patch": "patches/6.18/0036-5258572aa5fd-ksmbd-fix-share-conf-uaf-in-tree-conn-disconnect.patch"
       },
       {
         "status": "in-tree",
@@ -14944,14 +15024,14 @@
         "upstream": "309d28576f0a",
         "source": "claude",
         "subject": "KVM: SVM: Fix SNP AP destroy race with VMRUN",
-        "patch": "patches/6.12/0157-309d28576f0a-kvm-svm-fix-snp-ap-destroy-race-with-vmrun.patch"
+        "patch": "patches/6.12/0158-309d28576f0a-kvm-svm-fix-snp-ap-destroy-race-with-vmrun.patch"
       },
       {
         "status": "included",
         "upstream": "d1a3c2162334",
         "source": "claude",
         "subject": "KVM: SEV: Forcefully invalidate SNP VMSA if its backing gmem page is zapped",
-        "patch": "patches/6.12/0158-d1a3c2162334-kvm-sev-forcefully-invalidate-snp-vmsa-if-its-backin.patch"
+        "patch": "patches/6.12/0159-d1a3c2162334-kvm-sev-forcefully-invalidate-snp-vmsa-if-its-backin.patch"
       }
     ]
   },
@@ -14969,7 +15049,7 @@
         "upstream": "b62793a7baee",
         "source": "claude",
         "subject": "net: sparx5: fix sleep in atomic context in MAC table access",
-        "patch": "patches/6.18/0035-b62793a7baee-net-sparx5-fix-sleep-in-atomic-context-in-mac-table.patch"
+        "patch": "patches/6.18/0037-b62793a7baee-net-sparx5-fix-sleep-in-atomic-context-in-mac-table.patch"
       }
     ],
     "6.12": [
@@ -15236,7 +15316,7 @@
         "upstream": "2b66c83ff175",
         "source": "mainline",
         "subject": "Bluetooth: L2CAP: use proto_lock for l2cap_data to fix l2cap_disconn_ind",
-        "patch": "patches/6.18/0036-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch"
+        "patch": "patches/6.18/0038-2b66c83ff175-bluetooth-l2cap-use-proto-lock-for-l2cap-data-to-fix.patch"
       },
       {
         "status": "superseded",
@@ -15277,7 +15357,7 @@
         "upstream": "ecc05eda9a34",
         "source": "claude",
         "subject": "btrfs: zoned: flush active metadata block group at btree_writepages() start",
-        "patch": "patches/6.12/0094-ecc05eda9a34-btrfs-zoned-flush-active-metadata-block-group-at-btr.patch"
+        "patch": "patches/6.12/0095-ecc05eda9a34-btrfs-zoned-flush-active-metadata-block-group-at-btr.patch"
       }
     ]
   },
@@ -15288,7 +15368,7 @@
         "upstream": "8ed9bff906cf",
         "source": "mainline",
         "subject": "ARM: 9481/2: breakpoint: CFI breakpoints only on demand",
-        "patch": "patches/6.12/0027-8ed9bff906cf-arm-9481-2-breakpoint-cfi-breakpoints-only-on-demand.patch"
+        "patch": "patches/6.12/0028-8ed9bff906cf-arm-9481-2-breakpoint-cfi-breakpoints-only-on-demand.patch"
       }
     ]
   },
@@ -15306,7 +15386,7 @@
         "upstream": "747b9bbbbdfd",
         "source": "claude",
         "subject": "PCI/sysfs: Add lockdown checks to legacy I/O and memory handlers",
-        "patch": "patches/6.12/0096-747b9bbbbdfd-pci-sysfs-add-lockdown-checks-to-legacy-i-o-and-memo.patch"
+        "patch": "patches/6.12/0097-747b9bbbbdfd-pci-sysfs-add-lockdown-checks-to-legacy-i-o-and-memo.patch"
       }
     ],
     "6.1": [
@@ -15340,7 +15420,7 @@
         "upstream": "180c7000712d",
         "source": "claude",
         "subject": "bpf: Invalidate RCU pointers after final spin unlock",
-        "patch": "patches/6.12/0095-180c7000712d-bpf-invalidate-rcu-pointers-after-final-spin-unlock.patch"
+        "patch": "patches/6.12/0096-180c7000712d-bpf-invalidate-rcu-pointers-after-final-spin-unlock.patch"
       }
     ]
   },
@@ -15358,7 +15438,7 @@
         "upstream": "2cf82b46d5e4",
         "source": "claude",
         "subject": "ocfs2: validate external xattr entries when reading metadata",
-        "patch": "patches/6.18/0037-2cf82b46d5e4-ocfs2-validate-external-xattr-entries-when-reading-m.patch"
+        "patch": "patches/6.18/0039-2cf82b46d5e4-ocfs2-validate-external-xattr-entries-when-reading-m.patch"
       }
     ],
     "6.1": [
@@ -15392,7 +15472,7 @@
         "upstream": "8914a3330b72",
         "source": "claude",
         "subject": "ocfs2: validate inline xattrs during inode block validation",
-        "patch": "patches/6.18/0058-8914a3330b72-ocfs2-validate-inline-xattrs-during-inode-block-vali.patch"
+        "patch": "patches/6.18/0060-8914a3330b72-ocfs2-validate-inline-xattrs-during-inode-block-vali.patch"
       }
     ],
     "6.1": [
@@ -15469,7 +15549,7 @@
         "upstream": "915672c5ae32",
         "source": "claude",
         "subject": "wifi: mt76: mt7921: Add PCIe AER handler support to prevent system crash",
-        "patch": "patches/6.12/0092-915672c5ae32-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-pre.patch"
+        "patch": "patches/6.12/0093-915672c5ae32-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-pre.patch"
       }
     ],
     "6.1": [
@@ -15552,7 +15632,7 @@
         "upstream": "8d31bb145164",
         "source": "claude",
         "subject": "cpufreq: amd-pstate-ut: Skip tests when amd-pstate driver is not active",
-        "patch": "patches/6.12/0152-8d31bb145164-cpufreq-amd-pstate-ut-skip-tests-when-amd-pstate-dri.patch"
+        "patch": "patches/6.12/0153-8d31bb145164-cpufreq-amd-pstate-ut-skip-tests-when-amd-pstate-dri.patch"
       }
     ],
     "6.1": [
@@ -15638,7 +15718,7 @@
         "upstream": "52fb1756ea1d",
         "source": "claude",
         "subject": "riscv, bpf: Fix kernel stack corruption in tailcall with CFI",
-        "patch": "patches/6.12/0090-52fb1756ea1d-riscv-bpf-fix-kernel-stack-corruption-in-tailcall-wi.patch"
+        "patch": "patches/6.12/0091-52fb1756ea1d-riscv-bpf-fix-kernel-stack-corruption-in-tailcall-wi.patch"
       }
     ]
   },
@@ -15656,7 +15736,7 @@
         "upstream": "fa98563ab00d",
         "source": "claude",
         "subject": "drm/v3d: Associate BOs with every job that accesses them",
-        "patch": "patches/6.18/0038-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch"
+        "patch": "patches/6.18/0040-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch"
       }
     ],
     "6.12": [
@@ -15672,7 +15752,7 @@
         "upstream": "fa98563ab00d",
         "source": "claude",
         "subject": "drm/v3d: Associate BOs with every job that accesses them",
-        "patch": "patches/6.12/0089-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch"
+        "patch": "patches/6.12/0090-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch"
       }
     ],
     "6.1": [
@@ -15753,7 +15833,7 @@
         "upstream": "2566b5cd6a27",
         "source": "claude",
         "subject": "fs/resctrl: Fix UAF from worker threads when domains are removed",
-        "patch": "patches/6.12/0085-2566b5cd6a27-fs-resctrl-fix-uaf-from-worker-threads-when-domains.patch"
+        "patch": "patches/6.12/0086-2566b5cd6a27-fs-resctrl-fix-uaf-from-worker-threads-when-domains.patch"
       }
     ],
     "6.1": [
@@ -15787,28 +15867,28 @@
         "upstream": "097f50384e18",
         "source": "claude",
         "subject": "RDMA/irdma: Deduplicate the irdma_del_memlist logic",
-        "patch": "patches/6.12/0080-097f50384e18-rdma-irdma-deduplicate-the-irdma-del-memlist-logic.patch"
+        "patch": "patches/6.12/0081-097f50384e18-rdma-irdma-deduplicate-the-irdma-del-memlist-logic.patch"
       },
       {
         "status": "included",
         "upstream": "a7d0a6b58256",
         "source": "claude",
         "subject": "RDMA/irdma: Add a refcount to track user ring MR associations",
-        "patch": "patches/6.12/0081-a7d0a6b58256-rdma-irdma-add-a-refcount-to-track-user-ring-mr-asso.patch"
+        "patch": "patches/6.12/0082-a7d0a6b58256-rdma-irdma-add-a-refcount-to-track-user-ring-mr-asso.patch"
       },
       {
         "status": "included",
         "upstream": "971e99623ed7",
         "source": "claude",
         "subject": "RDMA/irdma: Add irdma_cq fields to track pbl allocations",
-        "patch": "patches/6.12/0082-971e99623ed7-rdma-irdma-add-irdma-cq-fields-to-track-pbl-allocati.patch"
+        "patch": "patches/6.12/0083-971e99623ed7-rdma-irdma-add-irdma-cq-fields-to-track-pbl-allocati.patch"
       },
       {
         "status": "included",
         "upstream": "f67d8a08f60c",
         "source": "claude",
         "subject": "RDMA/irdma: Add refcounting to user ring MRs",
-        "patch": "patches/6.12/0083-f67d8a08f60c-rdma-irdma-add-refcounting-to-user-ring-mrs.patch"
+        "patch": "patches/6.12/0084-f67d8a08f60c-rdma-irdma-add-refcounting-to-user-ring-mrs.patch"
       }
     ],
     "6.1": [
@@ -15863,7 +15943,7 @@
         "upstream": "174f0582e38a",
         "source": "claude",
         "subject": "perf/x86/intel/uncore: Fix uncore_box ref/unref ordering",
-        "patch": "patches/6.18/0039-174f0582e38a-perf-x86-intel-uncore-fix-uncore-box-ref-unref-order.patch"
+        "patch": "patches/6.18/0041-174f0582e38a-perf-x86-intel-uncore-fix-uncore-box-ref-unref-order.patch"
       }
     ]
   },
@@ -15987,7 +16067,7 @@
         "upstream": "49c9b71b4508",
         "source": "claude",
         "subject": "phy: renesas: phy-rcar-gen3-usb2: Fix devm action registration for disabled VBUS regulator",
-        "patch": "patches/6.12/0093-49c9b71b4508-phy-renesas-phy-rcar-gen3-usb2-fix-devm-action-regis.patch"
+        "patch": "patches/6.12/0094-49c9b71b4508-phy-renesas-phy-rcar-gen3-usb2-fix-devm-action-regis.patch"
       }
     ]
   },
@@ -16059,7 +16139,7 @@
         "upstream": "f37bc31447c0",
         "source": "claude",
         "subject": "coresight: perf: Retrieve path and source from event data",
-        "patch": "patches/6.12/0071-f37bc31447c0-coresight-perf-retrieve-path-and-source-from-event-d.patch"
+        "patch": "patches/6.12/0072-f37bc31447c0-coresight-perf-retrieve-path-and-source-from-event-d.patch"
       }
     ],
     "6.1": [
@@ -16124,7 +16204,7 @@
         "upstream": "5be5bdda5863",
         "source": "claude",
         "subject": "smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()",
-        "patch": "patches/6.18/0040-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch"
+        "patch": "patches/6.18/0042-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch"
       }
     ],
     "6.12": [
@@ -16140,7 +16220,7 @@
         "upstream": "5be5bdda5863",
         "source": "claude",
         "subject": "smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()",
-        "patch": "patches/6.12/0119-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch"
+        "patch": "patches/6.12/0120-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch"
       }
     ],
     "6.1": [
@@ -16174,7 +16254,7 @@
         "upstream": "e6142a8bfc23",
         "source": "claude",
         "subject": "smb: client: reject short READ responses in CIFSSMBRead()",
-        "patch": "patches/6.12/0098-e6142a8bfc23-smb-client-reject-short-read-responses-in-cifssmbrea.patch"
+        "patch": "patches/6.12/0099-e6142a8bfc23-smb-client-reject-short-read-responses-in-cifssmbrea.patch"
       }
     ],
     "6.1": [
@@ -16691,7 +16771,7 @@
         "upstream": "dae5c0292080",
         "source": "claude",
         "subject": "sched/rt,dl: Skip migrate-disabled tasks when picking a push candidate",
-        "patch": "patches/6.12/0097-dae5c0292080-sched-rt-dl-skip-migrate-disabled-tasks-when-picking.patch"
+        "patch": "patches/6.12/0098-dae5c0292080-sched-rt-dl-skip-migrate-disabled-tasks-when-picking.patch"
       }
     ],
     "6.1": [
@@ -16815,7 +16895,7 @@
         "upstream": "c4126f1db36e",
         "source": "claude",
         "subject": "drm/pagemap: Prevent double migration of device pages",
-        "patch": "patches/6.18/0041-c4126f1db36e-drm-pagemap-prevent-double-migration-of-device-pages.patch"
+        "patch": "patches/6.18/0043-c4126f1db36e-drm-pagemap-prevent-double-migration-of-device-pages.patch"
       }
     ]
   },
@@ -16887,14 +16967,14 @@
         "upstream": "d12168084c8c",
         "source": "claude",
         "subject": "ksmbd: safely drain sessions during logoff",
-        "patch": "patches/6.18/0066-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch"
+        "patch": "patches/6.18/0068-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch"
       },
       {
         "status": "included",
         "upstream": "636abbe7a66d",
         "source": "claude",
         "subject": "ksmbd: fix sparc build with atomic work state",
-        "patch": "patches/6.18/0067-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch"
+        "patch": "patches/6.18/0069-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch"
       }
     ],
     "6.12": [
@@ -16910,14 +16990,14 @@
         "upstream": "d12168084c8c",
         "source": "claude",
         "subject": "ksmbd: safely drain sessions during logoff",
-        "patch": "patches/6.12/0139-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch"
+        "patch": "patches/6.12/0140-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch"
       },
       {
         "status": "included",
         "upstream": "636abbe7a66d",
         "source": "claude",
         "subject": "ksmbd: fix sparc build with atomic work state",
-        "patch": "patches/6.12/0140-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch"
+        "patch": "patches/6.12/0141-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch"
       }
     ]
   },
@@ -16973,7 +17053,7 @@
         "upstream": "448ba0ae65ca",
         "source": "claude",
         "subject": "smb/client: invalidate fscache for fallocate range operations",
-        "patch": "patches/6.18/0063-448ba0ae65ca-smb-client-invalidate-fscache-for-fallocate-range-op.patch"
+        "patch": "patches/6.18/0065-448ba0ae65ca-smb-client-invalidate-fscache-for-fallocate-range-op.patch"
       }
     ],
     "6.1": [
@@ -17007,7 +17087,7 @@
         "upstream": "01261a6fa48b",
         "source": "claude",
         "subject": "smb/client: fix stale page cache in insert/collapse range",
-        "patch": "patches/6.18/0065-01261a6fa48b-smb-client-fix-stale-page-cache-in-insert-collapse-r.patch"
+        "patch": "patches/6.18/0067-01261a6fa48b-smb-client-fix-stale-page-cache-in-insert-collapse-r.patch"
       }
     ],
     "6.12": [
@@ -17158,14 +17238,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "nvme: set ns->head in nvme_alloc_ns_head",
-        "patch": "patches/6.18/0042-q-nvme-set-ns-head-in-nvme-alloc-ns-head.patch"
+        "patch": "patches/6.18/0044-q-nvme-set-ns-head-in-nvme-alloc-ns-head.patch"
       },
       {
         "status": "included",
         "upstream": "56e1c6bbe4bb",
         "source": "claude",
         "subject": "nvme: fix racy access to FDP placement id array",
-        "patch": "patches/6.18/0043-56e1c6bbe4bb-nvme-fix-racy-access-to-fdp-placement-id-array.patch"
+        "patch": "patches/6.18/0045-56e1c6bbe4bb-nvme-fix-racy-access-to-fdp-placement-id-array.patch"
       }
     ]
   },
@@ -17232,49 +17312,49 @@
         "upstream": "ecec875a6c33",
         "source": "claude",
         "subject": "dma-fence: Add helpers for accessing driver and timeline name",
-        "patch": "patches/6.12/0103-ecec875a6c33-dma-fence-add-helpers-for-accessing-driver-and-timel.patch"
+        "patch": "patches/6.12/0104-ecec875a6c33-dma-fence-add-helpers-for-accessing-driver-and-timel.patch"
       },
       {
         "status": "included",
         "upstream": "68ff0e07f9b3",
         "source": "claude",
         "subject": "sync_file: Use dma-fence driver and timeline name helpers",
-        "patch": "patches/6.12/0104-68ff0e07f9b3-sync-file-use-dma-fence-driver-and-timeline-name-hel.patch"
+        "patch": "patches/6.12/0105-68ff0e07f9b3-sync-file-use-dma-fence-driver-and-timeline-name-hel.patch"
       },
       {
         "status": "included",
         "upstream": "5cc809d62b8c",
         "source": "claude",
         "subject": "drm/i915: Use dma-fence driver and timeline name helpers",
-        "patch": "patches/6.12/0105-5cc809d62b8c-drm-i915-use-dma-fence-driver-and-timeline-name-help.patch"
+        "patch": "patches/6.12/0106-5cc809d62b8c-drm-i915-use-dma-fence-driver-and-timeline-name-help.patch"
       },
       {
         "status": "included",
         "upstream": "ad10976d6cf0",
         "source": "claude",
         "subject": "sync_file: Protect access to driver and timeline name",
-        "patch": "patches/6.12/0106-ad10976d6cf0-sync-file-protect-access-to-driver-and-timeline-name.patch"
+        "patch": "patches/6.12/0107-ad10976d6cf0-sync-file-protect-access-to-driver-and-timeline-name.patch"
       },
       {
         "status": "included",
         "upstream": "4d2f8bc628ce",
         "source": "claude",
         "subject": "drm/i915: Protect access to driver and timeline name",
-        "patch": "patches/6.12/0107-4d2f8bc628ce-drm-i915-protect-access-to-driver-and-timeline-name.patch"
+        "patch": "patches/6.12/0108-4d2f8bc628ce-drm-i915-protect-access-to-driver-and-timeline-name.patch"
       },
       {
         "status": "included",
         "upstream": "506aa8b02a8d",
         "source": "claude",
         "subject": "dma-fence: Add safe access helpers and document the rules",
-        "patch": "patches/6.12/0108-506aa8b02a8d-dma-fence-add-safe-access-helpers-and-document-the-r.patch"
+        "patch": "patches/6.12/0109-506aa8b02a8d-dma-fence-add-safe-access-helpers-and-document-the-r.patch"
       },
       {
         "status": "included",
         "upstream": "033559473dd3",
         "source": "claude",
         "subject": "dma-fence: Fix safe access wrapper to call timeline name",
-        "patch": "patches/6.12/0109-033559473dd3-dma-fence-fix-safe-access-wrapper-to-call-timeline-n.patch"
+        "patch": "patches/6.12/0110-033559473dd3-dma-fence-fix-safe-access-wrapper-to-call-timeline-n.patch"
       }
     ],
     "6.1": [
@@ -17397,7 +17477,7 @@
         "upstream": "a5f7a5bb3b7f",
         "source": "claude",
         "subject": "x86/kprobes: Fix crash when probing CS CALL instructions",
-        "patch": "patches/6.12/0115-a5f7a5bb3b7f-x86-kprobes-fix-crash-when-probing-cs-call-instructi.patch"
+        "patch": "patches/6.12/0116-a5f7a5bb3b7f-x86-kprobes-fix-crash-when-probing-cs-call-instructi.patch"
       }
     ],
     "6.1": [
@@ -17431,7 +17511,7 @@
         "upstream": "490599ab2313",
         "source": "claude",
         "subject": "eth: fbnic: ring the doorbell if a burst ends in a drop",
-        "patch": "patches/6.12/0114-490599ab2313-eth-fbnic-ring-the-doorbell-if-a-burst-ends-in-a-dro.patch"
+        "patch": "patches/6.12/0115-490599ab2313-eth-fbnic-ring-the-doorbell-if-a-burst-ends-in-a-dro.patch"
       }
     ]
   },
@@ -17449,7 +17529,7 @@
         "upstream": "76bf149cd029",
         "source": "claude",
         "subject": "btrfs: handle lack of space when cleaning up verity items",
-        "patch": "patches/6.12/0113-76bf149cd029-btrfs-handle-lack-of-space-when-cleaning-up-verity-i.patch"
+        "patch": "patches/6.12/0114-76bf149cd029-btrfs-handle-lack-of-space-when-cleaning-up-verity-i.patch"
       }
     ],
     "6.1": [
@@ -17537,7 +17617,7 @@
         "upstream": "c391a40f7188",
         "source": "claude",
         "subject": "drop_monitor: use timer_shutdown_sync() to prevent timer rearming during teardown",
-        "patch": "patches/6.12/0112-c391a40f7188-drop-monitor-use-timer-shutdown-sync-to-prevent-time.patch"
+        "patch": "patches/6.12/0113-c391a40f7188-drop-monitor-use-timer-shutdown-sync-to-prevent-time.patch"
       }
     ],
     "6.1": [
@@ -17571,7 +17651,7 @@
         "upstream": "15989abd74f1",
         "source": "claude",
         "subject": "net: stmmac: fix TSO header length truncation",
-        "patch": "patches/6.18/0083-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch"
+        "patch": "patches/6.18/0085-15989abd74f1-net-stmmac-fix-tso-header-length-truncation.patch"
       }
     ],
     "6.12": [
@@ -17648,7 +17728,7 @@
         "upstream": "8879e3e0a84a",
         "source": "mainline",
         "subject": "Bluetooth: btmtksdio, btmtkuart: validate WMT event length before struct access",
-        "patch": "patches/6.18/0014-8879e3e0a84a-bluetooth-btmtksdio-btmtkuart-validate-wmt-event-len.patch"
+        "patch": "patches/6.18/0016-8879e3e0a84a-bluetooth-btmtksdio-btmtkuart-validate-wmt-event-len.patch"
       }
     ],
     "6.12": [
@@ -17657,7 +17737,7 @@
         "upstream": "8879e3e0a84a",
         "source": "mainline",
         "subject": "Bluetooth: btmtksdio, btmtkuart: validate WMT event length before struct access",
-        "patch": "patches/6.12/0030-8879e3e0a84a-bluetooth-btmtksdio-btmtkuart-validate-wmt-event-len.patch"
+        "patch": "patches/6.12/0031-8879e3e0a84a-bluetooth-btmtksdio-btmtkuart-validate-wmt-event-len.patch"
       }
     ],
     "6.1": [
@@ -17684,7 +17764,7 @@
         "upstream": "4e93c65f8782",
         "source": "claude",
         "subject": "Bluetooth: hci_qca: Do not write to the serial port after it is closed",
-        "patch": "patches/6.12/0111-4e93c65f8782-bluetooth-hci-qca-do-not-write-to-the-serial-port-af.patch"
+        "patch": "patches/6.12/0112-4e93c65f8782-bluetooth-hci-qca-do-not-write-to-the-serial-port-af.patch"
       }
     ],
     "6.1": [
@@ -17747,7 +17827,7 @@
         "upstream": "23ca4ddc4fce",
         "source": "claude",
         "subject": "net: bcmgenet: restore the hardware filters on open",
-        "patch": "patches/6.12/0151-23ca4ddc4fce-net-bcmgenet-restore-the-hardware-filters-on-open.patch"
+        "patch": "patches/6.12/0152-23ca4ddc4fce-net-bcmgenet-restore-the-hardware-filters-on-open.patch"
       }
     ],
     "6.1": [
@@ -17824,7 +17904,7 @@
         "upstream": "e249a6e2a130",
         "source": "claude",
         "subject": "drm/msm/dp: skip PUSH_IDLE when the link was never enabled",
-        "patch": "patches/6.12/0110-e249a6e2a130-drm-msm-dp-skip-push-idle-when-the-link-was-never-en.patch"
+        "patch": "patches/6.12/0111-e249a6e2a130-drm-msm-dp-skip-push-idle-when-the-link-was-never-en.patch"
       }
     ],
     "6.1": [
@@ -18018,7 +18098,7 @@
         "upstream": "4635b1a1c1d6",
         "source": "claude",
         "subject": "wifi: cfg80211: get the wiphy out of a dying network namespace",
-        "patch": "patches/6.12/0102-4635b1a1c1d6-wifi-cfg80211-get-the-wiphy-out-of-a-dying-network-n.patch"
+        "patch": "patches/6.12/0103-4635b1a1c1d6-wifi-cfg80211-get-the-wiphy-out-of-a-dying-network-n.patch"
       }
     ],
     "6.1": [
@@ -18088,7 +18168,7 @@
         "upstream": "78183e833195",
         "source": "claude",
         "subject": "wifi: mac80211: reset the LED state when ifup fails",
-        "patch": "patches/6.18/0044-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch"
+        "patch": "patches/6.18/0046-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch"
       }
     ],
     "6.12": [
@@ -18104,7 +18184,7 @@
         "upstream": "78183e833195",
         "source": "claude",
         "subject": "wifi: mac80211: reset the LED state when ifup fails",
-        "patch": "patches/6.12/0101-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch"
+        "patch": "patches/6.12/0102-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch"
       }
     ],
     "6.1": [
@@ -18192,7 +18272,7 @@
         "upstream": "708f9d43d6a2",
         "source": "claude",
         "subject": "wifi: cfg80211: ibss: ref BSS entry for joined event",
-        "patch": "patches/6.18/0045-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch"
+        "patch": "patches/6.18/0047-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch"
       }
     ],
     "6.12": [
@@ -18208,7 +18288,7 @@
         "upstream": "708f9d43d6a2",
         "source": "claude",
         "subject": "wifi: cfg80211: ibss: ref BSS entry for joined event",
-        "patch": "patches/6.12/0100-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch"
+        "patch": "patches/6.12/0101-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch"
       }
     ],
     "6.1": [
@@ -18242,7 +18322,7 @@
         "upstream": "dab68a74e90b",
         "source": "claude",
         "subject": "wifi: cfg80211: don't free driver-owned scan requests",
-        "patch": "patches/6.12/0099-dab68a74e90b-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch"
+        "patch": "patches/6.12/0100-dab68a74e90b-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch"
       }
     ],
     "6.1": [
@@ -18307,7 +18387,7 @@
         "upstream": "99c24a8968eb",
         "source": "mainline",
         "subject": "RDMA/rtrs: guard against null kobj name",
-        "patch": "patches/6.18/0013-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch"
+        "patch": "patches/6.18/0015-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch"
       }
     ],
     "6.12": [
@@ -18316,7 +18396,7 @@
         "upstream": "99c24a8968eb",
         "source": "mainline",
         "subject": "RDMA/rtrs: guard against null kobj name",
-        "patch": "patches/6.12/0028-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch"
+        "patch": "patches/6.12/0029-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch"
       }
     ],
     "6.1": [
@@ -18454,7 +18534,7 @@
         "upstream": "d7fd1f98607f",
         "source": "claude",
         "subject": "ksmbd: follow SMB2 session expiration semantics",
-        "patch": "patches/6.18/0062-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch"
+        "patch": "patches/6.18/0064-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch"
       }
     ],
     "6.12": [
@@ -18470,7 +18550,7 @@
         "upstream": "d7fd1f98607f",
         "source": "claude",
         "subject": "ksmbd: follow SMB2 session expiration semantics",
-        "patch": "patches/6.12/0138-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch"
+        "patch": "patches/6.12/0139-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch"
       }
     ],
     "6.1": [
@@ -18504,7 +18584,7 @@
         "upstream": "a41bd1938a9b",
         "source": "claude",
         "subject": "wifi: cfg80211: undo netns switch if renaming the wiphy fails",
-        "patch": "patches/6.12/0120-a41bd1938a9b-wifi-cfg80211-undo-netns-switch-if-renaming-the-wiph.patch"
+        "patch": "patches/6.12/0121-a41bd1938a9b-wifi-cfg80211-undo-netns-switch-if-renaming-the-wiph.patch"
       }
     ],
     "6.1": [
@@ -18556,7 +18636,7 @@
         "upstream": "a44a3f175eae",
         "source": "claude",
         "subject": "RDMA/uverbs: Fix mmap_lock/disassociation_lock circular dependency",
-        "patch": "patches/6.18/0046-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch"
+        "patch": "patches/6.18/0048-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch"
       }
     ],
     "6.12": [
@@ -18572,7 +18652,7 @@
         "upstream": "a44a3f175eae",
         "source": "claude",
         "subject": "RDMA/uverbs: Fix mmap_lock/disassociation_lock circular dependency",
-        "patch": "patches/6.12/0145-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch"
+        "patch": "patches/6.12/0146-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch"
       }
     ]
   },
@@ -18590,7 +18670,7 @@
         "upstream": "9480dd7ec3fc",
         "source": "claude",
         "subject": "accel/amdxdna: Disable device buffer exporting",
-        "patch": "patches/6.18/0047-9480dd7ec3fc-accel-amdxdna-disable-device-buffer-exporting.patch"
+        "patch": "patches/6.18/0049-9480dd7ec3fc-accel-amdxdna-disable-device-buffer-exporting.patch"
       }
     ]
   },
@@ -18608,7 +18688,7 @@
         "upstream": "ffb48dccce19",
         "source": "claude",
         "subject": "xfs: drop dquot flush lock when we can't find a buffer to flush",
-        "patch": "patches/6.18/0048-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch"
+        "patch": "patches/6.18/0050-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch"
       }
     ],
     "6.12": [
@@ -18624,7 +18704,7 @@
         "upstream": "ffb48dccce19",
         "source": "mainline",
         "subject": "xfs: drop dquot flush lock when we can't find a buffer to flush",
-        "patch": "patches/6.12/0041-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch"
+        "patch": "patches/6.12/0042-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch"
       }
     ]
   },
@@ -18642,7 +18722,7 @@
         "upstream": "93de2a6a4b91",
         "source": "claude",
         "subject": "KVM: SEV: Do cache maintenance on the source VM during intra-host migration",
-        "patch": "patches/6.12/0126-93de2a6a4b91-kvm-sev-do-cache-maintenance-on-the-source-vm-during.patch"
+        "patch": "patches/6.12/0127-93de2a6a4b91-kvm-sev-do-cache-maintenance-on-the-source-vm-during.patch"
       }
     ],
     "6.1": [
@@ -18698,6 +18778,28 @@
       }
     ]
   },
+  "CVE-2026-98530": {
+    "6.18": [
+      {
+        "status": "not-affected-record",
+        "upstream": "5bfa9f1a9dcb",
+        "source": "stable-queue",
+        "subject": "kprobes: Fix permanent hang when flushing the kprobe optimizer",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ]
+  },
+  "CVE-2026-98540": {
+    "6.18": [
+      {
+        "status": "included",
+        "upstream": "1d653a183973",
+        "source": "stable-queue",
+        "subject": "fprobe: Terminate the fgraph_data list when the reservation is not filled",
+        "patch": "patches/6.18/0013-1d653a183973-fprobe-terminate-the-fgraph-data-list-when-the-reser.patch"
+      }
+    ]
+  },
   "CVE-2026-98551": {
     "6.18": [
       {
@@ -18705,7 +18807,7 @@
         "upstream": "24b620729e53",
         "source": "mainline",
         "subject": "perf/core: Fill branch entries with a single assignment",
-        "patch": "patches/6.18/0016-24b620729e53-perf-core-fill-branch-entries-with-a-single-assignme.patch"
+        "patch": "patches/6.18/0018-24b620729e53-perf-core-fill-branch-entries-with-a-single-assignme.patch"
       }
     ],
     "6.12": [
@@ -18741,7 +18843,7 @@
         "upstream": "296c83b5ccc8",
         "source": "claude",
         "subject": "gve: DQO: reject TSO packets with an out of range MSS",
-        "patch": "patches/6.12/0124-296c83b5ccc8-gve-dqo-reject-tso-packets-with-an-out-of-range-mss.patch"
+        "patch": "patches/6.12/0125-296c83b5ccc8-gve-dqo-reject-tso-packets-with-an-out-of-range-mss.patch"
       }
     ],
     "6.1": [
@@ -18775,7 +18877,7 @@
         "upstream": "06e3f54e8b22",
         "source": "claude",
         "subject": "net: flush skb_defer_nodes in dev_cpu_dead()",
-        "patch": "patches/6.12/0123-06e3f54e8b22-net-flush-skb-defer-nodes-in-dev-cpu-dead.patch"
+        "patch": "patches/6.12/0124-06e3f54e8b22-net-flush-skb-defer-nodes-in-dev-cpu-dead.patch"
       }
     ],
     "6.1": [
@@ -18809,7 +18911,7 @@
         "upstream": "3173cba11701",
         "source": "claude",
         "subject": "net: libwx: fix races in Tx timestamp handling",
-        "patch": "patches/6.18/0049-3173cba11701-net-libwx-fix-races-in-tx-timestamp-handling.patch"
+        "patch": "patches/6.18/0051-3173cba11701-net-libwx-fix-races-in-tx-timestamp-handling.patch"
       }
     ]
   },
@@ -18845,7 +18947,7 @@
         "upstream": "a6c1edfbe240",
         "source": "claude",
         "subject": "bpf: Reject pkt arguments in mutating subprogs",
-        "patch": "patches/6.18/0050-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch"
+        "patch": "patches/6.18/0052-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch"
       }
     ],
     "6.12": [
@@ -18861,7 +18963,7 @@
         "upstream": "a6c1edfbe240",
         "source": "claude",
         "subject": "bpf: Reject pkt arguments in mutating subprogs",
-        "patch": "patches/6.12/0118-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch"
+        "patch": "patches/6.12/0119-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch"
       }
     ],
     "6.1": [
@@ -18911,7 +19013,7 @@
         "upstream": "79a9172f3ab4",
         "source": "claude",
         "subject": "bpf: Reject non-negative offsets in stack_slot_obj_get_spi()",
-        "patch": "patches/6.12/0117-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch"
+        "patch": "patches/6.12/0118-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch"
       }
     ]
   },
@@ -18940,7 +19042,7 @@
         "upstream": "b5d9e9d4d0c1",
         "source": "claude",
         "subject": "eth: fbnic: use the Rx queue napi pointer to find the napi vector",
-        "patch": "patches/6.18/0051-b5d9e9d4d0c1-eth-fbnic-use-the-rx-queue-napi-pointer-to-find-the.patch"
+        "patch": "patches/6.18/0053-b5d9e9d4d0c1-eth-fbnic-use-the-rx-queue-napi-pointer-to-find-the.patch"
       }
     ]
   },
@@ -18976,7 +19078,7 @@
         "upstream": "261b61d3735b",
         "source": "claude",
         "subject": "bpf: Make post-verification instruction rewrites killable",
-        "patch": "patches/6.18/0052-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch"
+        "patch": "patches/6.18/0054-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch"
       }
     ],
     "6.12": [
@@ -18992,7 +19094,7 @@
         "upstream": "261b61d3735b",
         "source": "claude",
         "subject": "bpf: Make post-verification instruction rewrites killable",
-        "patch": "patches/6.12/0116-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch"
+        "patch": "patches/6.12/0117-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch"
       }
     ],
     "6.1": [
@@ -19082,7 +19184,7 @@
         "upstream": "973ea70393e8",
         "source": "claude",
         "subject": "KVM: SEV: Do cache maintenance on the source VM *before* clearing SEV state",
-        "patch": "patches/6.12/0137-973ea70393e8-kvm-sev-do-cache-maintenance-on-the-source-vm-before.patch"
+        "patch": "patches/6.12/0138-973ea70393e8-kvm-sev-do-cache-maintenance-on-the-source-vm-before.patch"
       }
     ],
     "6.1": [
@@ -19174,7 +19276,7 @@
         "upstream": "b62a264163ca",
         "source": "mainline",
         "subject": "EDAC/altera: Drop __init from ECC setup paths for re-probe safety",
-        "patch": "patches/6.12/0032-b62a264163ca-edac-altera-drop-init-from-ecc-setup-paths-for-re-pr.patch"
+        "patch": "patches/6.12/0033-b62a264163ca-edac-altera-drop-init-from-ecc-setup-paths-for-re-pr.patch"
       }
     ],
     "6.1": [
@@ -19201,7 +19303,7 @@
         "upstream": "499485a67fba",
         "source": "claude",
         "subject": "serial: core: fix NULL pointer dereference in serial_core_unregister_port()",
-        "patch": "patches/6.12/0121-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch"
+        "patch": "patches/6.12/0122-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch"
       }
     ]
   },
@@ -19219,7 +19321,7 @@
         "upstream": "fbd97dd1d3ce",
         "source": "claude",
         "subject": "bpf: Fix objects stuck in free_by_rcu_ttrace",
-        "patch": "patches/6.18/0053-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch"
+        "patch": "patches/6.18/0055-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch"
       }
     ],
     "6.12": [
@@ -19235,7 +19337,7 @@
         "upstream": "fbd97dd1d3ce",
         "source": "claude",
         "subject": "bpf: Fix objects stuck in free_by_rcu_ttrace",
-        "patch": "patches/6.12/0129-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch"
+        "patch": "patches/6.12/0130-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch"
       }
     ],
     "6.1": [
@@ -19280,7 +19382,7 @@
         "upstream": "0d2c49915bc3",
         "source": "claude",
         "subject": "net: sparx5: skip ptp deinit if init was skipped",
-        "patch": "patches/6.12/0127-0d2c49915bc3-net-sparx5-skip-ptp-deinit-if-init-was-skipped.patch"
+        "patch": "patches/6.12/0128-0d2c49915bc3-net-sparx5-skip-ptp-deinit-if-init-was-skipped.patch"
       }
     ],
     "6.1": [
@@ -19366,7 +19468,7 @@
         "upstream": "17637e1a581a",
         "source": "claude",
         "subject": "bpf: Skip detached progs in trampoline images that are still in use",
-        "patch": "patches/6.12/0153-17637e1a581a-bpf-skip-detached-progs-in-trampoline-images-that-ar.patch"
+        "patch": "patches/6.12/0154-17637e1a581a-bpf-skip-detached-progs-in-trampoline-images-that-ar.patch"
       }
     ],
     "6.1": [
@@ -19536,7 +19638,7 @@
         "upstream": "056994563935",
         "source": "claude",
         "subject": "octeontx2-pf: Fix aura BPID assignment when CONFIG_DCB is enabled",
-        "patch": "patches/6.18/0054-056994563935-octeontx2-pf-fix-aura-bpid-assignment-when-config-dc.patch"
+        "patch": "patches/6.18/0056-056994563935-octeontx2-pf-fix-aura-bpid-assignment-when-config-dc.patch"
       }
     ]
   },
@@ -19583,7 +19685,7 @@
         "upstream": "6f63e919fe1e",
         "source": "mainline",
         "subject": "wifi: mac80211: fix slab-out-of-bounds read in ieee80211_monitor_select_queue()",
-        "patch": "patches/6.18/0017-6f63e919fe1e-wifi-mac80211-fix-slab-out-of-bounds-read-in-ieee802.patch"
+        "patch": "patches/6.18/0019-6f63e919fe1e-wifi-mac80211-fix-slab-out-of-bounds-read-in-ieee802.patch"
       }
     ],
     "6.12": [
@@ -19592,7 +19694,7 @@
         "upstream": "6f63e919fe1e",
         "source": "mainline",
         "subject": "wifi: mac80211: fix slab-out-of-bounds read in ieee80211_monitor_select_queue()",
-        "patch": "patches/6.12/0034-6f63e919fe1e-wifi-mac80211-fix-slab-out-of-bounds-read-in-ieee802.patch"
+        "patch": "patches/6.12/0035-6f63e919fe1e-wifi-mac80211-fix-slab-out-of-bounds-read-in-ieee802.patch"
       }
     ],
     "6.1": [
@@ -19635,7 +19737,7 @@
         "upstream": "ab39974240a0",
         "source": "claude",
         "subject": "bpf: Hold map BTF for the memory allocator destructor record",
-        "patch": "patches/6.12/0146-ab39974240a0-bpf-hold-map-btf-for-the-memory-allocator-destructor.patch"
+        "patch": "patches/6.12/0147-ab39974240a0-bpf-hold-map-btf-for-the-memory-allocator-destructor.patch"
       }
     ]
   },
@@ -19703,14 +19805,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "nvme: add nvme_get_ns_head()",
-        "patch": "patches/6.18/0059-q-nvme-add-nvme-get-ns-head.patch"
+        "patch": "patches/6.18/0061-q-nvme-add-nvme-get-ns-head.patch"
       },
       {
         "status": "included",
         "upstream": "9952f3882ecb",
         "source": "claude",
         "subject": "nvme: fix cdev lifetime",
-        "patch": "patches/6.18/0060-9952f3882ecb-nvme-fix-cdev-lifetime.patch"
+        "patch": "patches/6.18/0062-9952f3882ecb-nvme-fix-cdev-lifetime.patch"
       }
     ],
     "6.12": [
@@ -19726,14 +19828,14 @@
         "upstream": "",
         "source": "claude",
         "subject": "nvme: add nvme_get_ns_head()",
-        "patch": "patches/6.12/0087-q-nvme-add-nvme-get-ns-head.patch"
+        "patch": "patches/6.12/0088-q-nvme-add-nvme-get-ns-head.patch"
       },
       {
         "status": "included",
         "upstream": "9952f3882ecb",
         "source": "claude",
         "subject": "nvme: fix cdev lifetime",
-        "patch": "patches/6.12/0088-9952f3882ecb-nvme-fix-cdev-lifetime.patch"
+        "patch": "patches/6.12/0089-9952f3882ecb-nvme-fix-cdev-lifetime.patch"
       }
     ],
     "6.1": [
@@ -19790,7 +19892,7 @@
         "upstream": "ad139384ecdd",
         "source": "claude",
         "subject": "bpf: Fix overflow of jump offset in constant blinding",
-        "patch": "patches/6.12/0125-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch"
+        "patch": "patches/6.12/0126-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch"
       }
     ],
     "6.1": [
@@ -19824,7 +19926,7 @@
         "upstream": "af2fb3ee6679",
         "source": "claude",
         "subject": "mm/slab: do not wake up kswapd in __kfree_rcu_sheaf()",
-        "patch": "patches/6.18/0055-af2fb3ee6679-mm-slab-do-not-wake-up-kswapd-in-kfree-rcu-sheaf.patch"
+        "patch": "patches/6.18/0057-af2fb3ee6679-mm-slab-do-not-wake-up-kswapd-in-kfree-rcu-sheaf.patch"
       }
     ]
   },
@@ -19880,7 +19982,7 @@
         "upstream": "6bdcdb31318c",
         "source": "mainline",
         "subject": "wifi: mac80211: validate TX status rate metadata",
-        "patch": "patches/6.18/0015-6bdcdb31318c-wifi-mac80211-validate-tx-status-rate-metadata.patch"
+        "patch": "patches/6.18/0017-6bdcdb31318c-wifi-mac80211-validate-tx-status-rate-metadata.patch"
       }
     ],
     "6.12": [
@@ -19889,7 +19991,7 @@
         "upstream": "6bdcdb31318c",
         "source": "mainline",
         "subject": "wifi: mac80211: validate TX status rate metadata",
-        "patch": "patches/6.12/0031-6bdcdb31318c-wifi-mac80211-validate-tx-status-rate-metadata.patch"
+        "patch": "patches/6.12/0032-6bdcdb31318c-wifi-mac80211-validate-tx-status-rate-metadata.patch"
       }
     ],
     "6.1": [
@@ -20112,7 +20214,7 @@
         "upstream": "604d0efb17cc",
         "source": "claude",
         "subject": "drm/nouveau/gsp: add SEC2 to GA100 chip table",
-        "patch": "patches/6.12/0073-604d0efb17cc-drm-nouveau-gsp-add-sec2-to-ga100-chip-table.patch"
+        "patch": "patches/6.12/0074-604d0efb17cc-drm-nouveau-gsp-add-sec2-to-ga100-chip-table.patch"
       }
     ]
   },
@@ -20224,7 +20326,7 @@
         "upstream": "27ef1795bc4e",
         "source": "mainline",
         "subject": "drm/amdgpu: cap ATOM command table nesting depth",
-        "patch": "patches/6.12/0072-27ef1795bc4e-drm-amdgpu-cap-atom-command-table-nesting-depth.patch"
+        "patch": "patches/6.12/0073-27ef1795bc4e-drm-amdgpu-cap-atom-command-table-nesting-depth.patch"
       },
       {
         "status": "superseded",
@@ -20303,14 +20405,14 @@
         "upstream": "3bc4e4410830",
         "source": "claude",
         "subject": "vfs: Remove unnecessary list_for_each_entry_safe() from evict_inodes()",
-        "patch": "patches/6.12/0042-3bc4e4410830-vfs-remove-unnecessary-list-for-each-entry-safe-from.patch"
+        "patch": "patches/6.12/0043-3bc4e4410830-vfs-remove-unnecessary-list-for-each-entry-safe-from.patch"
       },
       {
         "status": "included",
         "upstream": "7459c0218742",
         "source": "stable-list",
         "subject": "fs: avoid repeated scans in evict_inodes()",
-        "patch": "patches/6.12/0043-7459c0218742-fs-avoid-repeated-scans-in-evict-inodes.patch"
+        "patch": "patches/6.12/0044-7459c0218742-fs-avoid-repeated-scans-in-evict-inodes.patch"
       }
     ],
     "6.1": [
@@ -20351,7 +20453,7 @@
         "upstream": "8fa813b7fd1e",
         "source": "claude",
         "subject": "drm/amd/display: Remove sink usage from DPMS",
-        "patch": "patches/6.18/0056-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch"
+        "patch": "patches/6.18/0058-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch"
       }
     ],
     "6.12": [
@@ -20367,7 +20469,7 @@
         "upstream": "8fa813b7fd1e",
         "source": "claude",
         "subject": "drm/amd/display: Remove sink usage from DPMS",
-        "patch": "patches/6.12/0086-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch"
+        "patch": "patches/6.12/0087-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch"
       }
     ],
     "6.1": [
@@ -20401,7 +20503,7 @@
         "upstream": "c2de369c5c5b",
         "source": "claude",
         "subject": "macsec: initialize SecY before registering the netdevice",
-        "patch": "patches/6.12/0122-c2de369c5c5b-macsec-initialize-secy-before-registering-the-netdev.patch"
+        "patch": "patches/6.12/0123-c2de369c5c5b-macsec-initialize-secy-before-registering-the-netdev.patch"
       }
     ],
     "6.1": [
@@ -20439,7 +20541,7 @@
         "upstream": "eef3b67f9c67",
         "source": "mainline",
         "subject": "EDAC/altera: Fix use-after-free in error paths",
-        "patch": "patches/6.12/0033-eef3b67f9c67-edac-altera-fix-use-after-free-in-error-paths.patch"
+        "patch": "patches/6.12/0034-eef3b67f9c67-edac-altera-fix-use-after-free-in-error-paths.patch"
       }
     ],
     "6.1": [
@@ -20642,7 +20744,7 @@
         "upstream": "59052a88ba5f",
         "source": "claude",
         "subject": "riscv: ptrace: Zero-initialize regset buffers before copyin",
-        "patch": "patches/6.18/0057-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch"
+        "patch": "patches/6.18/0059-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch"
       }
     ],
     "6.12": [
@@ -20658,7 +20760,7 @@
         "upstream": "59052a88ba5f",
         "source": "claude",
         "subject": "riscv: ptrace: Zero-initialize regset buffers before copyin",
-        "patch": "patches/6.12/0133-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch"
+        "patch": "patches/6.12/0134-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch"
       }
     ]
   },
@@ -20676,7 +20778,7 @@
         "upstream": "44378d02c5aa",
         "source": "claude",
         "subject": "net: always dissect GSO packets in __virtio_net_hdr_to_skb()",
-        "patch": "patches/6.12/0132-44378d02c5aa-net-always-dissect-gso-packets-in-virtio-net-hdr-to.patch"
+        "patch": "patches/6.12/0133-44378d02c5aa-net-always-dissect-gso-packets-in-virtio-net-hdr-to.patch"
       }
     ],
     "6.1": [
@@ -20728,7 +20830,7 @@
         "upstream": "752770d7a58c",
         "source": "claude",
         "subject": "wifi: mt76: account non-AQL frames per peer rather than per link",
-        "patch": "patches/6.12/0131-752770d7a58c-wifi-mt76-account-non-aql-frames-per-peer-rather-tha.patch"
+        "patch": "patches/6.12/0132-752770d7a58c-wifi-mt76-account-non-aql-frames-per-peer-rather-tha.patch"
       }
     ]
   },
@@ -20757,7 +20859,7 @@
         "upstream": "184b5ddf82d4",
         "source": "mainline",
         "subject": "bonding: fix the program leak when XDP is replaced",
-        "patch": "patches/6.12/0035-184b5ddf82d4-bonding-fix-the-program-leak-when-xdp-is-replaced.patch"
+        "patch": "patches/6.12/0036-184b5ddf82d4-bonding-fix-the-program-leak-when-xdp-is-replaced.patch"
       }
     ],
     "6.1": [
@@ -20800,7 +20902,7 @@
         "upstream": "e06b678e3b4e",
         "source": "claude",
         "subject": "cgroup/cpuset: Don't access cpuset_cgrp_subsys.root in is_in_v2_mode()",
-        "patch": "patches/6.12/0128-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch"
+        "patch": "patches/6.12/0129-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch"
       }
     ],
     "6.1": [
@@ -20892,7 +20994,7 @@
         "upstream": "cf238c067eaa",
         "source": "claude",
         "subject": "drm/xe: Fix stale pinned_link entry when fb-pin performs the final unpin",
-        "patch": "patches/6.12/0130-cf238c067eaa-drm-xe-fix-stale-pinned-link-entry-when-fb-pin-perfo.patch"
+        "patch": "patches/6.12/0131-cf238c067eaa-drm-xe-fix-stale-pinned-link-entry-when-fb-pin-perfo.patch"
       }
     ]
   },
@@ -21006,7 +21108,7 @@
         "upstream": "55a67aa89342",
         "source": "claude",
         "subject": "drm/amd/display: Fix NULL sink dereference in USB4 bandwidth functions",
-        "patch": "patches/6.18/0061-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch"
+        "patch": "patches/6.18/0063-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch"
       }
     ],
     "6.12": [
@@ -21022,7 +21124,7 @@
         "upstream": "55a67aa89342",
         "source": "claude",
         "subject": "drm/amd/display: Fix NULL sink dereference in USB4 bandwidth functions",
-        "patch": "patches/6.12/0136-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch"
+        "patch": "patches/6.12/0137-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch"
       }
     ],
     "6.1": [
@@ -21058,7 +21160,7 @@
         "upstream": "38d44f78f041",
         "source": "claude",
         "subject": "gpio: mxc: fix race between chained IRQ handler install and probe completion",
-        "patch": "patches/6.12/0135-38d44f78f041-gpio-mxc-fix-race-between-chained-irq-handler-instal.patch"
+        "patch": "patches/6.12/0136-38d44f78f041-gpio-mxc-fix-race-between-chained-irq-handler-instal.patch"
       }
     ]
   },
@@ -21119,7 +21221,7 @@
         "upstream": "448e76cbdc66",
         "source": "claude",
         "subject": "drm/xe: skip eviction of a BO with no resource",
-        "patch": "patches/6.12/0134-448e76cbdc66-drm-xe-skip-eviction-of-a-bo-with-no-resource.patch"
+        "patch": "patches/6.12/0135-448e76cbdc66-drm-xe-skip-eviction-of-a-bo-with-no-resource.patch"
       }
     ]
   },
@@ -21162,7 +21264,7 @@
         "upstream": "5b4bd13e0552",
         "source": "claude",
         "subject": "power: supply: core: prevent unregistering a power supply while a callback runs",
-        "patch": "patches/6.12/0154-5b4bd13e0552-power-supply-core-prevent-unregistering-a-power-supp.patch"
+        "patch": "patches/6.12/0155-5b4bd13e0552-power-supply-core-prevent-unregistering-a-power-supp.patch"
       }
     ],
     "6.1": [
@@ -21275,7 +21377,7 @@
         "upstream": "bbfa823f624d",
         "source": "claude",
         "subject": "NFSD: Destroy a recalled delegation the client does not hold",
-        "patch": "patches/6.12/0149-bbfa823f624d-nfsd-destroy-a-recalled-delegation-the-client-does-n.patch"
+        "patch": "patches/6.12/0150-bbfa823f624d-nfsd-destroy-a-recalled-delegation-the-client-does-n.patch"
       }
     ],
     "6.1": [
@@ -21295,7 +21397,7 @@
         "upstream": "83d0d5e0ca22",
         "source": "mainline",
         "subject": "smb: client: validate NT transaction response layout and offsets",
-        "patch": "patches/6.12/0036-83d0d5e0ca22-smb-client-validate-nt-transaction-response-layout-a.patch"
+        "patch": "patches/6.12/0037-83d0d5e0ca22-smb-client-validate-nt-transaction-response-layout-a.patch"
       }
     ],
     "6.1": [
@@ -21322,7 +21424,7 @@
         "upstream": "531aa4239b0d",
         "source": "claude",
         "subject": "smb: client: reject short or out-of-range FIND response parameters",
-        "patch": "patches/6.12/0150-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch"
+        "patch": "patches/6.12/0151-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch"
       }
     ],
     "6.1": [
@@ -21389,7 +21491,7 @@
         "upstream": "da260bcb56fe",
         "source": "claude",
         "subject": "KVM: pfncache: use a dedicated invalidation sequence for cache refresh",
-        "patch": "patches/6.18/0069-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch"
+        "patch": "patches/6.18/0071-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch"
       }
     ],
     "6.12": [
@@ -21405,7 +21507,7 @@
         "upstream": "da260bcb56fe",
         "source": "stable-list",
         "subject": "KVM: pfncache: use a dedicated invalidation sequence for cache refresh",
-        "patch": "patches/6.12/0044-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch"
+        "patch": "patches/6.12/0045-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch"
       }
     ]
   },
@@ -21441,7 +21543,7 @@
         "upstream": "7b88e8b6d714",
         "source": "claude",
         "subject": "s390/zcrypt: Guard domain index uses against speculative bypass",
-        "patch": "patches/6.12/0155-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch"
+        "patch": "patches/6.12/0156-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch"
       }
     ],
     "6.1": [
@@ -21462,6 +21564,39 @@
         "source": "mainline",
         "subject": "s390/zcrypt: Fix and improve zcrypt reply message verification checks",
         "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ]
+  },
+  "CVE-2026-99500": {
+    "6.18": [
+      {
+        "status": "other-arch",
+        "upstream": "4a185d99179a",
+        "source": "stable-queue",
+        "subject": "s390/pci: Fix resource leak in zpci MSI setup",
+        "reason": "touches only architectures we do not build"
+      }
+    ]
+  },
+  "CVE-2026-99501": {
+    "6.18": [
+      {
+        "status": "other-arch",
+        "upstream": "1844913582fe",
+        "source": "stable-queue",
+        "subject": "s390/pci: Fix MSI directed-mode teardown IRQ bit count",
+        "reason": "touches only architectures we do not build"
+      }
+    ]
+  },
+  "CVE-2026-99502": {
+    "6.18": [
+      {
+        "status": "other-arch",
+        "upstream": "31c66bd27330",
+        "source": "stable-queue",
+        "subject": "s390/pci: Fix double-free and NULL deref in zpci MSI domain cleanup",
+        "reason": "touches only architectures we do not build"
       }
     ]
   },
@@ -21544,7 +21679,7 @@
         "upstream": "84c6089a365f",
         "source": "claude",
         "subject": "iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA",
-        "patch": "patches/6.18/0068-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch"
+        "patch": "patches/6.18/0070-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch"
       }
     ],
     "6.12": [
@@ -21560,7 +21695,7 @@
         "upstream": "84c6089a365f",
         "source": "claude",
         "subject": "iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA",
-        "patch": "patches/6.12/0147-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch"
+        "patch": "patches/6.12/0148-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch"
       }
     ],
     "6.1": [
@@ -21594,7 +21729,7 @@
         "upstream": "d03df42ddae1",
         "source": "claude",
         "subject": "mm: fix deadlock of mremap() against UFFDIO_MOVE",
-        "patch": "patches/6.12/0156-d03df42ddae1-mm-fix-deadlock-of-mremap-against-uffdio-move.patch"
+        "patch": "patches/6.12/0157-d03df42ddae1-mm-fix-deadlock-of-mremap-against-uffdio-move.patch"
       }
     ]
   },
@@ -21612,7 +21747,7 @@
         "upstream": "79cb51d538ab",
         "source": "claude",
         "subject": "mm/gup: recheck the PUD under PTL in follow_pud_mask()",
-        "patch": "patches/6.12/0148-79cb51d538ab-mm-gup-recheck-the-pud-under-ptl-in-follow-pud-mask.patch"
+        "patch": "patches/6.12/0149-79cb51d538ab-mm-gup-recheck-the-pud-under-ptl-in-follow-pud-mask.patch"
       }
     ]
   },
@@ -21745,7 +21880,7 @@
         "upstream": "6fb4e32f2ce3",
         "source": "claude",
         "subject": "inet: frags: prevent acceptance of partially authenticated reassembly",
-        "patch": "patches/6.12/0178-6fb4e32f2ce3-inet-frags-prevent-acceptance-of-partially-authentic.patch"
+        "patch": "patches/6.12/0179-6fb4e32f2ce3-inet-frags-prevent-acceptance-of-partially-authentic.patch"
       }
     ],
     "6.1": [
@@ -21810,7 +21945,7 @@
         "upstream": "68c11eed4f80",
         "source": "claude",
         "subject": "KVM: arm64: Sanitise ID_AA64MMFR3_EL1.S1P[IO]E",
-        "patch": "patches/6.12/0167-68c11eed4f80-kvm-arm64-sanitise-id-aa64mmfr3-el1-s1p-io-e.patch"
+        "patch": "patches/6.12/0168-68c11eed4f80-kvm-arm64-sanitise-id-aa64mmfr3-el1-s1p-io-e.patch"
       }
     ]
   },
@@ -21857,7 +21992,7 @@
         "upstream": "085bb18a0b91",
         "source": "claude",
         "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
-        "patch": "patches/6.18/0075-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch"
+        "patch": "patches/6.18/0077-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch"
       }
     ],
     "6.12": [
@@ -21873,7 +22008,7 @@
         "upstream": "085bb18a0b91",
         "source": "claude",
         "subject": "scsi: sd: Mark the disk dead if runtime resume fails in sd_remove()",
-        "patch": "patches/6.12/0165-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch"
+        "patch": "patches/6.12/0166-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch"
       }
     ],
     "6.1": [
@@ -21929,7 +22064,7 @@
         "upstream": "10463bcd4349",
         "source": "claude",
         "subject": "fbcon: Include font geometry in the rotated font cache",
-        "patch": "patches/6.18/0076-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch"
+        "patch": "patches/6.18/0078-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch"
       }
     ],
     "6.12": [
@@ -21945,7 +22080,7 @@
         "upstream": "10463bcd4349",
         "source": "claude",
         "subject": "fbcon: Include font geometry in the rotated font cache",
-        "patch": "patches/6.12/0179-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch"
+        "patch": "patches/6.12/0180-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch"
       }
     ],
     "6.1": [
