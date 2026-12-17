@@ -1,0 +1,51 @@
+name: weekly-tag
+
+# Every Monday, before the stable release build: tag the newest patch set as
+# weekly-YYYY-MM-DD and move the 'weekly' branch to it. Armbian builds follow
+# 'weekly', so kernel versions change once a week, not on every patch set.
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-tag
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tag the newest patch set
+        env:
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER || github.token }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/${GITHUB_REPOSITORY}"
+
+          # patches-YYYYMMDD-HHMM: the name sorts by time. Prefer the peeled commit (^{}).
+          refs=$(git ls-remote --tags "$url" 'patches-*')
+          src=$(awk '{sub(/\^\{\}$/, "", $2); print $2}' <<< "$refs" | sort -u | tail -n1)
+          [ -n "$src" ] || { echo "::error::no patches-* tag"; exit 1; }
+          sha=$(awk -v r="${src}^{}" '$2 == r {print $1}' <<< "$refs")
+          [ -n "$sha" ] || sha=$(awk -v r="$src" '$2 == r {print $1}' <<< "$refs")
+
+          tag="weekly-$(date -u '+%F')"
+          echo "${src#refs/tags/} (${sha:0:12}) -> ${tag}, weekly"
+
+          # Create the ref, or move it when it exists (a manual run on the same day).
+          set_ref() {
+            if gh api "repos/${GITHUB_REPOSITORY}/git/ref/$1" > /dev/null 2>&1; then
+              gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/$1" -f sha="$sha" -F force=true > /dev/null
+            else
+              gh api -X POST "repos/${GITHUB_REPOSITORY}/git/refs" -f ref="refs/$1" -f sha="$sha" > /dev/null
+            fi
+          }
+          set_ref "tags/${tag}"
+          set_ref "heads/weekly"
+
+          echo "Tagged ${tag} and moved weekly to ${sha:0:12}, from ${src#refs/tags/}." >> "$GITHUB_STEP_SUMMARY"
