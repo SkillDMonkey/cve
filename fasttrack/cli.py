@@ -7,6 +7,7 @@ and build the missing ones (optionally with Claude).
     fasttrack cve --commit <sha> --id NAME  incident with no CVE record yet
     fasttrack cve --unpatched               every issue the last run could not patch
     fasttrack prune                         delete incident patches stable has absorbed
+    fasttrack dropped                       stable-list patches in the sets that stable review dropped
     fasttrack why CVE-2026-1234 [...]       is a CVE covered, and if not, why
         --adapt     also try a 3-way cherry-pick (marked for review)
         --claude    build a work package and let Claude Code make the backport
@@ -28,7 +29,7 @@ from pathlib import Path
 
 import yaml
 
-from . import build, emit, engine, feeds, followups, gitutil, incident, lore, sync, vulns
+from . import build, emit, engine, feeds, followups, gitutil, incident, lore, queue, sync, vulns
 
 log = logging.getLogger("fasttrack")
 
@@ -71,8 +72,35 @@ def cmd_sync(args) -> int:
     cfg = _cfg(args)
     sync.sync(Path(cfg["data"]), [str(s) for s in cfg["series"]], cfg.get("sources"),
               shallow=bool(cfg.get("shallow", True)), mainline=bool(cfg.get("mainline_branch", True)),
-              mainline_ref=str(cfg.get("mainline_ref", "master")))
+              mainline_ref=str(cfg.get("mainline_ref", "master")),
+              queue_days=int(cfg.get("stable_queue_history_days", 0)))
     return 0
+
+
+def _drops(data: Path):
+    """series label → {upstream sha: queue.Drop}, read once per series; None without the history clone."""
+    history = data / "stable-queue-history"
+    if not (history / "objects").is_dir():
+        return None
+    return functools.lru_cache(maxsize=None)(lambda label: queue.dropped(history, _series(label)))
+
+
+def _stable_list(cfg: dict, data: Path):
+    """lore.backports, without the posts that stable review dropped from the queue."""
+    if not cfg.get("stable_list"):
+        return None
+    drops = _drops(data)
+    if drops is None:
+        return lore.backports
+
+    def posts(sha: str, label: str) -> list[str]:
+        found, drop = lore.backports(sha, label), drops(label).get(sha)
+        kept = queue.not_dropped(found, drop)
+        if len(kept) < len(found):
+            log.info("%s %s: %d stable-list post(s) skipped: stable dropped %s on %s (stable-queue %s)",
+                     sha[:12], label, len(found) - len(kept), drop.file, drop.date, drop.commit[:12])
+        return kept
+    return posts
 
 
 def cmd_run(args) -> int:
@@ -205,6 +233,8 @@ def cmd_cve(args) -> int:
     def stack(res):
         return incident.series_stack(out, res.series, res.head, f"{res.cve}/{res.series}")
 
+    stable_list = _stable_list(cfg, data)
+
     resolutions = []
     for cid, extra in incidents.items():
         rec = vulns.find(data / "vulns", cid) if cid.startswith("CVE-") else None
@@ -222,7 +252,7 @@ def cmd_cve(args) -> int:
             try:
                 res = incident.resolve(data / "linux", s, cid, fixes, rec, queue_root,
                                        adapt=args.adapt or args.claude,
-                                       stable_list=lore.backports if cfg.get("stable_list") else None,
+                                       stable_list=stable_list,
                                        builder=_builder(cfg, args))
             except gitutil.GitError as e:
                 print(f"{cid} {s[0]}.{s[1]}: skipped ({e})")
@@ -345,6 +375,35 @@ def cmd_followups(args) -> int:
     return 0
 
 
+def cmd_dropped(args) -> int:
+    """stable-list patches in patches/<series>/ whose upstream commit stable review dropped
+    from the queue after the post was taken. Writes dropped.json; exit 1 when there are any."""
+    cfg = _cfg(args)
+    data, out = Path(cfg["data"]), Path(cfg["out"])
+    drops = _drops(data)
+    if drops is None:
+        print(f"no {data / 'stable-queue-history'}: set stable_queue_history_days and run sync", file=sys.stderr)
+        return 2
+    rows = []
+    for s in [str(x) for x in cfg["series"]]:
+        meta = out / "patches" / s / "fasttrack.json"
+        if not meta.exists():
+            continue
+        for p in json.loads(meta.read_text()).get("patches", []):
+            d = drops(s).get(p.get("upstream", "")) if p.get("source") == "stable-list" else None
+            if d:
+                rows.append({"series": s, "patch": p.get("filename", ""), "upstream": d.upstream,
+                             "backport": p.get("backport", ""), "dropped": d.date, "queue_file": d.file,
+                             "queue_commit": d.commit})
+    for r in rows:
+        print(f"{r['series']}: {r['patch']} ({r['backport']}): stable dropped {r['queue_file']} "
+              f"on {r['dropped']} (stable-queue {r['queue_commit'][:12]})")
+    if not rows:
+        print("no stable-list patch in the sets was dropped by stable review")
+    (out / "dropped.json").write_text(json.dumps(rows, indent=2) + "\n")
+    return 1 if rows else 0
+
+
 WHY = {"included": "included", "needs-backport": "not included: does not apply, needs a backport",
        "backport-stale": "not included: our backport does not apply on this base",
        "not-affected": "not affected (reviewed)", "not-affected-needs-review": "not affected per work package, not reviewed yet",
@@ -447,6 +506,8 @@ def main(argv=None) -> int:
     r.set_defaults(fn=cmd_why)
     sub.add_parser("followups", help="list mainline follow-ups (Fixes: tags) the patch sets miss"
                    ).set_defaults(fn=cmd_followups)
+    sub.add_parser("dropped", help="list stable-list patches in the sets that stable review dropped "
+                   "from the queue (needs stable_queue_history_days)").set_defaults(fn=cmd_dropped)
     r = sub.add_parser("release-notes", help="print release notes: the fixes in each patches/<series>/")
     r.add_argument("--title", default="Kernel security fixes")
     r.set_defaults(fn=cmd_release_notes)

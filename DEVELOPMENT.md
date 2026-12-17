@@ -49,6 +49,7 @@ The tool is written in Python 3. `fasttrack.sh` and `scripts/build-test.sh` are 
 | Source | Gives | Role |
 |---|---|---|
 | `stable-queue.git` | stable maintainers' backports queued for the next point release | preferred; days ahead of the release |
+| `stable-queue.git` history | patches stable review dropped from the queue (`stable_queue_history_days`) | a post of a dropped patch is not taken |
 | `vulns.git` | CVE records: mainline fix commits, per-series affected / fixed-in | decides what is a security fix and what is still open |
 | `linux.git` `master` + `linux-X.Y.y` | the base to verify on; mainline commits to pick | — |
 | kernel.org `releases.json` | latest release per series | warns when the mirror is stale |
@@ -124,12 +125,28 @@ Per series it goes down a ladder and stops at the first rung that works:
 1. Not affected, or already fixed at the stable head: nothing to do.
 2. Stable-queue backport, applied unchanged.
 3. Mainline commit, applied unchanged.
-4. A backport the author posted to the stable mailing list, applied unchanged (`stable_list: true`).
+4. A backport the author posted to the stable mailing list, applied unchanged (`stable_list: true`),
+   unless stable review dropped it (below).
 5. 3-way cherry-pick (`--adapt`).
 6. A Claude backport in a work package (`--claude`). With `--unpatched`, only for fixes
    older than `claude_min_age_days` (default 21): stable usually takes newer ones itself.
 
 Results are written to `cve/<ID>/<series>/` (same layout as `patches/`), with a summary in `cve-report.md`.
+
+### Posts that stable review dropped
+
+The list search also finds the stable team's own -rc review mails (`[PATCH 6.18 336/588] ...`), and
+an author's post stays on the list after the patch is queued. When review then finds a problem, the
+stable team deletes the patch from `queue-X.Y/` ("drop 39 patches based on RC review feedback"),
+and the posts are still there. A release instead moves the queue to `releases/X.Y.Z/` in one commit.
+
+`sync` keeps `stable_queue_history_days` (default 180 in `fasttrack.yaml`, 0 turns it off) of
+stable-queue history in `data/stable-queue-history`: a partial clone without file contents, about
+35 MB. A patch whose last event in `queue-X.Y/` is a deletion that was not a release counts as
+dropped. Its file is then read once, for its upstream commit. `cve` skips the posts of that commit
+that are older than the drop, and logs it. A post newer than the drop (a fixed version) is still
+taken. `fasttrack dropped` lists the `stable-list` patches already in `patches/<series>/` whose
+commit was dropped after they were taken, and writes `dropped.json`.
 
 Each result has one outcome: `patched`, `patched-needs-review`, `partial`, `unpatched`, `fixed-in-tree`, `not-affected`, `already-present` or `no-fix-known`. The exit code is 1 while anything is still unpatched.
 

@@ -15,13 +15,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import stat
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
-from fasttrack import build, cli, emit, engine, followups, incident, sync, vulns
+from fasttrack import build, cli, emit, engine, followups, incident, queue, sync, vulns
 from fasttrack.queue import load_queue
 
 
@@ -680,6 +681,106 @@ git -C tree -c user.name=c -c user.email=c@c commit -qam "baz: fix race" -m "com
         self.assertFalse((self.out / "attempts.json").exists())
         notes = {r["cve"]: r["note"] for r in json.loads((self.out / "cve-result.json").read_text())}
         self.assertIn("waits", notes["CVE-2026-0003"])
+
+
+class TestDropped(Fixture):
+    """stable-queue history: a patch that stable review dropped is not taken from the list."""
+
+    def history(self):
+        """queue-6.18/ over five dated commits: a release, a drop, and a queue moved aside and back."""
+        src = self.tmp / "sq-src"
+        src.mkdir()
+        sh(src, "git", "init", "-q", "-b", "master")
+        sh(src, "git", "config", "user.email", "t@t")
+        sh(src, "git", "config", "user.name", "t")
+        q, rel = src / "queue-6.18", src / "releases" / "6.18.3"
+
+        def step(day, msg, add=(), rm=(), released=()):
+            for name, sha in add:
+                q.mkdir(exist_ok=True)
+                (q / name).write_text(f"Subject: [PATCH] {name}\n\ncommit {sha} upstream.\n\n")
+            for name in released:
+                rel.mkdir(parents=True, exist_ok=True)
+                (rel / name).write_text((q / name).read_text())
+            for name in [*rm, *released]:
+                (q / name).unlink()
+            (q / "series").write_text("".join(f"{f.name}\n" for f in sorted(q.glob("*.patch"))))
+            sh(src, "git", "add", "-A")
+            env = {**os.environ, "GIT_AUTHOR_DATE": f"{day}T12:00:00Z", "GIT_COMMITTER_DATE": f"{day}T12:00:00Z"}
+            subprocess.run(["git", "commit", "-q", "-m", msg], cwd=src, check=True, env=env)
+
+        step("2026-10-01", "queue three", add=[("baz-fix-race.patch", self.C), ("qux-fix-leak.patch", self.D),
+                                               ("foo-fix-overflow.patch", self.A)])
+        step("2026-10-05", "Linux 6.18.3", released=["qux-fix-leak.patch"])
+        step("2026-10-06", "drop baz patch based on review feedback", rm=["baz-fix-race.patch"])
+        step("2026-10-07", "move queues out of the way", rm=["foo-fix-overflow.patch"])
+        step("2026-10-08", "move queues back", add=[("foo-fix-overflow.patch", self.A)])
+        h = self.data / "stable-queue-history"
+        sh(self.tmp, "git", "clone", "-q", "--bare", str(src), str(h))
+        return h
+
+    def posted(self, date):
+        """The author's backport of C onto the reworked stable code, as posted to the list on ``date``."""
+        if not hasattr(self, "_post"):
+            sh(self.repo, "git", "checkout", "-q", "-b", "posted", "linux-6.18.y")
+            commit(self.repo, f"baz: fix race\n\ncommit {self.C} upstream.",
+                   **{"baz.c": fix("baz", ("baz line 5", "baz line 5 REWORKED"), ("baz line 6", "baz line 6 REWORKED FIXED"))})
+            self._post = sh(self.repo, "git", "format-patch", "-1", "--stdout", "HEAD")
+            sh(self.repo, "git", "checkout", "-q", "master")
+        body = self._post
+        return re.sub(r"^Date: .*$", f"Date: {date}", body, count=1, flags=re.M)
+
+    def test_only_the_drop_counts(self):
+        drops = queue.dropped(self.history(), (6, 18))
+        self.assertEqual(list(drops), [self.C])                    # not the release, not the queue moved aside
+        self.assertEqual((drops[self.C].file, drops[self.C].date), ("baz-fix-race.patch", "2026-10-06"))
+        self.assertEqual(queue.dropped(self.data / "stable-queue-history", (6, 1)), {})
+
+    def test_posts_before_the_drop_are_skipped(self):
+        drop = queue.dropped(self.history(), (6, 18))[self.C]
+        old, new = self.posted("Thu, 1 Oct 2026 08:00:00 +0000"), self.posted("Mon, 12 Oct 2026 08:00:00 +0000")
+        self.assertEqual(queue.post_date(old), "2026-10-01")
+        self.assertEqual(queue.not_dropped([new, old], drop), [new])
+        self.assertEqual(queue.not_dropped([old], None), [old])
+        self.assertEqual(queue.post_date("no header"), "")
+
+    def test_cve_does_not_take_a_dropped_post(self):
+        from unittest import mock
+        self.history()
+        self.out.mkdir()
+        with open(self.cfg, "a") as fh:
+            fh.write("stable_list: true\n")
+        for date, outcome in (("Thu, 1 Oct 2026 08:00:00 +0000", "unpatched"),
+                              ("Mon, 12 Oct 2026 08:00:00 +0000", "patched")):
+            post = self.posted(date)
+            with mock.patch("fasttrack.lore.backports", return_value=[post]):
+                cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003"])
+            r = json.loads((self.out / "cve-result.json").read_text())[0]
+            self.assertEqual(r["outcome"], outcome, date)
+
+    def test_cli_lists_dropped_patches_in_the_sets(self):
+        self.history()
+        d = self.out / "patches" / "6.18"
+        d.mkdir(parents=True)
+        (d / "fasttrack.json").write_text(json.dumps({"patches": [
+            {"filename": "0001-baz.patch", "upstream": self.C, "source": "stable-list", "backport": "cve/CVE-2026-0003/6.18"},
+            {"filename": "0002-foo.patch", "upstream": self.A, "source": "stable-list"},
+            {"filename": "0003-baz.patch", "upstream": self.C, "source": "mainline"}]}))
+        self.assertEqual(cli.main(["--config", str(self.cfg), "dropped"]), 1)
+        rows = json.loads((self.out / "dropped.json").read_text())
+        self.assertEqual([(r["patch"], r["dropped"]) for r in rows], [("0001-baz.patch", "2026-10-06")])
+
+    def test_sync_keeps_history_without_blobs(self):
+        self.history()
+        src = self.tmp / "sq-src"
+        sh(src, "git", "config", "uploadpack.allowFilter", "true")
+        h = self.tmp / "synced"
+        sync.queue_history(f"file://{src}", h, 100000)
+        sync.queue_history(f"file://{src}", h, 100000)            # the second sync fetches
+        self.assertEqual(list(queue.dropped(h, (6, 18))), [self.C])
+
+    def test_cli_without_history(self):
+        self.assertEqual(cli.main(["--config", str(self.cfg), "dropped"]), 2)
 
 
 class FakeBuilder(build.Builder):
