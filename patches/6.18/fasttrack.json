@@ -2125,6 +2125,63 @@
       "backport": "CVE-2026-139325/6.18",
       "bug_commits": [],
       "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "f693030a187b56a3946b36521bb90d785f906669",
+      "subject": "bpf: Keep values of a dead owner for sleepable programs",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139296"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0108-f693030a187b-bpf-keep-values-of-a-dead-owner-for-sleepable-progra.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139296/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+      "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143299"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0109-e498eb93f961-virtio-ring-use-shadow-flags-when-detaching-split-de.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143299/6.18",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.18",
+      "upstream": "3b112e8542862db4a92978385e0b9d3fb8064e7a",
+      "subject": "btrfs: fix a race between reflink and compressed writes",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143728"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0110-3b112e854286-btrfs-fix-a-race-between-reflink-and-compressed-writ.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143728/6.18",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

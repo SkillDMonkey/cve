@@ -1,0 +1,66 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: e498eb93f961db1a1dfdabd373500f0d4019c9a4
+X-Fasttrack-CVE: CVE-2026-143299
+X-Fasttrack-Backport: cve/CVE-2026-143299/6.18
+From: sungbyeongchan <tjdqudcks0424@naver.com>
+Date: Thu, 8 Oct 2026 14:04:23 +0900
+Subject: [PATCH] virtio_ring: use shadow flags when detaching split
+ descriptors
+
+commit e498eb93f961db1a1dfdabd373500f0d4019c9a4 upstream.
+
+[ Backport:
+- 6.18 has a single detach_buf_split() (the in-order variant, detach_buf_split_in_order(), does not exist yet) and its loop takes the next index from vq->split.desc_extra[i].next instead of the return value of vring_unmap_one_split(); only the loop condition is changed, in that function.
+- 6.18 lacks commit 03f05c4eeb7b ("virtio_ring: determine descriptor flags at one time"): virtqueue_add_split() still sets VRING_DESC_F_NEXT on every descriptor and clears it on the last one afterwards, and it clears the shadow copy in desc_extra only when vring_need_unmap_buffer() is true. Without the map API or with a premapped buffer the shadow flags of the last descriptor keep NEXT, so a detach that trusts them would walk past the end of the chain into the free list. The shadow copy is therefore cleared for every non-indirect chain, which gives desc_extra the same content upstream has after 03f05c4eeb7b.
+]
+
+Split virtqueues save descriptor flags and next indexes in desc_extra
+before publishing descriptors to the device. The detach path uses the
+shadow next index, but decides whether to continue by rereading the NEXT
+flag from the shared descriptor.
+
+Use the shadow flags for the continuation decision as well. This keeps
+all detach metadata in the same driver-owned snapshot and avoids an
+unnecessary shared-ring read.
+
+Fixes: 72b5e8958738 ("virtio-ring: store DMA metadata in desc_extra for split virtqueue")
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
+Assisted-by: LLM
+Signed-off-by: sungbyeongchan <tjdqudcks0424@naver.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261008050423.32221-1-tjdqudcks0424@naver.com>
+---
+ drivers/virtio/virtio_ring.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
+index 63cf2a837e65..8b4f546b26fa 100644
+--- a/drivers/virtio/virtio_ring.c
++++ b/drivers/virtio/virtio_ring.c
+@@ -637,7 +637,7 @@ static inline int virtqueue_add_split(struct virtqueue *_vq,
+ 	}
+ 	/* Last one doesn't continue. */
+ 	desc[prev].flags &= cpu_to_virtio16(_vq->vdev, ~VRING_DESC_F_NEXT);
+-	if (!indirect && vring_need_unmap_buffer(vq, &extra[prev]))
++	if (!indirect)
+ 		vq->split.desc_extra[prev & (vq->split.vring.num - 1)].flags &=
+ 			~VRING_DESC_F_NEXT;
+ 
+@@ -753,7 +753,6 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
+ {
+ 	struct vring_desc_extra *extra;
+ 	unsigned int i, j;
+-	__virtio16 nextflag = cpu_to_virtio16(vq->vq.vdev, VRING_DESC_F_NEXT);
+ 
+ 	/* Clear data ptr. */
+ 	vq->split.desc_state[head].data = NULL;
+@@ -763,7 +762,7 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
+ 	/* Put back on free list: unmap first-level descriptors and find end */
+ 	i = head;
+ 
+-	while (vq->split.vring.desc[i].flags & nextflag) {
++	while (extra[i].flags & VRING_DESC_F_NEXT) {
+ 		vring_unmap_one_split(vq, &extra[i]);
+ 		i = vq->split.desc_extra[i].next;
+ 		vq->vq.num_free++;

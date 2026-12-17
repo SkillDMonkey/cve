@@ -1165,40 +1165,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-139296"
-    ],
-    "kev": false,
-    "upstream": "f693030a187b56a3946b36521bb90d785f906669",
-    "subject": "bpf: Keep values of a dead owner for sleepable programs",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "kernel/bpf/bpf_local_storage.c",
-      "kernel/bpf/map_in_map.c"
-    ],
-    "prerequisites": [
-      "4c97c4b149a0 bpf: Extract internal structs validation logic into helpers",
-      "531b87d865eb bpf: widen dynptr size/offset to 64 bit",
-      "8d8771dc03e4 bpf: add plumbing for file-backed dynptr",
-      "2c52e8943a43 bpf: dispatch to sleepable file dynptr",
-      "b4ce5923e780 bpf, x86: add new map type: instructions array",
-      "493d9e0d6083 bpf, x86: add support for indirect jumps",
-      "0e854e553569 bpf: Always charge/uncharge memory when allocating/unlinking storage elements",
-      "e76a33e1c718 bpf: Remove smap argument from bpf_selem_free()",
-      "39a460c4253e bpf: Save memory alloction info in bpf_local_storage",
-      "f484f4a3e058 bpf: Replace bpf memory allocator with kmalloc_nolock() in local storage",
-      "e0940c672ab4 bpf: Document cfi_stubs and owner fields in struct bpf_struct_ops",
-      "373f2f44c300 bpf,x86: adjust the \"jmp\" mode for bpf trampoline",
-      "ae4a3160d19c bpf: specify the old and new poke_type for bpf_arch_text_poke",
-      "8f6ddc058760 bpf: Introduce internal bpf_map_check_op_flags helper function",
-      "b5709f6d26d6 bpf: Support associating BPF program with struct_ops"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-100007"
     ],
     "kev": false,
@@ -1604,38 +1570,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-143299"
-    ],
-    "kev": false,
-    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
-    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/virtio/virtio_ring.c"
-    ],
-    "prerequisites": [
-      "4b7bf8d55032 virtio_ring: code cleanup in detach_buf_split",
-      "8ce8e3e5582e virtio_ring: rename virtqueue_reinit_xxx to virtqueue_reset_xxx()",
-      "79f6d682937d virtio_ring: switch to use vring_virtqueue in virtqueue_poll variants",
-      "40da006f137d virtio_ring: unify logic of virtqueue_poll() and more_used()",
-      "9552bc058154 virtio_ring: switch to use vring_virtqueue for virtqueue resize variants",
-      "8b8590b70894 virtio_ring: switch to use vring_virtqueue for virtqueue_kick_prepare variants",
-      "4a0fa90b10a2 virtio_ring: switch to use vring_virtqueue for virtqueue_add variants",
-      "ceea1cd0aef2 virtio: switch to use vring_virtqueue for virtqueue_get variants",
-      "74847cb57317 virtio_ring: switch to use vring_virtqueue for enable_cb_prepare variants",
-      "62fa22cdab7b virtio_ring: use vring_virtqueue for enable_cb_delayed variants",
-      "7e81017673fe virtio_ring: switch to use vring_virtqueue for disable_cb variants",
-      "f2ad9d6b4eed virtio_ring: switch to use vring_virtqueue for detach_unused_buf variants",
-      "eff8b47d2832 virtio_ring: switch to use unsigned int for virtqueue_poll_packed()",
-      "1208473f9b5e virtio_ring: introduce virtqueue ops",
-      "03f05c4eeb7b virtio_ring: determine descriptor flags at one time"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-143109"
     ],
     "kev": false,
@@ -1662,40 +1596,6 @@
       "21945e6cb516 fs: report filesystem and file I/O errors to fsnotify",
       "c3a3577cdb35 struct filename: use names_cachep only for getname() and friends",
       "79d11311f64d vfs: document d_dispose_if_unused()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-143728"
-    ],
-    "kev": false,
-    "upstream": "3b112e8542862db4a92978385e0b9d3fb8064e7a",
-    "subject": "btrfs: fix a race between reflink and compressed writes",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/btrfs/extent_io.c",
-      "fs/btrfs/extent_io.h",
-      "fs/btrfs/inode.c"
-    ],
-    "prerequisites": [
-      "7b12a794bf86 btrfs: use the new ->i_state accessors",
-      "41e52c644753 btrfs: use the local tmp_inode variable in start_delalloc_inodes",
-      "c9501112e3cb btrfs: push struct writeback_control into start_delalloc_inodes",
-      "7fabcb7fbabb mm,btrfs: add a filemap_flush_nr helper",
-      "4952f35f0545 fs: Make wbc_to_tag() inline and use it in fs.",
-      "48f3784b17d9 btrfs: Use folio_next_pos()",
-      "5b8ed52866e3 fs: inline current_umask() and move it to fs_struct.h",
-      "3e18f6256ecc btrfs: utilize IOP_FASTPERM_MAY_EXEC",
-      "4e700ac62ac1 btrfs: remove unnecessary NULL fs_info check from find_lock_delalloc_range()",
-      "aebe2bb0b861 btrfs: fix trivial -Wshadow warnings",
-      "9b2839451dfc btrfs: introduce a new shutdown state",
-      "74ca34f79e53 btrfs: split assertion into two in extent_writepage_io()",
-      "28fe58ce6a20 btrfs: add unlikely to unexpected error case in extent_writepages()",
-      "b917a94a4c08 btrfs: consistently round up or down i_size in btrfs_truncate()",
-      "3b7c0c20b720 btrfs: avoid multiple i_size rounding in btrfs_truncate()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -5205,40 +5105,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-139296"
-    ],
-    "kev": false,
-    "upstream": "f693030a187b56a3946b36521bb90d785f906669",
-    "subject": "bpf: Keep values of a dead owner for sleepable programs",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "kernel/bpf/bpf_local_storage.c",
-      "kernel/bpf/map_in_map.c"
-    ],
-    "prerequisites": [
-      "1cb80d9e93f8 bpf: Support __uptr type tag in BTF",
-      "b9a5a07aeaa2 bpf: Add \"bool swap_uptrs\" arg to bpf_local_storage_update() and bpf_selem_alloc()",
-      "5bd5bab76669 bpf: Postpone bpf_selem_free() in bpf_selem_unlink_storage_nolock()",
-      "9bac675e6368 bpf: Postpone bpf_obj_free_fields to the rcu callback",
-      "ba512b00e5ef bpf: Add uptr support in the map_value of the task local storage.",
-      "61c6fefa92bb bpf: decouple BPF link/attach hook and BPF program sleepable semantics",
-      "213a695297e1 bpf: Replace the document for PTR_TO_BTF_ID_OR_NULL",
-      "e00931c02568 bpf: Enable private stack for eligible subprogs",
-      "7d1cd70d4b16 bpf, x86: Support private stack in jit",
-      "5bd36da1e37e bpf: Support private stack for struct_ops progs",
-      "7cd1107f48e2 bpf, xdp: constify some bpf_prog * function arguments",
-      "090d7f2e640b bpf: Disable migration in bpf_selem_free_rcu",
-      "4b7e7cd1c105 bpf: Disable migration before calling ops->map_free()",
-      "2269b32ab00e bpf: Remove migrate_{disable|enable} from bpf_selem_alloc()",
-      "4855a75ebf48 bpf: Remove migrate_{disable|enable} from bpf_local_storage_alloc()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-139270"
     ],
     "kev": false,
@@ -5654,39 +5520,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-139193"
-    ],
-    "kev": false,
-    "upstream": "69a75e4f377629928bd173747b864694c2af4e1c",
-    "subject": "cgroup/cpuset: Properly compute effective xcpus in update_parent_effective_cpumask()",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/cgroup/cpuset.c",
-      "tools/testing/selftests/cgroup/test_cpuset_prs.sh"
-    ],
-    "prerequisites": [
-      "eb1dd15fb26d cgroup/cpuset: Remove stale text",
-      "dae68fba8e11 cgroup/cpuset: Move procfs cpuset attribute under cgroup-v1.c",
-      "56209334dda1 sched/topology: Wrappers for sched_domains_mutex",
-      "2ff899e35164 sched/deadline: Rebuild root domain accounting after every update",
-      "ce9b3f93d770 cgroup/cpuset: Remove partition_and_rebuild_sched_domains",
-      "f0a0bd3d23a4 cgroup/cpuset: Code cleanup and comment update",
-      "52e039f9e255 cgroup/cpuset: Remove unneeded goto in sched_partition_write() and rename it",
-      "e8a457b73569 selftest/cgroup: Add a remote partition transition test to test_cpuset_prs.sh",
-      "7a0aabd9ce69 cgroup/cpuset: Always use cpu_active_mask",
-      "6e6f9170dc6a cgroup/cpuset: Fix obsolete comment in cpuset_css_offline()",
-      "86888c7bd117 cgroup/cpuset: Add warnings to catch inconsistency in exclusive CPUs",
-      "225c0360a8d9 cgroup/cpuset: drop useless cpumask_empty() in compute_effective_exclusive_cpumask()",
-      "8adce0857769 cpuset: rename cpuset_node_allowed to cpuset_current_node_allowed",
-      "7d709f49babc vmscan,cgroup: apply mems_effective to reclaim",
-      "8e1bf051c524 kernel,cpuset: use node-notifier instead of memory-notifier"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-139192"
     ],
     "kev": false,
@@ -5816,38 +5649,6 @@
       "bad4480934c8 RDMA/mana_ib: Query feature_flags bitmask from FW",
       "27315836f4bc net: mana: Allow tso_max_size to go up-to GSO_MAX_SIZE",
       "47dfd7a72257 net: mana: Add debug logs in MANA network driver"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-143299"
-    ],
-    "kev": false,
-    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
-    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/virtio/virtio_ring.c"
-    ],
-    "prerequisites": [
-      "a49c26f761d2 virtio: Make vring_new_virtqueue support packed vring",
-      "9f19c084057a virtio_ring: introduce vring_need_unmap_buffer",
-      "bc2b4c3401c6 virtio_ring: split: record extras for indirect buffers",
-      "aaa789843a93 virtio_ring: packed: record extras for indirect buffers",
-      "c7e1b422afac virtio_ring: perform premapped operations based on per-buffer",
-      "3ef66af31fea virtio_ring: introduce add api for premapped",
-      "880ebcbe0663 virtio_ring: remove API virtqueue_set_dma_premapped",
-      "482bd84f1fab virtio: document ENOSPC",
-      "6eb1e769b2c1 kmsan: convert kmsan_handle_dma to use physical addresses",
-      "7d096cb3e16f virtio_ring: constify virtqueue pointer for DMA helpers",
-      "447beec8065b virtio_ring: switch to use dma_{map|unmap}_page()",
-      "b41cb3bcf67f virtio: rename dma helpers",
-      "b16060c5c7d5 virtio: introduce virtio_map container union",
-      "201e52ffe334 virtio_ring: rename dma_handle to map_handle",
-      "bee8c7c24b73 virtio: introduce map ops in virtio core"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14010,40 +13811,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139296"
-    ],
-    "kev": false,
-    "upstream": "f693030a187b56a3946b36521bb90d785f906669",
-    "subject": "bpf: Keep values of a dead owner for sleepable programs",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "kernel/bpf/bpf_local_storage.c",
-      "kernel/bpf/map_in_map.c"
-    ],
-    "prerequisites": [
-      "d39d1445d377 bpf: Use rcu_trace_implies_rcu_gp() in local storage map",
-      "0593dd34e534 bpf: Append _recur naming to the bpf_task_storage helper proto",
-      "e8b02296a6b8 bpf: Avoid taking spinlock in bpf_task_storage_get if potential deadlock is detected",
-      "4279adb094a1 bpf: Add new bpf_task_storage_get proto with no deadlock detection",
-      "8a7dac37f27a bpf: Add new bpf_task_storage_delete proto with no deadlock detection",
-      "c4bcfb38a95e bpf: Implement cgroup storage available to non-cgroup-attached bpf progs",
-      "aa3496accc41 bpf: Refactor kptr_off_tab into btf_record",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "f71b2f64177a bpf: Refactor map->off_arr handling",
-      "2d577252579b bpf: Remove BPF_MAP_OFF_ARR_MAX",
-      "e5feed0f64f7 bpf: Fix copy_map_value, zero_map_value",
-      "f0c5941ff5b2 bpf: Support bpf_list_head in map values",
-      "2de2669b4e52 bpf: Rename RET_PTR_TO_ALLOC_MEM",
-      "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF",
-      "6728aea7216c bpf: Refactor btf_struct_access"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-146061"
     ],
     "kev": false,
@@ -14372,42 +14139,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139226"
-    ],
-    "kev": false,
-    "upstream": "228e21764b389a71a05af6a356efa1bad0751b5e",
-    "subject": "Drivers: hv: Run VMBus kexec cleanup from syscore shutdown",
-    "verdict": "needs-backport",
-    "files": [
-      "Documentation/virt/hyperv/overview.rst",
-      "arch/x86/kernel/cpu/mshyperv.c",
-      "drivers/hv/hv_common.c",
-      "drivers/hv/vmbus_drv.c",
-      "include/asm-generic/mshyperv.h"
-    ],
-    "prerequisites": [
-      "e5dfd093eca0 clocksource/drivers/hyper-v: Include asm/hyperv-tlfs.h not asm/mshyperv.h",
-      "bd19c94a19b0 x86/hyperv: Introduce HV_MAX_SPARSE_VCPU_BANKS/HV_VCPUS_PER_SPARSE_BANK constants",
-      "6c0eb5ba3500 ACPI: make remove callback of ACPI driver void",
-      "fea858dc5d90 iommu/hyper-v: Allow hyperv irq remapping without x2apic",
-      "b961aa757f94 x86/hyperv: Add HV_EXPOSE_INVARIANT_TSC define",
-      "c4bdf94f97c8 x86/hyperv: Add support for detecting nested hypervisor",
-      "7fec185a56f4 Drivers: hv: Setup synic registers in case of nested root partition",
-      "8536290f0011 Drivers: hv: Enable vmbus driver for nested root partition",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "b14033a3e6ba x86/hyperv: Fix hv_get/set_register for nested bringup",
-      "75cff725d956 driver core: bus: mark the struct bus_type for sysfs callbacks as constant",
-      "812b0597fb40 x86/hyperv: Change vTOM handling to use standard coco mechanisms",
-      "525f23fe58b5 hv: simplify sysctl registration",
-      "9c8434238041 Drivers: hv: vmbus: Convert acpi_device to more generic platform_device",
-      "f83705a51275 Driver: VMBus: Add Devicetree support"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-142936"
     ],
     "kev": false,
@@ -14649,38 +14380,6 @@
       "28c66cfa4538 net: mana: Define data structures for protection domain and memory registration",
       "0c9ef08a4d0f net: mana: Fix return type of mana_start_xmit()",
       "0266a177631d RDMA/mana_ib: Add a driver for Microsoft Azure Network Adapter"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143299"
-    ],
-    "kev": false,
-    "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
-    "subject": "virtio_ring: use shadow flags when detaching split descriptors",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/virtio/virtio_ring.c"
-    ],
-    "prerequisites": [
-      "b9d978a89296 virtio_ring: use helper function is_power_of_2()",
-      "2713ea3c7d93 virtio_ring: per virtqueue dma device",
-      "1adbd6b2fc0c virtio_ring: Avoid using inline for small functions",
-      "4b6ec919b848 virtio_ring: Use const to annotate read-only pointer params",
-      "af8ececda185 virtio: add VIRTIO_F_NOTIFICATION_DATA feature support",
-      "610c708bf872 virtio_ring: check use_dma_api before unmap desc for indirect",
-      "0e27fa6ddeb0 virtio_ring: put mapping error check in vring_map_one_sg",
-      "d7344a2f71e3 virtio_ring: support add premapped buf",
-      "2df64759071b virtio_ring: introduce virtqueue_dma_dev()",
-      "b319940f83c2 virtio_ring: skip unmap for premapped",
-      "4d09f24080dd virtio_ring: correct the expression of the description of virtqueue_resize()",
-      "ad48d53b5b3f virtio_ring: separate the logic of reset/enable from virtqueue_resize",
-      "ba3e0c47c070 virtio_ring: introduce virtqueue_reset()",
-      "d5c0ed17fea6 virtio: packed: fix unmap leak for indirect desc table",
-      "f9dac92ba908 virtio_ring: enable premapped mode whatever use_dma_api"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
