@@ -758,6 +758,18 @@ class TestDropped(Fixture):
             r = json.loads((self.out / "cve-result.json").read_text())[0]
             self.assertEqual(r["outcome"], outcome, date)
 
+    def test_cve_without_readable_history_takes_posts_as_before(self):
+        from unittest import mock
+        self.history()
+        self.out.mkdir()
+        with open(self.cfg, "a") as fh:
+            fh.write("stable_list: true\n")
+        post = self.posted("Thu, 1 Oct 2026 08:00:00 +0000")
+        with mock.patch("fasttrack.lore.backports", return_value=[post]), \
+                mock.patch("fasttrack.queue.dropped", side_effect=subprocess.CalledProcessError(128, "git")):
+            cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003"])
+        self.assertEqual(json.loads((self.out / "cve-result.json").read_text())[0]["outcome"], "patched")
+
     def test_cli_lists_dropped_patches_in_the_sets(self):
         self.history()
         d = self.out / "patches" / "6.18"
