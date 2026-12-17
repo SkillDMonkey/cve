@@ -157,6 +157,11 @@ Each result has one outcome: `patched`, `patched-needs-review`, `partial`, `unpa
 - `tree/`: a worktree at the stable head, with every part of the fix that did apply already committed
 - `upstream-<sha12>.patch`: the fix that does not apply
 - `BRIEF.md`: the CVE description, the conflicting files, and mainline commits on those files that the series lacks (likely prerequisites). It also gives the rules: smallest change, keep upstream logic, one commit per upstream commit with `commit <sha> upstream.` and a `[ Backport: ... ]` note, compile-check touched files, and write `RESULT.md`.
+- Two more lists in `BRIEF.md`, for checks a build does not make:
+  - **Prerequisites by behaviour:** the mainline commits the series lacks that change lines using a name the fix starts to use (`git log -G`). Unlike the first list, it does not stop at the 15 oldest commits on the files. For e498eb93f961 (virtio_ring) on 6.12 and 6.1 the first list ends before 03f05c4eeb7b, and the backport without it builds and hangs the guest at boot. This list has it.
+  - **Same code elsewhere:** places in the stable tree where the lines the fix removes also stand, beyond the ones the fix changes.
+  `RESULT.md` answers both, in `## Prerequisites checked` and `## Same defect elsewhere`.
+- `.claude/skills/`: the Linux agent skills (`stable-tag`, `find-fixes`, `find-siblings`, ...), copied from mainline's `agents/skills/` when the mirrored mainline has it, so Claude Code finds them.
 
 You can use it in two ways:
 
@@ -201,6 +206,6 @@ The tests build a synthetic kernel history covering every verdict and outcome, i
 ## Limits
 
 - **"Applies" is not "correct".** Verification proves textual application on the stable head. Compile and boot testing belong to the consumer. Claude is asked to compile-check, and reports what it could not verify.
-- **Prerequisite hints are heuristic.** They list mainline commits on the same files whose subject is not in stable.
+- **Prerequisite hints are heuristic.** They list mainline commits on the same files whose subject is not in stable, and the ones among them that change lines using a name the fix relies on.
 - **Claude backports need human review.** Read `RESULT.md` and the `[ Backport: ]` notes before shipping one.
 - **`series:` is explicit.** Update it when trunk moves on.

@@ -48,7 +48,7 @@ PATCH_VERDICTS = (ACCEPTED, ADAPTED, CLAUDE)
 DEFAULT_CLAUDE_CMD = [
     "claude", "-p",
     "--permission-mode", "acceptEdits",
-    "--allowedTools", "Read", "Edit", "Write", "Grep", "Glob",
+    "--allowedTools", "Read", "Edit", "Write", "Grep", "Glob", "Skill",
     "Bash(git:*)", "Bash(make:*)", "Bash(grep:*)", "Bash(sed:*)", "Bash(ls:*)", "Bash(cat:*)",
     "--max-turns", "80",
     "--output-format", "json",
@@ -248,8 +248,13 @@ BRIEF = """\
 1. Make the smallest change in `./tree` that fixes the same bug the upstream commit
    fixes. Keep upstream's logic, naming and error handling; adapt only to the older
    surrounding code. Read the upstream patch file(s) in this directory first.
-2. Prefer adapting the fix over pulling prerequisites. If a prerequisite is genuinely
-   required and small, cherry-pick it as its own commit with `git cherry-pick -x`.
+2. Check prerequisites by behaviour, not by whether it builds. For each name the fix
+   relies on, compare what it means in this tree with what it means in mainline at
+   the fix; the commits listed above changed those lines. A backport can build and
+   still be wrong: e498eb93f961 without 03f05c4eeb7b builds on 6.18 and hangs a
+   virtio guest at boot. Prefer adapting the fix over pulling prerequisites when the
+   behaviour is the same. If a prerequisite is genuinely required and small,
+   cherry-pick it as its own commit with `git cherry-pick -x`.
 3. Commit in `./tree`, one commit per upstream commit, keeping the upstream subject
    and author (`git commit --author=...`). Put this at the top of the body:
 
@@ -260,8 +265,14 @@ BRIEF = """\
 4. Compile-check what you touched, from `./tree`: `make allmodconfig && make prepare`,
    then `make <path>/<file>.o` for each changed `.c` file. The tool rejects a
    backport whose changed `.c` files do not build with x86 allmodconfig.
-5. Touch nothing outside `./tree` except `RESULT.md` here. In RESULT.md write what
-   you changed, why it is equivalent to upstream, and what you could not verify.
+5. Check the places listed under the lines this fix removes: the same defect can
+   stand there too. Fix one only when upstream fixed it as well (name that commit);
+   otherwise report it.
+6. Touch nothing outside `./tree` except `RESULT.md` here. In RESULT.md write what
+   you changed, why it is equivalent to upstream, and what you could not verify,
+   then two sections: `## Prerequisites checked` (each commit listed above: needed
+   or not, and why) and `## Same defect elsewhere` (each place listed above: the same
+   defect or not, and why).
 
 If the vulnerable code does not exist in this tree, make no commit and start RESULT.md
 with the line `Not affected`, then explain why.
@@ -332,10 +343,12 @@ def prepare_work(repo: Path, res: Resolution, work_root: Path, stack: list[str] 
         if c.verdict not in (CONFLICT, MISSING):
             continue
         lines = [f"### `{c.upstream[:12]}` {c.subject}", "", f"Reason: {c.reason}."]
+        text = ""
         if c.upstream:
             up = wdir / f"upstream-{c.upstream[:12]}.patch"
             try:
-                up.write_text(gitutil.upstream_patch(repo, c.upstream), **gitutil.ENC)
+                text = gitutil.upstream_patch(repo, c.upstream)
+                up.write_text(text, **gitutil.ENC)
             except gitutil.GitError:
                 pass
             lines.append(f"Upstream patch: `{up.name}`")
@@ -347,6 +360,18 @@ def prepare_work(repo: Path, res: Resolution, work_root: Path, stack: list[str] 
             lines += ["", f"Mainline commits on these files that {res.series} does not have "
                           "(possible prerequisites, oldest first):", ""]
             lines += [f"- `{p}`" for p in c.prerequisites]
+        if text:
+            names, behaviour = gitutil.behaviour_hints(repo, res.head, c.upstream, gitutil.patch_files(text), text)
+            if behaviour:
+                lines += ["", f"Mainline commits that {res.series} does not have and that change lines using names "
+                              f"the fix relies on ({', '.join(f'`{n}`' for n in names)}); check each one (step 2), "
+                              "oldest first:", ""]
+                lines += [f"- `{p}`" for p in behaviour]
+            elsewhere = gitutil.same_code_elsewhere(repo, res.head, text)
+            if elsewhere:
+                lines += ["", "Lines this fix removes that also stand elsewhere in this tree, beyond what the fix "
+                              "changes; check each place (step 5):", ""]
+                lines += [f"- `{f}`: `{found[0]}`" for f, found in sorted(elsewhere.items())]
         failing.append("\n".join(lines))
     errlog = wdir / "build-errors.log"
     if errlog.exists():
@@ -359,6 +384,11 @@ def prepare_work(repo: Path, res: Resolution, work_root: Path, stack: list[str] 
     if res.patches:
         resolved += "\nAlready committed on top (parts of this fix that applied):\n\n" + \
                    "\n".join(f"- `{c.upstream[:12]}` {c.subject} ({c.verdict})" for c in res.patches) + "\n"
+    skills = _agent_skills(repo, wdir)
+    if skills:
+        resolved += "\nThe Linux agent skills from the kernel's `agents/skills/` are in `.claude/skills/` (" + \
+                    ", ".join(f"`{s}`" for s in skills) + "). Follow `stable-tag` for step 2 and " \
+                    "`find-siblings` for step 5.\n"
     (wdir / "BRIEF.md").write_text(BRIEF.format(
         cve=res.cve, series=res.series, title=res.title, description=res.description or "",
         head12=res.head[:12], version=res.head_version, resolved=resolved,
@@ -366,6 +396,26 @@ def prepare_work(repo: Path, res: Resolution, work_root: Path, stack: list[str] 
     res.work_dir = str(wdir)
     log.info("%s %s: work package %s", res.cve, res.series, wdir)
     return wdir
+
+
+def _agent_skills(repo: Path, wdir: Path) -> list[str]:
+    """Copy mainline's ``agents/skills/`` (the Linux agent skills: stable-tag, find-fixes,
+    find-siblings, ...) to ``.claude/skills/`` in the work package, where Claude Code finds
+    them. Their names; none while the mirrored mainline does not carry them."""
+    import io
+    import tarfile
+    for ref in ("origin/master", "master"):
+        if gitutil.ok(repo, "cat-file", "-e", f"{ref}:agents/skills"):
+            break
+    else:
+        return []
+    raw = subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", f"{ref}:agents/skills"],
+                         capture_output=True, check=True).stdout
+    dest = wdir / ".claude" / "skills"
+    dest.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
+        tar.extractall(dest, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+    return sorted(p.parent.name for p in dest.glob("*/SKILL.md"))
 
 
 def run_claude(wdir: Path, cmd: Optional[list[str]] = None, timeout: int = 3600) -> int:

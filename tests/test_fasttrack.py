@@ -1099,6 +1099,60 @@ class TestHints(Fixture):
         hints = gitutil.prerequisite_hints(self.repo, "linux-6.18.y", fixc, ["baz.c"])
         self.assertEqual([h.split(" ", 1)[1] for h in hints], ["baz: fix race", "baz: refactor locking"])
 
+    def test_new_names(self):
+        from fasttrack import gitutil
+        patch = ("--- a/x.c\n+++ b/x.c\n@@ -1,2 +1,2 @@\n-\tif (flags & F_NEXT)\n"
+                 "+\tif (extra[i].flags & F_NEXT) /* use_shadow */\n+\treturn 0;\n")
+        self.assertEqual(gitutil.new_names(patch), ["extra"])           # not comments, keywords or locals
+
+    def test_behaviour_hint(self):
+        """Only the commit that changed a line using the name the fix relies on, however many touch the file."""
+        from fasttrack import gitutil
+        body = lines("baz")
+        shadow = commit(self.repo, "baz: keep shadow flags",
+                        **{"baz.c": body.replace("baz line 3", "baz line 3 shadow_flags(desc)")})
+        commit(self.repo, "baz: tidy comment", **{"baz.c": body.replace("baz line 3", "baz line 3 shadow_flags(desc)")
+                                                  .replace("baz line 9", "baz line 9 /* tidy */")})
+        fixc = commit(self.repo, "baz: use shadow flags", **{
+            "baz.c": body.replace("baz line 3", "baz line 3 shadow_flags(desc)")
+                         .replace("baz line 9", "baz line 9 /* tidy */")
+                         .replace("baz line 7", "baz line 7 shadow_flags(desc) on detach")})
+        patch = gitutil.format_patch(self.repo, fixc)
+        names, hints = gitutil.behaviour_hints(self.repo, "linux-6.18.y", fixc, ["baz.c"], patch)
+        self.assertIn("shadow_flags", names)
+        self.assertEqual(hints, [f"{shadow[:12]} baz: keep shadow flags"])
+
+    def test_same_code_elsewhere(self):
+        from fasttrack import gitutil
+        line = "x = table[index]->field(value);"
+        sh(self.repo, "git", "checkout", "-q", "-b", "siblings", "linux-6.18.y")
+        commit(self.repo, "two copies", **{"a.c": f"\t{line}\n", "b.c": f"\t{line}\n", "c.c": "\tshort(x);\n"})
+        sh(self.repo, "git", "checkout", "-q", "master")
+        patch = (f"--- a/a.c\n+++ b/a.c\n@@ -1 +1 @@\n-\t{line}\n+\tx = table[idx]->field(value);\n"
+                 "--- a/c.c\n+++ b/c.c\n@@ -1 +1 @@\n-\tshort(x);\n+\tshort(y);\n")
+        self.assertEqual(gitutil.same_code_elsewhere(self.repo, "siblings", patch), {"b.c": [line]})
+
+    def test_work_package_carries_checks_and_skills(self):
+        (self.repo / "agents" / "skills" / "stable-tag").mkdir(parents=True)
+        commit(self.repo, "agents: add skills", **{"agents/skills/stable-tag/SKILL.md": "---\nname: stable-tag\n---\n"})
+        sh(self.tmp, "git", "-C", str(self.data / "linux"), "fetch", "-q", str(self.repo),
+           "+refs/heads/master:refs/remotes/origin/master")
+        self.out.mkdir()
+        cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003", "--package"])
+        wdir = self.out / "work" / "CVE-2026-0003" / "6.18"
+        brief = (wdir / "BRIEF.md").read_text()
+        self.assertTrue((wdir / ".claude" / "skills" / "stable-tag" / "SKILL.md").exists())
+        self.assertIn("are in `.claude/skills/` (`stable-tag`)", brief)
+        self.assertIn("## Prerequisites checked", brief)
+        self.assertIn("## Same defect elsewhere", brief)
+
+    def test_work_package_without_skills(self):
+        self.out.mkdir()
+        cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003", "--package"])
+        wdir = self.out / "work" / "CVE-2026-0003" / "6.18"
+        self.assertFalse((wdir / ".claude").exists())
+        self.assertNotIn(".claude/skills", (wdir / "BRIEF.md").read_text())
+
 
 class TestShallowBoundary(Fixture):
     """A fix merged from a topic branch that started before the cut: in the mirror

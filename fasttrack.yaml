@@ -69,6 +69,8 @@ claude_cmd:
   - Write
   - Grep
   - Glob
+  # The Linux agent skills a work package carries in .claude/skills/.
+  - Skill
   - Bash(git:*)
   - Bash(make:*)
   - Bash(grep:*)
