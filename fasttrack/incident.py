@@ -387,8 +387,9 @@ def prepare_work(repo: Path, res: Resolution, work_root: Path, stack: list[str] 
     skills = _agent_skills(repo, wdir)
     if skills:
         resolved += "\nThe Linux agent skills from the kernel's `agents/skills/` are in `.claude/skills/` (" + \
-                    ", ".join(f"`{s}`" for s in skills) + "). Follow `stable-tag` for step 2 and " \
-                    "`find-siblings` for step 5.\n"
+                    ", ".join(f"`{s}`" for s in skills) + ")."
+        follow = [f"`{s}` for step {n}" for s, n in (("stable-tag", 2), ("find-siblings", 5)) if s in skills]
+        resolved += (" Follow " + " and ".join(follow) + ".\n") if follow else "\n"
     (wdir / "BRIEF.md").write_text(BRIEF.format(
         cve=res.cve, series=res.series, title=res.title, description=res.description or "",
         head12=res.head[:12], version=res.head_version, resolved=resolved,

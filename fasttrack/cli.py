@@ -22,6 +22,7 @@ import json
 import logging
 import os
 import shutil
+import subprocess
 import sys
 import time
 from dataclasses import asdict
@@ -94,7 +95,12 @@ def _stable_list(cfg: dict, data: Path):
         return lore.backports
 
     def posts(sha: str, label: str) -> list[str]:
-        found, drop = lore.backports(sha, label), drops(label).get(sha)
+        found = lore.backports(sha, label)
+        try:
+            drop = drops(label).get(sha) if found else None
+        except (OSError, subprocess.CalledProcessError) as e:     # e.g. the fetch of a dropped file failed
+            log.warning("%s: stable-queue history not read (%s); stable-list posts not checked for drops", label, e)
+            return found
         kept = queue.not_dropped(found, drop)
         if len(kept) < len(found):
             log.info("%s %s: %d stable-list post(s) skipped: stable dropped %s on %s (stable-queue %s)",

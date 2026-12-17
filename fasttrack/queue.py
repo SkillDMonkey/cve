@@ -10,6 +10,7 @@ its mainline origin in one of the two forms the stable maintainers use:
 from __future__ import annotations
 
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -73,7 +74,6 @@ class Drop:
 
 
 def _git(repo: Path, *args: str, stdin: Optional[str] = None) -> str:
-    import subprocess
     return subprocess.run(["git", "-C", str(repo), *args], input=stdin, capture_output=True, text=True,
                           errors="surrogateescape", check=True).stdout
 
@@ -82,7 +82,6 @@ def _blobs(repo: Path, oids: list[str]) -> list[str]:
     """Contents of ``oids``, in order, with one ``git cat-file --batch``. In a partial
     clone the missing blobs are fetched first in one request (as git's own lazy
     fetch does, but for all of them at once: one by one takes minutes)."""
-    import subprocess
     subprocess.run(["git", "-C", str(repo), "-c", "fetch.negotiationAlgorithm=noop", "fetch", "--quiet", "--no-tags",
                     "--no-write-fetch-head", "--recurse-submodules=no", "--filter=blob:none", "--stdin", "origin"],
                    input="\n".join(oids) + "\n", capture_output=True, text=True)   # best effort: cat-file fetches the rest
@@ -122,8 +121,8 @@ def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict
             elif status == "A" and (m := released.match(path)):
                 commits[-1][3].add(m.group(1))
     last: dict[str, tuple[str, str, str]] = {}          # file → (event, commit, date)
-    for sha, day, queue, rel in commits:
-        for status, name in queue:
+    for sha, day, queued, rel in commits:
+        for status, name in queued:
             if status == "A":
                 last[name] = ("queued", sha, day)
             elif status == "D":
