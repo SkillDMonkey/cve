@@ -1,11 +1,5 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- added 6.18: 3 patch(es)
-- added 6.12: 3 patch(es)
-- added 6.1: 10 patch(es)
-
 ## 6.18 (base 6.18.68, `a3c82e3f4eda`)
 
 Already in tree: 148 · Other architectures (not built): 7 · cve/ backports no longer needed: 11
