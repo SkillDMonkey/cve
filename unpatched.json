@@ -2,6 +2,72 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-146036"
+    ],
+    "kev": false,
+    "upstream": "0f48b1d42710f417bfb005f776423cd740ca86b5",
+    "subject": "net: fix xfrm_state refcount underflow and leak in skb_ext COW",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "5b2b7dec05f3 net: add add indirect call wrapper in skb_release_head_state()",
+      "a5cd3a60aa1d net: shrink napi_skb_cache_{put,get}() and napi_skb_cache_get_bulk()",
+      "1fcf572211da net: allow skb_release_head_state() to be called multiple times",
+      "e20dfbad8aab net: fix napi_consume_skb() with alien skbs",
+      "290fc0be09e2 net: Preserve metadata on pskb_expand_head",
+      "8da7bea7db69 xsk: add indirect call for xsk_destruct_skb",
+      "26b8986a18c1 net: clear skb->sk in skb_release_head_state()",
+      "dac023607568 net: add a new @alloc parameter to napi_skb_cache_get()",
+      "294e63825966 net: __alloc_skb() cleanup",
+      "21664814b89e net: use napi_skb_cache even in process context",
+      "3505730d9042 net: increase default NAPI_SKB_CACHE_SIZE to 128",
+      "01d738561899 net: increase default NAPI_SKB_CACHE_BULK to 32",
+      "2d67b5c5c67f net: use NAPI_SKB_CACHE_FREE to keep 32 as default to do bulk free",
+      "5d7fc63ab841 net: prefetch the next skb in napi_skb_cache_get()",
+      "4c03592689bc net: restore napi_consume_skb()'s NULL-handling"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-146023"
+    ],
+    "kev": false,
+    "upstream": "5584a17feee004afa77ffb0df938011d7239de87",
+    "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/ip6_fib.h",
+      "net/ipv6/ip6_fib.c",
+      "net/ipv6/route.c"
+    ],
+    "prerequisites": [
+      "b853b94e8482 ipv6: Allow for nexthop device mismatch with \"onlink\"",
+      "12eddc685744 ipv6: annotate data-races around sysctl.ip6_rt_gc_interval",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
+      "7a135bf9903f ipv6: export fib6_lookup for nft_fib_ipv6",
+      "fde39f7df10b ipv6: replace IS_BUILTIN(CONFIG_IPV6) with IS_ENABLED(CONFIG_IPV6)",
+      "4b70b2021504 ipv6: prepare headers for ipv6_stub removal",
+      "964870b4b901 ipv6: remove ipv6_stub infrastructure completely",
+      "ffb5a4843c5b ipv6: fix data race in fib6_metric_set() using cmpxchg",
+      "4bc852006b62 ipv6: update route serial number on NETDEV_CHANGE",
+      "5ad509c1fdad ipv6: Fix null-ptr-deref in fib6_mtu().",
+      "1341db322417 ipv6: route: Unregister netdevice notifier on BPF init failure",
+      "9410fb4da2d4 ipv6: remove obsolete EXPORT_SYMBOL() and EXPORT_SYMBOL_GPL()",
+      "a543cb49e603 net: Remove rtnl_held of struct fib_dump_filter."
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2025-68226"
     ],
     "kev": false,
@@ -1165,6 +1231,105 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-146061"
+    ],
+    "kev": false,
+    "upstream": "3f5836568741bd761b04b6d4512ff7d924a4ef3e",
+    "subject": "ntfs: bound the adjacent cluster in MFT bitmap extension",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/mft.c"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "115380f9a2f9 ntfs: update mft operations",
+      "e6eb3a058462 ntfs: Fix spelling mistake \"initiailized\" -> \"initialized\"",
+      "f462fdf3d6a4 ntfs: reduce stack usage in ntfs_write_mft_block()",
+      "d9038d99fb5c ntfs: change mft_no type to u64",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "068a35fd7293 ntfs: fix inconsistent indenting warnings",
+      "545834ac412f ntfs: fix uninitialized pointer in ntfs_write_mft_block",
+      "e8b79d09e312 ntfs: add missing error code in ntfs_mft_record_alloc()",
+      "47773fa85e47 ntfs: use base mft_no when looking up base inode for extent record",
+      "49c12bee2bb2 ntfs: redirty folio when ntfs_write_mft_block() runs out of memory",
+      "618c991cdf03 ntfs: capture mft mirror sync errors in ntfs_write_mft_block()",
+      "563d0d4c2c1d ntfs: wait for sync mft writes to complete",
+      "6098790c403d ntfs: validate MFT attrs_offset against bytes_in_use",
+      "679ee5afd5b4 ntfs: fix MFT bitmap scan 2^32 boundary check"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-146060"
+    ],
+    "kev": false,
+    "upstream": "4d179eeb91a0ffd1e9c86484e2febf4dcca1137f",
+    "subject": "ntfs: fix rollback after MFT bitmap run coalescing",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/mft.c"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "115380f9a2f9 ntfs: update mft operations",
+      "e6eb3a058462 ntfs: Fix spelling mistake \"initiailized\" -> \"initialized\"",
+      "f462fdf3d6a4 ntfs: reduce stack usage in ntfs_write_mft_block()",
+      "d9038d99fb5c ntfs: change mft_no type to u64",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "068a35fd7293 ntfs: fix inconsistent indenting warnings",
+      "545834ac412f ntfs: fix uninitialized pointer in ntfs_write_mft_block",
+      "e8b79d09e312 ntfs: add missing error code in ntfs_mft_record_alloc()",
+      "47773fa85e47 ntfs: use base mft_no when looking up base inode for extent record",
+      "49c12bee2bb2 ntfs: redirty folio when ntfs_write_mft_block() runs out of memory",
+      "618c991cdf03 ntfs: capture mft mirror sync errors in ntfs_write_mft_block()",
+      "563d0d4c2c1d ntfs: wait for sync mft writes to complete",
+      "6098790c403d ntfs: validate MFT attrs_offset against bytes_in_use",
+      "679ee5afd5b4 ntfs: fix MFT bitmap scan 2^32 boundary check"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-146155"
+    ],
+    "kev": false,
+    "upstream": "8506a8031ebfa0e60aaffe7cf4170826399b1f24",
+    "subject": "ntfs: validate and reserve bad clusters at mount",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/bitmap.c",
+      "fs/ntfs/bitmap.h",
+      "fs/ntfs/super.c",
+      "fs/ntfs/volume.h"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "40796051991d ntfs: update in-memory, on-disk structures and headers",
+      "6251f0b0de7d ntfs: update super block operations",
+      "11ccc9107dc4 ntfs: update runlist handling and cluster allocator",
+      "1dbe39666bf3 ntfs: Remove unneeded semicolon",
+      "040457cfeaea ntfs: add MODULE_ALIAS_FS",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "14f0a13ec79d ntfs: remove redundant out-of-bound checks",
+      "d986ba0329dc ntfs: fix invalid PTR_ERR() usage in __ntfs_bitmap_set_bits_in_run()",
+      "11f7a6d9d722 ntfs: fix default_upcase refcount underflow and UAF on fs_context teardown",
+      "d1aabc2132d2 ntfs: fix missing kstrdup() error check in ntfs_write_volume_label()",
+      "2beaa98b46c4 ntfs: restore $MFT mirror contents check",
+      "a9523a7d3b24 ntfs: free volume-wide resources on fill_super failure",
+      "8f4b6e8bda12 ntfs: only alias volume $UpCase to default on exact match",
+      "c05132077df5 ntfs: avoid heap allocation for free-cluster readahead state"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-139251"
     ],
     "kev": false,
@@ -1859,6 +2024,217 @@
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146212"
+    ],
+    "kev": false,
+    "upstream": "7c1b4ba4988fb8c2f28a8d3ddc92686f25c24225",
+    "subject": "nvmet: bound zone append to BIO_MAX_VECS segments",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/target/zns.c"
+    ],
+    "prerequisites": [
+      "f187b9bf1a63 block: remove bio_add_zone_append_page",
+      "6aeb4f836480 block: remove bio_add_pc_page",
+      "164c187d25b6 nvme: fix multiple spelling and grammar issues in host drivers",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "0a5a94648627 nvmet: introduce new mdts configuration entry",
+      "86985da12699 nvmet: zns: reject full zone report when buffer is too small"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146178"
+    ],
+    "kev": false,
+    "upstream": "ee511454c59ba3d8a5a8e4118dcc659204db81ba",
+    "subject": "net: skbuff: limit folio refcount when splicing from sockets",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "da5e06dee58a net-timestamp: namespacify the sysctl_tstamp_allow_data",
+      "3d18dfe69ce4 mm: page_frag: avoid caller accessing 'page_frag_cache' directly",
+      "7cd1107f48e2 bpf, xdp: constify some bpf_prog * function arguments",
+      "6bc7e4eb0499 Revert \"net: skb: introduce and use a single page frag cache\"",
+      "aa290f93a4af net-timestamp: Prepare for isolating two modes of SO_TIMESTAMPING",
+      "6b98ec7e882a bpf: Add BPF_SOCK_OPS_TSTAMP_SCHED_CB callback",
+      "ecebb17ad818 bpf: Add BPF_SOCK_OPS_TSTAMP_SND_SW_CB callback",
+      "2deaf7f42b8c bpf: Add BPF_SOCK_OPS_TSTAMP_SND_HW_CB callback",
+      "b3b81e6b009d bpf: Add BPF_SOCK_OPS_TSTAMP_ACK_CB callback",
+      "859d6acd94cc net: skbuff: introduce napi_skb_cache_get_bulk()",
+      "983e0e4e87bd net-timestamp: COMPLETION timestamp on packet tx completion",
+      "17240749f26e skb: implement skb_send_sock_locked_with_flags()",
+      "e9f3d61db5cb net: add get_netmem/put_netmem support",
+      "bd61848900bf net: devmem: Implement TX path",
+      "a5bd029c733b net: add skb_crc32c()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146036"
+    ],
+    "kev": false,
+    "upstream": "0f48b1d42710f417bfb005f776423cd740ca86b5",
+    "subject": "net: fix xfrm_state refcount underflow and leak in skb_ext COW",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "da5e06dee58a net-timestamp: namespacify the sysctl_tstamp_allow_data",
+      "3d18dfe69ce4 mm: page_frag: avoid caller accessing 'page_frag_cache' directly",
+      "7cd1107f48e2 bpf, xdp: constify some bpf_prog * function arguments",
+      "6bc7e4eb0499 Revert \"net: skb: introduce and use a single page frag cache\"",
+      "aa290f93a4af net-timestamp: Prepare for isolating two modes of SO_TIMESTAMPING",
+      "6b98ec7e882a bpf: Add BPF_SOCK_OPS_TSTAMP_SCHED_CB callback",
+      "ecebb17ad818 bpf: Add BPF_SOCK_OPS_TSTAMP_SND_SW_CB callback",
+      "2deaf7f42b8c bpf: Add BPF_SOCK_OPS_TSTAMP_SND_HW_CB callback",
+      "b3b81e6b009d bpf: Add BPF_SOCK_OPS_TSTAMP_ACK_CB callback",
+      "859d6acd94cc net: skbuff: introduce napi_skb_cache_get_bulk()",
+      "983e0e4e87bd net-timestamp: COMPLETION timestamp on packet tx completion",
+      "17240749f26e skb: implement skb_send_sock_locked_with_flags()",
+      "e9f3d61db5cb net: add get_netmem/put_netmem support",
+      "bd61848900bf net: devmem: Implement TX path",
+      "a5bd029c733b net: add skb_crc32c()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146043"
+    ],
+    "kev": false,
+    "upstream": "90fecf4749729166fc823ffe101d27e595cb5fde",
+    "subject": "tcp: drain the queues of a listen() that fails",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/inet_connection_sock.c"
+    ],
+    "prerequisites": [
+      "5a9071a760a6 tcp: annotate data-races around icsk->icsk_pending",
+      "81df4fa94ee8 tcp: add a fast path in tcp_delack_timer()",
+      "42e5ffc385f3 ipv4: Use inet_sk_init_flowi4() in inet_csk_rebuild_route().",
+      "be258f654a6e tcp: rename inet_csk_{delete|reset}_keepalive_timer()",
+      "d186f405fdf4 tcp: add RCU management to inet_bind_bucket",
+      "66034f78a558 tcp/dccp: Remove inet_connection_sock_af_ops.addr2sockaddr().",
+      "2a63dd0edf38 net: Retire DCCP socket.",
+      "22d6c9eebf2e net: Unexport shared functions for DCCP.",
+      "235bd9d21fcd tcp: Rename tcp_or_dccp_get_hashinfo().",
+      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
+      "e84a4927a404 net: annotate races around sk->sk_uid",
+      "c51da3f7a161 net: remove sock_i_uid()",
+      "8d68411a1287 tcp: remove rtx_syn_ack field",
+      "cf56a9820297 tcp: remove inet_rtx_syn_ack()",
+      "e2afa83296bb tcp: Simplify error path in inet_csk_accept()."
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146214"
+    ],
+    "kev": false,
+    "upstream": "e1aad0f1130a4057dff78f392f31d934c8b3bbad",
+    "subject": "nvmet-fc: skip hostport handling when the LLDD provides no hosthandle",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/target/fc.c"
+    ],
+    "prerequisites": [
+      "aeaa0913a699 nvmet-fc: inline nvmet_fc_delete_assoc",
+      "88517565b592 nvmet-fc: inline nvmet_fc_free_hostport",
+      "1a909565733e nvmet-fc: update tgtport ref per assoc",
+      "bb78836b3a7c nvmet: fabrics: add CQ init and destroy",
+      "94ee8708c91f nvmet: support completion queue sharing",
+      "87b4d5ec0dca nvmet: simplify the nvmet_req_init() interface",
+      "bbccbf791e6f nvmet-fc: free pending reqs on tgtport unregister",
+      "596cba55adb4 nvmet-fc: take tgtport refs for portentry",
+      "44e479d72020 nvme: spelling fixes",
+      "57413f0899fa nvmet-fc: use pr_* print macros instead of dev_*",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
+      "12f5fb5ee124 nvmet-fc: add WQ_PERCPU to alloc_workqueue users"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146167"
+    ],
+    "kev": false,
+    "upstream": "780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea",
+    "subject": "inet: reject unhashed sockets during timewait purge",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/inet_timewait_sock.c"
+    ],
+    "prerequisites": [
+      "d186f405fdf4 tcp: add RCU management to inet_bind_bucket",
+      "22d6c9eebf2e net: Unexport shared functions for DCCP.",
+      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
+      "2d842b6c670b tcp: Remove timewait_sock_ops.twsk_destructor().",
+      "659a2899a57d tcp: add datapath logic for PSP with inline key exchange",
+      "0917bb139eed net: tcp: allow tcp_timewait_sock to validate skbs before handing to device",
+      "f12021e68a13 ipv4: use check_net()",
+      "d57f4b874946 tcp: Update bind bucket state on port release"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146029"
+    ],
+    "kev": false,
+    "upstream": "f0c21f107b22100840b176b244a54b21bdba8aa9",
+    "subject": "xfrm: fix selector matching for IPv6 atomic fragments",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/ipv6.h",
+      "net/ipv6/exthdrs_core.c",
+      "net/xfrm/xfrm_policy.c"
+    ],
+    "prerequisites": [
+      "766f532089af xfrm: Convert xfrm_get_tos() to dscp_t.",
+      "01f61cbfc8b2 xfrm: Convert xfrm_bundle_create() to dscp_t.",
+      "3021a2a3403d xfrm: Convert xfrm_dst_lookup() to dscp_t.",
+      "e57dfaa4b0a7 xfrm: Convert struct xfrm_dst_lookup_params -> tos to dscp_t.",
+      "7ac64f4598b4 xfrm: add mode_cbs module functionality",
+      "d1716d5a44c3 xfrm: add generic iptfs defines and functionality",
+      "3f330db30638 net: reformat kdoc return statements",
+      "5cd2f78886dd ipv6: initialize inet socket cookies with sockcm_init",
+      "399e0aae5aab xfrm: Remove unnecessary NULL check in xfrm_lookup_with_ifid()",
+      "b709857ecbf5 ipv6: fix _DEVADD() and _DEVUPD() macros",
+      "8fa7292fee5c treewide: Switch/rename to timer_delete[_sync]()",
+      "ab244a394c7f xfrm: Migrate offload configuration",
+      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
+      "8a402bbe5476 net: dst: annotate data-races around dst->obsolete",
+      "c829aab21ed5 xfrm: Switch to skb_dstref_steal to clear dst_entry"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/xfrm/xfrm_policy.c\nnet/xfrm/xfrm_policy.c:3542:46: error: too many arguments to function \u2018skb_flow_get_ports\u2019; expected 3, have 5"
   },
   {
     "series": "6.12",
@@ -4927,6 +5303,105 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-146061"
+    ],
+    "kev": false,
+    "upstream": "3f5836568741bd761b04b6d4512ff7d924a4ef3e",
+    "subject": "ntfs: bound the adjacent cluster in MFT bitmap extension",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/mft.c"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "115380f9a2f9 ntfs: update mft operations",
+      "e6eb3a058462 ntfs: Fix spelling mistake \"initiailized\" -> \"initialized\"",
+      "f462fdf3d6a4 ntfs: reduce stack usage in ntfs_write_mft_block()",
+      "d9038d99fb5c ntfs: change mft_no type to u64",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "068a35fd7293 ntfs: fix inconsistent indenting warnings",
+      "545834ac412f ntfs: fix uninitialized pointer in ntfs_write_mft_block",
+      "e8b79d09e312 ntfs: add missing error code in ntfs_mft_record_alloc()",
+      "47773fa85e47 ntfs: use base mft_no when looking up base inode for extent record",
+      "49c12bee2bb2 ntfs: redirty folio when ntfs_write_mft_block() runs out of memory",
+      "618c991cdf03 ntfs: capture mft mirror sync errors in ntfs_write_mft_block()",
+      "563d0d4c2c1d ntfs: wait for sync mft writes to complete",
+      "6098790c403d ntfs: validate MFT attrs_offset against bytes_in_use",
+      "679ee5afd5b4 ntfs: fix MFT bitmap scan 2^32 boundary check"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146060"
+    ],
+    "kev": false,
+    "upstream": "4d179eeb91a0ffd1e9c86484e2febf4dcca1137f",
+    "subject": "ntfs: fix rollback after MFT bitmap run coalescing",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/mft.c"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "115380f9a2f9 ntfs: update mft operations",
+      "e6eb3a058462 ntfs: Fix spelling mistake \"initiailized\" -> \"initialized\"",
+      "f462fdf3d6a4 ntfs: reduce stack usage in ntfs_write_mft_block()",
+      "d9038d99fb5c ntfs: change mft_no type to u64",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "068a35fd7293 ntfs: fix inconsistent indenting warnings",
+      "545834ac412f ntfs: fix uninitialized pointer in ntfs_write_mft_block",
+      "e8b79d09e312 ntfs: add missing error code in ntfs_mft_record_alloc()",
+      "47773fa85e47 ntfs: use base mft_no when looking up base inode for extent record",
+      "49c12bee2bb2 ntfs: redirty folio when ntfs_write_mft_block() runs out of memory",
+      "618c991cdf03 ntfs: capture mft mirror sync errors in ntfs_write_mft_block()",
+      "563d0d4c2c1d ntfs: wait for sync mft writes to complete",
+      "6098790c403d ntfs: validate MFT attrs_offset against bytes_in_use",
+      "679ee5afd5b4 ntfs: fix MFT bitmap scan 2^32 boundary check"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146155"
+    ],
+    "kev": false,
+    "upstream": "8506a8031ebfa0e60aaffe7cf4170826399b1f24",
+    "subject": "ntfs: validate and reserve bad clusters at mount",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/bitmap.c",
+      "fs/ntfs/bitmap.h",
+      "fs/ntfs/super.c",
+      "fs/ntfs/volume.h"
+    ],
+    "prerequisites": [
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "40796051991d ntfs: update in-memory, on-disk structures and headers",
+      "6251f0b0de7d ntfs: update super block operations",
+      "11ccc9107dc4 ntfs: update runlist handling and cluster allocator",
+      "1dbe39666bf3 ntfs: Remove unneeded semicolon",
+      "040457cfeaea ntfs: add MODULE_ALIAS_FS",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "14f0a13ec79d ntfs: remove redundant out-of-bound checks",
+      "d986ba0329dc ntfs: fix invalid PTR_ERR() usage in __ntfs_bitmap_set_bits_in_run()",
+      "11f7a6d9d722 ntfs: fix default_upcase refcount underflow and UAF on fs_context teardown",
+      "d1aabc2132d2 ntfs: fix missing kstrdup() error check in ntfs_write_volume_label()",
+      "2beaa98b46c4 ntfs: restore $MFT mirror contents check",
+      "a9523a7d3b24 ntfs: free volume-wide resources on fill_super failure",
+      "8f4b6e8bda12 ntfs: only alias volume $UpCase to default on exact match",
+      "c05132077df5 ntfs: avoid heap allocation for free-cluster readahead state"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139239"
     ],
     "kev": false,
@@ -5739,6 +6214,105 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-146115"
+    ],
+    "kev": false,
+    "upstream": "d4a171f1bcd67668f107ecf7ae169749c6155a29",
+    "subject": "xfrm: Wait for an RCU grace period before freeing device state",
+    "verdict": "needs-backport",
+    "files": [
+      "net/xfrm/xfrm_state.c"
+    ],
+    "prerequisites": [
+      "7ac64f4598b4 xfrm: add mode_cbs module functionality",
+      "d1716d5a44c3 xfrm: add generic iptfs defines and functionality",
+      "1417c85d1625 xfrm: Switch to use hrtimer_setup()",
+      "585b64f5a620 xfrm: delay initialization of offload path till its actually requested",
+      "b6ccf61aa4fd xfrm: simplify SA initialization routine",
+      "2e460eefbd44 xfrm: state: make xfrm_state_lookup_byaddr lockless",
+      "8fa7292fee5c treewide: Switch/rename to timer_delete[_sync]()",
+      "43eca05b6a3b xfrm: Add explicit dev to .xdo_dev_state_{add,delete,free}",
+      "ab244a394c7f xfrm: Migrate offload configuration",
+      "e8961c50ee9c xfrm: Refactor migration setup during the cloning process",
+      "e7a37c9e428a xfrm: use kfree_sensitive() for SA secret zeroization",
+      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
+      "c0f21029f123 xfrm: always initialize offload path",
+      "95cfe23285a6 xfrm: Skip redundant statistics update for crypto offload",
+      "5502bc4746e8 xfrm: make state as DEAD before final put when migrate fails"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146116"
+    ],
+    "kev": false,
+    "upstream": "fee0b300b693f5dcfdc5dd9170a4990558d16640",
+    "subject": "xfrm: Serialize device state teardown",
+    "verdict": "needs-backport",
+    "files": [
+      "net/xfrm/xfrm_device.c",
+      "net/xfrm/xfrm_state.c"
+    ],
+    "prerequisites": [
+      "7ac64f4598b4 xfrm: add mode_cbs module functionality",
+      "d1716d5a44c3 xfrm: add generic iptfs defines and functionality",
+      "1417c85d1625 xfrm: Switch to use hrtimer_setup()",
+      "585b64f5a620 xfrm: delay initialization of offload path till its actually requested",
+      "b6ccf61aa4fd xfrm: simplify SA initialization routine",
+      "49431af6c4ef xfrm: rely on XFRM offload",
+      "cc18f482e8b6 xfrm: provide common xdo_dev_offload_ok callback implementation",
+      "ca70c104e151 xfrm: check for PMTU in tunnel mode for packet offload",
+      "2e460eefbd44 xfrm: state: make xfrm_state_lookup_byaddr lockless",
+      "8fa7292fee5c treewide: Switch/rename to timer_delete[_sync]()",
+      "d53dda291bbd xfrm: Remove unneeded device check from validate_xmit_xfrm",
+      "43eca05b6a3b xfrm: Add explicit dev to .xdo_dev_state_{add,delete,free}",
+      "ab244a394c7f xfrm: Migrate offload configuration",
+      "e8961c50ee9c xfrm: Refactor migration setup during the cloning process",
+      "c82b48b63a93 xfrm: prevent configuration of interface index when offload is used"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146023"
+    ],
+    "kev": false,
+    "upstream": "5584a17feee004afa77ffb0df938011d7239de87",
+    "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/ip6_fib.h",
+      "net/ipv6/ip6_fib.c",
+      "net/ipv6/route.c"
+    ],
+    "prerequisites": [
+      "e60ea4544776 ipv6: use READ_ONCE()/WRITE_ONCE() on fib6_table->fib_seq",
+      "85e48bcf294c ipv6: replace call_rcu by kfree_rcu for simple kmem_cache_free callback",
+      "a37b0e4eca04 ipv6: Use rtnl_register_many().",
+      "ba4138032ae3 ipv6: Add flow label to route get requests",
+      "f130a0cc1b4f inet: fix lwtunnel_valid_encap_type() lock imbalance",
+      "8fa7292fee5c treewide: Switch/rename to timer_delete[_sync]()",
+      "bc05add844fc ipv6: Use nlmsg_payload in route file",
+      "4cb4861d8c3b ipv6: Validate RTA_GATEWAY of RTA_MULTIPATH in rtm_to_fib6_config().",
+      "bd11ff421d36 ipv6: Get rid of RTNL for SIOCDELRT and RTM_DELROUTE.",
+      "fa76c1674f2e ipv6: Move some validation from ip6_route_info_create() to rtm_to_fib6_config().",
+      "e6f497955fb6 ipv6: Check GATEWAY in rtm_to_fib6_multipath_config().",
+      "c9cabe05e450 ipv6: Move nexthop_find_by_id() after fib6_info_alloc().",
+      "c4837b9853e5 ipv6: Split ip6_route_info_create().",
+      "5720a328c3e9 ipv6: Preallocate rt->fib6_nh->rt6i_pcpu in ip6_route_info_create().",
+      "d27b9c40dbd6 ipv6: Preallocate nhc_pcpu_rth_output in ip6_route_info_create()."
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2025-68304"
     ],
     "kev": false,
@@ -6117,6 +6691,285 @@
       "1751f872cc97 treewide: const qualify ctl_tables where applicable",
       "432051806f61 bpf: Make every prog keep a copy of ctx_arg_info",
       "a687df2008f6 bpf: Support getting referenced kptr from struct_ops argument"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146036"
+    ],
+    "kev": false,
+    "upstream": "0f48b1d42710f417bfb005f776423cd740ca86b5",
+    "subject": "net: fix xfrm_state refcount underflow and leak in skb_ext COW",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "4727bab4e9bb net: skb: move skb_pp_recycle() to skbuff.c",
+      "0e84afe8ebfb net: dropreason: add SKB_CONSUMED reason",
+      "511a3eda2f8d net: dropreason: propagate drop_reason to skb_release_data()",
+      "d57a3a151660 rxrpc: Save last ACK's SACK table rather than marking txbufs",
+      "57fc05e8e82d net: mm_account_pinned_pages() optimization",
+      "ce098da1497c skbuff: Introduce slab_build_skb()",
+      "12c1604ae1a3 net: skb: remove old comments about frag_size for build_skb()",
+      "a4650da2a2d6 net: fix call location in kfree_skb_list_reason",
+      "eedade12f4cb net: kfree_skb_list use kmem_cache_free_bulk",
+      "f72ff8b81ebc net: fix kfree_skb_list use of skb_mark_not_on_list",
+      "2195e2a024ae net: skbuff: drop the linux/textsearch.h include",
+      "9dde0cd3b10f net: introduce skb_poison_list and use in kfree_skb_list",
+      "bf9f1baa279f net: add dedicated kmem_cache for typical/small skb->head",
+      "0b34d68049b0 net: enable usercopy for skb_small_head_cache",
+      "025a785ff083 net: skbuff: drop the word head from skb cache"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146043"
+    ],
+    "kev": false,
+    "upstream": "90fecf4749729166fc823ffe101d27e595cb5fde",
+    "subject": "tcp: drain the queues of a listen() that fails",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/inet_connection_sock.c"
+    ],
+    "prerequisites": [
+      "8032bf1233a7 treewide: use get_random_u32_below() instead of deprecated function",
+      "fe33311c3e37 net: no longer support SOCK_REFCNT_DEBUG feature",
+      "be9832c2e9cc net/ulp: Remove redundant ->clone() test in inet_clone_ulp().",
+      "4b095281caca ipv4: Set correct scope in inet_csk_route_*().",
+      "53bf91641ae1 inet: Cleanup on charging memory for newly accepted sockets",
+      "d9f28735af87 Use READ/WRITE_ONCE() for IP local_port_range.",
+      "41db7626b732 inet: returns a bool from inet_sk_get_local_port_range()",
+      "822fb91fc724 tcp: Link bhash2 to bhash.",
+      "b82ba728ccfe tcp: Iterate tb->bhash2 in inet_csk_bind_conflict().",
+      "8002d44fe84d tcp: Check hlist_empty(&tb->bhash2) instead of hlist_empty(&tb->owners).",
+      "770041d337a8 tcp: Link sk and twsk to tb2->owners using skc_bind_node.",
+      "8191792c18c5 tcp: Remove dead code and fields for bhash2.",
+      "a3522a2edb3f ipv4: Set the routing scope properly in ip_route_output_ports().",
+      "ff73f8344e58 sock: Use unsafe_memcpy() for sock_copy()",
+      "92ef0fd55ac8 net: change proto and proto_ops accept type"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146167"
+    ],
+    "kev": false,
+    "upstream": "780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea",
+    "subject": "inet: reject unhashed sockets during timewait purge",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/inet_timewait_sock.c"
+    ],
+    "prerequisites": [
+      "fe33311c3e37 net: no longer support SOCK_REFCNT_DEBUG feature",
+      "4bd0623f04ee inet: move inet->transparent to inet->inet_flags",
+      "8002d44fe84d tcp: Check hlist_empty(&tb->bhash2) instead of hlist_empty(&tb->owners).",
+      "b2cb9f9ef240 tcp: Unlink sk from bhash.",
+      "770041d337a8 tcp: Link sk and twsk to tb2->owners using skc_bind_node.",
+      "b334b924c9b7 net: tcp/dccp: prepare for tw_timer un-pinning",
+      "c75ad7c759cc net: tcp: un-pin the tw_timer",
+      "f81d0dd2fde3 tcp: move inet_twsk_schedule helper out of header",
+      "d186f405fdf4 tcp: add RCU management to inet_bind_bucket",
+      "22d6c9eebf2e net: Unexport shared functions for DCCP.",
+      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
+      "2d842b6c670b tcp: Remove timewait_sock_ops.twsk_destructor().",
+      "659a2899a57d tcp: add datapath logic for PSP with inline key exchange",
+      "0917bb139eed net: tcp: allow tcp_timewait_sock to validate skbs before handing to device",
+      "f12021e68a13 ipv4: use check_net()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146026"
+    ],
+    "kev": false,
+    "upstream": "ccdf17db1bca87a0a8cce47d51a3cb21290b8536",
+    "subject": "selinux: reject a 65535-byte xfrm context that ctx_len cannot hold",
+    "verdict": "needs-backport",
+    "files": [
+      "security/selinux/xfrm.c"
+    ],
+    "prerequisites": [
+      "e67b79850fcc selinux: stop passing selinux_state pointers and their offspring",
+      "90aa4f5e92f2 selinux: de-brand SELinux",
+      "cdc12eb41224 selinux: make more use of current_sid()",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## security/selinux/xfrm.c\ninclude/linux/overflow.h:33:38: error: expected \u2018)\u2019 before numeric constant\ninclude/linux/overflow.h:33:38: error: expected \u2018)\u2019 before numeric constant\nsecurity/selinux/xfrm.c:90:60: error: called object is not a function or function pointer"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146237"
+    ],
+    "kev": false,
+    "upstream": "0b135caf3230bc4030c32bb7da5b8d4af64c379c",
+    "subject": "KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline wraps",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/x86/kvm/lapic.c"
+    ],
+    "prerequisites": [
+      "b0b42197b5c6 KVM: x86: start moving SMM-related functions to new files",
+      "0c2a04128f50 KVM: x86: remove unnecessary exports",
+      "8d20bd638167 KVM: x86: Unify pr_fmt to use module name for all KVM modules",
+      "1459f5c6b8b8 KVM: x86: Handle APICv updates for APIC \"mode\" changes via request",
+      "c482f2cebe2d KVM: x86: Move APIC access page helper to common x86 code",
+      "2008fab34530 KVM: x86: Inhibit APIC memslot if x2APIC and AVIC are enabled",
+      "6ea567ca003a KVM: x86: Explicitly skip optimized logical map setup if vCPU's LDR==0",
+      "35366901017c KVM: x86: Explicitly track all possibilities for APIC map's logical modes",
+      "76e527509d37 KVM: x86: Skip redundant x2APIC logical mode optimized cluster setup",
+      "2bf934aadcac KVM: x86: Disable APIC logical map if logical ID covers multiple MDAs",
+      "2970052481b9 KVM: x86: Disable APIC logical map if vCPUs are aliased in logical mode",
+      "5b84b0291702 KVM: x86: Honor architectural behavior for aliased 8-bit APIC IDs",
+      "5063c41bebac KVM: x86: Inhibit APICv/AVIC if the optimized physical map is disabled",
+      "9a364857ab4f KVM: SVM: Inhibit AVIC if vCPUs are aliased in logical mode",
+      "d471bd853d38 KVM: x86: Allow APICv APIC ID inhibit to be cleared"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146231"
+    ],
+    "kev": false,
+    "upstream": "c4424cbaaf04f3d3113d838ef836529a533b390a",
+    "subject": "KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying",
+    "verdict": "needs-backport",
+    "files": [
+      "virt/kvm/kvm_main.c",
+      "virt/kvm/kvm_mm.h",
+      "virt/kvm/pfncache.c"
+    ],
+    "prerequisites": [
+      "fe5ed56c7973 kvm: Add KVM_PFN_ERR_SIGPENDING",
+      "c8b88b332bed kvm: Add interruptible flag to __gfn_to_pfn_memslot()",
+      "cf87ac739e48 KVM: x86: Introduce KVM_REQ_DIRTY_RING_SOFT_FULL",
+      "86bdf3ebcfe1 KVM: Support dirty ring in conjunction with bitmap",
+      "c57351a75d01 KVM: Push dirty information unconditionally to backup bitmap",
+      "6c7b2202e4d1 KVM: x86: avoid memslot check in NX hugepage recovery if it cannot succeed",
+      "aba3caef5862 KVM: Shorten gfn_to_pfn_cache function names",
+      "c1a81f3bd9b4 KVM: x86: Remove unused argument in gpc_unmap_khva()",
+      "8c82a0b3ba1a KVM: Store immutable gfn_to_pfn_cache properties",
+      "e308c24a358d KVM: Use gfn_to_pfn_cache's immutable \"kvm\" in kvm_gpc_check()",
+      "2a0b128a906a KVM: Clean up hva_to_pfn_retry()",
+      "0318f207d1c2 KVM: Use gfn_to_pfn_cache's immutable \"kvm\" in kvm_gpc_refresh()",
+      "9f87791d686d KVM: Drop KVM's API to allow temporarily unmapping gfn=>pfn cache",
+      "5762cb102357 KVM: Do not partially reinitialize gfn=>pfn cache during activation",
+      "58f5ee5fedd9 KVM: Drop @gpa from exported gfn=>pfn cache check() and refresh() helpers"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146230"
+    ],
+    "kev": false,
+    "upstream": "28743b52a883547367ca1a8de86ecbc30fd9a660",
+    "subject": "x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't in-use",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/x86/kernel/fpu/core.c"
+    ],
+    "prerequisites": [
+      "f9010dbdce91 fork, vhost: Use CLONE_THREAD to fix freezer/ps regression",
+      "6ee836687a3f x86/fpu: Add helper for modifying xstate",
+      "b2926a36b97a x86/shstk: Handle thread shadow stack",
+      "54aa699e8094 arch/x86: Fix typos",
+      "d02198550423 x86/fpu: Improve crypto performance by making kernel-mode FPU reliably usable in softirqs",
+      "878477a59537 x86/fpu: Update the outdated comment above fpstate_init_user()",
+      "c435e608cf59 x86/msr: Rename 'rdmsrl()' to 'rdmsrq()'",
+      "e3bfa3859936 x86/fpu: Convert task_struct::thread.fpu accesses to use x86_task_fpu()",
+      "cb7ca40a3882 x86/fpu: Make task_struct::thread constant size",
+      "55bc30f2e34d x86/fpu: Remove the thread::fpu pointer",
+      "ec2227e03a46 x86/fpu: Push 'fpu' pointer calculation into the fpu__drop() call",
+      "c360bdc593b8 x86/fpu: Make sure x86_task_fpu() doesn't get called for PF_KTHREAD|PF_USER_WORKER tasks during exit",
+      "22aafe3bcb67 x86/fpu: Remove init_task FPU state dependencies, add debugging warning for PF_KTHREAD tasks",
+      "8b2a7a7294b3 x86/fpu: Use 'fpstate' variable names consistently",
+      "e3a52b67f54a x86/fpu: Clarify FPU context cacheline alignment"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146229"
+    ],
+    "kev": false,
+    "upstream": "98d7c3da6a83babc4b209656411adde144ba9ece",
+    "subject": "x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/x86/kernel/fpu/core.c"
+    ],
+    "prerequisites": [
+      "f9010dbdce91 fork, vhost: Use CLONE_THREAD to fix freezer/ps regression",
+      "6ee836687a3f x86/fpu: Add helper for modifying xstate",
+      "b2926a36b97a x86/shstk: Handle thread shadow stack",
+      "54aa699e8094 arch/x86: Fix typos",
+      "d02198550423 x86/fpu: Improve crypto performance by making kernel-mode FPU reliably usable in softirqs",
+      "878477a59537 x86/fpu: Update the outdated comment above fpstate_init_user()",
+      "c435e608cf59 x86/msr: Rename 'rdmsrl()' to 'rdmsrq()'",
+      "e3bfa3859936 x86/fpu: Convert task_struct::thread.fpu accesses to use x86_task_fpu()",
+      "cb7ca40a3882 x86/fpu: Make task_struct::thread constant size",
+      "55bc30f2e34d x86/fpu: Remove the thread::fpu pointer",
+      "ec2227e03a46 x86/fpu: Push 'fpu' pointer calculation into the fpu__drop() call",
+      "c360bdc593b8 x86/fpu: Make sure x86_task_fpu() doesn't get called for PF_KTHREAD|PF_USER_WORKER tasks during exit",
+      "22aafe3bcb67 x86/fpu: Remove init_task FPU state dependencies, add debugging warning for PF_KTHREAD tasks",
+      "8b2a7a7294b3 x86/fpu: Use 'fpstate' variable names consistently",
+      "e3a52b67f54a x86/fpu: Clarify FPU context cacheline alignment"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146178"
+    ],
+    "kev": false,
+    "upstream": "ee511454c59ba3d8a5a8e4118dcc659204db81ba",
+    "subject": "net: skbuff: limit folio refcount when splicing from sockets",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "4727bab4e9bb net: skb: move skb_pp_recycle() to skbuff.c",
+      "0e84afe8ebfb net: dropreason: add SKB_CONSUMED reason",
+      "511a3eda2f8d net: dropreason: propagate drop_reason to skb_release_data()",
+      "d57a3a151660 rxrpc: Save last ACK's SACK table rather than marking txbufs",
+      "57fc05e8e82d net: mm_account_pinned_pages() optimization",
+      "ce098da1497c skbuff: Introduce slab_build_skb()",
+      "12c1604ae1a3 net: skb: remove old comments about frag_size for build_skb()",
+      "a4650da2a2d6 net: fix call location in kfree_skb_list_reason",
+      "eedade12f4cb net: kfree_skb_list use kmem_cache_free_bulk",
+      "f72ff8b81ebc net: fix kfree_skb_list use of skb_mark_not_on_list",
+      "2195e2a024ae net: skbuff: drop the linux/textsearch.h include",
+      "9dde0cd3b10f net: introduce skb_poison_list and use in kfree_skb_list",
+      "bf9f1baa279f net: add dedicated kmem_cache for typical/small skb->head",
+      "0b34d68049b0 net: enable usercopy for skb_small_head_cache",
+      "025a785ff083 net: skbuff: drop the word head from skb cache"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -13201,6 +14054,105 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-146061"
+    ],
+    "kev": false,
+    "upstream": "3f5836568741bd761b04b6d4512ff7d924a4ef3e",
+    "subject": "ntfs: bound the adjacent cluster in MFT bitmap extension",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/mft.c"
+    ],
+    "prerequisites": [
+      "aa0b42b7b4b5 ntfs: fix multiple kernel-doc warnings",
+      "aa4b92c52348 ntfs: do not dereference a null ctx on error",
+      "03870d277fea ntfs: convert to ctime accessor functions",
+      "56c0d99b846a ntfs: convert to new timestamp accessors",
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "115380f9a2f9 ntfs: update mft operations",
+      "e6eb3a058462 ntfs: Fix spelling mistake \"initiailized\" -> \"initialized\"",
+      "f462fdf3d6a4 ntfs: reduce stack usage in ntfs_write_mft_block()",
+      "d9038d99fb5c ntfs: change mft_no type to u64",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "068a35fd7293 ntfs: fix inconsistent indenting warnings",
+      "545834ac412f ntfs: fix uninitialized pointer in ntfs_write_mft_block",
+      "e8b79d09e312 ntfs: add missing error code in ntfs_mft_record_alloc()",
+      "47773fa85e47 ntfs: use base mft_no when looking up base inode for extent record",
+      "49c12bee2bb2 ntfs: redirty folio when ntfs_write_mft_block() runs out of memory"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146060"
+    ],
+    "kev": false,
+    "upstream": "4d179eeb91a0ffd1e9c86484e2febf4dcca1137f",
+    "subject": "ntfs: fix rollback after MFT bitmap run coalescing",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/mft.c"
+    ],
+    "prerequisites": [
+      "aa0b42b7b4b5 ntfs: fix multiple kernel-doc warnings",
+      "aa4b92c52348 ntfs: do not dereference a null ctx on error",
+      "03870d277fea ntfs: convert to ctime accessor functions",
+      "56c0d99b846a ntfs: convert to new timestamp accessors",
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "115380f9a2f9 ntfs: update mft operations",
+      "e6eb3a058462 ntfs: Fix spelling mistake \"initiailized\" -> \"initialized\"",
+      "f462fdf3d6a4 ntfs: reduce stack usage in ntfs_write_mft_block()",
+      "d9038d99fb5c ntfs: change mft_no type to u64",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "068a35fd7293 ntfs: fix inconsistent indenting warnings",
+      "545834ac412f ntfs: fix uninitialized pointer in ntfs_write_mft_block",
+      "e8b79d09e312 ntfs: add missing error code in ntfs_mft_record_alloc()",
+      "47773fa85e47 ntfs: use base mft_no when looking up base inode for extent record",
+      "49c12bee2bb2 ntfs: redirty folio when ntfs_write_mft_block() runs out of memory"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146155"
+    ],
+    "kev": false,
+    "upstream": "8506a8031ebfa0e60aaffe7cf4170826399b1f24",
+    "subject": "ntfs: validate and reserve bad clusters at mount",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs/bitmap.c",
+      "fs/ntfs/bitmap.h",
+      "fs/ntfs/super.c",
+      "fs/ntfs/volume.h"
+    ],
+    "prerequisites": [
+      "aa0b42b7b4b5 ntfs: fix multiple kernel-doc warnings",
+      "6405fee9b0d0 ntfs: Remove unneeded semicolon",
+      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
+      "40796051991d ntfs: update in-memory, on-disk structures and headers",
+      "6251f0b0de7d ntfs: update super block operations",
+      "11ccc9107dc4 ntfs: update runlist handling and cluster allocator",
+      "1dbe39666bf3 ntfs: Remove unneeded semicolon",
+      "040457cfeaea ntfs: add MODULE_ALIAS_FS",
+      "e7d82353986c ntfs: use ->mft_no instead of ->i_ino in prints",
+      "14f0a13ec79d ntfs: remove redundant out-of-bound checks",
+      "d986ba0329dc ntfs: fix invalid PTR_ERR() usage in __ntfs_bitmap_set_bits_in_run()",
+      "11f7a6d9d722 ntfs: fix default_upcase refcount underflow and UAF on fs_context teardown",
+      "d1aabc2132d2 ntfs: fix missing kstrdup() error check in ntfs_write_volume_label()",
+      "2beaa98b46c4 ntfs: restore $MFT mirror contents check",
+      "a9523a7d3b24 ntfs: free volume-wide resources on fill_super failure"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-99973"
     ],
     "kev": false,
@@ -14273,6 +15225,40 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-146029"
+    ],
+    "kev": false,
+    "upstream": "f0c21f107b22100840b176b244a54b21bdba8aa9",
+    "subject": "xfrm: fix selector matching for IPv6 atomic fragments",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/ipv6.h",
+      "net/ipv6/exthdrs_core.c",
+      "net/xfrm/xfrm_policy.c"
+    ],
+    "prerequisites": [
+      "cc2bbbfd9a50 xfrm: Remove not-used total variable",
+      "f157c416c51a xfrm: a few coding style clean ups",
+      "bd12240337f4 xfrm: add extack to xfrm_do_migrate",
+      "919e43fad516 xfrm: add an interface to offload policy",
+      "3c611d40c692 xfrm: speed-up lookup of HW policies",
+      "89300468e2b2 IPv6/GRO: generic helper to remove temporary HBH/jumbo header in driver",
+      "30c89bad3ea2 ipv6: icmp6: add drop reason support to icmpv6_notify()",
+      "bf06fcf4be0f xfrm: add missed call to delete offloaded policies",
+      "e6d360ff87f0 net: factor out inet{,6}_bind_sk helpers",
+      "c899710fe7f9 networking: Update to register_net_sysctl_sz",
+      "3f7e753206bb inet: move inet->freebind to inet->inet_flags",
+      "4bd0623f04ee inet: move inet->transparent to inet->inet_flags",
+      "762c8dc7f269 net: dst: remove unnecessary input parameter in dst_alloc and dst_init",
+      "b0adfba7ee77 ipv6: lockless IPV6_UNICAST_HOPS implementation",
+      "2da23eb07c91 ipv6: lockless IPV6_MULTICAST_HOPS implementation"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-143494"
     ],
     "kev": false,
@@ -14334,6 +15320,105 @@
       "f0c5941ff5b2 bpf: Support bpf_list_head in map values",
       "2de2669b4e52 bpf: Rename RET_PTR_TO_ALLOC_MEM",
       "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146177"
+    ],
+    "kev": false,
+    "upstream": "7cdb6670b716c39b1fdb7e033d2f0f2b5d602ba2",
+    "subject": "net: skbuff: limit folio refcount when splicing pages into skbs",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "4727bab4e9bb net: skb: move skb_pp_recycle() to skbuff.c",
+      "0e84afe8ebfb net: dropreason: add SKB_CONSUMED reason",
+      "511a3eda2f8d net: dropreason: propagate drop_reason to skb_release_data()",
+      "d57a3a151660 rxrpc: Save last ACK's SACK table rather than marking txbufs",
+      "57fc05e8e82d net: mm_account_pinned_pages() optimization",
+      "ce098da1497c skbuff: Introduce slab_build_skb()",
+      "12c1604ae1a3 net: skb: remove old comments about frag_size for build_skb()",
+      "a4650da2a2d6 net: fix call location in kfree_skb_list_reason",
+      "eedade12f4cb net: kfree_skb_list use kmem_cache_free_bulk",
+      "f72ff8b81ebc net: fix kfree_skb_list use of skb_mark_not_on_list",
+      "2195e2a024ae net: skbuff: drop the linux/textsearch.h include",
+      "9dde0cd3b10f net: introduce skb_poison_list and use in kfree_skb_list",
+      "bf9f1baa279f net: add dedicated kmem_cache for typical/small skb->head",
+      "0b34d68049b0 net: enable usercopy for skb_small_head_cache",
+      "025a785ff083 net: skbuff: drop the word head from skb cache"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146038"
+    ],
+    "kev": false,
+    "upstream": "ee5c8fcd02634e5a694f7fdcd352a0b0eb90de6a",
+    "subject": "net: skbuff: limit folio refcount when copying skb frag references",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/skbuff_ref.h",
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "4727bab4e9bb net: skb: move skb_pp_recycle() to skbuff.c",
+      "0e84afe8ebfb net: dropreason: add SKB_CONSUMED reason",
+      "511a3eda2f8d net: dropreason: propagate drop_reason to skb_release_data()",
+      "d57a3a151660 rxrpc: Save last ACK's SACK table rather than marking txbufs",
+      "57fc05e8e82d net: mm_account_pinned_pages() optimization",
+      "ce098da1497c skbuff: Introduce slab_build_skb()",
+      "12c1604ae1a3 net: skb: remove old comments about frag_size for build_skb()",
+      "a4650da2a2d6 net: fix call location in kfree_skb_list_reason",
+      "eedade12f4cb net: kfree_skb_list use kmem_cache_free_bulk",
+      "f72ff8b81ebc net: fix kfree_skb_list use of skb_mark_not_on_list",
+      "2195e2a024ae net: skbuff: drop the linux/textsearch.h include",
+      "9dde0cd3b10f net: introduce skb_poison_list and use in kfree_skb_list",
+      "bf9f1baa279f net: add dedicated kmem_cache for typical/small skb->head",
+      "0b34d68049b0 net: enable usercopy for skb_small_head_cache",
+      "025a785ff083 net: skbuff: drop the word head from skb cache"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146023"
+    ],
+    "kev": false,
+    "upstream": "5584a17feee004afa77ffb0df938011d7239de87",
+    "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/ip6_fib.h",
+      "net/ipv6/ip6_fib.c",
+      "net/ipv6/route.c"
+    ],
+    "prerequisites": [
+      "30189806fbb9 ipv6: fib6_new_sernum() optimization",
+      "8032bf1233a7 treewide: use get_random_u32_below() instead of deprecated function",
+      "9259f6b573cf ipv6: Remove extra counter pull before gc",
+      "90317bcdbd33 ipv6: Make ip6_route_output_flags_noref() static.",
+      "d288a162dd1c net: dst: Prevent false sharing vs. dst_entry:: __refcnt",
+      "bc9d3a9f2afc net: dst: Switch to rcuref_t reference counting",
+      "418a73074da9 net: dst: fix missing initialization of rt_uncached",
+      "ef62c0ae6db1 net/ipv6: convert skip_notify_on_dev_down sysctl to u8",
+      "70f7457ad6d6 net: create device lookup API with reference tracking",
+      "3515440df461 ipv6: also use netdev_hold() in ip6_route_check_nh()",
+      "7f6c40391a04 IPv6: add extack info for IPv6 address add/delete",
+      "c899710fe7f9 networking: Update to register_net_sysctl_sz",
+      "3dec89b14d37 net/ipv6: Remove expired routes with a separated list of routes.",
+      "b358f57f7db6 ipv6: do not match device when remove source route",
+      "43c2817225fc net: remove unnecessary input parameter 'how' in ifdown function"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14496,6 +15581,73 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-53091"
+    ],
+    "kev": false,
+    "upstream": "7fb4c19670110f052c04e1ec1d2b953b9f4f57e4",
+    "subject": "net: pull headers in qdisc_pkt_len_segs_init()",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/dropreason-core.h",
+      "net/core/dev.c"
+    ],
+    "prerequisites": [
+      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
+      "02a68a47eade net: devlink: track netdev with devlink_port assigned",
+      "bd039b5ea2a9 net/core: Allow live renaming when an interface is up",
+      "3e52fba03a20 net: introduce a helper to move notifier block to different namespace",
+      "6af645a5b2da net: net_{enable|disable}_timestamp() optimizations",
+      "1462160c7455 net: adopt try_cmpxchg() in napi_schedule_prep() and napi_complete_done()",
+      "4ffa1d1c6842 net: adopt try_cmpxchg() in napi_{enable|disable}()",
+      "fd896e38e5df net: fix napi_disable() logic error",
+      "d93607082e98 net: add netdev_sw_irq_coalesce_default_on()",
+      "9054b41c4e1b net: Fix documentation for unregister_netdevice_notifier_net",
+      "9d03ebc71a02 bpf: Rename bpf_{prog,map}_is_dev_bound to is_offloaded",
+      "2b3486bc2d23 bpf: Introduce device-bound XDP programs",
+      "3176eb82681e net: avoid irqsave in skb_defer_free_flush",
+      "9eefedd58ae1 net: add gso_ipv4_max_size and gro_ipv4_max_size per device",
+      "d3d854fd6a1d netdev-genl: create a simple family for netdev stuff"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-98401"
+    ],
+    "kev": false,
+    "upstream": "28a57fb2c5df4deb42a06e52fd36c14b37aa0034",
+    "subject": "net: iptunnel: fix stale transport header during tunnel decapsulation",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/gtp.c",
+      "include/linux/skbuff.h",
+      "net/core/gro_cells.c"
+    ],
+    "prerequisites": [
+      "4727bab4e9bb net: skb: move skb_pp_recycle() to skbuff.c",
+      "ce098da1497c skbuff: Introduce slab_build_skb()",
+      "9a859da28787 net: skbuff: drop the linux/net.h include",
+      "2195e2a024ae net: skbuff: drop the linux/textsearch.h include",
+      "9ac849f2c492 net: skbuff: drop the linux/sched/clock.h include",
+      "422164224e32 net: skbuff: drop the linux/sched.h include",
+      "5255c0ca7983 net: skbuff: drop the linux/splice.h include",
+      "9dd0db2b1303 net: skbuff: drop the linux/hrtimer.h include",
+      "9dde0cd3b10f net: introduce skb_poison_list and use in kfree_skb_list",
+      "025a785ff083 net: skbuff: drop the word head from skb cache",
+      "80cd22c35c90 net/sched: cls_api: Support hardware miss to tc action",
+      "10369080454d net: reclaim skb->scm_io_uring bit",
+      "2c854e5fcd7e net: page_pool, skbuff: make skb_mark_for_recycle() always available",
+      "04aae213e719 net: skbuff: rename __pkt_vlan_present_offset to __mono_tc_offset",
+      "b94e032b7ad6 net: skbuff: reorder bytes 2 and 3 of the bitfield"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-98901"
     ],
     "kev": false,
@@ -14627,6 +15779,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-98271"
+    ],
+    "kev": false,
+    "upstream": "a5117e1eccac6ee3bd4aed7cacf8ebcb6b3eb309",
+    "subject": "net: skbuff: do not leave stale header offsets after pskb_carve()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/skbuff.c"
+    ],
+    "prerequisites": [
+      "4727bab4e9bb net: skb: move skb_pp_recycle() to skbuff.c",
+      "0e84afe8ebfb net: dropreason: add SKB_CONSUMED reason",
+      "511a3eda2f8d net: dropreason: propagate drop_reason to skb_release_data()",
+      "d57a3a151660 rxrpc: Save last ACK's SACK table rather than marking txbufs",
+      "57fc05e8e82d net: mm_account_pinned_pages() optimization",
+      "ce098da1497c skbuff: Introduce slab_build_skb()",
+      "12c1604ae1a3 net: skb: remove old comments about frag_size for build_skb()",
+      "a4650da2a2d6 net: fix call location in kfree_skb_list_reason",
+      "eedade12f4cb net: kfree_skb_list use kmem_cache_free_bulk",
+      "f72ff8b81ebc net: fix kfree_skb_list use of skb_mark_not_on_list",
+      "2195e2a024ae net: skbuff: drop the linux/textsearch.h include",
+      "9dde0cd3b10f net: introduce skb_poison_list and use in kfree_skb_list",
+      "bf9f1baa279f net: add dedicated kmem_cache for typical/small skb->head",
+      "0b34d68049b0 net: enable usercopy for skb_small_head_cache",
+      "025a785ff083 net: skbuff: drop the word head from skb cache"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/core/skbuff.c\nnet/core/skbuff.c:6276:9: error: implicit declaration of function \u2018skb_unset_transport_header\u2019; did you mean \u2018skb_set_transport_header\u2019? [-Wimplicit-function-declaration]"
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-98802"
     ],
     "kev": false,
@@ -14723,6 +15907,40 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-98975"
+    ],
+    "kev": false,
+    "upstream": "d84d6c1a7f1e2de9e601703a326a4c1b7b421943",
+    "subject": "xfs: stop exchanging reflink flags when exchanging mappings",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/xfs/libxfs/xfs_exchmaps.c",
+      "fs/xfs/libxfs/xfs_log_format.h",
+      "fs/xfs/xfs_bmap_util.c"
+    ],
+    "prerequisites": [
+      "692b6cddeb65 xfs: t_firstblock is tracking AGs not blocks",
+      "a0a415e34b57 xfs: convert to ctime accessor functions",
+      "a684c538bc14 xfs: convert xfs_extlen_t to xfs_rtxlen_t in the rt allocator",
+      "2d5f216b77e3 xfs: convert rt extent numbers to xfs_rtxnum_t",
+      "fa5a38723086 xfs: create a helper to convert rtextents to rtblocks",
+      "68db60bf01c1 xfs: create a helper to compute leftovers of realtime extents",
+      "2c2b981b737a xfs: create a helper to convert extlen to rtextlen",
+      "055641248f64 xfs: convert do_div calls to xfs_rtb_to_rtx helper calls",
+      "5f57f7309d9a xfs: create rt extent rounding helpers for realtime extent blocks",
+      "75d1e312bbbd xfs: convert to new timestamp accessors",
+      "58643460546d xfs: also use xfs_bmap_btalloc_accounting for RT allocations",
+      "152e21235727 xfs: move xfs_bmap_rtalloc to xfs_rtalloc.c",
+      "0b3a76e955eb xfs: use GFP_KERNEL in pure transaction contexts",
+      "3fed24fffc76 xfs: Replace xfs_isilocked with xfs_assert_ilocked",
+      "7302cda7f8b0 xfs: add a realtime flag to the bmap update log redo items"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2024-58100"
     ],
     "kev": false,
@@ -14752,6 +15970,28 @@
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-99191"
+    ],
+    "kev": false,
+    "upstream": "8070ed578b6b9134e045627fb745c887a806d46e",
+    "subject": "calipso: keep BIG TCP payload_len in calipso_skbuff_setattr()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/calipso.c"
+    ],
+    "prerequisites": [
+      "9ff74d77180a netlabel: remove impossible return value in netlbl_bitmap_walk",
+      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h",
+      "8b98f34ce1d8 net: ipv6: Fix spelling mistake",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "189f164e573e Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/ipv6/calipso.c\nnet/ipv6/calipso.c:1362:17: error: implicit declaration of function \u2018ipv6_set_payload_len\u2019 [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.1",
@@ -14880,6 +16120,38 @@
       "a2fb987c0ecf ipv4: frags: remove ipq_put()",
       "eb0dfc0ef195 inet: frags: change inet_frag_kill() to defer refcount updates",
       "ca0359df45a5 inet: frags: save a pair of atomic operations in reassembly"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-139188"
+    ],
+    "kev": false,
+    "upstream": "c6648c9f3b51c5a8a3df470c1542b2aa378d88f9",
+    "subject": "net: harden qdisc_pkt_len_segs_init() against malicious GSO packets",
+    "verdict": "needs-backport",
+    "files": [
+      "net/core/dev.c"
+    ],
+    "prerequisites": [
+      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
+      "02a68a47eade net: devlink: track netdev with devlink_port assigned",
+      "bd039b5ea2a9 net/core: Allow live renaming when an interface is up",
+      "3e52fba03a20 net: introduce a helper to move notifier block to different namespace",
+      "6af645a5b2da net: net_{enable|disable}_timestamp() optimizations",
+      "1462160c7455 net: adopt try_cmpxchg() in napi_schedule_prep() and napi_complete_done()",
+      "4ffa1d1c6842 net: adopt try_cmpxchg() in napi_{enable|disable}()",
+      "fd896e38e5df net: fix napi_disable() logic error",
+      "d93607082e98 net: add netdev_sw_irq_coalesce_default_on()",
+      "9054b41c4e1b net: Fix documentation for unregister_netdevice_notifier_net",
+      "9d03ebc71a02 bpf: Rename bpf_{prog,map}_is_dev_bound to is_offloaded",
+      "2b3486bc2d23 bpf: Introduce device-bound XDP programs",
+      "3176eb82681e net: avoid irqsave in skb_defer_free_flush",
+      "9eefedd58ae1 net: add gso_ipv4_max_size and gro_ipv4_max_size per device",
+      "d3d854fd6a1d netdev-genl: create a simple family for netdev stuff"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
