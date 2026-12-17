@@ -1367,6 +1367,35 @@
       "run": null
     }
   },
+  "CVE-2026-145952": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-17",
+      "head": "6.1.195",
+      "outcome": "not-affected-needs-review",
+      "reason": "mirror_ds is set once (cmpxchg from NULL) and put only in ff_layout_free_mirror(); the layoutstats mirror ref pins it; the CHANGE re-point (d599d14a2d73) is not in this series",
+      "reviewed": "2026-12-17",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-17",
+      "head": "6.12.122",
+      "outcome": "not-affected-needs-review",
+      "reason": "mirror_ds is set once (cmpxchg from NULL) and put only in ff_layout_free_mirror(); the layoutstats mirror ref pins it; the CHANGE re-point (d599d14a2d73) is not in this series",
+      "reviewed": "2026-12-17",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-17",
+      "head": "6.18.68",
+      "outcome": "not-affected-needs-review",
+      "reason": "mirror_ds is set once (cmpxchg from NULL) and put only in ff_layout_free_mirror(); the layoutstats mirror ref pins it; the CHANGE re-point (d599d14a2d73) is not in this series",
+      "reviewed": "2026-12-17",
+      "run": null
+    }
+  },
   "CVE-2026-22983": {
     "6.1": {
       "cost": null,
