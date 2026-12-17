@@ -51,6 +51,7 @@ Give the user, per CVE:
 - the result line from the tool,
 - what the backport changes, in two or three sentences,
 - each difference from upstream, and whether its `[ Backport: ]` reason is correct,
+- the `Prerequisites checked` and `Same defect elsewhere` sections of `RESULT.md`: a listed commit marked "not needed" without a reason, or a place with the same defect left unexplained, counts as something that looks wrong,
 - anything that looks wrong or that you cannot verify.
 
 For "not affected", check the reason in `RESULT.md` against the tree in `work/<CVE>/<series>/tree`. When it is correct, add `"reviewed": "<date>"` and a one-line `"reason"` to its entry in `attempts.json`. The report then shows it as reviewed.

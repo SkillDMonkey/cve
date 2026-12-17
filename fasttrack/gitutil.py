@@ -259,6 +259,75 @@ def files_in(repo: Path, sha: str) -> list[str]:
     return patch_files(upstream_patch(repo, sha))
 
 
+_NAME = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]{2,}\b")
+_C_WORDS = set("""auto break case char const continue default do double else enum extern float for goto if inline int
+long register return short signed sizeof static struct switch typedef union unsigned void volatile while bool true false
+NULL u8 u16 u32 u64 s8 s16 s32 s64 size_t ssize_t err ret out unlikely likely""".split())
+
+
+def _changed(patch: str, sign: str) -> list[str]:
+    """The ``+`` or ``-`` lines of a patch's hunks, without the sign; file headers left out."""
+    return [line[1:] for line in patch.splitlines()
+            if line.startswith(sign) and not line.startswith(("+++ ", "--- "))]
+
+
+def new_names(patch: str, limit: int = 10) -> list[str]:
+    """Names the fix starts to use: in its added lines and not in its removed ones,
+    C keywords and the usual locals left out; the longest (most specific) first."""
+    def names(lines):
+        return set(_NAME.findall(re.sub(r"/\*.*?\*/|//.*$", "", "\n".join(lines), flags=re.M | re.S)))
+    found = names(_changed(patch, "+")) - names(_changed(patch, "-")) - _C_WORDS
+    return sorted(found, key=lambda n: (-len(n), n))[:limit]
+
+
+def behaviour_hints(repo: Path, stable_ref: str, sha: str, files: list[str], patch: str,
+                    limit: int = 15) -> tuple[list[str], list[str]]:
+    """(names, commits): the mainline commits before ``sha`` that the stable branch lacks
+    and that change lines using a name the fix relies on, in the fix's files, oldest
+    first. A backport can build and still be wrong when one of them changed what such
+    a name means (e498eb93f961 needs 03f05c4eeb7b: without it the guest hangs at boot).
+    Unlike :func:`prerequisite_hints` it does not stop at the oldest commits on the files."""
+    names = new_names(patch)
+    if not names or not files or not present(repo, sha) or is_boundary(repo, sha):
+        return names, []
+    rx = r"\b(" + "|".join(re.escape(n) for n in names) + r")\b"
+    mainline = git(repo, "log", "--no-merges", "-E", f"-G{rx}", "--format=%H%x09%s", f"{sha}^", f"^{stable_ref}",
+                   "--", *files, check=False).splitlines()
+    in_stable = set(git(repo, "log", "--no-merges", "--format=%s", stable_ref, f"^{sha}",
+                        "--", *files, check=False).splitlines())
+    out = [f"{h[:12]} {s}" for h, _, s in (line.partition("\t") for line in reversed(mainline)) if s not in in_stable]
+    return names, out[-limit:]
+
+
+def same_code_elsewhere(repo: Path, stable_ref: str, patch: str, limit: int = 8) -> dict[str, list[str]]:
+    """file → removed lines: where the lines the upstream fix removes also stand in the
+    stable tree, beyond the copies the fix itself removes. The same defect can sit in a
+    second place that upstream had already refactored away, or that the fix missed.
+    Only distinctive lines count: 25 characters or more, with a call, an index or ``->``."""
+    lines: list[str] = []
+    for raw in _changed(patch, "-"):
+        s = raw.strip()
+        if len(s) >= 25 and re.search(r"[(\[]|->", s) and not s.startswith(("/*", "*", "//")) and s not in lines:
+            lines.append(s)
+    removed: dict[tuple[str, str], int] = {}
+    current = None
+    for line in patch.splitlines():
+        if line.startswith("--- "):
+            current = line[6:].strip() if line.startswith("--- a/") else None
+        elif line.startswith("-") and current:
+            removed[(current, line[1:].strip())] = removed.get((current, line[1:].strip()), 0) + 1
+    out: dict[str, list[str]] = {}
+    for s in lines[:limit]:
+        count: dict[str, int] = {}
+        for hit in git(repo, "grep", "-F", "-c", "-e", s, stable_ref, "--", "*.c", "*.h", check=False).splitlines():
+            _, path, n = hit.rsplit(":", 2) if hit.count(":") >= 2 else ("", "", "0")
+            count[path] = int(n)
+        for path, n in sorted(count.items()):
+            if n > removed.get((path, s), 0):
+                out.setdefault(path, []).append(s)
+    return out
+
+
 def prerequisite_hints(repo: Path, stable_ref: str, sha: str, files: list[str], limit: int = 15) -> list[str]:
     """Mainline commits touching ``files`` that precede ``sha`` and are not in the
     stable branch, oldest first: the usual reason a fix will not apply.
