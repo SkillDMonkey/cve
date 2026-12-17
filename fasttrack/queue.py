@@ -53,3 +53,109 @@ def load_queue(root: Path, series: tuple[int, int]) -> list[QueuedPatch]:
         up = (m.group(1) or m.group(2)) if m else None
         out.append(QueuedPatch(series, name, up, _subject(body), body))
     return out
+
+
+# --------------------------------------------------------------------------- patches stable review dropped
+#
+# A patch can leave stable-queue in two ways. At a release, the queue moves to
+# releases/X.Y.Z/ in one commit. When review finds a problem ("drop 39 patches
+# based on RC review feedback"), the file is deleted and nothing is added. The
+# -rc review mails and the author's own posts stay on the list either way, so a
+# post alone does not show that the stable team took the patch out again: the
+# queue's history does.
+
+@dataclass
+class Drop:
+    upstream: str
+    file: str
+    commit: str
+    date: str          # YYYY-MM-DD, commit date of the drop
+
+
+def _git(repo: Path, *args: str, stdin: Optional[str] = None) -> str:
+    import subprocess
+    return subprocess.run(["git", "-C", str(repo), *args], input=stdin, capture_output=True, text=True,
+                          errors="surrogateescape", check=True).stdout
+
+
+def _blobs(repo: Path, oids: list[str]) -> list[str]:
+    """Contents of ``oids``, in order, with one ``git cat-file --batch``. In a partial
+    clone the missing blobs are fetched first in one request (as git's own lazy
+    fetch does, but for all of them at once: one by one takes minutes)."""
+    import subprocess
+    subprocess.run(["git", "-C", str(repo), "-c", "fetch.negotiationAlgorithm=noop", "fetch", "--quiet", "--no-tags",
+                    "--no-write-fetch-head", "--recurse-submodules=no", "--filter=blob:none", "--stdin", "origin"],
+                   input="\n".join(oids) + "\n", capture_output=True, text=True)   # best effort: cat-file fetches the rest
+    raw = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"], input="\n".join(oids).encode() + b"\n",
+                         capture_output=True, check=True).stdout
+    out, pos = [], 0
+    for _ in oids:
+        eol = raw.index(b"\n", pos)
+        head = raw[pos:eol].split()
+        if head[-1] == b"missing":
+            out.append("")
+            pos = eol + 1
+            continue
+        size = int(head[2])
+        out.append(raw[eol + 1:eol + 1 + size].decode("utf-8", "surrogateescape"))
+        pos = eol + 1 + size + 1
+    return out
+
+
+def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict[str, Drop]:
+    """Upstream sha → the drop, for patches whose last event in queue-X.Y/ is a removal
+    that was not a release. ``history`` is a clone of stable-queue with history (a
+    blob-less partial clone is enough: only the dropped files are read)."""
+    label = f"{series[0]}.{series[1]}"
+    released = re.compile(rf"releases/{re.escape(label)}\.\d+/(.+)$")
+    log = _git(history, "log", "--reverse", "--no-renames", "--format=@%H %cs", "--name-status",
+               ref, "--", f"queue-{label}/", "releases/")
+    commits: list[tuple[str, str, list[tuple[str, str]], set[str]]] = []
+    for line in log.splitlines():
+        if line.startswith("@"):
+            sha, day = line[1:].split()
+            commits.append((sha, day, [], set()))
+        elif line.strip() and commits:
+            status, path = line[0], line.split("\t")[-1]
+            if path.startswith(f"queue-{label}/") and not path.endswith("/series"):
+                commits[-1][2].append((status, path.split("/", 1)[1]))
+            elif status == "A" and (m := released.match(path)):
+                commits[-1][3].add(m.group(1))
+    last: dict[str, tuple[str, str, str]] = {}          # file → (event, commit, date)
+    for sha, day, queue, rel in commits:
+        for status, name in queue:
+            if status == "A":
+                last[name] = ("queued", sha, day)
+            elif status == "D":
+                last[name] = ("released" if name in rel else "dropped", sha, day)
+    gone = [(name, sha, day) for name, (event, sha, day) in last.items() if event == "dropped"]
+    if not gone:
+        return {}
+    # Blob ids come from trees; cat-file then fetches the missing blobs of a partial clone.
+    oids = _git(history, "rev-parse", *(f"{sha}^:queue-{label}/{name}" for name, sha, _ in gone)).split()
+    out: dict[str, Drop] = {}
+    for (name, sha, day), body in zip(gone, _blobs(history, oids)):
+        m = _UPSTREAM.search(body)
+        if m:
+            up = m.group(1) or m.group(2)
+            if up not in out or out[up].date < day:
+                out[up] = Drop(up, name, sha, day)
+    return out
+
+
+def post_date(body: str) -> str:
+    """YYYY-MM-DD of a posted patch's Date: header, or "" when it has none."""
+    import email.utils
+    m = re.search(r"^Date:\s*(.+)$", body, re.M)
+    try:
+        return email.utils.parsedate_to_datetime(m.group(1).strip()).strftime("%Y-%m-%d") if m else ""
+    except (TypeError, ValueError):
+        return ""
+
+
+def not_dropped(posts: list[str], drop: Optional[Drop]) -> list[str]:
+    """The posts stable review has not dropped: those newer than the drop (a fixed
+    version posted after it), or all of them when the patch was never dropped."""
+    if not drop:
+        return posts
+    return [p for p in posts if post_date(p) > drop.date]

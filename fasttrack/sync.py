@@ -89,6 +89,19 @@ def _sparse_queue(url: str, dest: Path) -> None:
     _git("-C", str(dest), "reset", "--quiet", "--hard", "FETCH_HEAD")
 
 
+def queue_history(url: str, dest: Path, days: int) -> None:
+    """stable-queue with the last ``days`` of history, without file contents: a
+    patch the stable team dropped after review shows only there (queue.dropped).
+    Commits and trees are a few MB; the few dropped files are fetched on demand."""
+    since = f"--shallow-since={days} days ago"
+    if not (dest / "objects").is_dir():
+        _git("clone", "--quiet", "--bare", "--single-branch", "--branch", BRANCH, "--filter=blob:none",
+             since, url, str(dest))
+    else:
+        _git("-C", str(dest), "remote", "set-url", "origin", url)
+        _git("-C", str(dest), "fetch", "--quiet", since, "origin", f"+refs/heads/{BRANCH}:refs/heads/{BRANCH}")
+
+
 def _shallow(url: str, dest: Path) -> None:
     if (dest / ".git").is_dir():
         _origin(dest, url)
@@ -173,7 +186,7 @@ def fetch_linux(linux: Path, url: str, series: list[str], shallow: bool = True,
 
 
 def sync(data: Path, series: list[str], urls: dict | None = None, shallow: bool = True,
-         mainline: bool = True, log=print, mainline_ref: str = "master") -> None:
+         mainline: bool = True, log=print, mainline_ref: str = "master", queue_days: int = 0) -> None:
     u = {**DEFAULTS, **(urls or {})}
     data.mkdir(parents=True, exist_ok=True)
 
@@ -181,6 +194,9 @@ def sync(data: Path, series: list[str], urls: dict | None = None, shallow: bool 
     _shallow(u["vulns"], data / "vulns")
     log("==> stable-queue.git")
     _sparse_queue(u["stable_queue"], data / "stable-queue")
+    if queue_days:
+        log(f"==> stable-queue.git history ({queue_days} days, no blobs)")
+        queue_history(u["stable_queue"], data / "stable-queue-history", queue_days)
 
     what = ([mainline_ref] if mainline else []) + [f"linux-{s}.y" for s in series]
     log(f"==> linux.git ({' + '.join(what)}{', shallow' if shallow else ''})")
