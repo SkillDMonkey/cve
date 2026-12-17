@@ -12292,6 +12292,28 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-139069"
+    ],
+    "kev": false,
+    "upstream": "f9b33ec404200c03dd490ec133b8f9bf599c5444",
+    "subject": "media: sunxi-cir: Ensure no more interrupts can occur before free",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/media/rc/sunxi-cir.c"
+    ],
+    "prerequisites": [
+      "04b5c28bb438 media: sunxi-cir: Convert to platform remove callback returning void",
+      "7c7e33b799ac media: Explicitly include correct DT includes",
+      "1f65ce65a374 media: rc: add missing io.h",
+      "b8fc42dc0657 media: Switch back to struct platform_driver::remove()",
+      "dccc0c3ddf8f media: rc: fix race between unregister and urb/irq callbacks"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-98365"
     ],
     "kev": false,
@@ -14015,38 +14037,6 @@
       "2de2669b4e52 bpf: Rename RET_PTR_TO_ALLOC_MEM",
       "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF",
       "6728aea7216c bpf: Refactor btf_struct_access"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-100007"
-    ],
-    "kev": false,
-    "upstream": "5d0e57ea8e37db3e32d1b1b7fa4f3c7a94ff8e56",
-    "subject": "ntfs: persist the dirty state after the final put_super() commits",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ntfs/super.c"
-    ],
-    "prerequisites": [
-      "aa0b42b7b4b5 ntfs: fix multiple kernel-doc warnings",
-      "6405fee9b0d0 ntfs: Remove unneeded semicolon",
-      "1e9ea7e04472 Revert \"fs: Remove NTFS classic\"",
-      "6251f0b0de7d ntfs: update super block operations",
-      "1dbe39666bf3 ntfs: Remove unneeded semicolon",
-      "040457cfeaea ntfs: add MODULE_ALIAS_FS",
-      "14f0a13ec79d ntfs: remove redundant out-of-bound checks",
-      "11f7a6d9d722 ntfs: fix default_upcase refcount underflow and UAF on fs_context teardown",
-      "d1aabc2132d2 ntfs: fix missing kstrdup() error check in ntfs_write_volume_label()",
-      "2beaa98b46c4 ntfs: restore $MFT mirror contents check",
-      "a9523a7d3b24 ntfs: free volume-wide resources on fill_super failure",
-      "8f4b6e8bda12 ntfs: only alias volume $UpCase to default on exact match",
-      "c05132077df5 ntfs: avoid heap allocation for free-cluster readahead state",
-      "cbe287fd65f1 ntfs: remove unsupported quota handling",
-      "3964169d68ed ntfs: remove unnecessary NULL checks before kfree"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

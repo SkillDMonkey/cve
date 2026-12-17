@@ -1,12 +1,5 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- added 6.18: 13 patch(es)
-- added 6.12: 31 patch(es)
-- added 6.1: 53 patch(es)
-- retired 6.1: 8 patch(es) (landed upstream or superseded)
-
 ## 6.18 (base 6.18.68, `a3c82e3f4eda`)
 
 Already in tree: 148 · Other architectures (not built): 7 · cve/ backports no longer needed: 11
@@ -1204,6 +1197,7 @@ Already in tree: 94 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-90401 | `3fe5b7c9fb72` | mainline | md: remove REQ_NOWAIT support from raid1/10/456 |
 | does not build | CVE-2026-90129 | `7e17eef04600` | mainline | virtio_balloon: quiesce balloon work before device shutdown |
 | does not build | CVE-2026-90098 | `b62793a7baee` | mainline | net: sparx5: fix sleep in atomic context in MAC table access |
+|  | CVE-2026-139069 | `f9b33ec40420` | mainline | media: sunxi-cir: Ensure no more interrupts can occur before free |
 |  | CVE-2026-139355 | `19881618ffa4` | mainline | RDMA/rxe: Hold netdev reference for transmit skbs |
 |  | CVE-2026-142933 | `00f623647c33` | mainline | wifi: mac80211: don't seed an S1G sta's last_rate |
 |  | CVE-2026-139759 | `a48daf145fed` | mainline | wifi: mac80211: don't send encap offload frames unencrypted |
@@ -1243,7 +1237,6 @@ Already in tree: 94 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139304 | `3e6d7522af2c` | mainline | bpf: Check the maps that sleepable callbacks use |
 |  | CVE-2026-139299 | `5bdd61e98da5` | mainline | bpf: Free what map_free() unlinks for sleepable readers |
 |  | CVE-2026-139296 | `f693030a187b` | mainline | bpf: Keep values of a dead owner for sleepable programs |
-|  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
 |  | CVE-2026-146061 | `3f5836568741` | mainline | ntfs: bound the adjacent cluster in MFT bitmap extension |
 |  | CVE-2026-146060 | `4d179eeb91a0` | mainline | ntfs: fix rollback after MFT bitmap run coalescing |
 |  | CVE-2026-146155 | `8506a8031ebf` | mainline | ntfs: validate and reserve bad clusters at mount |

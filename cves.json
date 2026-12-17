@@ -6066,6 +6066,13 @@
   "CVE-2026-100007": {
     "6.18": [
       {
+        "status": "in-tree",
+        "upstream": "7ffa8f3d3023",
+        "source": "mainline",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
+        "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9"
+      },
+      {
         "status": "not-affected",
         "upstream": "5d0e57ea8e37",
         "source": "mainline",
@@ -6075,14 +6082,12 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
-        "upstream": "5d0e57ea8e37",
+        "status": "in-tree",
+        "upstream": "7ffa8f3d3023",
         "source": "mainline",
         "subject": "ntfs: persist the dirty state after the final put_super() commits",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.1": [
+        "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
+      },
       {
         "status": "needs-backport",
         "upstream": "5d0e57ea8e37",
@@ -6313,6 +6318,17 @@
         "source": "mainline",
         "subject": "ARM: imx: Fix suspend/resume crash with Clang CFI",
         "patch": "patches/6.12/0061-242757d109bd-arm-imx-fix-suspend-resume-crash-with-clang-cfi.patch"
+      }
+    ]
+  },
+  "CVE-2026-139069": {
+    "6.1": [
+      {
+        "status": "needs-backport",
+        "upstream": "f9b33ec40420",
+        "source": "mainline",
+        "subject": "media: sunxi-cir: Ensure no more interrupts can occur before free",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
   },
@@ -14585,7 +14601,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9"
       },
       {
@@ -14601,7 +14617,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
       },
       {
@@ -14619,7 +14635,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9"
       },
       {
@@ -14635,7 +14651,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
       },
       {
@@ -14653,7 +14669,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9"
       },
       {
@@ -14669,7 +14685,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
       },
       {
@@ -14687,7 +14703,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9"
       },
       {
@@ -14703,7 +14719,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
       },
       {
@@ -16006,7 +16022,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9"
       },
       {
@@ -16022,7 +16038,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
       },
       {
@@ -16040,7 +16056,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "fs/ntfs (classic) not in 6.18; removed in 6.9"
       },
       {
@@ -16056,7 +16072,7 @@
         "status": "in-tree",
         "upstream": "7ffa8f3d3023",
         "source": "mainline",
-        "subject": "ntfs: reject non-resident records for resident-only attributes",
+        "subject": "ntfs: persist the dirty state after the final put_super() commits",
         "reason": "classic fs/ntfs not in 6.12; removed in 6.9; classic fs/ntfs not in 6.12; only ntfs3"
       },
       {
