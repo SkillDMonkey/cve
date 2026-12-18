@@ -3436,6 +3436,36 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-80670"
+    ],
+    "kev": false,
+    "upstream": "5484b43a0ec8231c36fba6ead654cb72dbba8b8f",
+    "subject": "perf tools: Use perf_env__get_cpu_topology() in machine__resolve()",
+    "verdict": "needs-backport",
+    "files": [
+      "tools/perf/util/event.c"
+    ],
+    "prerequisites": [
+      "f13bc61b2e37 perf report: Add machine parallelism",
+      "61b6b31c2f51 perf report: Add parallelism filter",
+      "ee1cffbe24e7 perf report: Add latency output field",
+      "208c0e168344 perf record: Add 8-byte aligned event type PERF_RECORD_COMPRESSED2",
+      "e8718f9866e5 perf script: Print PERF_AUX_FLAG_COLLISION flag",
+      "f19860ea9477 perf tools: display the new PERF_RECORD_BPF_METADATA event",
+      "fccaaf6fbbc5 perf build-id: Change sprintf functions to snprintf",
+      "f4e3381648be perf tools: Minimal DEFERRED_CALLCHAIN support",
+      "c3030995f23b perf sched stats: Add record and rawdump support",
+      "55657d7ac8ca perf sched stats: Add schedstat v16 support",
+      "805da27252a2 perf sched stats: Add schedstat v17 support",
+      "c4e3a00356ff perf map_symbol: Switch from holding maps to holding thread",
+      "fbfb858552fb perf tools: Use calloc() where applicable"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-80899"
     ],
     "kev": false,
@@ -4140,6 +4170,38 @@
       "89a33de31494 Bluetooth: btintel_pcie: Fix potential race condition in firmware download",
       "6851a0c228fc Bluetooth: hci_dev: replace 'quirks' integer by 'quirk_flags' bitmap",
       "256ab9520d15 Bluetooth: btintel_pcie: Support Function level reset"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-98924"
+    ],
+    "kev": false,
+    "upstream": "7459c021874246c196f397686e100702f059b9e7",
+    "subject": "fs: avoid repeated scans in evict_inodes()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/inode.c"
+    ],
+    "prerequisites": [
+      "4e40eff0b573 fs: add infrastructure for multigrain timestamps",
+      "7f2c86cba3c5 fs: handle delegated timestamps in setattr_copy_mgtime",
+      "c86e3c47187a fs: tracepoints around multigrain timestamp events",
+      "73a47cf40f84 fs: add percpu counters for significant multigrain timestamp events",
+      "c2986387430a vfs: inode insertion kdoc corrections",
+      "80d3ab22277e fs/inode: Fix a typo",
+      "fb56fdf8b9a2 mm/list_lru: split the lock to per-cgroup scope",
+      "da0c02516c50 mm/list_lru: simplify the list_lru walk callback function",
+      "45c9faf50665 vfs: make evict() use smp_mb__after_spinlock instead of smp_mb",
+      "9fed2c0f2f07 fs: reduce pointer chasing in is_mgtime() test",
+      "1751f872cc97 treewide: const qualify ctl_tables where applicable",
+      "8b17e540969a vfs: add initial support for CONFIG_DEBUG_VFS",
+      "1479be62582d vfs: inline new_inode_pseudo() and de-staticize alloc_inode()",
+      "93fd0d46cbf7 vfs: Remove invalidate_inodes()",
+      "eb7e453a8300 fs: drop the lock trip around I_NEW wake up in evict()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -11318,6 +11380,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-80670"
+    ],
+    "kev": false,
+    "upstream": "5484b43a0ec8231c36fba6ead654cb72dbba8b8f",
+    "subject": "perf tools: Use perf_env__get_cpu_topology() in machine__resolve()",
+    "verdict": "needs-backport",
+    "files": [
+      "tools/perf/util/event.c"
+    ],
+    "prerequisites": [
+      "5ab6d715c32f perf maps: Add functions to access maps",
+      "63df0e4bc368 perf map: Add accessor for dso",
+      "78a1f7cd9000 perf map: Add helper for ->map_ip() and ->unmap_ip()",
+      "ec417ad4c691 perf map: Changes to reference counting",
+      "ea0c52399d99 perf util: Move perf_guest/host declarations",
+      "4b87406a3b59 perf stat record: Save cache level information",
+      "ee84a3032b74 perf thread: Add accessor functions for thread",
+      "620be847f459 perf addr_location: Move to its own header",
+      "0dd5041c9a0e perf addr_location: Add init/exit/copy functions",
+      "bffb5b0c0976 perf map/maps/thread: Changes to reference counting",
+      "36cee69f572c perf tools: Do not remove addr_location.thread in thread__find_map()",
+      "f9dd531c5b82 perf symbols: Add kallsyms__get_symbol_start()",
+      "1a27fc01700f perf record: Lazy load kernel symbols",
+      "42fd623b58db perf maps: Get map before returning in maps__find",
+      "ee756ef7491e perf dso: Add reference count checking and accessor functions"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-63816"
     ],
     "kev": false,
@@ -12295,6 +12389,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-98924"
+    ],
+    "kev": false,
+    "upstream": "7459c021874246c196f397686e100702f059b9e7",
+    "subject": "fs: avoid repeated scans in evict_inodes()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/inode.c"
+    ],
+    "prerequisites": [
+      "3aca47127a64 fs: drop useless condition from inode_needs_update_time",
+      "a2bd096fb2d7 fs: use type safe idmapping helpers",
+      "5970e15dbcfe filelock: move file locking definitions to separate header file",
+      "abf08576afe3 fs: port vfs_*() helpers to struct mnt_idmap",
+      "4609e1f18e19 fs: port ->permission() to pass mnt_idmap",
+      "f2d40141d5d9 fs: port inode_init_owner() to mnt_idmap",
+      "01beba7957a2 fs: port inode_owner_or_capable() to mnt_idmap",
+      "9452e93e6dae fs: port privilege checking helpers to mnt_idmap",
+      "e67fe63341b8 fs: port i_{g,u}id_into_vfs{g,u}id() to mnt_idmap",
+      "c14329d39f2d fs: port fs{g,u}id helpers to mnt_idmap",
+      "d98ffa1aca26 Update relatime comments to include equality",
+      "c7b23b68e2aa mm: vmscan: refactor updating current->reclaim_state",
+      "bda2795a630b fs: remove the special !CONFIG_BLOCK def_blk_fops",
+      "2454ad83b90a fs: Restrict lock_two_nondirectories() to non-directory inodes",
+      "33ab231f83cc fs: don't assume arguments are non-NULL"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139673"
     ],
     "kev": false,
@@ -12829,6 +12955,38 @@
       "444aa2c58cb3 block: pass a gendisk on bdev_check_media_change",
       "d32e2bf83791 block: pass a gendisk to ->open",
       "ae220766d87c block: remove the unused mode argument to ->release"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-99360"
+    ],
+    "kev": false,
+    "upstream": "14996e662f3b734427e2d645cacffc27b779f7d1",
+    "subject": "NFSD: Set nn->cld_net before registering the cld pipe",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/nfsd/nfs4recover.c"
+    ],
+    "prerequisites": [
+      "abf08576afe3 fs: port vfs_*() helpers to struct mnt_idmap",
+      "74fd48739d04 nfsd: new Kconfig option for legacy client tracking",
+      "18a5450684c3 NFSD: Fix nfsdcld warning",
+      "985eeae9c874 nfsd: use clear_and_wake_up_bit()",
+      "5559c157b799 nfsd: enforce upper limit for namelen in __cld_pipe_inprogress_downcall()",
+      "0a670e151a71 tree-wide: s/override_creds()/override_creds_light(get_new_cred())/g",
+      "f905e00904cc tree-wide: s/revert_creds()/put_cred(revert_creds_light())/g",
+      "6771e004b409 tree-wide: s/override_creds_light()/override_creds()/g",
+      "51c0bcf0973a tree-wide: s/revert_creds_light()/revert_creds()/g",
+      "dfce6a462a94 nfs/nfs4recover: avoid pointless cred reference count bump",
+      "de71d4e211ed nfsd: fix legacy client tracking initialization",
+      "c54b386969a5 VFS: Change vfs_mkdir() to return the dentry.",
+      "8ad924847113 nfsd: Use lookup_one() rather than lookup_one_len()",
+      "c2c90a8b2620 nfsd: use SHA-256 library API instead of crypto_shash API",
+      "bccea4ed060f rpc_unlink(): saner calling conventions"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
