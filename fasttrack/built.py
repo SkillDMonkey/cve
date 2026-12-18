@@ -82,6 +82,8 @@ class Built:
                 continue
             if not f.endswith(SOURCES):
                 return None                      # Kconfig, Makefile, dts...: the lists do not decide those
+            if not gitutil.ok(repo, "cat-file", "-e", f"{ref}:{f}"):
+                return None                      # not in this series (renamed, or mainline only): we cannot tell
             if self.used(repo, ref, f, set()):
                 return None
             if f.rsplit("/", 1)[-1] in self.armbian_includes:
