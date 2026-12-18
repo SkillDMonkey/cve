@@ -395,8 +395,13 @@ def cmd_dropped(args) -> int:
         meta = out / "patches" / s / "fasttrack.json"
         if not meta.exists():
             continue
+        try:
+            series_drops = drops(s)
+        except (OSError, subprocess.CalledProcessError) as e:     # as in cve: report it, go on with the rest
+            print(f"{s}: stable-queue history not read ({e}); not checked", file=sys.stderr)
+            continue
         for p in json.loads(meta.read_text()).get("patches", []):
-            d = drops(s).get(p.get("upstream", "")) if p.get("source") == "stable-list" else None
+            d = series_drops.get(p.get("upstream", "")) if p.get("source") == "stable-list" else None
             if d:
                 rows.append({"series": s, "patch": p.get("filename", ""), "upstream": d.upstream,
                              "backport": p.get("backport", ""), "dropped": d.date, "queue_file": d.file,

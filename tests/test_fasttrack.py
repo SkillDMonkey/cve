@@ -794,6 +794,29 @@ class TestDropped(Fixture):
     def test_cli_without_history(self):
         self.assertEqual(cli.main(["--config", str(self.cfg), "dropped"]), 2)
 
+    def test_drop_at_the_shallow_boundary_is_skipped(self):
+        self.history()
+        h = self.data / "stable-queue-history"
+        sh(self.tmp, "rm", "-rf", str(h))
+        sh(self.tmp, "git", "clone", "-q", "--bare", "--shallow-since=2026-10-06",
+           f"file://{self.tmp / 'sq-src'}", str(h))                  # the drop commit has no parent here
+        self.assertEqual(queue.dropped(h, (6, 18)), {})
+        d = self.out / "patches" / "6.18"
+        d.mkdir(parents=True)
+        (d / "fasttrack.json").write_text(json.dumps({"patches": [
+            {"filename": "0001-baz.patch", "upstream": self.C, "source": "stable-list"}]}))
+        self.assertEqual(cli.main(["--config", str(self.cfg), "dropped"]), 0)
+
+    def test_cli_dropped_goes_on_when_history_cannot_be_read(self):
+        from unittest import mock
+        self.history()
+        d = self.out / "patches" / "6.18"
+        d.mkdir(parents=True)
+        (d / "fasttrack.json").write_text(json.dumps({"patches": [
+            {"filename": "0001-baz.patch", "upstream": self.C, "source": "stable-list"}]}))
+        with mock.patch("fasttrack.queue.dropped", side_effect=subprocess.CalledProcessError(128, "git")):
+            self.assertEqual(cli.main(["--config", str(self.cfg), "dropped"]), 0)
+
 
 class FakeBuilder(build.Builder):
     """Compile check without make: a .c file "fails" when it contains ``broken``."""
@@ -1146,14 +1169,16 @@ class TestHints(Fixture):
 
     def test_work_package_carries_checks_and_skills(self):
         (self.repo / "agents" / "skills" / "stable-tag").mkdir(parents=True)
-        commit(self.repo, "agents: add skills", **{"agents/skills/stable-tag/SKILL.md": "---\nname: stable-tag\n---\n"})
+        commit(self.repo, "agents: add skills", **{"agents/skills/stable-tag/SKILL.md":
+               "---\nname: stable-tag\nallowed-tools:\n  - Bash\n  - WebFetch\ndescription: tags\n---\nbody\n"})
         sh(self.tmp, "git", "-C", str(self.data / "linux"), "fetch", "-q", str(self.repo),
            "+refs/heads/master:refs/remotes/origin/master")
         self.out.mkdir()
         cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0003", "--package"])
         wdir = self.out / "work" / "CVE-2026-0003" / "6.18"
         brief = (wdir / "BRIEF.md").read_text()
-        self.assertTrue((wdir / ".claude" / "skills" / "stable-tag" / "SKILL.md").exists())
+        self.assertEqual((wdir / ".claude" / "skills" / "stable-tag" / "SKILL.md").read_text(),
+                         "---\nname: stable-tag\ndescription: tags\n---\nbody\n")   # no allowed-tools
         self.assertIn("are in `.claude/skills/` (`stable-tag`)", brief)
         self.assertIn("## Prerequisites checked", brief)
         self.assertIn("## Same defect elsewhere", brief)

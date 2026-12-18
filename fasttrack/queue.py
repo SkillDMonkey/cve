@@ -131,9 +131,22 @@ def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict
     if not gone:
         return {}
     # Blob ids come from trees; cat-file then fetches the missing blobs of a partial clone.
-    oids = _git(history, "rev-parse", *(f"{sha}^:queue-{label}/{name}" for name, sha, _ in gone)).split()
+    revs = [f"{sha}^:queue-{label}/{name}" for name, sha, _ in gone]
+    try:
+        oids = _git(history, "rev-parse", *revs).split()
+    except subprocess.CalledProcessError:
+        # A drop commit at the shallow boundary has no parent here: skip that file, read the rest.
+        oids = []
+        for rev in revs:
+            try:
+                oids.append(_git(history, "rev-parse", "--verify", "--quiet", rev).strip())
+            except subprocess.CalledProcessError:
+                oids.append("")
+    readable = [(g, oid) for g, oid in zip(gone, oids) if oid]
+    if not readable:
+        return {}
     out: dict[str, Drop] = {}
-    for (name, sha, day), body in zip(gone, _blobs(history, oids)):
+    for (name, sha, day), body in zip([g for g, _ in readable], _blobs(history, [oid for _, oid in readable])):
         m = _UPSTREAM.search(body)
         if m:
             up = m.group(1) or m.group(2)

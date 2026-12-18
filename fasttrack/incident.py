@@ -416,7 +416,27 @@ def _agent_skills(repo: Path, wdir: Path) -> list[str]:
     dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
         tar.extractall(dest, **({"filter": "data"} if hasattr(tarfile, "data_filter") else {}))
+    for skill in dest.glob("*/SKILL.md"):
+        skill.write_text(_without_allowed_tools(skill.read_text()))
     return sorted(p.parent.name for p in dest.glob("*/SKILL.md"))
+
+
+def _without_allowed_tools(text: str) -> str:
+    """``text`` without ``allowed-tools`` in its front matter: with ``Skill`` allowed, a
+    skill could otherwise grant Claude more tools than ``claude_cmd`` lists."""
+    m = re.match(r"---\n(.*?\n)---\n", text, re.S)
+    if not m:
+        return text
+    kept, skipping = [], False
+    for line in m.group(1).splitlines(keepends=True):
+        if re.match(r"allowed-tools\s*:", line):
+            skipping = True                      # the key and its indented or "- " continuation lines
+            continue
+        if skipping and (line[:1] in (" ", "\t") or line.lstrip().startswith("- ")):
+            continue
+        skipping = False
+        kept.append(line)
+    return "---\n" + "".join(kept) + "---\n" + text[m.end():]
 
 
 def run_claude(wdir: Path, cmd: Optional[list[str]] = None, timeout: int = 3600) -> int:
