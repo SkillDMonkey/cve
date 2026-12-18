@@ -10407,6 +10407,44 @@
       "backport": "CVE-2026-139296/6.1",
       "bug_commits": [],
       "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "5bdd61e98da5468140aff5b5abc0e8544deaf2ee",
+      "subject": "bpf: Free what map_free() unlinks for sleepable readers",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139299"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0534-5bdd61e98da5-bpf-free-what-map-free-unlinks-for-sleepable-readers.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139299/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "3e6d7522af2cd1b8bf135ee7df6ca962986f44d6",
+      "subject": "bpf: Check the maps that sleepable callbacks use",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139304"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0535-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139304/6.1",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

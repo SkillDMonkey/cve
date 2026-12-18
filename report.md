@@ -1,10 +1,16 @@
 # Kernel security fast-track
 
+**Events this run**
+
+- added 6.18: 1 patch(es)
+- added 6.12: 2 patch(es)
+- added 6.1: 2 patch(es)
+
 ## 6.18 (base 6.18.68, `a3c82e3f4eda`)
 
 Already in tree: 148 · Other architectures (not built): 7 · cve/ backports no longer needed: 11
 
-### Included (110)
+### Included (111)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -118,8 +124,9 @@ Already in tree: 148 · Other architectures (not built): 7 · cve/ backports no 
 |  | CVE-2026-139296 | `f693030a187b` | claude | bpf: Keep values of a dead owner for sleepable programs |
 |  | CVE-2026-143299 | `e498eb93f961` | claude | virtio_ring: use shadow flags when detaching split descriptors |
 |  | CVE-2026-143728 | `3b112e854286` | claude | btrfs: fix a race between reflink and compressed writes |
+|  | CVE-2026-139304 | `3e6d7522af2c` | claude | bpf: Check the maps that sleepable callbacks use |
 
-### Needs a backport (34)
+### Needs a backport (33)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -136,7 +143,6 @@ Already in tree: 148 · Other architectures (not built): 7 · cve/ backports no 
 |  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
 |  | CVE-2026-139310 | `070a96b2a98f` | mainline | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
-|  | CVE-2026-139304 | `3e6d7522af2c` | mainline | bpf: Check the maps that sleepable callbacks use |
 |  | CVE-2026-146061 | `3f5836568741` | mainline | ntfs: bound the adjacent cluster in MFT bitmap extension |
 |  | CVE-2026-146060 | `4d179eeb91a0` | mainline | ntfs: fix rollback after MFT bitmap run coalescing |
 |  | CVE-2026-146155 | `8506a8031ebf` | mainline | ntfs: validate and reserve bad clusters at mount |
@@ -227,7 +233,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no longer needed: 13
 
-### Included (214)
+### Included (216)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -445,8 +451,10 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-99975 | `10463bcd4349` | claude | fbcon: Include font geometry in the rotated font cache |
 |  | CVE-2026-139193 | `69a75e4f3776` | claude | cgroup/cpuset: Properly compute effective xcpus in update_parent_effective_cpumask() |
 |  | CVE-2026-139296 | `f693030a187b` | claude | bpf: Keep values of a dead owner for sleepable programs |
+|  | CVE-2026-139299 | `5bdd61e98da5` | claude | bpf: Free what map_free() unlinks for sleepable readers |
+|  | CVE-2026-139304 | `3e6d7522af2c` | claude | bpf: Check the maps that sleepable callbacks use |
 
-### Needs a backport (77)
+### Needs a backport (75)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -484,8 +492,6 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-99447 | `0b591332a2bd` | mainline | spi: spi-pci1xxxx: quiesce DMA engines on transfer timeout |
 |  | CVE-2026-139310 | `070a96b2a98f` | mainline | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
-|  | CVE-2026-139304 | `3e6d7522af2c` | mainline | bpf: Check the maps that sleepable callbacks use |
-|  | CVE-2026-139299 | `5bdd61e98da5` | mainline | bpf: Free what map_free() unlinks for sleepable readers |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
 |  | CVE-2026-146061 | `3f5836568741` | mainline | ntfs: bound the adjacent cluster in MFT bitmap extension |
 |  | CVE-2026-146060 | `4d179eeb91a0` | mainline | ntfs: fix rollback after MFT bitmap run coalescing |
@@ -638,7 +644,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 94 · Other architectures (not built): 18 · cve/ backports no longer needed: 24
 
-### Included (533)
+### Included (535)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1175,8 +1181,10 @@ Already in tree: 94 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139226 | `228e21764b38` | claude | Drivers: hv: Run VMBus kexec cleanup from syscore shutdown |
 |  | CVE-2026-139296 | `af66bfd3c853` | claude | bpf: Optimize the free of inner map |
 |  | CVE-2026-139296 | `f693030a187b` | claude | bpf: Keep values of a dead owner for sleepable programs |
+|  | CVE-2026-139299 | `5bdd61e98da5` | claude | bpf: Free what map_free() unlinks for sleepable readers |
+|  | CVE-2026-139304 | `3e6d7522af2c` | claude | bpf: Check the maps that sleepable callbacks use |
 
-### Needs a backport (126)
+### Needs a backport (124)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1243,8 +1251,6 @@ Already in tree: 94 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139310 | `070a96b2a98f` | mainline | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-139308 | `8e83d5359644` | mainline | bpf: Fix stale offload->prog pointer after realloc |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
-|  | CVE-2026-139304 | `3e6d7522af2c` | mainline | bpf: Check the maps that sleepable callbacks use |
-|  | CVE-2026-139299 | `5bdd61e98da5` | mainline | bpf: Free what map_free() unlinks for sleepable readers |
 |  | CVE-2026-146061 | `3f5836568741` | mainline | ntfs: bound the adjacent cluster in MFT bitmap extension |
 |  | CVE-2026-146060 | `4d179eeb91a0` | mainline | ntfs: fix rollback after MFT bitmap run coalescing |
 |  | CVE-2026-146155 | `8506a8031ebf` | mainline | ntfs: validate and reserve bad clusters at mount |

@@ -1131,40 +1131,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-139304"
-    ],
-    "kev": false,
-    "upstream": "3e6d7522af2cd1b8bf135ee7df6ca962986f44d6",
-    "subject": "bpf: Check the maps that sleepable callbacks use",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "include/linux/bpf_verifier.h",
-      "kernel/bpf/verifier.c"
-    ],
-    "prerequisites": [
-      "f233d4855918 bpf: Refactor storage_get_func_atomic to generic non_sleepable flag",
-      "4c97c4b149a0 bpf: Extract internal structs validation logic into helpers",
-      "ec8e3e27a140 bpf: mark mm->owner as __safe_rcu_or_null",
-      "7484e7cd8ab1 bpf: mark vma->{vm_mm,vm_file} as __safe_trusted_or_null",
-      "531b87d865eb bpf: widen dynptr size/offset to 64 bit",
-      "9cba966f1c55 bpf: verifier: centralize const dynptr check in unmark_stack_slots_dynptr()",
-      "8d8771dc03e4 bpf: add plumbing for file-backed dynptr",
-      "d869d56ca848 bpf: verifier: refactor kfunc specialization",
-      "2c52e8943a43 bpf: dispatch to sleepable file dynptr",
-      "d43ad9da8052 bpf: Skip bounds adjustment for conditional jumps on same scalar register",
-      "b4ce5923e780 bpf, x86: add new map type: instructions array",
-      "30ec0ec09bf5 bpf: support instructions arrays with constants blinding",
-      "493d9e0d6083 bpf, x86: add support for indirect jumps",
-      "e5d2e34e726b bpf: Add missing checks to avoid verbose verifier log",
-      "4f7bc83b9837 bpf: verifier: Move desc->imm setup to sort_kfunc_descs_by_imm_off()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-100007"
     ],
     "kev": false,
@@ -5012,72 +4978,6 @@
     "kev": false,
     "upstream": "bd897919e4dc18bbfdfc58b696fb948b8bc2c79a",
     "subject": "bpf: Link the first element after its storage is published",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/bpf/bpf_local_storage.c"
-    ],
-    "prerequisites": [
-      "b9a5a07aeaa2 bpf: Add \"bool swap_uptrs\" arg to bpf_local_storage_update() and bpf_selem_alloc()",
-      "5bd5bab76669 bpf: Postpone bpf_selem_free() in bpf_selem_unlink_storage_nolock()",
-      "9bac675e6368 bpf: Postpone bpf_obj_free_fields to the rcu callback",
-      "ba512b00e5ef bpf: Add uptr support in the map_value of the task local storage.",
-      "090d7f2e640b bpf: Disable migration in bpf_selem_free_rcu",
-      "4b7e7cd1c105 bpf: Disable migration before calling ops->map_free()",
-      "2269b32ab00e bpf: Remove migrate_{disable|enable} from bpf_selem_alloc()",
-      "4855a75ebf48 bpf: Remove migrate_{disable|enable} from bpf_local_storage_alloc()",
-      "7b984359e097 bpf: Remove migrate_{disable|enable} from bpf_local_storage_free()",
-      "d86088e2c35d bpf: Remove migrate_{disable|enable} from bpf_selem_free()",
-      "d83caf7c8dad bpf: add btf_type_is_i{32,64} helpers",
-      "0e854e553569 bpf: Always charge/uncharge memory when allocating/unlinking storage elements",
-      "e76a33e1c718 bpf: Remove smap argument from bpf_selem_free()",
-      "39a460c4253e bpf: Save memory alloction info in bpf_local_storage",
-      "f484f4a3e058 bpf: Replace bpf memory allocator with kmalloc_nolock() in local storage"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139304"
-    ],
-    "kev": false,
-    "upstream": "3e6d7522af2cd1b8bf135ee7df6ca962986f44d6",
-    "subject": "bpf: Check the maps that sleepable callbacks use",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "include/linux/bpf_verifier.h",
-      "kernel/bpf/verifier.c"
-    ],
-    "prerequisites": [
-      "da7d71bcb063 bpf: Use KF_FASTCALL to mark kfuncs supporting fastcall contract",
-      "5bd48a3a14df bpf: fix argument type in bpf_loop documentation",
-      "a992d7a39791 mm/bpf: Add bpf_get_kmem_cache() kfunc",
-      "1cb80d9e93f8 bpf: Support __uptr type tag in BTF",
-      "99dde42e3749 bpf: Handle BPF_UPTR in verifier",
-      "ba512b00e5ef bpf: Add uptr support in the map_value of the task local storage.",
-      "61c6fefa92bb bpf: decouple BPF link/attach hook and BPF program sleepable semantics",
-      "d402755ced2e bpf: Unify resource leak checks",
-      "d920179b3d48 bpf: Add support for uprobe multi session attach",
-      "f6b9a69a9e56 bpf: Refactor active lock management",
-      "ae6e3a273f59 bpf: Drop special callback reference handling",
-      "213a695297e1 bpf: Replace the document for PTR_TO_BTF_ID_OR_NULL",
-      "e00931c02568 bpf: Enable private stack for eligible subprogs",
-      "7d1cd70d4b16 bpf, x86: Support private stack in jit",
-      "5bd36da1e37e bpf: Support private stack for struct_ops progs"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139299"
-    ],
-    "kev": false,
-    "upstream": "5bdd61e98da5468140aff5b5abc0e8544deaf2ee",
-    "subject": "bpf: Free what map_free() unlinks for sleepable readers",
     "verdict": "needs-backport",
     "files": [
       "kernel/bpf/bpf_local_storage.c"
@@ -13718,72 +13618,6 @@
     "kev": false,
     "upstream": "bd897919e4dc18bbfdfc58b696fb948b8bc2c79a",
     "subject": "bpf: Link the first element after its storage is published",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/bpf/bpf_local_storage.c"
-    ],
-    "prerequisites": [
-      "d39d1445d377 bpf: Use rcu_trace_implies_rcu_gp() in local storage map",
-      "e8b02296a6b8 bpf: Avoid taking spinlock in bpf_task_storage_get if potential deadlock is detected",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "9db44fdd8105 bpf: Support kptrs in local storage maps",
-      "e768e3c5aab4 bpf: Use separate RCU callbacks for freeing selem",
-      "7490b7f1c02e bpf, net: bpf_local_storage memory usage",
-      "4cbd23cc92c4 bpf: Move a few bpf_local_storage functions to static scope",
-      "2ffcb6fc5017 bpf: Refactor codes into bpf_local_storage_destroy",
-      "121f31f3e00d bpf: Remove the preceding __ from __bpf_selem_unlink_storage",
-      "fc6652aab6ad bpf: Remember smap in bpf_local_storage",
-      "a47eabf216f7 bpf: Repurpose use_trace_rcu to reuse_now in bpf_local_storage",
-      "c609981342dc bpf: Remove bpf_selem_free_fields*_rcu",
-      "f8ccf30c179e bpf: Add bpf_selem_free_rcu callback",
-      "c0d63f309186 bpf: Add bpf_selem_free()",
-      "1288aaa2786b bpf: Add bpf_local_storage_rcu callback"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139304"
-    ],
-    "kev": false,
-    "upstream": "3e6d7522af2cd1b8bf135ee7df6ca962986f44d6",
-    "subject": "bpf: Check the maps that sleepable callbacks use",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "include/linux/bpf_verifier.h",
-      "kernel/bpf/verifier.c"
-    ],
-    "prerequisites": [
-      "9ef40974a82a bpf: Allow ringbuf memory to be used as map key",
-      "d1673304097c bpf: Consider all mem_types compatible for map_{key,value} args",
-      "0593dd34e534 bpf: Append _recur naming to the bpf_task_storage helper proto",
-      "4279adb094a1 bpf: Add new bpf_task_storage_get proto with no deadlock detection",
-      "8a7dac37f27a bpf: Add new bpf_task_storage_delete proto with no deadlock detection",
-      "c4bcfb38a95e bpf: Implement cgroup storage available to non-cgroup-attached bpf progs",
-      "b6d207999c35 bpf: Fix a typo in comment for DFS algorithm",
-      "a28ace782e68 bpf: Drop reg_type_may_be_refcounted_or_null",
-      "aa3496accc41 bpf: Refactor kptr_off_tab into btf_record",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "f71b2f64177a bpf: Refactor map->off_arr handling",
-      "2d577252579b bpf: Remove BPF_MAP_OFF_ARR_MAX",
-      "e5feed0f64f7 bpf: Fix copy_map_value, zero_map_value",
-      "f0c5941ff5b2 bpf: Support bpf_list_head in map values",
-      "2de2669b4e52 bpf: Rename RET_PTR_TO_ALLOC_MEM"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139299"
-    ],
-    "kev": false,
-    "upstream": "5bdd61e98da5468140aff5b5abc0e8544deaf2ee",
-    "subject": "bpf: Free what map_free() unlinks for sleepable readers",
     "verdict": "needs-backport",
     "files": [
       "kernel/bpf/bpf_local_storage.c"
