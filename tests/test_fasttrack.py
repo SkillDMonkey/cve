@@ -265,7 +265,9 @@ class TestBuilt(Fixture):
                 (w / "lists" / f"{s}--{c}--{a}.txt").write_text("drv/a.c\n")
                 (w / "build" / "config" / "kernel" / f"{c}.config").write_text("REWRITTEN\n")   # the framework does this
 
+        bases = {"6.18": "b618", "7.3": "b73"}
         with unittest.mock.patch.object(bf, "inventory", lambda *a: (targets, [])), \
+             unittest.mock.patch.object(bf, "series_base", lambda s: bases[s]), \
              unittest.mock.patch.object(bf, "series_from_config", lambda: ["6.18", "7.3"]):
             r = bf.update(work, out, make_lists=make)
             self.assertEqual((r["made"], made), (["6.18--linux-a-current--arm64", "7.3--linux-b-edge--armhf"], ["linux-a-current", "linux-b-edge"]))
@@ -275,11 +277,39 @@ class TestBuilt(Fixture):
             self.assertEqual(bf.update(work, out, dry_run=True)["remake"], ["7.3--linux-b-edge--armhf"])
             r = bf.update(work, out, make_lists=make)
             self.assertEqual(made, ["linux-b-edge"])
+            # weekly moved 6.18 to another kernel: its lists are made again, 7.3's are not
+            bases["6.18"] = "c618"
+            made.clear()
+            bf.update(work, out, make_lists=make)
+            self.assertEqual(made, ["linux-a-current"])
         idx = json.loads((out / "index.json").read_text())
         self.assertTrue(idx["series"]["7.3"]["complete"])
         self.assertEqual((out / "armbian-includes.txt").read_text(), "armbian.h\n")
         b = built.load(out, "7.3")
         self.assertEqual((b.files, b.arches), ({"drv/a.c"}, {"arm"}))
+        self.assertEqual((idx["weekly_bases"], idx["lists"]["6.18--linux-a-current--arm64"]["series_base"]),
+                         ({"6.18": "c618", "7.3": "b73"}, "c618"))
+
+    def test_built_files_inventory_from_image_info(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("built_files", Path(__file__).resolve().parent.parent / "scripts" / "built-files.py")
+        bf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bf)
+        stable = "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git"
+
+        def entry(board, branch, ok=True, **out):
+            return {"config_ok": ok, "in": {"vars": {"BOARD": board, "BRANCH": branch}}, "out": out}
+
+        f = self.tmp / "image-info.json"
+        f.write_text(json.dumps([
+            entry("a", "current", KERNELSOURCE=stable, KERNEL_MAJOR_MINOR="6.18", LINUXCONFIG="linux-x-current", ARCH="arm64"),
+            entry("b", "current", KERNELSOURCE=stable, KERNEL_MAJOR_MINOR="6.18", LINUXCONFIG="linux-x-current", ARCH="arm64"),
+            entry("c", "vendor", KERNELSOURCE="https://github.com/vendor/linux", KERNEL_MAJOR_MINOR="6.1", LINUXCONFIG="linux-v", ARCH="arm64"),
+            entry("d", "edge", KERNELSOURCE=stable, KERNEL_MAJOR_MINOR="7.4", LINUXCONFIG="linux-y-edge", ARCH="arm64"),
+            entry("e", "edge", ok=False)]))
+        targets, failed = bf.inventory(["6.18", "6.1"], str(f))
+        self.assertEqual(targets, {("6.18", "linux-x-current", "arm64"): ("a", "current")})
+        self.assertEqual(failed, ["e edge"])
 
 
 class TestPatchFiles(unittest.TestCase):
