@@ -7066,49 +7066,84 @@
   "CVE-2026-139299": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5bdd61e98da5",
         "source": "mainline",
         "subject": "bpf: Free what map_free() unlinks for sleepable readers",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5bdd61e98da5",
+        "source": "claude",
+        "subject": "bpf: Free what map_free() unlinks for sleepable readers",
+        "patch": "patches/6.12/0215-5bdd61e98da5-bpf-free-what-map-free-unlinks-for-sleepable-readers.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5bdd61e98da5",
         "source": "mainline",
         "subject": "bpf: Free what map_free() unlinks for sleepable readers",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5bdd61e98da5",
+        "source": "claude",
+        "subject": "bpf: Free what map_free() unlinks for sleepable readers",
+        "patch": "patches/6.1/0534-5bdd61e98da5-bpf-free-what-map-free-unlinks-for-sleepable-readers.patch"
       }
     ]
   },
   "CVE-2026-139304": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "3e6d7522af2c",
         "source": "mainline",
         "subject": "bpf: Check the maps that sleepable callbacks use",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "3e6d7522af2c",
+        "source": "claude",
+        "subject": "bpf: Check the maps that sleepable callbacks use",
+        "patch": "patches/6.18/0111-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "3e6d7522af2c",
         "source": "mainline",
         "subject": "bpf: Check the maps that sleepable callbacks use",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "3e6d7522af2c",
+        "source": "claude",
+        "subject": "bpf: Check the maps that sleepable callbacks use",
+        "patch": "patches/6.12/0216-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "3e6d7522af2c",
         "source": "mainline",
         "subject": "bpf: Check the maps that sleepable callbacks use",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "3e6d7522af2c",
+        "source": "claude",
+        "subject": "bpf: Check the maps that sleepable callbacks use",
+        "patch": "patches/6.1/0535-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch"
       }
     ]
   },
