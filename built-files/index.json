@@ -1,257 +1,385 @@
 {
- "armbian_build": "89033b350c1462dcf29898d31808f9d39d40cbd4",
+ "armbian_build": "084dd5fd8e1a2f91c68b8ba6f61050ccc9ef38a0",
  "failed_dumps": [],
  "lists": {
   "6.12--linux-ls1046a-ask-current--arm64": {
-   "armbian_build": "89033b350c14",
+   "armbian_build": "084dd5fd8e1a",
    "board": "gateway-dk current",
-   "config_sha256": "a0204499a74c7e0202b9e455abca57380965eafbd9d67e7403a90b5c17d2d2b2"
+   "config_sha256": "a0204499a74c7e0202b9e455abca57380965eafbd9d67e7403a90b5c17d2d2b2",
+   "series_base": "d55bde4653692400e0cbb40c5400b295da34bf82"
   },
   "6.12--linux-meson-current--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "8cdc4804a8dcb393b447557e7f1c7a7cb913421661e3005b7908c9a741f2ffcd"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "aml-s805-mxq current",
+   "config_sha256": "8cdc4804a8dcb393b447557e7f1c7a7cb913421661e3005b7908c9a741f2ffcd",
+   "series_base": "d55bde4653692400e0cbb40c5400b295da34bf82"
   },
   "6.12--linux-sunxi-legacy--armhf": {
-   "armbian_build": "89033b350c14",
+   "armbian_build": "084dd5fd8e1a",
    "board": "bananapi legacy",
-   "config_sha256": "6f70cbed42b4290d370c9b1481ccaab8594dfd116cb9e60c772a2cf56b18e349"
+   "config_sha256": "6f70cbed42b4290d370c9b1481ccaab8594dfd116cb9e60c772a2cf56b18e349",
+   "series_base": "d55bde4653692400e0cbb40c5400b295da34bf82"
   },
   "6.12--linux-sunxi64-legacy--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "578190b46762a095f08d710e17bd34268e397db74d17fb16a60821231e165ae7"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "bananapim64 legacy",
+   "config_sha256": "578190b46762a095f08d710e17bd34268e397db74d17fb16a60821231e165ae7",
+   "series_base": "d55bde4653692400e0cbb40c5400b295da34bf82"
   },
   "6.12--linux-uefi-arm64-legacy--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "046ba9c17df7bb073e437c3cc7d008e25c770f423109f6c97310f4039c1b7245"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-arm64 legacy",
+   "config_sha256": "046ba9c17df7bb073e437c3cc7d008e25c770f423109f6c97310f4039c1b7245",
+   "series_base": "d55bde4653692400e0cbb40c5400b295da34bf82"
   },
   "6.12--linux-uefi-riscv64-legacy--riscv64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "e5882282763caab1c3f5b405729e8ce96e80d7c374eaef87347ee559b227dc2d"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-riscv64 legacy",
+   "config_sha256": "e5882282763caab1c3f5b405729e8ce96e80d7c374eaef87347ee559b227dc2d",
+   "series_base": "d55bde4653692400e0cbb40c5400b295da34bf82"
   },
   "6.12--linux-uefi-x86-legacy--amd64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "5dcabcbc937e036f4574f9239c42938b1d56e192273e01b058d8d1c88a9f470c"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "qemu-uefi-x86 legacy",
+   "config_sha256": "5dcabcbc937e036f4574f9239c42938b1d56e192273e01b058d8d1c88a9f470c",
+   "series_base": "d55bde4653692400e0cbb40c5400b295da34bf82"
   },
   "6.18--linux-cix-p1-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "330a1c5443808b133beda1bfb5526a7f59d4df4a320cf46ff1dd0bc43d51b445"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "cix-acpi current",
+   "config_sha256": "330a1c5443808b133beda1bfb5526a7f59d4df4a320cf46ff1dd0bc43d51b445",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-filogic-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "3c5b6b88018ac006bb2fd9ed736534f30ffbfd524146f46859c6741ab35bb423"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "bananapir3mini current",
+   "config_sha256": "3c5b6b88018ac006bb2fd9ed736534f30ffbfd524146f46859c6741ab35bb423",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-imx6-current--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "0bb67de165e1ce1476ca660f5c3ddeddd1b8ae872da4087652cea77348bd8bd9"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "cubox-i current",
+   "config_sha256": "0bb67de165e1ce1476ca660f5c3ddeddd1b8ae872da4087652cea77348bd8bd9",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-imx8m-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "97a794bddab960899dd20f31c02b6fbcdd968d8ecc56e6cbc5a7dc4034935755"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "debix-model-a current",
+   "config_sha256": "97a794bddab960899dd20f31c02b6fbcdd968d8ecc56e6cbc5a7dc4034935755",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-imx93-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "de2f7b039992039add8bfa61a43e59018f801524adf073fc8fbf1c9a193044b3"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "mba93xxca-tqma93xx current",
+   "config_sha256": "de2f7b039992039add8bfa61a43e59018f801524adf073fc8fbf1c9a193044b3",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-meson64-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "4495caadfe639be81a9fbb03f388bf81d5282c135c32f93330d1e73be569218a"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "aml-a311d-cc current",
+   "config_sha256": "4495caadfe639be81a9fbb03f388bf81d5282c135c32f93330d1e73be569218a",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-mt7623-current--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "f7cfab3de0d8e5364ccfbbf58785f7de217b18c757c7e5b8ababa6ab163f151d"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "bananapir2 current",
+   "config_sha256": "f7cfab3de0d8e5364ccfbbf58785f7de217b18c757c7e5b8ababa6ab163f151d",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-mvebu-current--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "183853e22d6248e8d150b3d6551d93b8546d820438a6b5ad6ccb7c822b871dae"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "clearfogbase current",
+   "config_sha256": "183853e22d6248e8d150b3d6551d93b8546d820438a6b5ad6ccb7c822b871dae",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-mvebu64-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "3ecff2925311bdbc77803bc1d1054438407791ccde4e728b632613a6ae6d3067"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "espressobin current",
+   "config_sha256": "3ecff2925311bdbc77803bc1d1054438407791ccde4e728b632613a6ae6d3067",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-odroidu2-current--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "c2ddbefb0123d85f9d1678de513479635f919a80487447197563f343828117fe"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "odroidu2 current",
+   "config_sha256": "c2ddbefb0123d85f9d1678de513479635f919a80487447197563f343828117fe",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-realtek-rtd129x-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "65dd2c96b5be259e654b8e6420618db4c5fbd110b4b48116ac54b72d0a1caeae"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "bananapim4 current",
+   "config_sha256": "65dd2c96b5be259e654b8e6420618db4c5fbd110b4b48116ac54b72d0a1caeae",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-rockchip-current--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "a6b3fae979a4450d4ffe9966fff5419064b34df72f8f6cb73850d1e4a66d6bc4"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "rk322x-box current",
+   "config_sha256": "a6b3fae979a4450d4ffe9966fff5419064b34df72f8f6cb73850d1e4a66d6bc4",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-rockchip64-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "3dbc880a162d9ad28f65bd5e3043da1bfa181061d60ffed8d08dc77d654f6eea"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "9tripod-x3568-v4 current",
+   "config_sha256": "3dbc880a162d9ad28f65bd5e3043da1bfa181061d60ffed8d08dc77d654f6eea",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-sm8250-current--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "ccb5e0ea8766bd9f7267fee6fa0e6edab0ba635c0a92acf930e84b2e9f9b2e50"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "dg-svr-865-tiny current",
+   "config_sha256": "ccb5e0ea8766bd9f7267fee6fa0e6edab0ba635c0a92acf930e84b2e9f9b2e50",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-sm8550-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "cce1c6536a3cde6a4293eef8f96c205f6a45e420bec1fb6efaeb010024dea1e8"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "ayn-odin2 current",
+   "config_sha256": "cce1c6536a3cde6a4293eef8f96c205f6a45e420bec1fb6efaeb010024dea1e8",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-sunxi-current--armhf": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "d8d23ccd59d9a8d53080cd358f7e58155a701e8322e3e27aefa2eae96ef4fdca"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "bananapi current",
+   "config_sha256": "d8d23ccd59d9a8d53080cd358f7e58155a701e8322e3e27aefa2eae96ef4fdca",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-sunxi64-current--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "34133024165e7c1d48ee22f61659ff9c585618c907a3d79c54eeecc9e5615b37"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "anbernic-rg40xxv-ddr3 current",
+   "config_sha256": "34133024165e7c1d48ee22f61659ff9c585618c907a3d79c54eeecc9e5615b37",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-uefi-arm64-cloud--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "b7e0d08379573248f804c5795732335baced29fbbf02c2227fd073867d50934c"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-arm64 cloud",
+   "config_sha256": "b7e0d08379573248f804c5795732335baced29fbbf02c2227fd073867d50934c",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-uefi-arm64-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "958945791d46fdcda603a849d031b30d7a8e9cb6930da6b1a07e5c159b0d8f6d"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "hikey960 current",
+   "config_sha256": "958945791d46fdcda603a849d031b30d7a8e9cb6930da6b1a07e5c159b0d8f6d",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-uefi-arm64-dt-current--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "9fc09e27df9203d46444a82a04fe415714ec0f828e4cee7089534fda9e1ba9b7"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-arm64-dt current",
+   "config_sha256": "9fc09e27df9203d46444a82a04fe415714ec0f828e4cee7089534fda9e1ba9b7",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
+  },
+  "6.18--linux-uefi-loong64-current--loong64": {
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-loong64 current",
+   "config_sha256": "9257d3af36e2d2dd01730773dd88c9e79aab9c76314ebcb2dc770772cd25ff5e",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-uefi-riscv64-current--riscv64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "5cfd9a3ecd9a6fe8a3ce66504f31415abd9224a1fa1cb9e3c813831fe102d1b6"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-riscv64 current",
+   "config_sha256": "5cfd9a3ecd9a6fe8a3ce66504f31415abd9224a1fa1cb9e3c813831fe102d1b6",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-uefi-x86-cloud--amd64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "f0c0d33b41aa54cfde98330dd8835defac21a34de7885a3f9a38526235d80163"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-x86 cloud",
+   "config_sha256": "f0c0d33b41aa54cfde98330dd8835defac21a34de7885a3f9a38526235d80163",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "6.18--linux-uefi-x86-current--amd64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "21876d3450ad894c98be586f4027301cf5acf96db1b8b32139dcc1de2534953c"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "qemu-uboot-x86 current",
+   "config_sha256": "21876d3450ad894c98be586f4027301cf5acf96db1b8b32139dcc1de2534953c",
+   "series_base": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60"
   },
   "7.3--linux-cix-p1-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "052fb1076486953667c8e176f4c3e9734d0f8eeabe9b6eb58ab7a2f4dbbaf113"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "cix-acpi edge",
+   "config_sha256": "052fb1076486953667c8e176f4c3e9734d0f8eeabe9b6eb58ab7a2f4dbbaf113",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-d1-edge--riscv64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "ddd27e16f72fd2358d2bc64d39b74c3212cea2ba9a168de953875ed4c9d6c330"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "mangopi-mq edge",
+   "config_sha256": "ddd27e16f72fd2358d2bc64d39b74c3212cea2ba9a168de953875ed4c9d6c330",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-genio-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "f2f01c160a5f6e563b3250229282f919bbbdfdf6dce1c0741f2b255bdecc7e5e"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "radxa-nio-12l edge",
+   "config_sha256": "f2f01c160a5f6e563b3250229282f919bbbdfdf6dce1c0741f2b255bdecc7e5e",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-imx8m-edge--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "45af65ba5a0b9de4460eded7ca64a0c1a85a409fb8533f40af0cd44a0171b2d1"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "debix-model-a edge",
+   "config_sha256": "45af65ba5a0b9de4460eded7ca64a0c1a85a409fb8533f40af0cd44a0171b2d1",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-imx93-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "0c9e0e5546e714b8041bef595f74407a4cbba9706265d7f5eba1d6f29c2d42da"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "mba93xxca-tqma93xx edge",
+   "config_sha256": "0c9e0e5546e714b8041bef595f74407a4cbba9706265d7f5eba1d6f29c2d42da",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-k3-beagle-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "d1152585ead7ca03c0282c9cf862a54a67f82ae8a01349cb77065369c5cac3d7"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "beagley-ai edge",
+   "config_sha256": "d1152585ead7ca03c0282c9cf862a54a67f82ae8a01349cb77065369c5cac3d7",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-k3-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "b4902269ce88e989964166d824db89b7c0d1047ac208449c37cbff916d494e9f"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "beaglebone-ai64 edge",
+   "config_sha256": "b4902269ce88e989964166d824db89b7c0d1047ac208449c37cbff916d494e9f",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-k3-tq-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "5c7c23b6585fc1d6183596342f5eff6be4d3bc92fd24efff6fb07c3f848abb97"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "mba62xx-tqma62xx edge",
+   "config_sha256": "5c7c23b6585fc1d6183596342f5eff6be4d3bc92fd24efff6fb07c3f848abb97",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-meson-s4t7-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "8d3dd9ec1b15503287342dda639be620114283dfb8d6b82bec107f65f0a97950"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "khadas-vim1s edge",
+   "config_sha256": "8d3dd9ec1b15503287342dda639be620114283dfb8d6b82bec107f65f0a97950",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-meson64-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "bc85a8bc0a4416283aebf7b62cd04029381a1313affd65d3f5f6cddaa489a880"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "aml-a311d-cc edge",
+   "config_sha256": "bc85a8bc0a4416283aebf7b62cd04029381a1313affd65d3f5f6cddaa489a880",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-mvebu-edge--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "69356b592222e67fdfc64f765ade4bf847436a2993c68a6a07be99a364f5475f"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "clearfogbase edge",
+   "config_sha256": "69356b592222e67fdfc64f765ade4bf847436a2993c68a6a07be99a364f5475f",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-mvebu64-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "5ee937daab1f013329ce299ebea603ca4fbf61bb5f48b67efaf1ef455dbc9297"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "espressobin edge",
+   "config_sha256": "5ee937daab1f013329ce299ebea603ca4fbf61bb5f48b67efaf1ef455dbc9297",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-odroidu2-edge--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "3a1aae7613161263cb238e4673f8f7077ccd9315f1c08d5dd8d595177569abbd"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "odroidu2 edge",
+   "config_sha256": "3a1aae7613161263cb238e4673f8f7077ccd9315f1c08d5dd8d595177569abbd",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-odroidxu4-edge--armhf": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "e15bde7d6623453614f8adb4a8b8274669cf452d4ad6773f363c8fe5441e2c11"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "odroidxu4 edge",
+   "config_sha256": "e15bde7d6623453614f8adb4a8b8274669cf452d4ad6773f363c8fe5441e2c11",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-qcs6490-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "9844398aebd1948aa5ffbf4f8732228145b6049152c30c631192a04bbc8df0d4"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "radxa-dragon-q6a edge",
+   "config_sha256": "9844398aebd1948aa5ffbf4f8732228145b6049152c30c631192a04bbc8df0d4",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-qrb2210-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "41d82bb4f5eb9d511c93f76ba4cf236de29ff5a14ccc325472d0295f9886deb0"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "arduino-uno-q edge",
+   "config_sha256": "41d82bb4f5eb9d511c93f76ba4cf236de29ff5a14ccc325472d0295f9886deb0",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-realtek-rtd129x-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "36c0a3d837d67bf9756b11419cd889a10235dd121e5582f81213daa8e6d90c87"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "bananapim4 edge",
+   "config_sha256": "36c0a3d837d67bf9756b11419cd889a10235dd121e5582f81213daa8e6d90c87",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-rockchip64-edge--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "f521a5bc2a650a602bbceccd456e953b1f521d7561b540de431495ebd1962e11"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "9tripod-x3568-v4 edge",
+   "config_sha256": "f521a5bc2a650a602bbceccd456e953b1f521d7561b540de431495ebd1962e11",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-s5p6818-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "72f07d85e52262022db5d446de6abf1ad3697362ab986f293227c7c6cceaf30b"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "nanopct3plus edge",
+   "config_sha256": "72f07d85e52262022db5d446de6abf1ad3697362ab986f293227c7c6cceaf30b",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-sc8280xp-edge--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "69d29db3c2c6bb8ea0826aa4152b9e0afdb6d5d4db8a5f016a1aedda3e141b15"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "radxa-dragon-q8b edge",
+   "config_sha256": "69d29db3c2c6bb8ea0826aa4152b9e0afdb6d5d4db8a5f016a1aedda3e141b15",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-sm8750-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "cad4b615682f5c384c1b3d9889ac681b6604cc994832b4cb4482795f50f52741"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "ayn-odin3 edge",
+   "config_sha256": "cad4b615682f5c384c1b3d9889ac681b6604cc994832b4cb4482795f50f52741",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-sophgo-sg200x-arm64-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "ab3c1f1d138b9c552224c07ce295e823b22fc262673ad31ac0237a4ad8be5557"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "milkv-duos-arm edge",
+   "config_sha256": "ab3c1f1d138b9c552224c07ce295e823b22fc262673ad31ac0237a4ad8be5557",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-sophgo-sg200x-riscv64-edge--riscv64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "f9c0f6fa55644edde0eee7e22bda6eeaa6b2265261b92b6def114c6bcd5d2e3a"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "milkv-duos-riscv edge",
+   "config_sha256": "f9c0f6fa55644edde0eee7e22bda6eeaa6b2265261b92b6def114c6bcd5d2e3a",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-sun60iw2-edge--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "b34f609bb81910dd1648e9d68e66b644eb984197e2cd28d07b428f0934690f79"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "radxa-cubie-a7a edge",
+   "config_sha256": "b34f609bb81910dd1648e9d68e66b644eb984197e2cd28d07b428f0934690f79",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-sunxi-edge--armhf": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "ac2daf5838bb4a2ffaf3d9977e52ab589fb7788b0814eec185ae6dd33ebb452e"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "bananapi edge",
+   "config_sha256": "ac2daf5838bb4a2ffaf3d9977e52ab589fb7788b0814eec185ae6dd33ebb452e",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-sunxi64-edge--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "5924f5d011d9bc1ca23b8cb4638d738e033021e8fc0872334f62d1e5523cd950"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "anbernic-rg40xxv-ddr3 edge",
+   "config_sha256": "5924f5d011d9bc1ca23b8cb4638d738e033021e8fc0872334f62d1e5523cd950",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-uefi-arm64-dt-edge--arm64": {
-   "armbian_build": "89033b350c14",
-   "config_sha256": "833f1d16f4998810e778578a36819d3ef42c31ea500c47863b1821c0794d59e6"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-arm64-dt edge",
+   "config_sha256": "833f1d16f4998810e778578a36819d3ef42c31ea500c47863b1821c0794d59e6",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-uefi-arm64-edge--arm64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "e702f38db6bfe458775b3ad0463d9ed2ed563e2bdb36ed28391c693bea6dd9ff"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "hikey960 edge",
+   "config_sha256": "e702f38db6bfe458775b3ad0463d9ed2ed563e2bdb36ed28391c693bea6dd9ff",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
+  },
+  "7.3--linux-uefi-loong64-edge--loong64": {
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-loong64 edge",
+   "config_sha256": "b497e9c0671aa12b7ae775615b44bf0a8bd15ae442740e5013bbdd08ea575f4c",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-uefi-riscv64-edge--riscv64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "f4b0bd2589b985696b582a62416c5b71e7a0127d5bbc32958e977a1caa5a51e8"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "uefi-riscv64 edge",
+   "config_sha256": "f4b0bd2589b985696b582a62416c5b71e7a0127d5bbc32958e977a1caa5a51e8",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   },
   "7.3--linux-uefi-x86-edge--amd64": {
-   "armbian_build": "075ac426d26b",
-   "config_sha256": "d51b28b4e4fc1b852ba382a888f41d5d509cf31c2f8464c89080162f1f585544"
+   "armbian_build": "084dd5fd8e1a",
+   "board": "qemu-uboot-x86 edge",
+   "config_sha256": "d51b28b4e4fc1b852ba382a888f41d5d509cf31c2f8464c89080162f1f585544",
+   "series_base": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
   }
  },
  "series": {
   "6.1": {
    "complete": false,
    "configs": [],
-   "missing": [
-    "6.1--linux-starfive-edge--riscv64"
-   ]
+   "missing": []
   },
   "6.12": {
    "complete": true,
@@ -289,6 +417,7 @@
     "linux-uefi-arm64-cloud--arm64",
     "linux-uefi-arm64-current--arm64",
     "linux-uefi-arm64-dt-current--arm64",
+    "linux-uefi-loong64-current--loong64",
     "linux-uefi-riscv64-current--riscv64",
     "linux-uefi-x86-cloud--amd64",
     "linux-uefi-x86-current--amd64"
@@ -326,10 +455,17 @@
     "linux-sunxi64-edge--arm64",
     "linux-uefi-arm64-dt-edge--arm64",
     "linux-uefi-arm64-edge--arm64",
+    "linux-uefi-loong64-edge--loong64",
     "linux-uefi-riscv64-edge--riscv64",
     "linux-uefi-x86-edge--amd64"
    ],
    "missing": []
   }
+ },
+ "weekly_bases": {
+  "6.1": "69b5e7ce35d05db6f1ce2d86e6aa3251eef12e96",
+  "6.12": "d55bde4653692400e0cbb40c5400b295da34bf82",
+  "6.18": "a3c82e3f4eda6662daba4bc5b67b4078cc76aa60",
+  "7.3": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5"
  }
 }
