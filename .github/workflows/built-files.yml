@@ -1,0 +1,72 @@
+name: built-files
+
+# The sources each Armbian kernel config compiles (built-files/), for fasttrack's low priority.
+# check: cheap, on a GitHub-hosted runner. It compares image-info.json, the kernel configs of
+# armbian/build and the 'weekly' series bases with built-files/index.json (--dry-run).
+# lists: only when something changed, and only for what changed. Armbian's framework and build
+# image need about 20 GB of disk, so it runs on the self-hosted runner named by the repository
+# variable BUILTFILES_RUNNER; without it the job is skipped.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: built-files
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: plan
+        run: |
+          python3 scripts/built-files.py --work "$RUNNER_TEMP/built-files" --dry-run > "$RUNNER_TEMP/plan.json"
+          cat "$RUNNER_TEMP/plan.json"
+          n=$(python3 -c 'import json, sys; r = json.load(open(sys.argv[1])); print(len(r["remake"]) + len(r["gone"]))' "$RUNNER_TEMP/plan.json")
+          echo "changes=$n" >> "$GITHUB_OUTPUT"
+
+  lists:
+    needs: check
+    if: needs.check.outputs.changes != '0' && vars.BUILTFILES_RUNNER != ''
+    runs-on: ${{ vars.BUILTFILES_RUNNER }}
+    timeout-minutes: 600
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Make the lists that changed
+        # The work directory keeps armbian/build and the framework's caches between runs.
+        run: |
+          python3 scripts/built-files.py --work "${BUILTFILES_WORK:-$HOME/.cache/armbian-cve/built-files}" ||
+            echo "::warning::some lists were not made; their series stay without low priority"
+      - name: Commit the lists
+        env:
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER || github.token }}
+        run: |
+          git config --global user.name  "armbianworker"
+          git config --global user.email "78210198+armbianworker@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -A -- built-files
+          git diff --cached --quiet && exit 0
+          # main needs a PR (ruleset): the bot opens one and merges it, as fasttrack does.
+          br="built-files/lists-${GITHUB_RUN_ID}"
+          msg="built-files: $(date -u '+%F %H:%M')"
+          git checkout -q -b "$br"
+          git commit -q -m "$msg" -m "[skip ci]"
+          git push -q origin "$br"
+          url=$(gh pr create --head "$br" --base main --title "$msg" \
+            --body "built-files run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
+          gh pr merge "$url" --squash --delete-branch --subject "$msg"
