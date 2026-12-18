@@ -238,6 +238,7 @@ class TestBuilt(Fixture):
         self.assertIsNone(b.not_built(self.repo, ref, ["drv/patched.h"]))            # an Armbian patch includes it
         self.assertIn("arch s390", b.not_built(self.repo, ref, ["arch/s390/a.c", "lone.h"]))
         self.assertIsNone(b.not_built(self.repo, ref, ["Documentation/a.rst"]))
+        self.assertIsNone(b.not_built(self.repo, ref, ["include/linux/new_in_mainline.h"]))  # not in the series
 
     def test_built_files_script_remakes_only_changed_configs(self):
         import importlib.util
