@@ -1219,7 +1219,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1237,7 +1237,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1255,7 +1255,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1285,7 +1285,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     },
     "6.18": {
@@ -1293,7 +1293,7 @@
       "date": "2026-12-12",
       "head": "6.18.67",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "reason": "Low priority, kept open: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1303,7 +1303,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: HISI_ACC_VFIO_PCI (HiSilicon accelerator VFIO) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1313,7 +1313,7 @@
       "date": "2026-12-12",
       "head": "6.18.67",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "reason": "Low priority, kept open: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1323,7 +1323,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: FBNIC (Meta server NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: FBNIC (Meta server NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1377,7 +1377,7 @@
       "date": "2026-12-12",
       "head": "6.18.67",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "reason": "Low priority, kept open: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1387,7 +1387,7 @@
       "date": "2026-12-12",
       "head": "6.18.67",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs)",
+      "reason": "Low priority, kept open: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1397,7 +1397,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: MICROSOFT_MANA (Azure NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: MICROSOFT_MANA (Azure NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -1415,7 +1415,7 @@
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs)",
+      "reason": "Low priority, kept open: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
       "run": null
     }
   },
@@ -3385,7 +3385,7 @@
       "date": "2026-11-01",
       "head": "6.1.191",
       "outcome": "unpatched",
-      "reason": "Not worth a backport: SPARX5_SWITCH is not built in any Armbian 6.1 config (no ARCH_SPARX5).",
+      "reason": "Low priority, kept open: SPARX5_SWITCH is not built in any Armbian 6.1 config (no ARCH_SPARX5). People who build their own kernels can enable it.",
       "run": null
     },
     "6.12": {
