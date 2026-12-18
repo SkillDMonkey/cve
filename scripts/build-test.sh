@@ -40,6 +40,13 @@ rm -rf "$work/logs" "$work"/rows-* && mkdir -p "$work/logs"
 # WORK belongs to one runner, which runs one job at a time: a lock left by a
 # cancelled job is stale.
 find "$repo/.git" -maxdepth 3 -name '*.lock' -delete 2>/dev/null
+# The slots share this repository. A `git am` in one slot can start `git gc --auto`,
+# whose `reflog expire --all` locks the HEAD of every worktree: a slot applying
+# patches at that moment fails with "cannot lock ref 'HEAD' ... HEAD.lock: File exists".
+# No automatic gc while slots run; one gc here, before they start.
+git -C "$repo" config gc.auto 0
+git -C "$repo" config maintenance.auto false
+git -C "$repo" -c gc.auto=6700 gc --auto --quiet 2>/dev/null || true
 
 kmake() { make -s -C "$src" O="$out" ARCH="$arch" CROSS_COMPILE="$cross" -j"$jobs" "$@"; }
 warnings() { grep -c ': warning:' "$1" || true; }
