@@ -126,7 +126,7 @@ def cmd_run(args) -> int:
                                  queue_root if queue_root.is_dir() else None,
                                  kev, releases, queue_mode=cfg.get("queue_mode", "cve"),
                                  arches=cfg.get("arches"), builder=_builder(cfg, args),
-                                 cve_root=out / "cve")
+                                 cve_root=out / "cve", built_root=out / "built-files")
 
     # Series are independent (own worktree and build dir): verify them in parallel.
     series = args.series or [str(s) for s in cfg["series"]]
@@ -416,6 +416,7 @@ def cmd_dropped(args) -> int:
 
 
 WHY = {"included": "included", "needs-backport": "not included: does not apply, needs a backport",
+       "low-priority": "not included: needs a backport, low priority (no Armbian config builds the code)",
        "backport-stale": "not included: our backport does not apply on this base",
        "not-affected": "not affected (reviewed)", "not-affected-needs-review": "not affected per work package, not reviewed yet",
        "not-affected-record": "not affected per CVE record; stable queued a fix that does not apply",

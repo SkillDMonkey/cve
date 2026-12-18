@@ -27,7 +27,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Iterable, Optional
 
-from . import build, gitutil
+from . import build, built, gitutil
 from .queue import QueuedPatch, load_queue
 from .vulns import CveRecord
 
@@ -59,6 +59,8 @@ class Candidate:
     backport: str = ""                                      # cve/<ID>/<series> this patch comes from
     bug_commits: list[str] = field(default_factory=list)    # commits that bring the bug
     unaffected: bool = False                                # CVE records: this series is not affected
+    priority: str = ""                                      # "low": no Armbian config builds the code (built.py)
+    priority_reason: str = ""
     patch: str = field(default="", repr=False)
 
     def public(self) -> dict:
@@ -349,6 +351,7 @@ def run_series(
     arches: Optional[list[str]] = None,
     builder=None,
     cve_root: Optional[Path] = None,
+    built_root: Optional[Path] = None,
 ) -> SeriesResult:
     label = f"{series[0]}.{series[1]}"
     branch = branch_fmt.format(s=label)
@@ -366,5 +369,8 @@ def run_series(
         _place_carried(cands)
     log.info("%s: verify %d candidates on %s", label, len(cands), ref[:12])
     verify(repo, ref, cands, arches=arches, builder=builder)
+    if built_root:
+        low = built.mark(repo, ref, cands, built.load(built_root, label))
+        log.info("%s: %d needs-backport fixes in code no Armbian config builds (low priority)", label, low)
     log.info("%s: done in %.0fs", label, time.monotonic() - t)
     return SeriesResult(label, ref, hv, releases.get(label), cands)

@@ -20,9 +20,10 @@ import stat
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
-from fasttrack import build, cli, emit, engine, followups, incident, queue, sync, vulns
+from fasttrack import build, built, cli, emit, engine, followups, incident, queue, sync, vulns
 from fasttrack.queue import load_queue
 
 
@@ -186,6 +187,98 @@ class TestVulns(Fixture):
     def test_find(self):
         self.assertEqual(vulns.find(self.data / "vulns", "cve-2026-0003").fix_commits, [self.C])
         self.assertIsNone(vulns.find(self.data / "vulns", "CVE-2026-9999"))
+
+
+class TestBuilt(Fixture):
+    """Low priority for fixes in code no Armbian config builds (built-files/, scripts/built-files.py)."""
+
+    def lists(self, built_files=("adapt.c", "foo.c"), complete=True, failed=()):
+        import lzma
+        d = self.out / "built-files"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "6.18--linux-x-current--arm64.txt.xz").write_bytes(lzma.compress("".join(f + "\n" for f in built_files).encode()))
+        (d / "index.json").write_text(json.dumps({"series": {"6.18": {"configs": ["linux-x-current--arm64"],
+                                                                       "complete": complete}},
+                                                  "failed_dumps": list(failed)}))
+        return d
+
+    def run_with(self, d):
+        return engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {}, {"6.18": "6.18.2"},
+                                 remote="none", built_root=d)
+
+    def test_needs_backport_in_code_no_config_builds_is_low_priority_and_stays_open(self):
+        res = self.run_with(self.lists())
+        v = {c.upstream: c for c in res.candidates}
+        self.assertEqual((v[self.C].verdict, v[self.C].priority), (engine.CONFLICT, built.LOW))     # baz.c: not built
+        self.assertIn("baz.c: not compiled or included", v[self.C].priority_reason)
+        self.assertEqual(v[self.E].priority, "")                                                  # adapt.c: built
+        rows = {r["upstream"]: r for r in emit.unpatched([res])}
+        self.assertEqual(rows[self.C]["priority"], "low")                                         # still open
+        self.assertNotIn("priority", rows[self.E])
+        self.assertEqual(emit.index([res])["CVE-2026-0003"]["6.18"][0]["status"], "low-priority")
+        self.assertIn("### Needs a backport, low priority (no Armbian config builds the code) (1)", emit.report([res], []))
+        # --unpatched: low priority last
+        p = self.tmp / "unpatched.json"
+        p.write_text(json.dumps(emit.unpatched([res])))
+        self.assertEqual(list(incident.load_unpatched(p)), ["CVE-2026-0006", "CVE-2026-0003"])
+
+    def test_no_marking_without_complete_lists(self):
+        for d in (self.lists(complete=False), self.lists(failed=["board edge"]), self.tmp / "nothing"):
+            self.assertTrue(all(c.priority == "" for c in self.run_with(d).candidates))
+        self.assertIsNone(built.load(self.tmp / "nothing", "6.18"))
+
+    def test_headers_count_when_a_built_source_includes_them(self):
+        commit(self.repo, "headers", **{"inc.h": "int x;\n", "lone.h": "int y;\n",
+                                        "foo.c": lines("foo") + '#include "inc.h"\n', "Kconfig": "config X\n"})
+        ref = sh(self.repo, "git", "rev-parse", "HEAD").strip()
+        b = built.Built("6.18", {"foo.c"}, ["linux-x-current--arm64"], {"arm64"}, {"patched.h"})
+        self.assertIsNone(b.not_built(self.repo, ref, ["inc.h"]))                    # foo.c includes it
+        self.assertIn("lone.h", b.not_built(self.repo, ref, ["lone.h"]))
+        self.assertIsNone(b.not_built(self.repo, ref, ["Kconfig"]))                  # not a source: we cannot tell
+        self.assertIsNone(b.not_built(self.repo, ref, ["drv/patched.h"]))            # an Armbian patch includes it
+        self.assertIn("arch s390", b.not_built(self.repo, ref, ["arch/s390/a.c", "lone.h"]))
+        self.assertIsNone(b.not_built(self.repo, ref, ["Documentation/a.rst"]))
+
+    def test_built_files_script_remakes_only_changed_configs(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("built_files", Path(__file__).resolve().parent.parent / "scripts" / "built-files.py")
+        bf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bf)
+        up = self.tmp / "armbian-build"
+        (up / "config" / "kernel").mkdir(parents=True)
+        (up / "patch" / "kernel" / "x").mkdir(parents=True)
+        sh(up, "git", "init", "-q", "-b", "main")
+        sh(up, "git", "config", "user.email", "t@t")
+        sh(up, "git", "config", "user.name", "t")
+        (up / "patch" / "kernel" / "x" / "a.patch").write_text('+#include <linux/armbian.h>\n')
+        commit(up, "base", **{"config/kernel/linux-a-current.config": "A=y\n", "config/kernel/linux-b-edge.config": "B=y\n"})
+        work, out = self.tmp / "work", self.tmp / "bf"
+        sh(self.tmp, "git", "clone", "-q", str(up), str(work / "build"))
+        targets = {("6.18", "linux-a-current", "arm64"): ("board-a", "current"), ("7.3", "linux-b-edge", "armhf"): ("board-b", "edge")}
+        made = []
+
+        def make(w, tfile):
+            for line in tfile.read_text().splitlines():
+                s, c, a, *_ = line.split()
+                made.append(c)
+                (w / "lists" / f"{s}--{c}--{a}.txt").write_text("drv/a.c\n")
+                (w / "build" / "config" / "kernel" / f"{c}.config").write_text("REWRITTEN\n")   # the framework does this
+
+        with unittest.mock.patch.object(bf, "inventory", lambda *a: (targets, [])), \
+             unittest.mock.patch.object(bf, "series_from_config", lambda: ["6.18", "7.3"]):
+            r = bf.update(work, out, make_lists=make)
+            self.assertEqual((r["made"], made), (["6.18--linux-a-current--arm64", "7.3--linux-b-edge--armhf"], ["linux-a-current", "linux-b-edge"]))
+            self.assertEqual(sh(work / "build", "git", "status", "--short"), "")
+            commit(up, "b changes", **{"config/kernel/linux-b-edge.config": "B=m\n"})
+            made.clear()
+            self.assertEqual(bf.update(work, out, dry_run=True)["remake"], ["7.3--linux-b-edge--armhf"])
+            r = bf.update(work, out, make_lists=make)
+            self.assertEqual(made, ["linux-b-edge"])
+        idx = json.loads((out / "index.json").read_text())
+        self.assertTrue(idx["series"]["7.3"]["complete"])
+        self.assertEqual((out / "armbian-includes.txt").read_text(), "armbian.h\n")
+        b = built.load(out, "7.3")
+        self.assertEqual((b.files, b.arches), ({"drv/a.c"}, {"arm"}))
 
 
 class TestPatchFiles(unittest.TestCase):
