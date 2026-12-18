@@ -68,7 +68,8 @@ def unpatched(results: list[SeriesResult]) -> list[dict]:
                 rows.append({"series": r.series, "cves": c.cves, "kev": c.kev, "upstream": c.upstream,
                              "subject": c.subject, "verdict": c.verdict, "files": c.files,
                              "prerequisites": c.prerequisites, "reason": c.reason,
-                             "build_log": c.build_log})
+                             "build_log": c.build_log}
+                            | ({"priority": c.priority, "priority_reason": c.priority_reason} if c.priority else {}))
     return rows
 
 
@@ -108,6 +109,7 @@ QUIET = ((PRESENT, "in-tree", "Already in tree"),
          (SUPERSEDED, "superseded", "cve/ backports no longer needed"))
 GROUPS = (("included", "Included"),
           ("needs-backport", "Needs a backport"),
+          ("low-priority", "Needs a backport, low priority (no Armbian config builds the code)"),
           ("backport-stale", "cve/ backport does not apply on this base"),
           ("not-affected-needs-review", "Not affected per work package (needs review)"),
           ("not-affected", "Not affected (reviewed)"),
@@ -144,6 +146,8 @@ def classify(r: SeriesResult, attempts: dict) -> dict[int, str]:
                 key = "not-affected-record"
             elif not_affected(c, r.series, attempts) and not in_set(c):
                 key = "not-affected" if review(c, r.series, attempts) else "not-affected-needs-review"
+            elif c.priority == "low":
+                key = "low-priority"
         else:
             key = quiet.get(c.verdict, c.verdict)
         out[id(c)] = key
@@ -200,7 +204,7 @@ def report(results: list[SeriesResult], events: list[str], attempts: Optional[di
                 subject = c.subject + (f" — {why}" if (why := review(c, r.series, attempts)) else "")
                 out.append(f"| {flag} | {cves} | `{c.upstream[:12] or '—'}` | {c.source} | {subject.replace('|', '/')} |")
             out.append("")
-        if any(key[id(c)] == "needs-backport" for c in r.candidates):
+        if any(key[id(c)] in ("needs-backport", "low-priority") for c in r.candidates):
             out += ["Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).", ""]
         if not r.candidates:
             out += ["Nothing pending. The stable branch carries every known fix.", ""]

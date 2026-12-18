@@ -562,15 +562,18 @@ def _upstream_of(body: str, candidates: list[Candidate]) -> str:
 
 
 def load_unpatched(path: Path) -> dict[str, list[str]]:
-    """CVE id → fix commits, from the unpatched.json a ``run`` writes."""
+    """CVE id → fix commits, from the unpatched.json a ``run`` writes. CVEs whose every row is
+    low priority (no Armbian config builds the code) come last."""
     out: dict[str, list[str]] = {}
+    low: dict[str, bool] = {}
     if path.exists():
         for row in json.loads(path.read_text()):
             for cve in row.get("cves", []):
                 out.setdefault(cve, [])
+                low[cve] = low.get(cve, True) and row.get("priority") == "low"
                 if row.get("upstream") and row["upstream"] not in out[cve]:
                     out[cve].append(row["upstream"])
-    return out
+    return {cve: out[cve] for cve in sorted(out, key=lambda c: low[c])}
 
 
 def prune(repo: Path, cve_root: Path, remote: str = "origin", branch_fmt: str = "linux-{s}.y") -> list[str]:

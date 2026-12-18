@@ -34,6 +34,7 @@ Apply the patches in `series.conf` order on the commit in `base`. Each [release]
 | `report.md` | Latest gather-and-verify report, per series |
 | `cve-report.md` | Latest per-incident resolution report |
 | `unpatched.json`, `cves.json`, `attempts.json` | Machine-readable state consumed by the tool |
+| `built-files/` | Sources each Armbian kernel config compiles, made by `scripts/built-files.py`; marks fixes in code no config builds as low priority |
 
 ## Requirements
 
@@ -89,6 +90,22 @@ Each candidate gets one verdict:
 | `superseded` | a `cve/` backport that is not needed: the fix applies unchanged or is in tree |
 
 `run` adapts nothing itself. The patch set holds upstream patches unchanged, then the reviewed backports from `cve/`.
+
+### Low priority: code no Armbian config builds
+
+`built-files/<series>--<config>--<arch>.txt.xz` lists the sources each Armbian kernel config compiles
+(vmlinux and modules, Armbian's patches and drivers included). A `needs-backport` fix is marked
+`"priority": "low"` in `unpatched.json`, with `priority_reason`, when none of its files is built: no listed
+source, no header a listed source includes, and no header Armbian's patches include. It stays open, under its own
+heading in `report.md`, and `fasttrack cve --unpatched` takes it last: people who build their own kernels can
+enable that code. A series is marked only when every config the framework builds for it has its list
+(`built-files/index.json`, `complete`).
+
+`scripts/built-files.py --work <dir>` keeps the lists in step with armbian/build. `./compile.sh
+config-dump-json` for every board and branch gives the configs of each series; a list is made again only when
+its `config/kernel/*.config` changed (sha256 in `index.json`). For each one, `scripts/built-files.sh` lets
+`./compile.sh rewrite-kernel-config` prepare the real tree and lists the sources with `make -n vmlinux modules`
+in Armbian's build container. It needs docker and about 13 GB of disk (7 GB of framework caches, the 6 GB build image); `--dry-run` says what it would make.
 
 ### Patches retire themselves
 
