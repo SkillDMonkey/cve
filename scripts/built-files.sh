@@ -25,15 +25,21 @@ while read line cfg arch board branch; do
   case "$v" in $line.*) ;; *) echo "VERSIONE_DIVERSA $k $v"; continue;; esac
   docker run --rm -v $W:$W ghcr.io/armbian/docker-armbian-build:armbian-debian-trixie-latest bash -c "
     set -u; o=$W/o-$k; rm -rf \$o; mkdir -p \$o; cp $T/.config $P/$k.config; cp $T/.config \$o/.config
+    # a cross compiler the build image lacks (loongarch64): Debian has it as gcc-<prefix>
+    command -v ${C}gcc >/dev/null || { apt-get update -qq && apt-get install -y -qq gcc-${C%-}; } >/dev/null 2>&1
     cd $T && make -s mrproper >/dev/null 2>&1
     make -s -C $T O=\$o ARCH=$A CROSS_COMPILE=$C olddefconfig >\$o/log 2>&1 || { echo OLDDEF_FALLITO; exit 3; }
     grep -E '^(CONFIG|# CONFIG)' $P/$k.config > \$o/a; grep -E '^(CONFIG|# CONFIG)' \$o/.config > \$o/b; diff \$o/a \$o/b > $P/$k.olddef-diff.txt && rm $P/$k.olddef-diff.txt || echo CONFIG_CAMBIATA_DA_OLDDEFCONFIG
     make -s -C $T O=\$o ARCH=$A CROSS_COMPILE=$C -j4 prepare scripts >>\$o/log 2>&1 || { echo PREPARE_FALLITO; tail -3 \$o/log; exit 4; }
     make -C $T O=\$o ARCH=$A CROSS_COMPILE=$C -n -k vmlinux modules >\$o/dry 2>\$o/dryerr
-    grep 'No rule to make target' \$o/dryerr | grep -v -E \"'vmlinux\\.a'|/lib\\.a'|'vmlinux\\.o'|'built-in\\.a', needed by 'built-in-fixup\\.a'\" | head -3
+    # A driver Makefile that includes a .mk of its own (rtl88x2cs) cannot be followed with O=: all its
+    # sources count as built. More files only means fewer fixes marked low priority.
+    grep -o -E \"No rule to make target '\$o/[^']+\\.mk'\" \$o/dryerr | sed \"s|.*'\$o/||;s|/[^/]*'\$||\" | sort -u > \$o/mkdirs
+    grep 'No rule to make target' \$o/dryerr | grep -v -E \"'vmlinux\\.a'|/lib\\.a'|'vmlinux\\.o'|'built-in\\.a', needed by 'built-in-fixup\\.a'|\\.mk'\" | head -3
     { grep -o -E '$T/[^ ;]+\\.(c|S|rs)\\b' \$o/dry | sed 's|$T/||'
       grep -h -r --include='.*.cmd' -E '^source_[^ ]+ := ' \$o | sed 's/.* := //;s|^$T/||;s|^\\./||'
       echo init/version-timestamp.c
+      while read d; do (cd $T && find \"\$d\" -name '*.c'); done < \$o/mkdirs
     } | grep -v '^/' | sort -u | (cd $T && xargs -r ls -d 2>/dev/null) | sort -u > $P/$k.tmp
     rm -rf \$o; chown $(id -u):$(id -g) $P/$k.*" > $P/$k.container.txt 2>&1
   n=$(wc -l < $P/$k.tmp 2>/dev/null || echo 0)
