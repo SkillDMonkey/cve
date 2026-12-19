@@ -2,18 +2,11 @@
 
 **Events this run**
 
-- new-stable 6.18: 6.18.68 → 6.18.69
-- retired 6.18: 31 patch(es) (landed upstream or superseded)
-- new-stable 6.12: 6.12.122 → 6.12.123
-- retired 6.12: 53 patch(es) (landed upstream or superseded)
-- new-stable 6.1: 6.1.195 → 6.1.196
-- added 6.1: 1 patch(es)
-- retired 6.1: 56 patch(es) (landed upstream or superseded)
-- new-stable 7.3: 7.3.9 → 7.3.10
+- retired 6.1: 1 patch(es) (landed upstream or superseded)
 
 ## 6.18 (base 6.18.69, `359caa91964a`)
 
-Already in tree: 158 · Other architectures (not built): 5 · cve/ backports no longer needed: 3
+Already in tree: 146 · Other architectures (not built): 5 · cve/ backports no longer needed: 3
 
 ### Included (80)
 
@@ -202,7 +195,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.12 (base 6.12.123, `013075f5de70`)
 
-Already in tree: 149 · Other architectures (not built): 11 · cve/ backports no longer needed: 3
+Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no longer needed: 3
 
 ### Included (160)
 
@@ -551,9 +544,9 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.1 (base 6.1.196, `bba45698ca6f`)
 
-Already in tree: 107 · Other architectures (not built): 18 · cve/ backports no longer needed: 3
+Already in tree: 96 · Other architectures (not built): 18 · cve/ backports no longer needed: 2
 
-### Included (432)
+### Included (431)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -665,7 +658,6 @@ Already in tree: 107 · Other architectures (not built): 18 · cve/ backports no
 |  | CVE-2025-40333 | `23361bd54966` | claude | f2fs: fix infinite loop in __insert_extent_tree() |
 |  | CVE-2025-39961 | `1e56310b40fd` | claude | iommu/amd/pgtbl: Fix possible race while increase page table level |
 |  | CVE-2025-40355 | `c7fbb8218b4a` | claude | sysfs: check visibility before changing group attribute ownership |
-|  | CVE-2025-40303 | `2618849f31e7` | claude | btrfs: ensure no dirty metadata is written back for an fs with errors |
 |  | CVE-2025-68334 | `db4a3f0fbedb` | claude | platform/x86/amd/pmc: Add support for Van Gogh SoC |
 |  | CVE-2025-68296 | `eb76d0f55535` | claude | drm, fbcon, vga_switcheroo: Avoid race condition in fbcon setup |
 |  | CVE-2025-71065 | `ca8b201f2854` | claude | f2fs: fix to avoid potential deadlock |
