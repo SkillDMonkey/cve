@@ -9,8 +9,9 @@
    that build the stable kernel of a series in fasttrack.yaml, each with one board that uses it.
 3. A target gets a new list when it has none, when its config/kernel/<config>.config is not the
    one the list was made from (sha256 in index.json), or when the 'weekly' branch of this
-   repository, which Armbian's builds follow, moved its series to another base
-   (patches/<series>/base): scripts/built-files.sh makes it with Armbian's framework.
+   repository, which Armbian's builds follow, changed its patches/<series>: the tree is made with
+   KERNEL_CVE_PATCHES=yes, and a CVE patch can change what a config builds (Kconfig).
+   scripts/built-files.sh makes it with Armbian's framework.
    Lists of targets that are gone are removed.
 4. ``built-files/<series>--<config>--<arch>.txt.xz`` are the lists, ``index.json`` the armbian/build
    commit, the targets and per series whether every target has its list ("complete"),
@@ -72,11 +73,11 @@ def inventory(series: list[str], source: str = IMAGE_INFO) -> tuple[dict, list[s
     return dict(sorted(targets.items())), sorted(failed)
 
 
-def series_base(series: str) -> str:
-    """The kernel commit the 'weekly' branch makes patches/<series> for; "" when it has none."""
+def weekly_patches(series: str) -> str:
+    """The git tree id of patches/<series> on the 'weekly' branch; "" when it has none."""
     subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", f"+refs/heads/{WEEKLY}:refs/remotes/origin/{WEEKLY}"],
                    capture_output=True)
-    p = subprocess.run(["git", "-C", str(ROOT), "show", f"origin/{WEEKLY}:patches/{series}/base"],
+    p = subprocess.run(["git", "-C", str(ROOT), "rev-parse", f"origin/{WEEKLY}:patches/{series}"],
                        capture_output=True, text=True)
     return p.stdout.strip() if p.returncode == 0 else ""
 
@@ -109,7 +110,7 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
     head = git(build, "rev-parse", "HEAD").strip()
     series = series_from_config()
     targets, failed = inventory(series, image_info)
-    bases = {s: series_base(s) for s in series}
+    weekly = {s: weekly_patches(s) for s in series}
     try:
         index = json.loads((out / "index.json").read_text())
     except (OSError, ValueError):
@@ -122,7 +123,7 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
         if not sha:
             continue
         old = lists.get(k, {})
-        if old.get("config_sha256") != sha or old.get("series_base", "") != bases[t[0]] or not (out / f"{k}.txt.xz").exists():
+        if old.get("config_sha256") != sha or old.get("weekly_patches", "") != weekly[t[0]] or not (out / f"{k}.txt.xz").exists():
             want[t] = sha
     gone = sorted(set(lists) - {key(t) for t in targets})
     result = {"armbian_build": head[:12], "targets": len(targets), "remake": [key(t) for t in want],
@@ -146,7 +147,7 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
             k, src = key(t), work / "lists" / f"{key(t)}.txt"
             if src.exists() and src.stat().st_size:
                 (out / f"{k}.txt.xz").write_bytes(lzma.compress(src.read_bytes(), preset=9))
-                lists[k] = {"config_sha256": sha, "series_base": bases[t[0]], "armbian_build": head[:12],
+                lists[k] = {"config_sha256": sha, "weekly_patches": weekly[t[0]], "armbian_build": head[:12],
                             "board": " ".join(targets[t])}
                 made.append(k)
             else:
@@ -162,7 +163,7 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
         per_series[s] = {"configs": [k.split("--", 1)[1] for k in mine if k in lists],
                          "missing": [k for k in mine if k not in lists],
                          "complete": bool(mine) and all(k in lists for k in mine) and not failed}
-    (out / "index.json").write_text(json.dumps({"armbian_build": head, "weekly_bases": bases,
+    (out / "index.json").write_text(json.dumps({"armbian_build": head, "weekly_patches": weekly,
                                                 "series": per_series, "lists": lists,
                                                 "failed_dumps": failed}, indent=1, sort_keys=True) + "\n")
     (out / "armbian-includes.txt").write_text("".join(h + "\n" for h in armbian_includes(build)))
