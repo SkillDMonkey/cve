@@ -126,8 +126,10 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
         if old.get("config_sha256") != sha or old.get("weekly_patches", "") != weekly[t[0]] or not (out / f"{k}.txt.xz").exists():
             want[t] = sha
     gone = sorted(set(lists) - {key(t) for t in targets})
+    # A config whose dump fails (or comes back) changes no list, but the published index must say so:
+    # with a failed dump no series is complete, and fasttrack gives no low priority.
     result = {"armbian_build": head[:12], "targets": len(targets), "remake": [key(t) for t in want],
-              "gone": gone, "failed_dumps": failed}
+              "gone": gone, "failed_dumps": failed, "failed_changed": failed != index.get("failed_dumps", [])}
     if dry_run:
         return result
     made, bad = [], []

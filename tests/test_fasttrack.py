@@ -266,8 +266,9 @@ class TestBuilt(Fixture):
                 (w / "build" / "config" / "kernel" / f"{c}.config").write_text("REWRITTEN\n")   # the framework does this
 
         bases = {"6.18": "b618", "7.3": "b73"}
-        with unittest.mock.patch.object(bf, "inventory", lambda *a: (targets, [])), \
-             unittest.mock.patch.object(bf, "series_base", lambda s: bases[s]), \
+        failed = []
+        with unittest.mock.patch.object(bf, "inventory", lambda *a: (targets, failed)), \
+             unittest.mock.patch.object(bf, "weekly_patches", lambda s: bases[s]), \
              unittest.mock.patch.object(bf, "series_from_config", lambda: ["6.18", "7.3"]):
             r = bf.update(work, out, make_lists=make)
             self.assertEqual((r["made"], made), (["6.18--linux-a-current--arm64", "7.3--linux-b-edge--armhf"], ["linux-a-current", "linux-b-edge"]))
@@ -282,12 +283,27 @@ class TestBuilt(Fixture):
             made.clear()
             bf.update(work, out, make_lists=make)
             self.assertEqual(made, ["linux-a-current"])
+            # a board stops giving its config while another board still covers the target: no list changes,
+            # but the index is published again, without complete series; and again when the dump comes back
+            self.assertFalse(bf.update(work, out, dry_run=True)["failed_changed"])
+            failed.append("board-c edge")
+            r = bf.update(work, out, dry_run=True)
+            self.assertEqual((r["remake"], r["gone"], r["failed_changed"]), ([], [], True))
+            bf.update(work, out, make_lists=make)
+            idx = json.loads((out / "index.json").read_text())
+            self.assertEqual((idx["failed_dumps"], idx["series"]["7.3"]["complete"]), (["board-c edge"], False))
+            self.assertIsNone(built.load(out, "7.3"))
+            self.assertFalse(bf.update(work, out, dry_run=True)["failed_changed"])
+            failed.clear()
+            self.assertTrue(bf.update(work, out, dry_run=True)["failed_changed"])
+            bf.update(work, out, make_lists=make)
+            self.assertFalse(bf.update(work, out, dry_run=True)["failed_changed"])
         idx = json.loads((out / "index.json").read_text())
         self.assertTrue(idx["series"]["7.3"]["complete"])
         self.assertEqual((out / "armbian-includes.txt").read_text(), "armbian.h\n")
         b = built.load(out, "7.3")
         self.assertEqual((b.files, b.arches), ({"drv/a.c"}, {"arm"}))
-        self.assertEqual((idx["weekly_bases"], idx["lists"]["6.18--linux-a-current--arm64"]["series_base"]),
+        self.assertEqual((idx["weekly_patches"], idx["lists"]["6.18--linux-a-current--arm64"]["weekly_patches"]),
                          ({"6.18": "c618", "7.3": "b73"}, "c618"))
 
     def test_built_files_inventory_from_image_info(self):
