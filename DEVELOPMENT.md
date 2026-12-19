@@ -101,7 +101,8 @@ heading in `report.md`, and `fasttrack cve --unpatched` takes it last: people wh
 enable that code. A series is marked only when every config the framework builds for it has its list
 (`built-files/index.json`, `complete`). The configs are all those that build a kernel of the series, from the
 stable tree or from a vendor tree: 6.1 is built only from vendor trees (Rockchip, i.MX). The fixes do not reach
-vendor kernels, but their lists say what Armbian builds of that series.
+vendor kernels, but their lists say what Armbian builds of that series. `built-files/MAP.md` is the map of all
+kernel configs: how many there are, which count, their tree and boards. The script writes it on every run.
 
 `scripts/built-files.py --work <dir>` keeps the lists in step with armbian/build. Armbian's pre-computed
 <https://github.armbian.com/image-info.json> gives the configs of each series. A list is made again only when
