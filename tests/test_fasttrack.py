@@ -283,6 +283,25 @@ class TestBuilt(Fixture):
             made.clear()
             bf.update(work, out, make_lists=make)
             self.assertEqual(made, ["linux-a-current"])
+            # a list from a vendor tree does not follow the weekly patches, it follows the tree
+            targets[("6.18", "linux-v-vendor", "arm64")] = ("board-v", "vendor", "github.com/vendor/linux branch:v1")
+            commit(up, "vendor config", **{"config/kernel/linux-v-vendor.config": "V=y\n"})
+            made.clear()
+            bf.update(work, out, make_lists=make)
+            self.assertEqual(made, ["linux-v-vendor"])
+            bases["6.18"] = "d618"
+            made.clear()
+            bf.update(work, out, make_lists=make)
+            self.assertEqual(made, ["linux-a-current"])
+            targets[("6.18", "linux-v-vendor", "arm64")] = ("board-v", "vendor", "github.com/vendor/linux branch:v2")
+            self.assertEqual(bf.update(work, out, dry_run=True)["remake"], ["6.18--linux-v-vendor--arm64"])
+            made.clear()
+            bf.update(work, out, make_lists=make)
+            self.assertEqual(made, ["linux-v-vendor"])
+            lv = json.loads((out / "index.json").read_text())["lists"]["6.18--linux-v-vendor--arm64"]
+            self.assertEqual((lv["tree"], lv["weekly_patches"]), ("github.com/vendor/linux branch:v2", ""))
+            del targets[("6.18", "linux-v-vendor", "arm64")]
+            bf.update(work, out, make_lists=make)
             # a board stops giving its config while another board still covers the target: no list changes,
             # but the index is published again, without complete series; and again when the dump comes back
             self.assertFalse(bf.update(work, out, dry_run=True)["failed_changed"])
@@ -304,7 +323,7 @@ class TestBuilt(Fixture):
         b = built.load(out, "7.3")
         self.assertEqual((b.files, b.arches), ({"drv/a.c"}, {"arm"}))
         self.assertEqual((idx["weekly_patches"], idx["lists"]["6.18--linux-a-current--arm64"]["weekly_patches"]),
-                         ({"6.18": "c618", "7.3": "b73"}, "c618"))
+                         ({"6.18": "d618", "7.3": "b73"}, "d618"))
 
     def test_built_files_inventory_from_image_info(self):
         import importlib.util
@@ -320,11 +339,14 @@ class TestBuilt(Fixture):
         f.write_text(json.dumps([
             entry("a", "current", KERNELSOURCE=stable, KERNEL_MAJOR_MINOR="6.18", LINUXCONFIG="linux-x-current", ARCH="arm64"),
             entry("b", "current", KERNELSOURCE=stable, KERNEL_MAJOR_MINOR="6.18", LINUXCONFIG="linux-x-current", ARCH="arm64"),
-            entry("c", "vendor", KERNELSOURCE="https://github.com/vendor/linux", KERNEL_MAJOR_MINOR="6.1", LINUXCONFIG="linux-v", ARCH="arm64"),
+            entry("c", "vendor", KERNELSOURCE="https://github.com/vendor/linux", KERNELBRANCH="branch:rk-6.1",
+                  KERNEL_MAJOR_MINOR="6.1", LINUXCONFIG="linux-v", ARCH="arm64"),
             entry("d", "edge", KERNELSOURCE=stable, KERNEL_MAJOR_MINOR="7.4", LINUXCONFIG="linux-y-edge", ARCH="arm64"),
             entry("e", "edge", ok=False)]))
         targets, failed = bf.inventory(["6.18", "6.1"], str(f))
-        self.assertEqual(targets, {("6.18", "linux-x-current", "arm64"): ("a", "current")})
+        # 6.1 is built only from a vendor tree: it is a target too, with its tree
+        self.assertEqual(targets, {("6.1", "linux-v", "arm64"): ("c", "vendor", "github.com/vendor/linux branch:rk-6.1"),
+                                   ("6.18", "linux-x-current", "arm64"): ("a", "current", "")})
         self.assertEqual(failed, ["e edge"])
 
 

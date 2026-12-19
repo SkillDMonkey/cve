@@ -99,12 +99,16 @@ Each candidate gets one verdict:
 source, no header a listed source includes, and no header Armbian's patches include. It stays open, under its own
 heading in `report.md`, and `fasttrack cve --unpatched` takes it last: people who build their own kernels can
 enable that code. A series is marked only when every config the framework builds for it has its list
-(`built-files/index.json`, `complete`).
+(`built-files/index.json`, `complete`). The configs are all those that build a kernel of the series, from the
+stable tree or from a vendor tree: 6.1 is built only from vendor trees (Rockchip, i.MX). The fixes do not reach
+vendor kernels, but their lists say what Armbian builds of that series.
 
 `scripts/built-files.py --work <dir>` keeps the lists in step with armbian/build. Armbian's pre-computed
 <https://github.armbian.com/image-info.json> gives the configs of each series. A list is made again only when
-its `config/kernel/*.config` changed (sha256 in `index.json`), or when the `weekly` branch moved its series to
-another base (`patches/<series>/base`). For each one, `scripts/built-files.sh` lets
+its `config/kernel/*.config` changed (sha256 in `index.json`), when the `weekly` branch changed its
+`patches/<series>` (stable tree only: the tree is made with `KERNEL_CVE_PATCHES=yes`, and the framework applies
+the series only while the stable branch is at the series `base`), or when armbian/build moves a vendor config to
+another source or ref (`tree` in `index.json`). For each one, `scripts/built-files.sh` lets
 `./compile.sh rewrite-kernel-config` prepare the real tree and lists the sources with `make -n vmlinux modules`
 in Armbian's build container. It needs docker and about 20 GB of disk (7 GB of framework caches, the 6 GB build
 image, room for one kernel tree); `--dry-run` says what it would make, in seconds and without docker.
