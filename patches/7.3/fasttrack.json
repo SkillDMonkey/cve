@@ -1,8 +1,8 @@
 {
   "series": "7.3",
   "base": {
-    "commit": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
-    "version": "7.3.9"
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0",
+    "version": "7.3.10"
   },
   "patches": [
     {
