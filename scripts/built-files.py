@@ -6,11 +6,15 @@
 1. ``<work>/build`` is a clone of armbian/build, brought to its main branch.
 2. Inventory: Armbian's pre-computed https://github.armbian.com/image-info.json gives each board
    and branch its kernel config, arch and kernel source. The targets are the (series, config, arch)
-   that build the stable kernel of a series in fasttrack.yaml, each with one board that uses it.
+   that build a kernel of a series in fasttrack.yaml, each with one board that uses it: the stable
+   tree, and also vendor and other trees (6.1 is built only from vendor trees). The fixes do not
+   reach those kernels, but their code is code that Armbian builds.
 3. A target gets a new list when it has none, when its config/kernel/<config>.config is not the
    one the list was made from (sha256 in index.json), or when the 'weekly' branch of this
    repository, which Armbian's builds follow, changed its patches/<series>: the tree is made with
-   KERNEL_CVE_PATCHES=yes, and a CVE patch can change what a config builds (Kconfig).
+   KERNEL_CVE_PATCHES=yes, and a CVE patch can change what a config builds (Kconfig). The framework
+   applies the patches to the stable tree only; a list from another tree is made again when
+   armbian/build moves the board to another source or ref ("tree" in index.json).
    scripts/built-files.sh makes it with Armbian's framework.
    Lists of targets that are gone are removed.
 4. ``built-files/<series>--<config>--<arch>.txt.xz`` are the lists, ``index.json`` the armbian/build
@@ -53,7 +57,9 @@ def series_from_config() -> list[str]:
 
 
 def inventory(series: list[str], source: str = IMAGE_INFO) -> tuple[dict, list[str]]:
-    """{(series, config, arch): (board, branch)} and the board/branch pairs that are not config_ok."""
+    """{(series, config, arch): (board, branch, tree)} and the board/branch pairs that are not config_ok.
+
+    ``tree`` is "" for the stable tree and "<source> <ref>" for any other."""
     if "://" in source:
         with urllib.request.urlopen(source, timeout=300) as r:
             entries = json.load(r)
@@ -68,8 +74,9 @@ def inventory(series: list[str], source: str = IMAGE_INFO) -> tuple[dict, list[s
             continue
         src = (d.get("KERNELSOURCE") or "").split("://")[-1].removesuffix(".git")
         mm = d.get("KERNEL_MAJOR_MINOR")
-        if src in STABLE and mm in series and d.get("LINUXCONFIG") and d.get("ARCH") and board and branch:
-            targets.setdefault((mm, d["LINUXCONFIG"], d["ARCH"]), (board, branch))
+        if src and mm in series and d.get("LINUXCONFIG") and d.get("ARCH") and board and branch:
+            tree = "" if src in STABLE else f"{src} {d.get('KERNELBRANCH') or ''}".strip()
+            targets.setdefault((mm, d["LINUXCONFIG"], d["ARCH"]), (board, branch, tree))
     return dict(sorted(targets.items())), sorted(failed)
 
 
@@ -117,13 +124,17 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
         index = {}
     lists = index.get("lists", {})
     want = {}
+    # The weekly patches go only on the stable tree: a list from another tree does not follow them.
+    tree = {t: (*targets[t], "")[2] for t in targets}
+    patches = {t: "" if tree[t] else weekly[t[0]] for t in targets}
     for t in targets:
         k = key(t)
         sha = sha256(build / "config" / "kernel" / f"{t[1]}.config")
         if not sha:
             continue
         old = lists.get(k, {})
-        if old.get("config_sha256") != sha or old.get("weekly_patches", "") != weekly[t[0]] or not (out / f"{k}.txt.xz").exists():
+        if (old.get("config_sha256") != sha or old.get("weekly_patches", "") != patches[t] or old.get("tree", "") != tree[t]
+                or not (out / f"{k}.txt.xz").exists()):
             want[t] = sha
     gone = sorted(set(lists) - {key(t) for t in targets})
     # A config whose dump fails (or comes back) changes no list, but the published index must say so:
@@ -139,7 +150,7 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
         for t in want:
             (work / "lists" / f"{key(t)}.txt").unlink(missing_ok=True)
         with tempfile.NamedTemporaryFile("w", dir=work, suffix=".targets", delete=False) as f:
-            f.write("".join(" ".join((*t, *targets[t])) + "\n" for t in want))
+            f.write("".join(" ".join((*t, *targets[t][:2])) + "\n" for t in want))
         try:
             (make_lists or _make_lists)(work, Path(f.name))
         finally:
@@ -149,8 +160,10 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
             k, src = key(t), work / "lists" / f"{key(t)}.txt"
             if src.exists() and src.stat().st_size:
                 (out / f"{k}.txt.xz").write_bytes(lzma.compress(src.read_bytes(), preset=9))
-                lists[k] = {"config_sha256": sha, "weekly_patches": weekly[t[0]], "armbian_build": head[:12],
-                            "board": " ".join(targets[t])}
+                lists[k] = {"config_sha256": sha, "weekly_patches": patches[t], "armbian_build": head[:12],
+                            "board": " ".join(targets[t][:2])}
+                if tree[t]:
+                    lists[k]["tree"] = tree[t]
                 made.append(k)
             else:
                 (out / f"{k}.txt.xz").unlink(missing_ok=True)

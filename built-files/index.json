@@ -1,7 +1,63 @@
 {
- "armbian_build": "084dd5fd8e1a2f91c68b8ba6f61050ccc9ef38a0",
+ "armbian_build": "fb9dc4ec63c03e9ba9e05ac2daf68e36fc27c230",
  "failed_dumps": [],
  "lists": {
+  "6.1--linux-imx8ulp-vendor--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "maaxboard-8ulp vendor",
+   "config_sha256": "cc4987d2333bf986ead41abda4a137628c8163263722e31dfb0b649061d17629",
+   "tree": "github.com/Avnet/linux-imx commit:78ce688d5a792c053827e1edd4a347807c63c06c",
+   "weekly_patches": ""
+  },
+  "6.1--linux-rk35xx-vendor--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "armsom-aim7-io vendor",
+   "config_sha256": "f1e8a80175a9d251c64410ba1888b665e1e8e2d85dc315b8b523b72b4087282c",
+   "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
+   "weekly_patches": ""
+  },
+  "6.1--linux-rockchip-rv1106-vendor--armhf": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "luckfox-pico-max vendor",
+   "config_sha256": "ac70ebc05b052e8fbf9b42349bb95ed98245b346bea56ef8602060320aaf5077",
+   "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
+   "weekly_patches": ""
+  },
+  "6.1--linux-rockchip-rv1126-vendor--armhf": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "easy-eai-nano vendor",
+   "config_sha256": "837e1aaab6e0c0180c4ed89da9c861a14fcffbb3bfc7086b6558b04eaa8c178c",
+   "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
+   "weekly_patches": ""
+  },
+  "6.1--linux-rockchip-vendor--armhf": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "armsom-forge1 vendor",
+   "config_sha256": "0788cd333c16c931b05ff27425d2cba3f09e8926e054a2ba7614e8bc9e87e2c5",
+   "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
+   "weekly_patches": ""
+  },
+  "6.12--linux-bcm2711-legacy--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "rpi4b legacy",
+   "config_sha256": "2cb1e4dd1a3c298ce5b801b7afad05bc2318b103854b3a63612943623e66846f",
+   "tree": "github.com/raspberrypi/linux branch:rpi-6.12.y",
+   "weekly_patches": ""
+  },
+  "6.12--linux-k3-beagle-vendor--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "beagley-ai vendor",
+   "config_sha256": "c8b202827361f0042a5453a3bd2a07cb5eca64801c1af752b59d996410cfb6af",
+   "tree": "github.com/beagleboard/linux branch:v6.12.49-ti-arm64-r56",
+   "weekly_patches": ""
+  },
+  "6.12--linux-k3-beagle-vendor-rt--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "beagley-ai vendor-rt",
+   "config_sha256": "f4a94ec20bef872094a662c8e59e087c1ce6a4f497b56285052985b3f4cd5c83",
+   "tree": "github.com/beagleboard/linux branch:v6.12.49-ti-arm64-r56",
+   "weekly_patches": ""
+  },
   "6.12--linux-ls1046a-ask-current--arm64": {
    "armbian_build": "084dd5fd8e1a",
    "board": "gateway-dk current",
@@ -44,6 +100,20 @@
    "config_sha256": "5dcabcbc937e036f4574f9239c42938b1d56e192273e01b058d8d1c88a9f470c",
    "weekly_patches": "996690fce23623cde482d81ac9860ba5a94ee7b2"
   },
+  "6.18--linux-agilex5-current--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "agilex5-socdk current",
+   "config_sha256": "c78bab6c7e591f277dabcbe958afd34fd055d8423f50fd4ba6c2dce0f6805c86",
+   "tree": "github.com/altera-fpga/linux-socfpga tag:QPDS26.1_REL_GSRD_PR",
+   "weekly_patches": ""
+  },
+  "6.18--linux-bcm2711-current--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "rpi4b current",
+   "config_sha256": "349a75d27b763f19a7239c823d5579b5ca5ee49a9b0d32ca8225ffef7bc4ddec",
+   "tree": "github.com/raspberrypi/linux branch:rpi-6.18.y",
+   "weekly_patches": ""
+  },
   "6.18--linux-cix-p1-current--arm64": {
    "armbian_build": "084dd5fd8e1a",
    "board": "cix-acpi current",
@@ -73,6 +143,34 @@
    "board": "mba93xxca-tqma93xx current",
    "config_sha256": "de2f7b039992039add8bfa61a43e59018f801524adf073fc8fbf1c9a193044b3",
    "weekly_patches": "63d4ce5bc225d8b2f792f481228f742682aea8fb"
+  },
+  "6.18--linux-k3-tq-vendor--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "mba62xx-tqma62xx vendor",
+   "config_sha256": "6059bd785f2469338c609abc3af20ac8abdd158dbd5466e4c59e42805217cf13",
+   "tree": "github.com/tq-systems/linux-tqmaxx commit:d1f6c258293a1c6cf568c78e4ce0207a002823f8",
+   "weekly_patches": ""
+  },
+  "6.18--linux-k3-vendor--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "beaglebadge vendor",
+   "config_sha256": "29e74b82e15fab27dc22f0f99797bc407533ffa00b24b6526be48b4fdbfb5dc0",
+   "tree": "github.com/TexasInstruments/ti-linux-kernel tag:12.00.00.07",
+   "weekly_patches": ""
+  },
+  "6.18--linux-k3-vendor-edge--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "sk-am62-lp vendor-edge",
+   "config_sha256": "3f85bbb141610613bce3ad19e182f88a48401c7e10293a88c5f19363bbd46718",
+   "tree": "github.com/TexasInstruments/ti-linux-kernel branch:ti-linux-6.18.y",
+   "weekly_patches": ""
+  },
+  "6.18--linux-k3-vendor-rt--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "beaglebadge vendor-rt",
+   "config_sha256": "ea0816b31e4e6aa6065703a59a2b28e3cc3bc1b2d3578246a95f413ecc14a1cf",
+   "tree": "github.com/TexasInstruments/ti-linux-kernel tag:12.00.00.07",
+   "weekly_patches": ""
   },
   "6.18--linux-meson64-current--arm64": {
    "armbian_build": "084dd5fd8e1a",
@@ -134,11 +232,26 @@
    "config_sha256": "cce1c6536a3cde6a4293eef8f96c205f6a45e420bec1fb6efaeb010024dea1e8",
    "weekly_patches": "63d4ce5bc225d8b2f792f481228f742682aea8fb"
   },
-  "6.18--linux-sunxi-current--armhf": {
-   "armbian_build": "084dd5fd8e1a",
-   "board": "bananapi current",
-   "config_sha256": "d8d23ccd59d9a8d53080cd358f7e58155a701e8322e3e27aefa2eae96ef4fdca",
-   "weekly_patches": "63d4ce5bc225d8b2f792f481228f742682aea8fb"
+  "6.18--linux-spacemit-current--riscv64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "bananapif3 current",
+   "config_sha256": "1bd5eb72fedd9d745f9a3f4cd54ad2383af8a413e9484a332b25aa2dbc10dda9",
+   "tree": "gitlab.com/jmontleon/kernel-ark branch:fedora-6.18.y-riscv-k1.0",
+   "weekly_patches": ""
+  },
+  "6.18--linux-spacemit-k3-current--riscv64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "k3picoitx current",
+   "config_sha256": "2a30930a804dfa5bd71d3103b6d9676de42d40af1cc230eb6c42749ae01b593e",
+   "tree": "gitlab.com/jmontleon/kernel-ark branch:fedora-6.18.y-riscv-k3.0",
+   "weekly_patches": ""
+  },
+  "6.18--linux-spacemit-k3-legacy--riscv64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "firefly-aibox-k3 legacy",
+   "config_sha256": "94c9d2552016c1fd312a3f51e59f5fa4504a9839566ed869f673afa10f4f7cdc",
+   "tree": "github.com/spacemit-com/linux-6.18 branch:k3-br-v1.0.y",
+   "weekly_patches": ""
   },
   "6.18--linux-sunxi64-current--arm64": {
    "armbian_build": "084dd5fd8e1a",
@@ -187,6 +300,13 @@
    "board": "qemu-uboot-x86 current",
    "config_sha256": "21876d3450ad894c98be586f4027301cf5acf96db1b8b32139dcc1de2534953c",
    "weekly_patches": "63d4ce5bc225d8b2f792f481228f742682aea8fb"
+  },
+  "7.3--linux-bcm2711-edge--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "rpi4b edge",
+   "config_sha256": "f28e6f86f160305c2b638f72cf905dbdfde4898b182116aa4710c74cc58fba19",
+   "tree": "github.com/raspberrypi/linux branch:rpi-7.3.y",
+   "weekly_patches": ""
   },
   "7.3--linux-cix-p1-edge--arm64": {
    "armbian_build": "084dd5fd8e1a",
@@ -308,6 +428,13 @@
    "config_sha256": "69d29db3c2c6bb8ea0826aa4152b9e0afdb6d5d4db8a5f016a1aedda3e141b15",
    "weekly_patches": "0c9f3971568a45046be447ae39387f92d314a021"
   },
+  "7.3--linux-sm8450-negroni-edge--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "oneplus-negroni edge",
+   "config_sha256": "4e7b442be2fd176702664dd2668061ee4bec234413e739253238d63deea18529",
+   "tree": "github.com/withsalt/linux commit:6732cbb2b0b1559f0551329047a30bcca4d27883",
+   "weekly_patches": ""
+  },
   "7.3--linux-sm8750-edge--arm64": {
    "armbian_build": "084dd5fd8e1a",
    "board": "ayn-odin3 edge",
@@ -326,16 +453,17 @@
    "config_sha256": "f9c0f6fa55644edde0eee7e22bda6eeaa6b2265261b92b6def114c6bcd5d2e3a",
    "weekly_patches": "0c9f3971568a45046be447ae39387f92d314a021"
   },
+  "7.3--linux-sprd-ums512-edge--arm64": {
+   "armbian_build": "fb9dc4ec63c0",
+   "board": "anbernic-rg-rotate edge",
+   "config_sha256": "fc286f48a16730bdfcb2e5896ae67232c1e4ed4f08421fc10b4df207c8923814",
+   "tree": "github.com/crackerjacques/linux-mainline-sprd commit:736addef621117635b6bd1e151d025b3514723f8",
+   "weekly_patches": ""
+  },
   "7.3--linux-sun60iw2-edge--arm64": {
    "armbian_build": "084dd5fd8e1a",
    "board": "radxa-cubie-a7a edge",
    "config_sha256": "b34f609bb81910dd1648e9d68e66b644eb984197e2cd28d07b428f0934690f79",
-   "weekly_patches": "0c9f3971568a45046be447ae39387f92d314a021"
-  },
-  "7.3--linux-sunxi-edge--armhf": {
-   "armbian_build": "084dd5fd8e1a",
-   "board": "bananapi edge",
-   "config_sha256": "ac2daf5838bb4a2ffaf3d9977e52ab589fb7788b0814eec185ae6dd33ebb452e",
    "weekly_patches": "0c9f3971568a45046be447ae39387f92d314a021"
   },
   "7.3--linux-sunxi64-edge--arm64": {
@@ -377,13 +505,22 @@
  },
  "series": {
   "6.1": {
-   "complete": false,
-   "configs": [],
+   "complete": true,
+   "configs": [
+    "linux-imx8ulp-vendor--arm64",
+    "linux-rk35xx-vendor--arm64",
+    "linux-rockchip-rv1106-vendor--armhf",
+    "linux-rockchip-rv1126-vendor--armhf",
+    "linux-rockchip-vendor--armhf"
+   ],
    "missing": []
   },
   "6.12": {
    "complete": true,
    "configs": [
+    "linux-bcm2711-legacy--arm64",
+    "linux-k3-beagle-vendor--arm64",
+    "linux-k3-beagle-vendor-rt--arm64",
     "linux-ls1046a-ask-current--arm64",
     "linux-meson-current--armhf",
     "linux-sunxi-legacy--armhf",
@@ -395,13 +532,19 @@
    "missing": []
   },
   "6.18": {
-   "complete": true,
+   "complete": false,
    "configs": [
+    "linux-agilex5-current--arm64",
+    "linux-bcm2711-current--arm64",
     "linux-cix-p1-current--arm64",
     "linux-filogic-current--arm64",
     "linux-imx6-current--armhf",
     "linux-imx8m-current--arm64",
     "linux-imx93-current--arm64",
+    "linux-k3-tq-vendor--arm64",
+    "linux-k3-vendor--arm64",
+    "linux-k3-vendor-edge--arm64",
+    "linux-k3-vendor-rt--arm64",
     "linux-meson64-current--arm64",
     "linux-mt7623-current--armhf",
     "linux-mvebu-current--armhf",
@@ -412,7 +555,9 @@
     "linux-rockchip64-current--arm64",
     "linux-sm8250-current--arm64",
     "linux-sm8550-current--arm64",
-    "linux-sunxi-current--armhf",
+    "linux-spacemit-current--riscv64",
+    "linux-spacemit-k3-current--riscv64",
+    "linux-spacemit-k3-legacy--riscv64",
     "linux-sunxi64-current--arm64",
     "linux-uefi-arm64-cloud--arm64",
     "linux-uefi-arm64-current--arm64",
@@ -422,11 +567,14 @@
     "linux-uefi-x86-cloud--amd64",
     "linux-uefi-x86-current--amd64"
    ],
-   "missing": []
+   "missing": [
+    "6.18--linux-sunxi-current--armhf"
+   ]
   },
   "7.3": {
-   "complete": true,
+   "complete": false,
    "configs": [
+    "linux-bcm2711-edge--arm64",
     "linux-cix-p1-edge--arm64",
     "linux-d1-edge--riscv64",
     "linux-genio-edge--arm64",
@@ -447,11 +595,12 @@
     "linux-rockchip64-edge--arm64",
     "linux-s5p6818-edge--arm64",
     "linux-sc8280xp-edge--arm64",
+    "linux-sm8450-negroni-edge--arm64",
     "linux-sm8750-edge--arm64",
     "linux-sophgo-sg200x-arm64-edge--arm64",
     "linux-sophgo-sg200x-riscv64-edge--riscv64",
+    "linux-sprd-ums512-edge--arm64",
     "linux-sun60iw2-edge--arm64",
-    "linux-sunxi-edge--armhf",
     "linux-sunxi64-edge--arm64",
     "linux-uefi-arm64-dt-edge--arm64",
     "linux-uefi-arm64-edge--arm64",
@@ -459,7 +608,9 @@
     "linux-uefi-riscv64-edge--riscv64",
     "linux-uefi-x86-edge--amd64"
    ],
-   "missing": []
+   "missing": [
+    "7.3--linux-sunxi-edge--armhf"
+   ]
   }
  },
  "weekly_patches": {
