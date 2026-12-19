@@ -3,7 +3,7 @@ name: built-files
 # The sources each Armbian kernel config compiles (built-files/), for fasttrack's low priority.
 # check: cheap, on a GitHub-hosted runner. It compares image-info.json, the kernel configs of
 # armbian/build and the 'weekly' patches of each series with built-files/index.json (--dry-run).
-# lists: only when something changed (a list, or a config whose dump failed or came back), and only for what changed. Armbian's framework and build
+# lists: only when something changed (a list, a config whose dump failed or came back, or the map MAP.md), and only for what changed. Armbian's framework and build
 # image need about 20 GB of disk, so it runs on a self-hosted runner labelled 'cve'; the repository
 # variable BUILTFILES_RUNNER can name another label.
 on:
@@ -32,7 +32,7 @@ jobs:
         run: |
           python3 scripts/built-files.py --work "$RUNNER_TEMP/built-files" --dry-run > "$RUNNER_TEMP/plan.json"
           cat "$RUNNER_TEMP/plan.json"
-          n=$(python3 -c 'import json, sys; r = json.load(open(sys.argv[1])); print(len(r["remake"]) + len(r["gone"]) + r["failed_changed"])' "$RUNNER_TEMP/plan.json")
+          n=$(python3 -c 'import json, sys; r = json.load(open(sys.argv[1])); print(len(r["remake"]) + len(r["gone"]) + r["failed_changed"] + r["map_changed"])' "$RUNNER_TEMP/plan.json")
           echo "changes=$n" >> "$GITHUB_OUTPUT"
 
   lists:
