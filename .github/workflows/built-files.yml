@@ -2,10 +2,10 @@ name: built-files
 
 # The sources each Armbian kernel config compiles (built-files/), for fasttrack's low priority.
 # check: cheap, on a GitHub-hosted runner. It compares image-info.json, the kernel configs of
-# armbian/build and the 'weekly' series bases with built-files/index.json (--dry-run).
+# armbian/build and the 'weekly' patches of each series with built-files/index.json (--dry-run).
 # lists: only when something changed, and only for what changed. Armbian's framework and build
-# image need about 20 GB of disk, so it runs on the self-hosted runner named by the repository
-# variable BUILTFILES_RUNNER; without it the job is skipped.
+# image need about 20 GB of disk, so it runs on a self-hosted runner labelled 'cve'; the repository
+# variable BUILTFILES_RUNNER can name another label.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -37,8 +37,8 @@ jobs:
 
   lists:
     needs: check
-    if: needs.check.outputs.changes != '0' && vars.BUILTFILES_RUNNER != ''
-    runs-on: ${{ vars.BUILTFILES_RUNNER }}
+    if: needs.check.outputs.changes != '0'
+    runs-on: ${{ vars.BUILTFILES_RUNNER || 'cve' }}
     timeout-minutes: 600
     permissions:
       contents: write
