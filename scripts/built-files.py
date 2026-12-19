@@ -19,7 +19,9 @@
    Lists of targets that are gone are removed.
 4. ``built-files/<series>--<config>--<arch>.txt.xz`` are the lists, ``index.json`` the armbian/build
    commit, the targets and per series whether every target has its list ("complete"),
-   ``armbian-includes.txt`` the headers that Armbian's kernel patches #include.
+   ``armbian-includes.txt`` the headers that Armbian's kernel patches #include, ``MAP.md`` the map of
+   all kernel configs: how many there are, which count for this repository, their tree and boards.
+   It is written again on every run, and a run is started when it would change.
 
 fasttrack marks a needs-backport fix low priority only in a complete series (fasttrack/built.py).
 A board whose entry is not config_ok makes every series incomplete: its config might be the one that builds the code.
@@ -56,15 +58,64 @@ def series_from_config() -> list[str]:
     return re.findall(r'"([\d.]+)"', block.group(1)) if block else []
 
 
-def inventory(series: list[str], source: str = IMAGE_INFO) -> tuple[dict, list[str]]:
+def load_entries(source: str = IMAGE_INFO) -> list:
+    if "://" in source:
+        with urllib.request.urlopen(source, timeout=300) as r:
+            return json.load(r)
+    return json.loads(Path(source).read_text())
+
+
+def config_map(series: list[str], entries: list, build: Path, lists: dict) -> str:
+    """built-files/MAP.md: every kernel config of armbian/build, and what it is to this repository."""
+    def ver(v):
+        return tuple(int(x) for x in re.findall(r"\d+", v or "0"))
+    rows, boards_all = {}, set()
+    for e in entries:
+        v, d = e.get("in", {}).get("vars", {}), e.get("out") or {}
+        cfg, mm = d.get("LINUXCONFIG"), d.get("KERNEL_MAJOR_MINOR")
+        if not (e.get("config_ok") and cfg and mm):
+            continue
+        src = (d.get("KERNELSOURCE") or "").split("://")[-1].removesuffix(".git")
+        tree = "stable" if src in STABLE else f"{src.split('/', 1)[-1]} {(d.get('KERNELBRANCH') or '').split(':', 1)[-1][:24]}".strip()
+        rows.setdefault((mm, cfg, d.get("ARCH") or "", tree), set()).add(v.get("BOARD"))
+        boards_all.add(v.get("BOARD"))
+    files = sorted(p.name.removesuffix(".config") for p in (build / "config" / "kernel").glob("*.config"))
+    used = {k[1] for k in rows}
+    mine = sorted((k for k in rows if k[0] in series), key=lambda k: (ver(k[0]), k[3] != "stable", k[1]))
+    other = sorted((k for k in rows if k[0] not in series), key=lambda k: (ver(k[0]), k[1]))
+    has = [k for k in mine if "--".join(k[:3]) in lists]
+    o = ["# Map of the Armbian kernel configs", "",
+         "Written by `scripts/built-files.py` on every run; do not edit. Sources: `config/kernel/*.config` of",
+         "armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fasttrack.yaml`, `index.json`.", "",
+         "## The count", "", "| Step | Configs | Meaning |", "|---|---|---|",
+         f"| files in `config/kernel/` | {len(files)} | every kernel config in armbian/build |",
+         f"| used by at least one board | {len(used)} | `LINUXCONFIG` of a board/branch entry in `image-info.json` ({len(boards_all)} boards) |",
+         f"| on a series this repository follows | {len(mine)} | {', '.join(sorted(series, key=ver))} |",
+         f"| with a list of built files | {len(has)} | `built-files/<series>--<config>--<arch>.txt.xz` |", "",
+         "A config counts when a board builds it and its kernel is of a followed series, from the stable tree or from a",
+         "vendor tree. The fixes reach stable-tree kernels only; the lists say what Armbian builds of a series. A series",
+         "with a missing list is not complete, and nothing in it gets low priority.", "",
+         "## Per series", "", "| Series | Stable configs | Vendor configs | With a list | Boards |", "|---|---|---|---|---|"]
+    for s in sorted(series, key=ver):
+        ks = [k for k in mine if k[0] == s]
+        o.append(f"| {s} | {sum(k[3] == 'stable' for k in ks)} | {sum(k[3] != 'stable' for k in ks)} | "
+                 f"{sum(k in has for k in ks)} of {len(ks)} | {len(set().union(*(rows[k] for k in ks)) if ks else ())} |")
+    o += ["", "## The configs that count", "", "| Series | Config | Arch | Tree | Boards | List |", "|---|---|---|---|---|---|"]
+    o += [f"| {k[0]} | `{k[1]}` | {k[2]} | {k[3]} | {len(rows[k])} | {'yes' if k in has else '**missing**'} |" for k in mine]
+    o += ["", "## Configs on series this repository does not follow", "",
+          "No patch set exists for these series, so no list is made.", "",
+          "| Series | Config | Arch | Tree | Boards |", "|---|---|---|---|---|"]
+    o += [f"| {k[0]} | `{k[1]}` | {k[2]} | {k[3]} | {len(rows[k])} |" for k in other]
+    o += ["", "## Config files no board uses", "", "Not in `image-info.json`: no Armbian image builds them.", "",
+          ", ".join(f"`{f}`" for f in files if f not in used) or "None.", ""]
+    return "\n".join(o)
+
+
+def inventory(series: list[str], source=IMAGE_INFO) -> tuple[dict, list[str]]:
     """{(series, config, arch): (board, branch, tree)} and the board/branch pairs that are not config_ok.
 
     ``tree`` is "" for the stable tree and "<source> <ref>" for any other."""
-    if "://" in source:
-        with urllib.request.urlopen(source, timeout=300) as r:
-            entries = json.load(r)
-    else:
-        entries = json.loads(Path(source).read_text())
+    entries = source if isinstance(source, list) else load_entries(source)
     targets, failed = {}, set()
     for e in entries:
         v, d = e.get("in", {}).get("vars", {}), e.get("out") or {}
@@ -116,7 +167,8 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
     git(build, "reset", "-q", "--hard", "origin/main")
     head = git(build, "rev-parse", "HEAD").strip()
     series = series_from_config()
-    targets, failed = inventory(series, image_info)
+    entries = load_entries(image_info)
+    targets, failed = inventory(series, entries)
     weekly = {s: weekly_patches(s) for s in series}
     try:
         index = json.loads((out / "index.json").read_text())
@@ -139,8 +191,10 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
     gone = sorted(set(lists) - {key(t) for t in targets})
     # A config whose dump fails (or comes back) changes no list, but the published index must say so:
     # with a failed dump no series is complete, and fasttrack gives no low priority.
+    old_map = (out / "MAP.md").read_text() if (out / "MAP.md").exists() else ""
     result = {"armbian_build": head[:12], "targets": len(targets), "remake": [key(t) for t in want],
-              "gone": gone, "failed_dumps": failed, "failed_changed": failed != index.get("failed_dumps", [])}
+              "gone": gone, "failed_dumps": failed, "failed_changed": failed != index.get("failed_dumps", []),
+              "map_changed": config_map(series, entries, build, lists) != old_map}
     if dry_run:
         return result
     made, bad = [], []
@@ -182,6 +236,7 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
                                                 "series": per_series, "lists": lists,
                                                 "failed_dumps": failed}, indent=1, sort_keys=True) + "\n")
     (out / "armbian-includes.txt").write_text("".join(h + "\n" for h in armbian_includes(build)))
+    (out / "MAP.md").write_text(config_map(series, entries, build, lists))
     return {**result, "made": made, "not_made": bad}
 
 

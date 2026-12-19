@@ -268,6 +268,7 @@ class TestBuilt(Fixture):
         bases = {"6.18": "b618", "7.3": "b73"}
         failed = []
         with unittest.mock.patch.object(bf, "inventory", lambda *a: (targets, failed)), \
+             unittest.mock.patch.object(bf, "load_entries", lambda s: []), \
              unittest.mock.patch.object(bf, "weekly_patches", lambda s: bases[s]), \
              unittest.mock.patch.object(bf, "series_from_config", lambda: ["6.18", "7.3"]):
             r = bf.update(work, out, make_lists=make)
@@ -348,6 +349,17 @@ class TestBuilt(Fixture):
         self.assertEqual(targets, {("6.1", "linux-v", "arm64"): ("c", "vendor", "github.com/vendor/linux branch:rk-6.1"),
                                    ("6.18", "linux-x-current", "arm64"): ("a", "current", "")})
         self.assertEqual(failed, ["e edge"])
+        # the map counts every config file: with a list, on a series not followed, used by no board
+        build = self.tmp / "b"
+        (build / "config" / "kernel").mkdir(parents=True)
+        for c in ("linux-x-current", "linux-v", "linux-y-edge", "linux-unused"):
+            (build / "config" / "kernel" / f"{c}.config").write_text("")
+        m = bf.config_map(["6.18", "6.1"], bf.load_entries(str(f)), build, {"6.18--linux-x-current--arm64": {}})
+        for line in ("| files in `config/kernel/` | 4 |", "| used by at least one board | 3 |", "| with a list of built files | 1 |",
+                     "| 6.1 | `linux-v` | arm64 | vendor/linux rk-6.1 | 1 | **missing** |",
+                     "| 6.18 | `linux-x-current` | arm64 | stable | 2 | yes |", "| 7.4 | `linux-y-edge` | arm64 | stable | 1 |",
+                     "`linux-unused`"):
+            self.assertIn(line, m)
 
 
 class TestPatchFiles(unittest.TestCase):
