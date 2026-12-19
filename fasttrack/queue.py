@@ -9,6 +9,7 @@ its mainline origin in one of the two forms the stable maintainers use:
 
 from __future__ import annotations
 
+import datetime
 import re
 import subprocess
 from dataclasses import dataclass
@@ -70,7 +71,7 @@ class Drop:
     upstream: str
     file: str
     commit: str
-    date: str          # YYYY-MM-DD, commit date of the drop
+    date: str          # YYYY-MM-DDTHH:MM:SSZ, commit time of the drop in UTC
 
 
 def _git(repo: Path, *args: str, stdin: Optional[str] = None) -> str:
@@ -107,13 +108,13 @@ def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict
     blob-less partial clone is enough: only the dropped files are read)."""
     label = f"{series[0]}.{series[1]}"
     released = re.compile(rf"releases/{re.escape(label)}\.\d+/(.+)$")
-    log = _git(history, "log", "--reverse", "--no-renames", "--format=@%H %cs", "--name-status",
+    log = _git(history, "log", "--reverse", "--no-renames", "--format=@%H %ct", "--name-status",
                ref, "--", f"queue-{label}/", "releases/")
     commits: list[tuple[str, str, list[tuple[str, str]], set[str]]] = []
     for line in log.splitlines():
         if line.startswith("@"):
-            sha, day = line[1:].split()
-            commits.append((sha, day, [], set()))
+            sha, ts = line[1:].split()
+            commits.append((sha, utc(datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc)), [], set()))
         elif line.strip() and commits:
             status, path = line[0], line.split("\t")[-1]
             if path.startswith(f"queue-{label}/") and not path.endswith("/series"):
@@ -155,12 +156,20 @@ def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict
     return out
 
 
+def utc(t: datetime.datetime) -> str:
+    """``t`` as YYYY-MM-DDTHH:MM:SSZ: drop and post compare by time, not by day (a fixed
+    version can be posted the same day the first one was dropped)."""
+    if t.tzinfo is None:                                     # "-0000": UTC, origin unknown
+        t = t.replace(tzinfo=datetime.timezone.utc)
+    return t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def post_date(body: str) -> str:
-    """YYYY-MM-DD of a posted patch's Date: header, or "" when it has none."""
+    """UTC time (YYYY-MM-DDTHH:MM:SSZ) of a posted patch's Date: header, or "" when it has none."""
     import email.utils
     m = re.search(r"^Date:\s*(.+)$", body, re.M)
     try:
-        return email.utils.parsedate_to_datetime(m.group(1).strip()).strftime("%Y-%m-%d") if m else ""
+        return utc(email.utils.parsedate_to_datetime(m.group(1).strip())) if m else ""
     except (TypeError, ValueError):
         return ""
 
