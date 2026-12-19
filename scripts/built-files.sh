@@ -2,7 +2,8 @@
 # The source files one Armbian kernel config compiles, for fasttrack's low priority (fasttrack/built.py).
 # Called by scripts/built-files.py; one target per line of <targets>: "<series> <config> <arch> <board> <branch>".
 #   1) Armbian's framework prepares the real tree (kernel, Armbian patches and drivers, config hooks):
-#      ./compile.sh rewrite-kernel-config BOARD=<board> BRANCH=<branch>
+#      ./compile.sh rewrite-kernel-config BOARD=<board> BRANCH=<branch> KERNEL_CVE_PATCHES=yes
+#      (the tree with the weekly patches, as Armbian's builds will have it)
 #   2) in Armbian's build container, `make -n vmlinux modules` on that tree and config lists the sources;
 #   3) the tree is deleted.
 # W is a work directory with the armbian/build checkout in W/build; the lists go to W/lists/<series>--<config>--<arch>.txt.
@@ -13,7 +14,7 @@ W=$(cd "$W" && pwd); B=$W/build; P=$W/lists; mkdir -p $P
 while read line cfg arch board branch; do
   k=$line--$cfg--$arch; [ -s $P/$k.txt ] && { echo "GIA $k"; continue; }
   t0=$(date +%s)
-  ( cd $B && ./compile.sh rewrite-kernel-config BOARD=$board BRANCH=$branch SHARE_LOG=no > $P/$k.framework.log 2>&1 ); rc=$?
+  ( cd $B && ./compile.sh rewrite-kernel-config BOARD=$board BRANCH=$branch KERNEL_CVE_PATCHES=yes SHARE_LOG=no > $P/$k.framework.log 2>&1 ); rc=$?
   lg=$(ls -t $B/output/logs/log-rewrite-kernel-config-*.log | head -1)
   T=$(sed "s/\x1b\[[0-9;]*m//g" $lg | grep -o "CCACHE_BASEDIR='[^']*'" | tail -1 | sed "s/CCACHE_BASEDIR='\/armbian/${B//\//\\/}/;s/'$//")
   A=$(sed "s/\x1b\[[0-9;]*m//g" $lg | grep -o "'ARCH=[^']*'" | tail -1 | tr -d "'" | cut -d= -f2)
