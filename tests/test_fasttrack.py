@@ -733,14 +733,18 @@ class TestDropped(Fixture):
     def test_only_the_drop_counts(self):
         drops = queue.dropped(self.history(), (6, 18))
         self.assertEqual(list(drops), [self.C])                    # not the release, not the queue moved aside
-        self.assertEqual((drops[self.C].file, drops[self.C].date), ("baz-fix-race.patch", "2026-10-06"))
+        self.assertEqual((drops[self.C].file, drops[self.C].date), ("baz-fix-race.patch", "2026-10-06T12:00:00Z"))
         self.assertEqual(queue.dropped(self.data / "stable-queue-history", (6, 1)), {})
 
     def test_posts_before_the_drop_are_skipped(self):
         drop = queue.dropped(self.history(), (6, 18))[self.C]
         old, new = self.posted("Thu, 1 Oct 2026 08:00:00 +0000"), self.posted("Mon, 12 Oct 2026 08:00:00 +0000")
-        self.assertEqual(queue.post_date(old), "2026-10-01")
+        self.assertEqual(queue.post_date(old), "2026-10-01T08:00:00Z")
         self.assertEqual(queue.not_dropped([new, old], drop), [new])
+        # the same day as the drop (12:00 UTC): the post before it is skipped, the fixed one sent after it is kept
+        before, after = self.posted("Tue, 6 Oct 2026 09:00:00 +0000"), self.posted("Tue, 6 Oct 2026 15:30:00 +0200")
+        self.assertEqual(queue.post_date(after), "2026-10-06T13:30:00Z")
+        self.assertEqual(queue.not_dropped([before, after], drop), [after])
         self.assertEqual(queue.not_dropped([old], None), [old])
         self.assertEqual(queue.post_date("no header"), "")
 
@@ -780,7 +784,7 @@ class TestDropped(Fixture):
             {"filename": "0003-baz.patch", "upstream": self.C, "source": "mainline"}]}))
         self.assertEqual(cli.main(["--config", str(self.cfg), "dropped"]), 1)
         rows = json.loads((self.out / "dropped.json").read_text())
-        self.assertEqual([(r["patch"], r["dropped"]) for r in rows], [("0001-baz.patch", "2026-10-06")])
+        self.assertEqual([(r["patch"], r["dropped"]) for r in rows], [("0001-baz.patch", "2026-10-06T12:00:00Z")])
 
     def test_sync_keeps_history_without_blobs(self):
         self.history()
