@@ -1,8 +1,8 @@
 {
   "series": "6.18",
   "base": {
-    "commit": "359caa91964a05083003897172d71d822cf93e98",
-    "version": "6.18.69"
+    "commit": "faea3d7bf80f735e5d82e7aff9702cf9001fdb07",
+    "version": "6.18.70"
   },
   "patches": [
     {
