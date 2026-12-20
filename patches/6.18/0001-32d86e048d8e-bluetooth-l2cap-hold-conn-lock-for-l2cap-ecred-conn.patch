@@ -1,11 +1,14 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: mainline
+From a1fe012fdae407328d44e7e03cc0274ba7da5876 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: 32d86e048d8efedb7aa6cbbd3c36c3c435401c92
 X-Fasttrack-CVE: CVE-2026-139082
+From: Sasha Levin <sashal@kernel.org>
+Date: Thu, 17 Dec 2026 20:53:35 +0000
+Subject: Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer
+
 From: Pauli Virtanen <pav@iki.fi>
-Date: Sat, 29 Aug 2026 17:20:02 +0300
-Subject: [PATCH] Bluetooth: L2CAP: hold conn->lock for
- __l2cap_ecred_conn_rsp_defer
+
+[ Upstream commit 32d86e048d8efedb7aa6cbbd3c36c3c435401c92 ]
 
 __l2cap_ecred_conn_rsp_defer() > __l2cap_chan_list_id() accesses
 conn->chan_l which is guarded by conn->lock. The lock fails to be held
@@ -22,15 +25,17 @@ that needs separate fix due to lock nesting.
 Fixes: ab4eedb790ca ("Bluetooth: L2CAP: Fix corrupted list in hci_chan_del")
 Signed-off-by: Pauli Virtanen <pav@iki.fi>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  net/bluetooth/l2cap_sock.c | 68 +++++++++++++++++++++++++++-----------
  1 file changed, 48 insertions(+), 20 deletions(-)
 
 diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 0265b6508682..dee3025f0ec2 100644
+index 13b173e434f44..eebeefed17023 100644
 --- a/net/bluetooth/l2cap_sock.c
 +++ b/net/bluetooth/l2cap_sock.c
-@@ -1243,40 +1243,68 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
+@@ -1224,40 +1224,68 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
  		l2cap_chan_rx_avail(chan, -1);
  }
  
@@ -119,3 +124,6 @@ index 0265b6508682..dee3025f0ec2 100644
  
  	if (sock->type == SOCK_STREAM)
  		err = bt_sock_stream_recvmsg(sock, msg, len, flags);
+-- 
+2.53.0
+
