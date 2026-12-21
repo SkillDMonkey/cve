@@ -5846,42 +5846,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2025-68304"
-    ],
-    "kev": false,
-    "upstream": "79a2d4678ba90bdba577dc3af88cc900d6dcd5ee",
-    "subject": "Bluetooth: hci_core: lookup hci_conn on RX path on protocol side",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/bluetooth/hci_core.h",
-      "net/bluetooth/hci_core.c",
-      "net/bluetooth/iso.c",
-      "net/bluetooth/l2cap_core.c",
-      "net/bluetooth/sco.c"
-    ],
-    "prerequisites": [
-      "79321b06a03e Bluetooth: ISO: Fix matching parent socket for BIS slave",
-      "e6720779ae61 Bluetooth: SCO: Use kref to track lifetime of sco_conn",
-      "55abbd148dfb Bluetooth: hci_core: Fix calling mgmt_device_connected",
-      "ed9588554943 Bluetooth: SCO: remove the redundant sco_conn_put",
-      "0e6dfac5f2c4 Bluetooth: iso: Allow BIG re-sync",
-      "e209e5ccc5ac Bluetooth: MGMT: Mark LL Privacy as stable",
-      "b05ce8896091 Bluetooth: hci: Remove deadcode",
-      "f07d478090b0 Bluetooth: Get rid of cmd_timeout and use the reset callback",
-      "8d74c9106be8 Bluetooth: SCO: fix sco_conn refcounting on sco_conn_ready",
-      "60bfe8a7dc42 Bluetooth: MGMT: Remove unused mgmt_*_discovery_complete",
-      "c9d84da18d1e Bluetooth: L2CAP: convert timeouts to secs_to_jiffies()",
-      "134f4b39df7b Bluetooth: add support for skb TX SND/COMPLETION timestamping",
-      "d415ba288259 Bluetooth: ISO: add TX timestamping",
-      "11770f41b8a7 Bluetooth: L2CAP: add TX timestamping",
-      "bdbcd5287196 Bluetooth: SCO: add TX timestamping"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-74354"
     ],
     "kev": false,
@@ -13880,6 +13844,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-139787"
+    ],
+    "kev": false,
+    "upstream": "b1d1f6b1ee03285690f12c2ebf23616416e6d881",
+    "subject": "nvme-tcp: fix use-after-free in nvme_tcp_free_ctrl()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/nvme/host/tcp.c"
+    ],
+    "prerequisites": [
+      "94cc781f69f4 nvme: move OPAL setup from PCIe to core",
+      "9f27bd701d18 nvme: rename the queue quiescing helpers",
+      "285b6e9b5717 nvme: merge nvme_shutdown_ctrl into nvme_disable_ctrl",
+      "40e0b0908142 net/sock: Introduce trace_sk_data_ready()",
+      "99607843e7ed nvme-tcp: add additional info for nvme_tcp_timeout log",
+      "a3406352c54f nvme-tcp: fix opcode reporting in the timeout handler",
+      "7e87965d3807 nvme-tcp: add nvme-tcp pdu size build protection",
+      "aeacfcefa218 nvme-tcp: fence TCP socket on receive error",
+      "7769887817c3 nvme-tcp: Use sendmsg(MSG_SPLICE_PAGES) rather then sendpage",
+      "c97d3fb9e0e7 nvme-tcp: Fix comma-related oops",
+      "e40d4eb84089 nvme-tcp: allocate socket file",
+      "be8e82caa685 nvme-tcp: enable TLS handshake upcall",
+      "2837966ab2a8 nvme-tcp: control message handling for recvmsg()",
+      "e4f4aabb6f66 nvme-tcp: improve icreq/icresp logging",
+      "adf22c520b5e nvme-fabrics: parse options 'keyring' and 'tls_key'"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139795"
     ],
     "kev": false,
@@ -14572,6 +14568,38 @@
       "bf9f1baa279f net: add dedicated kmem_cache for typical/small skb->head",
       "0b34d68049b0 net: enable usercopy for skb_small_head_cache",
       "025a785ff083 net: skbuff: drop the word head from skb cache"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-146085"
+    ],
+    "kev": false,
+    "upstream": "858187069c7923cadd022db0fdbc563a57720287",
+    "subject": "mm/hugetlb: charge the copy made at fork to the parent",
+    "verdict": "needs-backport",
+    "files": [
+      "mm/hugetlb.c"
+    ],
+    "prerequisites": [
+      "57a196a58421 hugetlb: simplify hugetlb handling in follow_page_mask",
+      "4781593d5dba mm/hugetlb: unify clearing of RestoreReserve for private pages",
+      "b12fdbf15f92 Revert \"mm/uffd: fix warning without PTE_MARKER_UFFD_WP compiled in\"",
+      "e591ef7d96d6 mm,hwpoison,hugetlb,memory_hotplug: hotremove memory section with hwpoisoned hugepage",
+      "93c5c61d9e58 mm/gup: Add FOLL_INTERRUPTIBLE",
+      "0f0892356fa1 mm: allow multiple error returns in try_grab_page()",
+      "4003f107fa2e mm: introduce FOLL_PCI_P2PDMA to gate getting PCI P2PDMA pages",
+      "d5e33bd8c16b mm/hugetlb: convert isolate_or_dissolve_huge_page to folios",
+      "345c62d16349 mm/hugetlb: convert move_hugetlb_state() to folios",
+      "cb67f4282bf9 mm,thp,rmap: simplify compound page mapcount handling",
+      "369258ce41c6 hugetlb: remove duplicate mmu notifications",
+      "cdc5021cda19 mm: add early FAULT_FLAG_UNSHARE consistency checks",
+      "84209e87c696 mm/gup: reliable R/O long-term pinning in COW mappings",
+      "9fd330582b2f mm: add folio dtor and order setter functions",
+      "911565b82853 mm/hugetlb: convert destroy_compound_gigantic_page() to folios"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

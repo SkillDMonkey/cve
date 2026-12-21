@@ -1,8 +1,12 @@
 # Kernel security fast-track
 
+**Events this run**
+
+- added 6.12: 1 patch(es)
+
 ## 6.18 (base 6.18.70, `faea3d7bf80f`)
 
-Already in tree: 146 · Other architectures (not built): 5 · cve/ backports no longer needed: 3
+Already in tree: 150 · Other architectures (not built): 5 · cve/ backports no longer needed: 3
 
 ### Included (80)
 
@@ -191,15 +195,16 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.12 (base 6.12.123, `013075f5de70`)
 
-Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no longer needed: 3
+Already in tree: 138 · Other architectures (not built): 11 · cve/ backports no longer needed: 4
 
-### Included (160)
+### Included (161)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-98813 | `ab39974240a0` | stable-queue | bpf: Hold map BTF for the memory allocator destructor record |
 |  | CVE-2026-139188 | `c6648c9f3b51` | stable-queue | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
 |  | CVE-2026-99380 | `83d0d5e0ca22` | stable-queue | smb: client: validate NT transaction response layout and offsets |
+|  | CVE-2025-68304 | `79a2d4678ba9` | stable-queue | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
 |  | CVE-2025-71302 | `efe24898485c` | mainline | drm/panthor: fix for dma-fence safe access rules |
 |  | CVE-2026-43369 | `062ea905fff7` | mainline | drm/amd: Fix NULL pointer dereference in device cleanup |
 |  | CVE-2026-98376 | `593980175389` | mainline | bpf: Use array_map_meta_equal for percpu array inner map replacement |
@@ -358,7 +363,7 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-139299 | `5bdd61e98da5` | claude | bpf: Free what map_free() unlinks for sleepable readers |
 |  | CVE-2026-139304 | `3e6d7522af2c` | claude | bpf: Check the maps that sleepable callbacks use |
 
-### Needs a backport (69)
+### Needs a backport (68)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -420,7 +425,6 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-146115 | `d4a171f1bcd6` | mainline | xfrm: Wait for an RCU grace period before freeing device state |
 |  | CVE-2026-146116 | `fee0b300b693` | mainline | xfrm: Serialize device state teardown |
 |  | CVE-2026-146023 | `5584a17feee0` | mainline | ipv6: do not wait for a running gc in ip6_dst_gc() |
-|  | CVE-2025-68304 | `79a2d4678ba9` | mainline | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
 |  | CVE-2026-74354 | `80b89d0226a0` | mainline | bpf: Take mmap_lock in zap_pages() |
 |  | CVE-2026-74314 | `a3a81d247651` | mainline | bpf: Cancel special fields on map value recycle |
 |  | CVE-2026-68382 | `9b7e60184f4b` | mainline | drm/xe/guc: Hold device ref until queue teardown completes |
@@ -432,11 +436,10 @@ Already in tree: 134 · Other architectures (not built): 11 · cve/ backports no
 |  | CVE-2026-99792 | `2ff3730998b0` | mainline | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 
-### cve/ backport does not apply on this base (20)
+### cve/ backport does not apply on this base (19)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
-|  | CVE-2025-68304 | `79a2d4678ba9` | claude | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
 |  | CVE-2026-74354 | `80b89d0226a0` | claude | bpf: Take mmap_lock in zap_pages() |
 |  | CVE-2026-74314 | `a3a81d247651` | claude | bpf: Cancel special fields on map value recycle |
 |  | CVE-2026-68382 | `—` | claude | drm/xe/migrate: Switch from drm to dev managed actions |
@@ -547,7 +550,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.1 (base 6.1.196, `bba45698ca6f`)
 
-Already in tree: 96 · Other architectures (not built): 18 · cve/ backports no longer needed: 2
+Already in tree: 98 · Other architectures (not built): 18 · cve/ backports no longer needed: 3
 
 ### Included (431)
 
@@ -555,6 +558,7 @@ Already in tree: 96 · Other architectures (not built): 18 · cve/ backports no 
 |---|---|---|---|---|
 |  | CVE-2026-143604 | `9191c2c1a76a` | stable-queue | fuse: fix possible UAF in fuse_direntplus_link() |
 |  | CVE-2026-99380 | `83d0d5e0ca22` | stable-queue | smb: client: validate NT transaction response layout and offsets |
+|  | CVE-2026-46130 | `430a05cb926f` | stable-queue | dm-verity-fec: fix reading parity bytes split across blocks (take 3) |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
 |  | CVE-2026-93184 | `3359ba93d01a` | mainline | ASoC: fsl_audmix: rework runtime PM handling in probe |
@@ -578,7 +582,6 @@ Already in tree: 96 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2024-40965 | `4268254a3948` | stable-list | i2c: lpi2c: Avoid calling clk_get_rate during transfer |
 |  | CVE-2024-40965 | `—` | claude | i2c: lpi2c: lock the peripheral clock rate in probe |
 |  | CVE-2026-143299 | `e498eb93f961` | stable-list | virtio_ring: use shadow flags when detaching split descriptors |
-|  | CVE-2026-46130 | `430a05cb926f` | stable-list | dm-verity-fec: fix reading parity bytes split across blocks (take 3) |
 |  | CVE-2026-64109 | `be309f8eae8b` | stable-list | af_unix: Fix UAF read of tail->len in unix_stream_data_wait() |
 |  | CVE-2026-80999 | `fb58b6a696b3` | stable-list | net: dsa: realtek: use gpiod_set_value_cansleep for reset GPIO |
 |  | CVE-2026-80999 | `—` | claude | net: dsa: realtek: use gpiod_set_value_cansleep() in remove |
@@ -985,7 +988,7 @@ Already in tree: 96 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139299 | `5bdd61e98da5` | claude | bpf: Free what map_free() unlinks for sleepable readers |
 |  | CVE-2026-139304 | `3e6d7522af2c` | claude | bpf: Check the maps that sleepable callbacks use |
 
-### Needs a backport (128)
+### Needs a backport (130)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1064,6 +1067,7 @@ Already in tree: 96 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139134 | `d2bfe74a8fe2` | mainline | net: mctp: free reassembly head skb when key_add fails on SOM |
 |  | CVE-2026-143377 | `1cd28b5354ab` | mainline | bpf: Drop percpu_counter from the htab element count |
 |  | CVE-2026-99823 | `cf27412f19c9` | mainline | x86/bugs: Mitigate TSA on AMD Zen5 |
+| set adds bug 2eeeaa9c1ff0 | CVE-2026-139787 | `b1d1f6b1ee03` | mainline | nvme-tcp: fix use-after-free in nvme_tcp_free_ctrl() |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
 |  | CVE-2026-143046 | `a2dabe73ea05` | mainline | smb: client: compare owner and group SIDs using their encoded lengths |
 |  | CVE-2026-143220 | `908561cc4b4d` | mainline | net/mlx5: Use only loaded devices for PTP clock operations |
@@ -1085,6 +1089,7 @@ Already in tree: 96 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143702 | `98ff9cff0b94` | mainline | bpf: Compare what a hook tells next to its prototype at tail calls |
 |  | CVE-2026-146177 | `7cdb6670b716` | mainline | net: skbuff: limit folio refcount when splicing pages into skbs |
 |  | CVE-2026-146038 | `ee5c8fcd0263` | mainline | net: skbuff: limit folio refcount when copying skb frag references |
+|  | CVE-2026-146085 | `858187069c79` | mainline | mm/hugetlb: charge the copy made at fork to the parent |
 |  | CVE-2026-146023 | `5584a17feee0` | mainline | ipv6: do not wait for a running gc in ip6_dst_gc() |
 |  | CVE-2025-39981 | `302a1f674c00` | mainline | Bluetooth: MGMT: Fix possible UAFs |
 |  | CVE-2025-68304 | `79a2d4678ba9` | mainline | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
@@ -1386,7 +1391,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 7.3 (base 7.3.10, `ea5adf2e9e93`)
 
-Already in tree: 147
+Already in tree: 151
 
 ### Included (1)
 
