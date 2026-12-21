@@ -1,9 +1,5 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- new-stable 6.18: 6.18.69 → 6.18.70
-
 ## 6.18 (base 6.18.70, `faea3d7bf80f`)
 
 Already in tree: 146 · Other architectures (not built): 5 · cve/ backports no longer needed: 3
