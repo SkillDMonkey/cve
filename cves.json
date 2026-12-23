@@ -5791,11 +5791,18 @@
   "CVE-2025-68781": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "41ca62e3e21e",
         "source": "mainline",
         "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "41ca62e3e21e",
+        "source": "claude",
+        "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
+        "patch": "patches/6.1/0549-41ca62e3e21e-usb-phy-fsl-usb-fix-use-after-free-in-delayed-work-d.patch"
       }
     ]
   },
@@ -6176,11 +6183,18 @@
   "CVE-2026-138902": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "ca552e3140e7",
         "source": "mainline",
         "subject": "ASoC: codecs: rt5682s: disable jack detection work on shutdown",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "ca552e3140e7",
+        "source": "claude",
+        "subject": "ASoC: codecs: rt5682s: disable jack detection work on shutdown",
+        "patch": "patches/6.1/0552-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch"
       }
     ]
   },
@@ -6259,11 +6273,18 @@
   "CVE-2026-139047": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "a691c5498641",
         "source": "mainline",
         "subject": "media: cx231xx-audio: drain wq_trigger before audio fini",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "a691c5498641",
+        "source": "claude",
+        "subject": "media: cx231xx-audio: drain wq_trigger before audio fini",
+        "patch": "patches/6.1/0553-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch"
       }
     ]
   },
@@ -16178,11 +16199,18 @@
   "CVE-2026-68085": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "1b0d946d6f08",
         "source": "mainline",
         "subject": "Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "1b0d946d6f08",
+        "source": "claude",
+        "subject": "Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled",
+        "patch": "patches/6.1/0550-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch"
       }
     ]
   },
@@ -24187,11 +24215,18 @@
   "CVE-2026-99444": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5c1c602463d5",
         "source": "mainline",
         "subject": "power: supply: sbs-battery: disable polling before supply teardown",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5c1c602463d5",
+        "source": "claude",
+        "subject": "power: supply: sbs-battery: disable polling before supply teardown",
+        "patch": "patches/6.1/0551-5c1c602463d5-power-supply-sbs-battery-disable-polling-before-supp.patch"
       }
     ]
   },

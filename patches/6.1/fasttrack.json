@@ -10779,6 +10779,101 @@
       "backport": "CVE-2026-139310/6.1",
       "bug_commits": [],
       "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "41ca62e3e21e48c2903b3b45e232cf4f2ff7434f",
+      "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
+      "source": "claude",
+      "cves": [
+        "CVE-2025-68781"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0549-41ca62e3e21e-usb-phy-fsl-usb-fix-use-after-free-in-delayed-work-d.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2025-68781/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "1b0d946d6f08bd39211385bc703a440911b41e46",
+      "subject": "Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-68085"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0550-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-68085/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "5c1c602463d597c5189ddc5a73dece588ba2c57a",
+      "subject": "power: supply: sbs-battery: disable polling before supply teardown",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99444"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0551-5c1c602463d5-power-supply-sbs-battery-disable-polling-before-supp.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99444/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "ca552e3140e736ed6704fe5d47439d8f2d40b42e",
+      "subject": "ASoC: codecs: rt5682s: disable jack detection work on shutdown",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-138902"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0552-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-138902/6.1",
+      "bug_commits": [],
+      "unaffected": false
+    },
+    {
+      "series": "6.1",
+      "upstream": "a691c54986412e1fa87f036d2577d5a78a75e658",
+      "subject": "media: cx231xx-audio: drain wq_trigger before audio fini",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139047"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0553-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139047/6.1",
+      "bug_commits": [],
+      "unaffected": false
     }
   ]
 }

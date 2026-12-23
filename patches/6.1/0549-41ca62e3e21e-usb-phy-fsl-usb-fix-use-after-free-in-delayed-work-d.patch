@@ -2,6 +2,7 @@ From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 X-Fasttrack-Source: claude
 X-Fasttrack-Upstream: 41ca62e3e21e48c2903b3b45e232cf4f2ff7434f
 X-Fasttrack-CVE: CVE-2025-68781
+X-Fasttrack-Backport: cve/CVE-2025-68781/6.1
 From: Duoming Zhou <duoming@zju.edu.cn>
 Date: Fri, 5 Dec 2025 11:48:31 +0800
 Subject: [PATCH] usb: phy: fsl-usb: Fix use-after-free in delayed work during

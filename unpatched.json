@@ -10530,28 +10530,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2025-68781"
-    ],
-    "kev": false,
-    "upstream": "41ca62e3e21e48c2903b3b45e232cf4f2ff7434f",
-    "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/usb/phy/phy-fsl-usb.c"
-    ],
-    "prerequisites": [
-      "ba1e43522f32 usb: phy: fsl: Convert to platform remove callback returning void",
-      "6f729457a8ee usb: phy: fsl-usb: drop driver owner assignment",
-      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h",
-      "9a0749d61a9a usb: Switch back to struct platform_driver::remove()",
-      "2d913c1b0cac USB: phy: Use str_enable_disable-like helpers"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/usb/phy/phy-fsl-usb.c\ndrivers/usb/phy/phy-fsl-usb.c:990:9: error: implicit declaration of function \u2018disable_delayed_work_sync\u2019; did you mean \u2018cancel_delayed_work_sync\u2019? [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2025-71225"
     ],
     "kev": false,
@@ -12561,35 +12539,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-68085"
-    ],
-    "kev": false,
-    "upstream": "1b0d946d6f08bd39211385bc703a440911b41e46",
-    "subject": "Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/bluetooth/hci_ldisc.c"
-    ],
-    "prerequisites": [
-      "586e154f98ac Bluetooth: hci_ldisc: Fix tty_set_termios() return value assumptions",
-      "6e5710e71df1 tty: remove dummy tty_ldisc_ops::poll() implementations",
-      "e8161447bb0c tty: make tty_ldisc_ops::*buf*() hooks operate on size_t",
-      "892bc209f250 tty: use u8 for flags",
-      "49b8220cee4a tty: ldops: unify to u8",
-      "973dd9c4db47 Bluetooth: Use sizeof(*pointer) instead of sizeof(type)",
-      "37bac77e4649 Bluetooth: hci_uart: Add support for Amlogic HCI UART",
-      "0519376db710 Bluetooth: hci_ldisc: Use speed set by btattach as oper_speed",
-      "e623e2a066e2 bluetooth: Fix typos in the comments",
-      "6851a0c228fc Bluetooth: hci_dev: replace 'quirks' integer by 'quirk_flags' bitmap",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/bluetooth/hci_ldisc.c\ndrivers/bluetooth/hci_ldisc.c:242:9: error: implicit declaration of function \u2018disable_work_sync\u2019; did you mean \u2018disable_irq_nosync\u2019? [-Wimplicit-function-declaration]\ndrivers/bluetooth/hci_ldisc.c:262:9: error: implicit declaration of function \u2018enable_work\u2019; did you mean \u2018enable_irq\u2019? [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-93072"
     ],
     "kev": false,
@@ -13258,24 +13207,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139047"
-    ],
-    "kev": false,
-    "upstream": "a691c54986412e1fa87f036d2577d5a78a75e658",
-    "subject": "media: cx231xx-audio: drain wq_trigger before audio fini",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/media/usb/cx231xx/cx231xx-audio.c"
-    ],
-    "prerequisites": [
-      "ab8c3ed89558 media: cx231xx: fix null pointer deref in snd_cx231xx_pcm_close"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/media/usb/cx231xx/cx231xx-audio.c\ndrivers/media/usb/cx231xx/cx231xx-audio.c:679:9: error: implicit declaration of function \u2018disable_work_sync\u2019; did you mean \u2018disable_irq_nosync\u2019? [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-142928"
     ],
     "kev": false,
@@ -13876,31 +13807,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-99444"
-    ],
-    "kev": false,
-    "upstream": "5c1c602463d597c5189ddc5a73dece588ba2c57a",
-    "subject": "power: supply: sbs-battery: disable polling before supply teardown",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/power/supply/sbs-battery.c"
-    ],
-    "prerequisites": [
-      "fe20b1dcd2de power: supply: Switch i2c drivers back to use .probe()",
-      "2ce8284c3115 power: Explicitly include correct DT includes",
-      "a7d79bcc8364 power: supply: sbs-battery: Make similar OF and ID table",
-      "2d678e3e1e15 power: supply: Use str_enable_disable-like helpers",
-      "46d0c03c5503 power: supply: all: switch psy_cfg from of_node to fwnode",
-      "347fcfcc0758 power: supply: Use named initializers for arrays of i2c_device_data",
-      "f97d9166048d power: supply: sbs-battery: Add PbAc, NiZn, RAM, and ZnAr support",
-      "645448becbd0 power: supply: sbs-battery: Bound the serial number conversion to 16 bits"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/power/supply/sbs-battery.c\ndrivers/power/supply/sbs-battery.c:1066:9: error: implicit declaration of function \u2018disable_delayed_work_sync\u2019; did you mean \u2018cancel_delayed_work_sync\u2019? [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99369"
     ],
     "kev": false,
@@ -13963,38 +13869,6 @@
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-138902"
-    ],
-    "kev": false,
-    "upstream": "ca552e3140e736ed6704fe5d47439d8f2d40b42e",
-    "subject": "ASoC: codecs: rt5682s: disable jack detection work on shutdown",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/soc/codecs/rt5682s.c"
-    ],
-    "prerequisites": [
-      "5aab1a56b3dd ASoC: rt5682s: Support DBVDD and LDO1-IN supplies",
-      "8ec352362848 ASoC: rt: use helper function",
-      "f7d00a9be147 SoC: rt5682s: Disable jack detection interrupt during suspend",
-      "582ed3162de0 ASoC: rt5682: Use a maple tree based register cache",
-      "9abcd24002bf ASoC: Switch i2c drivers back to use .probe()",
-      "17cf9faeba46 ASoC: rt5682s: Use the devm_clk_get_optional() helper",
-      "2f3092e77f98 ASoC: do not include pm_runtime.h if not used",
-      "8793bee71645 ASoC: rt5682s: Convert to use GPIO descriptors",
-      "b2056ce3cf61 ASoC: codecs: rt5682s: Handle component name prefix",
-      "577d71544871 ASoC: rt5682s: Add LDO output selection for dacref",
-      "00933c4993f1 ASoC: codecs: fix TYPO 'reguest' to 'request' in error log",
-      "ba2a2c378ada ASoC: codecs: Drop explicit initialization of struct i2c_device_id::driver_data to 0",
-      "bd178280c7d9 ASoC: codec: rt5682s: use inclusive language for SND_SOC_DAIFMT_CBx_CFx",
-      "a37d9c8aef1c ASoC: codecs: rt5682s: convert from round_rate() to determine_rate()",
-      "e727c8d01a5d ASoC: codecs: rt5682s: convert to snd_soc_dapm_xxx()"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## sound/soc/codecs/rt5682s.c\nsound/soc/codecs/rt5682s.c:3256:9: error: implicit declaration of function \u2018disable_delayed_work_sync\u2019; did you mean \u2018cancel_delayed_work_sync\u2019? [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.1",
