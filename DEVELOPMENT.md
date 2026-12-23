@@ -108,7 +108,8 @@ Next to each list, `<series>--<config>--<arch>.config.xz` is the full kernel con
 config Armbian's framework prepares, after `olddefconfig` on that tree. The files in `config/kernel/` of
 armbian/build are defconfigs and do not say what a default leaves on or off; this one does. `build` in
 `index.json` records the kernel version, `ARCH`, `CROSS_COMPILE` and the framework's patching summary of
-that build. They are written when a list is made, so they appear as the lists are made again.
+that build. They are written when a list is made, so they appear as the lists are made again. `MAP.md` links
+each full config in the table of the configs that count.
 
 `scripts/built-files.py --work <dir>` keeps the lists in step with armbian/build. Armbian's pre-computed
 <https://github.armbian.com/image-info.json> gives the configs of each series. A list is made again only when

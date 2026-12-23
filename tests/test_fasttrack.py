@@ -419,6 +419,10 @@ class TestBuilt(Fixture):
                      "| 6.18 | `linux-x-current` | arm64 | stable | 2 | yes |", "| 7.4 | `linux-y-edge` | arm64 | stable | 1 |",
                      "`linux-unused`"):
             self.assertIn(line, m)
+        # a list made with its full config links it; one made before does not
+        self.assertIn("| 6.18 | `linux-x-current` | arm64 | stable | 2 | yes |  |", m)
+        m = bf.config_map(["6.18", "6.1"], bf.load_entries(str(f)), build, {"6.18--linux-x-current--arm64": {"build": {"kernel": "6.18.9"}}})
+        self.assertIn("| 6.18 | `linux-x-current` | arm64 | stable | 2 | yes | [config](6.18--linux-x-current--arm64.config.xz) |", m)
 
 
 class TestPatchFiles(unittest.TestCase):
