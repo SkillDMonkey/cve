@@ -2,7 +2,7 @@
 
 **Events this run**
 
-- added 6.1: 5 patch(es)
+- retired 6.1: 1 patch(es) (landed upstream or superseded)
 
 ## 6.18 (base 6.18.70, `faea3d7bf80f`)
 
@@ -489,7 +489,7 @@ Already in tree: 139 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-98924 | `3bc4e4410830` | claude | vfs: Remove unnecessary list_for_each_entry_safe() from evict_inodes() |
 |  | CVE-2026-98924 | `7459c0218742` | claude | fs: avoid repeated scans in evict_inodes() |
 
-### Needs a backport (81)
+### Needs a backport (79)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -518,7 +518,6 @@ Already in tree: 139 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-139555 | `98421ba5925f` | mainline | soundwire: debugfs: replace writable string helper |
 |  | CVE-2026-139550 | `d261a371e3b7` | mainline | fbnic: Rework the BMC state pulled from the capabilities message |
 |  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
-|  | CVE-2026-157518 | `d80773cedde2` | mainline | mm/execmem: handle potential allocation errors in the maple tree |
 |  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
 |  | CVE-2026-139454 | `bcda00c78d07` | mainline | cxl/port: Attach endpoints to a dport under the lock that pins it |
 |  | CVE-2026-139452 | `7a78c18bffc6` | mainline | ALSA: hda: Disable unsol event handling at error and shutdown paths |
@@ -554,7 +553,6 @@ Already in tree: 139 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-143400 | `29dfa436bc48` | mainline | virtio_net: check RX buffer length before DMA sync |
 |  | CVE-2026-143574 | `5367e14e92bb` | mainline | ipvs: wait grace period before reusing destinations |
 |  | CVE-2026-145970 | `1eaa31fa4112` | mainline | x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds |
-|  | CVE-2026-157352 | `087ed08145e4` | mainline | usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm() |
 |  | CVE-2026-146252 | `62fd917f6d2d` | mainline | Bluetooth: hci_serdev: stop write_work before closing the port |
 |  | CVE-2026-157509 | `4fec59cdc2f3` | mainline | sched_ext: Don't allow unlocked kfuncs from ops.dump() and ops.init_cids() |
 |  | CVE-2026-146115 | `d4a171f1bcd6` | mainline | xfrm: Wait for an RCU grace period before freeing device state |
@@ -699,7 +697,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no longer needed: 3
 
-### Included (553)
+### Included (552)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1251,13 +1249,12 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-99360 | `14996e662f3b` | claude | NFSD: Set nn->cld_net before registering the cld pipe |
 |  | CVE-2026-139308 | `8e83d5359644` | claude | bpf: Fix stale offload->prog pointer after realloc |
 |  | CVE-2026-139310 | `070a96b2a98f` | claude | bpf: Hold the socket in the sk_storage map iterator |
-|  | CVE-2025-68781 | `41ca62e3e21e` | claude | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
 |  | CVE-2026-68085 | `1b0d946d6f08` | claude | Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled |
 |  | CVE-2026-99444 | `5c1c602463d5` | claude | power: supply: sbs-battery: disable polling before supply teardown |
 |  | CVE-2026-138902 | `ca552e3140e7` | claude | ASoC: codecs: rt5682s: disable jack detection work on shutdown |
 |  | CVE-2026-139047 | `a691c5498641` | claude | media: cx231xx-audio: drain wq_trigger before audio fini |
 
-### Needs a backport (147)
+### Needs a backport (145)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1273,6 +1270,7 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2025-40146 | `b86433721f46` | mainline | blk-mq: fix potential deadlock while nr_requests grown |
 |  | CVE-2025-68178 | `5d726c4dbeed` | mainline | blk-cgroup: fix possible deadlock while configuring policy |
 |  | CVE-2025-71315 | `02e2681ffe1a` | mainline | drm/vkms: Convert to DRM's vblank timer |
+| does not build | CVE-2025-68781 | `41ca62e3e21e` | mainline | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
 | does not build | CVE-2025-71225 | `2cc583653bbe` | mainline | md: suspend array while updating raid_disks via sysfs |
 |  | CVE-2026-46054 | `82544d36b172` | mainline | selinux: fix overlayfs mmap() and mprotect() access checks |
 |  | CVE-2026-64026 | `d2bc90cf6c75` | mainline | rxrpc: Fix DATA decrypt vs splice() by copying data to buffer in recvmsg |
@@ -1305,7 +1303,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139515 | `ffd583a734dc` | mainline | dmaengine: ste_dma40: Init hardware before registration |
 |  | CVE-2026-143441 | `a2d1c02c59f8` | mainline | wifi: mt76: mt7915: publish wcid before MCU add commands |
 |  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
-|  | CVE-2026-157518 | `d80773cedde2` | mainline | mm/execmem: handle potential allocation errors in the maple tree |
 |  | CVE-2026-99493 | `7b88e8b6d714` | mainline | s390/zcrypt: Guard domain index uses against speculative bypass |
 |  | CVE-2026-139461 | `5e3bc6b44c88` | mainline | dma-direct: Restore arch_dma_alloc() for the DMA_ATTR_NO_KERNEL_MAPPING case |
 |  | CVE-2026-139454 | `bcda00c78d07` | mainline | cxl/port: Attach endpoints to a dport under the lock that pins it |
@@ -1354,7 +1351,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143641 | `12a321af56c4` | mainline | drm/vc4: Complete async page flips from an ordered workqueue |
 | does not build | CVE-2026-157498 | `7d7c94601664` | mainline | ext4: fix discard work use-after-free on failed mount |
 |  | CVE-2026-146029 | `f0c21f107b22` | mainline | xfrm: fix selector matching for IPv6 atomic fragments |
-|  | CVE-2026-157352 | `087ed08145e4` | mainline | usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm() |
 | does not build | CVE-2026-157353 | `814360eb865c` | mainline | usb: mtu3: Prevent dr_work rearm during teardown |
 |  | CVE-2026-143494 | `56ce4ed6316c` | mainline | tracing: Ignore .function on the function trace event |
 |  | CVE-2026-146252 | `62fd917f6d2d` | mainline | Bluetooth: hci_serdev: stop write_work before closing the port |
@@ -1363,7 +1359,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143702 | `98ff9cff0b94` | mainline | bpf: Compare what a hook tells next to its prototype at tail calls |
 |  | CVE-2026-146177 | `7cdb6670b716` | mainline | net: skbuff: limit folio refcount when splicing pages into skbs |
 |  | CVE-2026-146038 | `ee5c8fcd0263` | mainline | net: skbuff: limit folio refcount when copying skb frag references |
-|  | CVE-2026-157474 | `db75368a8696` | mainline | rust: bindgen: Preserve sched_statistics alignment |
 |  | CVE-2026-157428 | `f38b29f3e677` | mainline | scsi: ufs: core: Disable exception work before removing hwmon |
 |  | CVE-2026-146085 | `858187069c79` | mainline | mm/hugetlb: charge the copy made at fork to the parent |
 |  | CVE-2026-146023 | `5584a17feee0` | mainline | ipv6: do not wait for a running gc in ip6_dst_gc() |

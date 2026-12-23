@@ -219,7 +219,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "53e872681fed6a43047e71bf927f77d06f467988"
       ],
       "unaffected": false
     },
@@ -879,7 +879,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "62b8563979273424d6ebe9201e34d1acc133ad4f"
       ],
       "unaffected": false
     },
@@ -2201,7 +2201,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "744692dc059845b2a3022119871846e74d4f6e11"
       ],
       "unaffected": false
     },
@@ -2264,7 +2264,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "8cc72361481f00253f1e468ade5795427386d593"
       ],
       "unaffected": false
     },
@@ -2327,7 +2327,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "48ff079b28d82dbce000cc45c0fd35b6ae9ffbda"
       ],
       "unaffected": false
     },
@@ -2369,7 +2369,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "0b0e518d61af8e1cb73cbbfb313b215640c8a6f3"
       ],
       "unaffected": false
     },
@@ -2516,9 +2516,9 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "e6745a4da964f5f49b21cbcce5125456984ddc6b"
       ],
-      "unaffected": false
+      "unaffected": true
     },
     {
       "series": "6.1",
@@ -10782,25 +10782,6 @@
     },
     {
       "series": "6.1",
-      "upstream": "41ca62e3e21e48c2903b3b45e232cf4f2ff7434f",
-      "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
-      "source": "claude",
-      "cves": [
-        "CVE-2025-68781"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0549-41ca62e3e21e-usb-phy-fsl-usb-fix-use-after-free-in-delayed-work-d.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "CVE-2025-68781/6.1",
-      "bug_commits": [],
-      "unaffected": false
-    },
-    {
-      "series": "6.1",
       "upstream": "1b0d946d6f08bd39211385bc703a440911b41e46",
       "subject": "Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled",
       "source": "claude",
@@ -10810,7 +10791,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0550-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch",
+      "filename": "0549-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -10829,7 +10810,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0551-5c1c602463d5-power-supply-sbs-battery-disable-polling-before-supp.patch",
+      "filename": "0550-5c1c602463d5-power-supply-sbs-battery-disable-polling-before-supp.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -10848,7 +10829,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0552-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch",
+      "filename": "0551-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -10867,7 +10848,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0553-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch",
+      "filename": "0552-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",

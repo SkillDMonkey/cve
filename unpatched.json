@@ -5632,38 +5632,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-157518"
-    ],
-    "kev": false,
-    "upstream": "d80773cedde2eb66e5702d383b5eff0190e7693d",
-    "subject": "mm/execmem: handle potential allocation errors in the maple tree",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/execmem.c"
-    ],
-    "prerequisites": [
-      "0c133b1e78cd module: prepare to handle ROX allocations for text",
-      "2e45474ab14f execmem: add support for cache of large ROX pages",
-      "0f9b685626da alloc_tag: populate memory for module tags as needed",
-      "925f42645118 execmem: don't remove ROX cache from the direct map",
-      "05e555b81726 execmem: add API for temporal remapping as RW and restoring ROX afterwards",
-      "d6d1e3e6580c mm/execmem: Unify early execmem_cache behaviour",
-      "6bbf0e728528 execmem: enforce allocation size aligment to PAGE_SIZE",
-      "7cd9a11dd0c3 Revert \"mm/execmem: Unify early execmem_cache behaviour\"",
-      "bfbe71109fa4 mm: update core kernel code to use vm_flags_t consistently",
-      "fcd90ad31e29 execmem: drop unused execmem_update_copy()",
-      "838955f64ae7 execmem: introduce execmem_alloc_rw()",
-      "187fd8521dd8 execmem: rework execmem_cache_free()",
-      "888b5a847ba9 execmem: move execmem_force_rw() and execmem_restore_rox() before use",
-      "3bd4e0ac61b2 execmem: add fallback for failures in vmalloc(VM_ALLOW_HUGE_VMAP)",
-      "ab674b6871b0 execmem: drop writable parameter from execmem_fill_trapping_insns()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-139455"
     ],
     "kev": false,
@@ -6821,31 +6789,6 @@
       "f388f60ca904 x86/cpu: Drop configuration options for early 64-bit CPUs",
       "16cb16e0d285 x86/build: Remove -ffreestanding on i386 with GCC",
       "d70da12453ac hardening: Enable i386 FORTIFY_SOURCE on Clang 16+"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-157352"
-    ],
-    "kev": false,
-    "upstream": "087ed08145e406535a6613aef5607ceef2ade518",
-    "subject": "usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm()",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/usb/gadget/function/uvc_v4l2.c"
-    ],
-    "prerequisites": [
-      "7b5a58952fc3 usb: gadget: uvc: configfs: Add frame-based frame format support",
-      "2fe7c94dcd09 usb: gadget: uvc: add g_parm and s_parm for frame interval",
-      "e723ebc3a9aa usb: gadget: uvc: dont call usb_composite_setup_continue when not streaming",
-      "8003313d388f media: Replace file->private_data access with file_to_v4l2_fh()",
-      "47f4b1acb4d5 media: Set file->private_data in v4l2_fh_add()",
-      "277966749f46 media: Reset file->private_data to NULL in v4l2_fh_del()",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -10530,6 +10473,28 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2025-68781"
+    ],
+    "kev": false,
+    "upstream": "41ca62e3e21e48c2903b3b45e232cf4f2ff7434f",
+    "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/usb/phy/phy-fsl-usb.c"
+    ],
+    "prerequisites": [
+      "ba1e43522f32 usb: phy: fsl: Convert to platform remove callback returning void",
+      "6f729457a8ee usb: phy: fsl-usb: drop driver owner assignment",
+      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h",
+      "9a0749d61a9a usb: Switch back to struct platform_driver::remove()",
+      "2d913c1b0cac USB: phy: Use str_enable_disable-like helpers"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## drivers/usb/phy/phy-fsl-usb.c\ndrivers/usb/phy/phy-fsl-usb.c:990:9: error: implicit declaration of function \u2018disable_delayed_work_sync\u2019; did you mean \u2018cancel_delayed_work_sync\u2019? [-Wimplicit-function-declaration]"
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2025-71225"
     ],
     "kev": false,
@@ -14068,38 +14033,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-157518"
-    ],
-    "kev": false,
-    "upstream": "d80773cedde2eb66e5702d383b5eff0190e7693d",
-    "subject": "mm/execmem: handle potential allocation errors in the maple tree",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/execmem.c"
-    ],
-    "prerequisites": [
-      "12af2b83d0b1 mm: introduce execmem_alloc() and execmem_free()",
-      "f6bec26c0a73 mm/execmem, arch: convert simple overrides of module_alloc to execmem",
-      "223b5e57d0d5 mm/execmem, arch: convert remaining overrides of module_alloc to execmem",
-      "0c133b1e78cd module: prepare to handle ROX allocations for text",
-      "2e45474ab14f execmem: add support for cache of large ROX pages",
-      "0f9b685626da alloc_tag: populate memory for module tags as needed",
-      "925f42645118 execmem: don't remove ROX cache from the direct map",
-      "05e555b81726 execmem: add API for temporal remapping as RW and restoring ROX afterwards",
-      "d6d1e3e6580c mm/execmem: Unify early execmem_cache behaviour",
-      "6bbf0e728528 execmem: enforce allocation size aligment to PAGE_SIZE",
-      "7cd9a11dd0c3 Revert \"mm/execmem: Unify early execmem_cache behaviour\"",
-      "bfbe71109fa4 mm: update core kernel code to use vm_flags_t consistently",
-      "fcd90ad31e29 execmem: drop unused execmem_update_copy()",
-      "838955f64ae7 execmem: introduce execmem_alloc_rw()",
-      "187fd8521dd8 execmem: rework execmem_cache_free()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99493"
     ],
     "kev": false,
@@ -15747,38 +15680,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-157352"
-    ],
-    "kev": false,
-    "upstream": "087ed08145e406535a6613aef5607ceef2ade518",
-    "subject": "usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm()",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/usb/gadget/function/uvc_v4l2.c"
-    ],
-    "prerequisites": [
-      "e1d5d71d189f usb: uvc: move media/v4l2-uvc.h to usb/uvc.h",
-      "8ecb17a86c0f usb: uvc: make uvc_format_desc table const",
-      "2d83eb5d24e1 usb: uvc: use v4l2_fill_fmtdesc instead of open coded format name",
-      "991544dc579b usb: gadget: uvc: prevent use of disabled endpoint",
-      "2079b60bda32 usb: gadget: uvc: move video disable logic to its own function",
-      "da324ffce34c usb: gadget: uvc: Fix use-after-free for inflight usb_requests",
-      "7a700d8f2431 usb: gadget: uvc: fix try format returns on uncompressed formats",
-      "7b5a58952fc3 usb: gadget: uvc: configfs: Add frame-based frame format support",
-      "2fe7c94dcd09 usb: gadget: uvc: add g_parm and s_parm for frame interval",
-      "e723ebc3a9aa usb: gadget: uvc: dont call usb_composite_setup_continue when not streaming",
-      "8003313d388f media: Replace file->private_data access with file_to_v4l2_fh()",
-      "47f4b1acb4d5 media: Set file->private_data in v4l2_fh_add()",
-      "277966749f46 media: Reset file->private_data to NULL in v4l2_fh_del()",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-157353"
     ],
     "kev": false,
@@ -16012,38 +15913,6 @@
       "bf9f1baa279f net: add dedicated kmem_cache for typical/small skb->head",
       "0b34d68049b0 net: enable usercopy for skb_small_head_cache",
       "025a785ff083 net: skbuff: drop the word head from skb cache"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-157474"
-    ],
-    "kev": false,
-    "upstream": "db75368a8696a63ba83b56ad8420f1e2fe3b32a3",
-    "subject": "rust: bindgen: Preserve sched_statistics alignment",
-    "verdict": "needs-backport",
-    "files": [
-      "rust/bindgen_parameters"
-    ],
-    "prerequisites": [
-      "3098cb655e7c rust: bindgen: Add `alt_instr` as opaque type",
-      "bad098d76835 rust: Ignore preserve-most functions",
-      "732cd686cdd6 rust: fix `ARCH_SLAB_MINALIGN` multiple definition error",
-      "2fd6f55c048d rust: map `__kernel_size_t` and friends also to usize/isize",
-      "8efe8816a7dd rust: alloc: add ARCH_KMALLOC_MINALIGN to bindgen blocklist",
-      "4846300ba8f9 rust: derive `Zeroable` for all structs & unions generated by bindgen where possible",
-      "2b6a3f061f11 mm: declare VMA flags by bit",
-      "518b9ad2fab3 rust: kbuild: remove \"`try` keyword\" workaround for `bindgen` < 0.59.2",
-      "9e5946de3a38 rust: declare cfi_encoding for lru_status",
-      "fc1118cdc361 rust/bindgen_parameters: Mark s390 types as opaque to prevent repr conflicts",
-      "f9a6960c7b27 rust: bindings: fix `VM_MAYSHARE` blocklist entry",
-      "bc6f2a284c63 rust: fwctl: declare cfi_encoding for fwctl_rpc_scope",
-      "01f3e6b4b1c8 rust: irq: declare cfi_encoding for irqreturn",
-      "39fe6892fd52 rust: hrtimer: declare cfi_encoding for hrtimer_restart",
-      "7d109178cd64 rust: dma: declare cfi_encoding for dma_data_direction"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

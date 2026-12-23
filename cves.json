@@ -5791,18 +5791,11 @@
   "CVE-2025-68781": {
     "6.1": [
       {
-        "status": "backported",
+        "status": "needs-backport",
         "upstream": "41ca62e3e21e",
         "source": "mainline",
         "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
-        "reason": "carried by a reviewed backport from cve/"
-      },
-      {
-        "status": "included",
-        "upstream": "41ca62e3e21e",
-        "source": "claude",
-        "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
-        "patch": "patches/6.1/0549-41ca62e3e21e-usb-phy-fsl-usb-fix-use-after-free-in-delayed-work-d.patch"
+        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
       }
     ]
   },
@@ -6194,7 +6187,7 @@
         "upstream": "ca552e3140e7",
         "source": "claude",
         "subject": "ASoC: codecs: rt5682s: disable jack detection work on shutdown",
-        "patch": "patches/6.1/0552-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch"
+        "patch": "patches/6.1/0551-ca552e3140e7-asoc-codecs-rt5682s-disable-jack-detection-work-on-s.patch"
       }
     ]
   },
@@ -6284,7 +6277,7 @@
         "upstream": "a691c5498641",
         "source": "claude",
         "subject": "media: cx231xx-audio: drain wq_trigger before audio fini",
-        "patch": "patches/6.1/0553-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch"
+        "patch": "patches/6.1/0552-a691c5498641-media-cx231xx-audio-drain-wq-trigger-before-audio-fi.patch"
       }
     ]
   },
@@ -10204,26 +10197,6 @@
       }
     ]
   },
-  "CVE-2026-157352": {
-    "6.12": [
-      {
-        "status": "needs-backport",
-        "upstream": "087ed08145e4",
-        "source": "mainline",
-        "subject": "usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.1": [
-      {
-        "status": "needs-backport",
-        "upstream": "087ed08145e4",
-        "source": "mainline",
-        "subject": "usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ]
-  },
   "CVE-2026-157353": {
     "6.1": [
       {
@@ -10722,15 +10695,6 @@
         "subject": "rust: bindgen: Preserve sched_statistics alignment",
         "patch": "patches/6.12/0021-db75368a8696-rust-bindgen-preserve-sched-statistics-alignment.patch"
       }
-    ],
-    "6.1": [
-      {
-        "status": "needs-backport",
-        "upstream": "db75368a8696",
-        "source": "mainline",
-        "subject": "rust: bindgen: Preserve sched_statistics alignment",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
     ]
   },
   "CVE-2026-157476": {
@@ -11052,26 +11016,6 @@
         "upstream": "d09532134922",
         "source": "mainline",
         "subject": "perf: Fix perf_remove_from_context() event scheduling",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ]
-  },
-  "CVE-2026-157518": {
-    "6.12": [
-      {
-        "status": "needs-backport",
-        "upstream": "d80773cedde2",
-        "source": "mainline",
-        "subject": "mm/execmem: handle potential allocation errors in the maple tree",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.1": [
-      {
-        "status": "needs-backport",
-        "upstream": "d80773cedde2",
-        "source": "mainline",
-        "subject": "mm/execmem: handle potential allocation errors in the maple tree",
         "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
@@ -16210,7 +16154,7 @@
         "upstream": "1b0d946d6f08",
         "source": "claude",
         "subject": "Bluetooth: hci_uart: clear HCI_UART_SENDING when write_work is canceled",
-        "patch": "patches/6.1/0550-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch"
+        "patch": "patches/6.1/0549-1b0d946d6f08-bluetooth-hci-uart-clear-hci-uart-sending-when-write.patch"
       }
     ]
   },
@@ -24226,7 +24170,7 @@
         "upstream": "5c1c602463d5",
         "source": "claude",
         "subject": "power: supply: sbs-battery: disable polling before supply teardown",
-        "patch": "patches/6.1/0551-5c1c602463d5-power-supply-sbs-battery-disable-polling-before-supp.patch"
+        "patch": "patches/6.1/0550-5c1c602463d5-power-supply-sbs-battery-disable-polling-before-supp.patch"
       }
     ]
   },

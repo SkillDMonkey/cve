@@ -450,7 +450,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "313c4281bc9dfa98d76a71b16a684af1c52e7751"
       ],
       "unaffected": false
     },
@@ -1578,7 +1578,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "e02119d5a7b4396c5a872582fddc8bd6d305a70a"
       ],
       "unaffected": false
     },
@@ -1620,7 +1620,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "8cc72361481f00253f1e468ade5795427386d593"
       ],
       "unaffected": false
     },
@@ -1683,7 +1683,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "48ff079b28d82dbce000cc45c0fd35b6ae9ffbda"
       ],
       "unaffected": false
     },
@@ -1704,7 +1704,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "0b0e518d61af8e1cb73cbbfb313b215640c8a6f3"
       ],
       "unaffected": false
     },
@@ -1830,7 +1830,7 @@
       "build_log": "",
       "backport": "",
       "bug_commits": [
-        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+        "5255e146c99a677d4d55fdb988544bd20c539a0b"
       ],
       "unaffected": false
     },
