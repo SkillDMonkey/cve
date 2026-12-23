@@ -102,8 +102,13 @@ def config_map(series: list[str], entries: list, build: Path, lists: dict) -> st
         ks = [k for k in mine if k[0] == s]
         o.append(f"| {s} | {sum(k[3] == 'stable' for k in ks)} | {sum(k[3] != 'stable' for k in ks)} | "
                  f"{sum(k in has for k in ks)} of {len(ks)} | {len(set().union(*(rows[k] for k in ks)) if ks else ())} |")
-    o += ["", "## The configs that count", "", "| Series | Config | Arch | Tree | Boards | List |", "|---|---|---|---|---|---|"]
-    o += [f"| {k[0]} | `{k[1]}` | {k[2]} | {k[3]} | {len(rows[k])} | {'yes' if k in has else '**missing**'} |" for k in mine]
+    def full(k):   # the full config published with the list, when the list was made with it
+        name = "--".join(k[:3])
+        return f"[config]({name}.config.xz)" if "build" in lists.get(name, {}) else ""
+    o += ["", "## The configs that count", "",
+          "`Full config` is the kernel config the list was made with, after `olddefconfig` (`xz -dc` to read it).", "",
+          "| Series | Config | Arch | Tree | Boards | List | Full config |", "|---|---|---|---|---|---|---|"]
+    o += [f"| {k[0]} | `{k[1]}` | {k[2]} | {k[3]} | {len(rows[k])} | {'yes' if k in has else '**missing**'} | {full(k)} |" for k in mine]
     o += ["", "## Configs on series this repository does not follow", "",
           "No patch set exists for these series, so no list is made.", "",
           "| Series | Config | Arch | Tree | Boards |", "|---|---|---|---|---|"]
