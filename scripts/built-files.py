@@ -17,7 +17,9 @@
    armbian/build moves the board to another source or ref ("tree" in index.json).
    scripts/built-files.sh makes it with Armbian's framework.
    Lists of targets that are gone are removed.
-4. ``built-files/<series>--<config>--<arch>.txt.xz`` are the lists, ``index.json`` the armbian/build
+4. ``built-files/<series>--<config>--<arch>.txt.xz`` are the lists, ``<same name>.config.xz`` the full
+   kernel config each list was made with (the framework's config after olddefconfig; "build" in
+   index.json has the kernel version, ARCH, CROSS_COMPILE and the patching summary), ``index.json`` the armbian/build
    commit, the targets and per series whether every target has its list ("complete"),
    ``armbian-includes.txt`` the headers that Armbian's kernel patches #include, ``MAP.md`` the map of
    all kernel configs: how many there are, which count for this repository, their tree and boards.
@@ -202,7 +204,8 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
     if want:
         (work / "lists").mkdir(exist_ok=True)
         for t in want:
-            (work / "lists" / f"{key(t)}.txt").unlink(missing_ok=True)
+            for suffix in (".txt", ".config", ".build"):
+                (work / "lists" / f"{key(t)}{suffix}").unlink(missing_ok=True)
         with tempfile.NamedTemporaryFile("w", dir=work, suffix=".targets", delete=False) as f:
             f.write("".join(" ".join((*t, *targets[t][:2])) + "\n" for t in want))
         try:
@@ -218,13 +221,23 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
                             "board": " ".join(targets[t][:2])}
                 if tree[t]:
                     lists[k]["tree"] = tree[t]
+                # What the list was made with: the full kernel config and the facts of that build.
+                cfg, info = src.with_suffix(".config"), src.with_suffix(".build")
+                if cfg.exists() and cfg.stat().st_size:
+                    (out / f"{k}.config.xz").write_bytes(lzma.compress(cfg.read_bytes(), preset=9))
+                else:
+                    (out / f"{k}.config.xz").unlink(missing_ok=True)
+                if info.exists():
+                    lists[k]["build"] = dict(line.split("=", 1) for line in info.read_text().splitlines() if "=" in line)
                 made.append(k)
             else:
                 (out / f"{k}.txt.xz").unlink(missing_ok=True)
+                (out / f"{k}.config.xz").unlink(missing_ok=True)
                 lists.pop(k, None)
                 bad.append(k)
     for k in gone:
         (out / f"{k}.txt.xz").unlink(missing_ok=True)
+        (out / f"{k}.config.xz").unlink(missing_ok=True)
         lists.pop(k, None)
     per_series = {}
     for s in series:

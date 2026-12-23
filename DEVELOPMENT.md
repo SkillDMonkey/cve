@@ -104,6 +104,12 @@ stable tree or from a vendor tree: 6.1 is built only from vendor trees (Rockchip
 vendor kernels, but their lists say what Armbian builds of that series. `built-files/MAP.md` is the map of all
 kernel configs: how many there are, which count, their tree and boards. The script writes it on every run.
 
+Next to each list, `<series>--<config>--<arch>.config.xz` is the full kernel config the list was made with: the
+config Armbian's framework prepares, after `olddefconfig` on that tree. The files in `config/kernel/` of
+armbian/build are defconfigs and do not say what a default leaves on or off; this one does. `build` in
+`index.json` records the kernel version, `ARCH`, `CROSS_COMPILE` and the framework's patching summary of
+that build. They are written when a list is made, so they appear as the lists are made again.
+
 `scripts/built-files.py --work <dir>` keeps the lists in step with armbian/build. Armbian's pre-computed
 <https://github.armbian.com/image-info.json> gives the configs of each series. A list is made again only when
 its `config/kernel/*.config` changed (sha256 in `index.json`), when the `weekly` branch changed its
