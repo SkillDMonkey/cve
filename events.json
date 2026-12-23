@@ -1,1 +1,7 @@
-[]
+[
+  "added 6.18: 12 patch(es)",
+  "added 6.12: 85 patch(es)",
+  "retired 6.12: 7 patch(es) (landed upstream or superseded)",
+  "added 6.1: 126 patch(es)",
+  "retired 6.1: 9 patch(es) (landed upstream or superseded)"
+]
