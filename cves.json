@@ -6415,15 +6415,6 @@
     ]
   },
   "CVE-2026-139082": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "32d86e048d8e",
-        "source": "claude",
-        "subject": "Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer",
-        "reason": "change already in tree"
-      }
-    ],
     "6.12": [
       {
         "status": "backported",
@@ -6478,15 +6469,6 @@
     ]
   },
   "CVE-2026-139084": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "a69dd52612ea",
-        "source": "claude",
-        "subject": "Bluetooth: 6lowpan: use l2cap_chan_close_unlocked()",
-        "reason": "change already in tree"
-      }
-    ],
     "6.12": [
       {
         "status": "not-affected-record",
@@ -6507,22 +6489,6 @@
     ]
   },
   "CVE-2026-139085": {
-    "6.18": [
-      {
-        "status": "in-tree",
-        "upstream": "608e0b7a675b",
-        "source": "claude",
-        "subject": "Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers",
-        "reason": "change already in tree"
-      },
-      {
-        "status": "in-tree",
-        "upstream": "79ff49a72c06",
-        "source": "claude",
-        "subject": "Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()",
-        "reason": "change already in tree"
-      }
-    ],
     "6.12": [
       {
         "status": "backported",

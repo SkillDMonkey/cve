@@ -1,17 +1,8 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- new-stable 6.18: 6.18.70 → 6.18.71
-- added 6.18: 25 patch(es)
-- retired 6.18: 14 patch(es) (landed upstream or superseded)
-- added 6.12: 1 patch(es)
-- added 6.1: 6 patch(es)
-- new-stable 7.3: 7.3.10 → 7.3.11
-
 ## 6.18 (base 6.18.71, `68322516d397`)
 
-Already in tree: 156 · Other architectures (not built): 4 · cve/ backports no longer needed: 12
+Already in tree: 152 · Other architectures (not built): 4 · cve/ backports no longer needed: 12
 
 ### Included (103)
 
