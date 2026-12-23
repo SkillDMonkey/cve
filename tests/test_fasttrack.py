@@ -293,6 +293,7 @@ class TestBuilt(Fixture):
 
     def test_built_files_script_remakes_only_changed_configs(self):
         import importlib.util
+        import lzma
         spec = importlib.util.spec_from_file_location("built_files", Path(__file__).resolve().parent.parent / "scripts" / "built-files.py")
         bf = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(bf)
@@ -314,6 +315,8 @@ class TestBuilt(Fixture):
                 s, c, a, *_ = line.split()
                 made.append(c)
                 (w / "lists" / f"{s}--{c}--{a}.txt").write_text("drv/a.c\n")
+                (w / "lists" / f"{s}--{c}--{a}.config").write_text(f"CONFIG_{c[6]}=y\n".upper())
+                (w / "lists" / f"{s}--{c}--{a}.build").write_text(f"kernel={s}.9\narch=arm64\ncross_compile=aarch64-linux-gnu-\npatching=3 applied; 0 with problems\n")
                 (w / "build" / "config" / "kernel" / f"{c}.config").write_text("REWRITTEN\n")   # the framework does this
 
         bases = {"6.18": "b618", "7.3": "b73"}
@@ -352,8 +355,13 @@ class TestBuilt(Fixture):
             self.assertEqual(made, ["linux-v-vendor"])
             lv = json.loads((out / "index.json").read_text())["lists"]["6.18--linux-v-vendor--arm64"]
             self.assertEqual((lv["tree"], lv["weekly_patches"]), ("github.com/vendor/linux branch:v2", ""))
+            # next to each list: the full config it was made with, and the facts of that build in the index
+            self.assertEqual(lzma.decompress((out / "6.18--linux-v-vendor--arm64.config.xz").read_bytes()), b"CONFIG_V=Y\n")
+            self.assertEqual(lv["build"], {"kernel": "6.18.9", "arch": "arm64", "cross_compile": "aarch64-linux-gnu-",
+                                           "patching": "3 applied; 0 with problems"})
             del targets[("6.18", "linux-v-vendor", "arm64")]
             bf.update(work, out, make_lists=make)
+            self.assertFalse((out / "6.18--linux-v-vendor--arm64.config.xz").exists())   # gone with its list
             # a board stops giving its config while another board still covers the target: no list changes,
             # but the index is published again, without complete series; and again when the dump comes back
             self.assertFalse(bf.update(work, out, dry_run=True)["failed_changed"])

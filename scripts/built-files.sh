@@ -7,6 +7,8 @@
 #   2) in Armbian's build container, `make -n vmlinux modules` on that tree and config lists the sources;
 #   3) the tree is deleted.
 # W is a work directory with the armbian/build checkout in W/build; the lists go to W/lists/<series>--<config>--<arch>.txt.
+# Next to each list: <key>.config, the full kernel config the list was made with (after olddefconfig), and
+# <key>.build, the facts of that build (kernel version, ARCH, CROSS_COMPILE, Armbian's patching summary).
 # A list that is already there is not made again. Last line: ESITO_FINE.
 set -u
 W=${1:?work directory}; TUPLE=${2:?targets file}
@@ -31,6 +33,7 @@ while read line cfg arch board branch; do
     cd $T && make -s mrproper >/dev/null 2>&1
     make -s -C $T O=\$o ARCH=$A CROSS_COMPILE=$C olddefconfig >\$o/log 2>&1 || { echo OLDDEF_FALLITO; exit 3; }
     grep -E '^(CONFIG|# CONFIG)' $P/$k.config > \$o/a; grep -E '^(CONFIG|# CONFIG)' \$o/.config > \$o/b; diff \$o/a \$o/b > $P/$k.olddef-diff.txt && rm $P/$k.olddef-diff.txt || echo CONFIG_CAMBIATA_DA_OLDDEFCONFIG
+    cp \$o/.config $P/$k.config
     make -s -C $T O=\$o ARCH=$A CROSS_COMPILE=$C -j4 prepare scripts >>\$o/log 2>&1 || { echo PREPARE_FALLITO; tail -3 \$o/log; exit 4; }
     make -C $T O=\$o ARCH=$A CROSS_COMPILE=$C -n -k vmlinux modules >\$o/dry 2>\$o/dryerr
     # A driver Makefile that includes a .mk of its own (rtl88x2cs) cannot be followed with O=: all its
@@ -45,7 +48,9 @@ while read line cfg arch board branch; do
     rm -rf \$o; chown $(id -u):$(id -g) $P/$k.*" > $P/$k.container.txt 2>&1
   n=$(wc -l < $P/$k.tmp 2>/dev/null || echo 0)
   if grep -q -E "FALLITO|No rule" $P/$k.container.txt || [ "$n" -lt 500 ]; then echo "LISTA_SOSPETTA $k n=$n $(head -2 $P/$k.container.txt | tr '\n' ' ')"; rm -f $P/$k.tmp
-  else mv $P/$k.tmp $P/$k.txt; echo "OK $k $v n=$n $(cat $P/$k.patching.txt | sed 's/.*Summary: //') $(cat $P/$k.container.txt | tr '\n' ' ') $(( $(date +%s)-t0 ))s"; fi
+  else mv $P/$k.tmp $P/$k.txt
+    printf '%s\n' "kernel=$v" "arch=$A" "cross_compile=$C" "patching=$(sed "s/.*Summary: kernel patching: //" $P/$k.patching.txt)" > $P/$k.build
+    echo "OK $k $v n=$n $(cat $P/$k.patching.txt | sed 's/.*Summary: //') $(cat $P/$k.container.txt | tr '\n' ' ') $(( $(date +%s)-t0 ))s"; fi
   docker run --rm -v $W:$W ghcr.io/armbian/docker-armbian-build:armbian-debian-trixie-latest rm -rf "$T"
 done < "$TUPLE"
 echo ESITO_FINE
