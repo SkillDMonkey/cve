@@ -1,0 +1,80 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: a80597900b8a0f1a9e87360164695f6a0a10556c
+X-Fasttrack-CVE: CVE-2026-139402
+X-Fasttrack-Backport: cve/CVE-2026-139402/6.1
+From: Longfang Liu <liulongfang@huawei.com>
+Date: Wed, 23 Dec 2026 09:48:27 +0000
+Subject: [PATCH] hisi_acc_vfio_pci: reject live migration on 64KB page with
+ QM_HW_V3 hardware
+
+commit a80597900b8a0f1a9e87360164695f6a0a10556c upstream.
+
+[ Backport:
+- hisi_acc_vf_get_drv_mode() and the drv_mode field come from 2131c1517f30
+  ("hisi_acc_vfio_pci: adapt to new migration configuration"), which this
+  series does not have: QM_MIG_REGION_SEL and QM_MIG_REGION_EN exist nowhere
+  in this tree (git grep finds neither), and struct hisi_acc_vf_core_device
+  (drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.h:108) has no drv_mode
+  field. Without the new migration configuration there is no PF_CTRL mode:
+  every device this driver binds operates in VF_CTRL mode, so
+  hisi_acc_vf_get_drv_mode() would always return HW_ACC_MIG_VF_CTRL here and
+  the upstream condition "drv_mode == HW_ACC_MIG_VF_CTRL && func_len <
+  PAGE_SIZE" reduces to "func_len < PAGE_SIZE". The helper and the field are
+  not added.
+- The drv_mode block the upstream patch removes from hisi_acc_vf_qm_init()
+  has no counterpart in this series: hisi_acc_vf_qm_init()
+  (drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c:1049) only ioremaps the VF
+  BAR2, so there is nothing to remove.
+- The "vf_id >= 0" test is dropped as upstream does: hisi_acc_get_pf_qm()
+  returns NULL for a non-VF (drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c:1092),
+  so a non-NULL pf_qm already implies a VF and the old "migration support
+  failed" warning had no reachable caller.
+]
+
+On QM_HW_V3 (VF_CTRL mode) hardware with 64KB pages, the functional
+region and migration registers share one BAR2 physical page with no
+isolation, which leaks migration registers to the guest and causes
+guest kernel calltrace under the KVM emulated device scheme.
+
+The previous fix rejected the device in hisi_acc_vf_qm_init() during
+open_device, returning -EINVAL and breaking passthrough entirely.
+Move the drv_mode check into a helper called from probe() so that a
+VF_CTRL device on a 64KB page is bound to the generic ops, keeping
+passthrough working while disabling live migration.
+
+Fixes: b0eed085903e ("hisi_acc_vfio_pci: Add support for VFIO live migration")
+Signed-off-by: Longfang Liu <liulongfang@huawei.com>
+Link: https://lore.kernel.org/r/20261013071929.3988687-3-liulongfang@huawei.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
+---
+ drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+index 77ddf681b9dc..8bdc2fd0bb27 100644
+--- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
++++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+@@ -1319,17 +1319,17 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
+ {
+ 	struct hisi_acc_vf_core_device *hisi_acc_vdev;
+ 	const struct vfio_device_ops *ops = &hisi_acc_vfio_pci_ops;
++	resource_size_t func_len;
+ 	struct hisi_qm *pf_qm;
+-	int vf_id;
+ 	int ret;
+ 
+ 	pf_qm = hisi_acc_get_pf_qm(pdev);
+ 	if (pf_qm && pf_qm->ver >= QM_HW_V3) {
+-		vf_id = pci_iov_vf_id(pdev);
+-		if (vf_id >= 0)
+-			ops = &hisi_acc_vfio_pci_migrn_ops;
++		func_len = pci_resource_len(pdev, VFIO_PCI_BAR2_REGION_INDEX) >> 1;
++		if (func_len < PAGE_SIZE)
++			pci_warn(pdev, "migration not supported on 64KB pages with QM_HW_V3\n");
+ 		else
+-			pci_warn(pdev, "migration support failed, continue with generic interface\n");
++			ops = &hisi_acc_vfio_pci_migrn_ops;
+ 	}
+ 
+ 	hisi_acc_vdev = vfio_alloc_device(hisi_acc_vf_core_device,

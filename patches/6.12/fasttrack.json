@@ -26,7 +26,9 @@
         "451a84a3ad3c897c03181af433e7c98640730f1f",
         "51a17f0ce19c4ee2a25cf16c93490d509b1ebb0a"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -47,7 +49,9 @@
       "bug_commits": [
         "05d1c7c0d0db4cc25548d9aadebb416888a82327"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -69,7 +73,9 @@
         "0bed2db3548e2ba9aae551d518701898842c04c2",
         "62913ae96de747091c4dacd06d158e7729c1a76d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -90,7 +96,9 @@
       "bug_commits": [
         "df560056d960a3e164c179d89770d5a51b798537"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -111,7 +119,9 @@
       "bug_commits": [
         "9ba0ff3e083f6a4a0b6698f06bfff74805fefa5f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -132,7 +142,9 @@
       "bug_commits": [
         "5273e82c5f47fff94058ff8ee002650476e24719"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -153,7 +165,9 @@
       "bug_commits": [
         "f42a36bae0645f85c0290abc1d1385efd8ec9b13"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -174,7 +188,9 @@
       "bug_commits": [
         "f5cbb182586ea36c6ad0e90e3534d18a5e9af094"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -195,7 +211,9 @@
       "bug_commits": [
         "4a9d4b024a3102fc083c925c242d98ac27b1c5f6"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -216,7 +234,9 @@
       "bug_commits": [
         "91edde2e6ae1dd5e33812f076f3fe4cb7ccbfdd0"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -239,7 +259,9 @@
         "725a6ac389b182261af174176e561a36b0f39ffc",
         "a4378947ae39f08c6ae4c6a87ccdebc981a7bbcb"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -260,7 +282,9 @@
       "bug_commits": [
         "f0e1a0643a59bf1f922fa209cec86a170b784f3f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -281,7 +305,9 @@
       "bug_commits": [
         "f0e1a0643a59bf1f922fa209cec86a170b784f3f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -302,7 +328,9 @@
       "bug_commits": [
         "6fd9c9933475a3efd7eed2f80c7778908a560a1f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -323,7 +351,9 @@
       "bug_commits": [
         "8016e29f4362e285f0f7e38fadc61a5b7bdfdfa2"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -344,7 +374,9 @@
       "bug_commits": [
         "aa75f4d3daaeb1389b9cce9d6b84401eaf228d4e"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -365,7 +397,9 @@
       "bug_commits": [
         "18513091af9483ba84328d42092bd4d42a3c958f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -389,7 +423,9 @@
         "111103907234bffd0a34fba070ad9367de058752",
         "737fb7853acd5bc8984f6f42e4bfba3334be8ae1"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -410,7 +446,9 @@
       "bug_commits": [
         "bd9bbc96e8356886971317f57994247ca491dbf1"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -431,7 +469,9 @@
       "bug_commits": [
         "f0e1a0643a59bf1f922fa209cec86a170b784f3f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -452,7 +492,9 @@
       "bug_commits": [
         "313c4281bc9dfa98d76a71b16a684af1c52e7751"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -473,7 +515,9 @@
       "bug_commits": [
         "e057dd3fc20ffb3d7f150af46542a51b59b90127"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -494,7 +538,9 @@
       "bug_commits": [
         "c18ce101f2e47d97ace125033e2896895a6db3dd"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -515,7 +561,9 @@
       "bug_commits": [
         "ffd980f976e7fd666c2e61bf8ab35107efd11828"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -537,7 +585,9 @@
         "d3b029a44e14f5226fd9b410a0a70eb9b7ed6beb",
         "d6c99f4bf093a58d3ab47caaec74b81f18bc4e3f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -559,7 +609,9 @@
         "3946e07552de0cd6ea996fb11998ed1ecd67220d",
         "ec8b6f55b98146c41dcf15e8189eb43291e35e89"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -580,7 +632,9 @@
       "bug_commits": [
         "6dbe6c07f94f349098b512d88a1e1c5e2312b13d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -601,7 +655,9 @@
       "bug_commits": [
         "6dbe6c07f94f349098b512d88a1e1c5e2312b13d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -622,7 +678,9 @@
       "bug_commits": [
         "f7fe64ad0f22ff034f8ebcfbd7299ee9cc9b57d7"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -643,7 +701,9 @@
       "bug_commits": [
         "dd08ebf6c3525a7ea2186e636df064ea47281987"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -664,7 +724,9 @@
       "bug_commits": [
         "b06d47be7c83165d3b3e45e1d5f9520b79c7f5cc"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -685,7 +747,9 @@
       "bug_commits": [
         "46919a23ee87bbc4eeb6d958471174e26836f0e1"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -706,7 +770,9 @@
       "bug_commits": [
         "5dddb41692849594862473e4ddf57fb52e1249d6"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -728,7 +794,9 @@
         "153524053bbb0d27bb2e0be36d1b46862e9ce74c",
         "aa97ab65932367f67188f5f954ef6fd8bc30b75d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -749,7 +817,9 @@
       "bug_commits": [
         "44350256ab943d424d70aa60a34f45060b3a36e8"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -771,7 +841,32 @@
         "15aaf7e76567ab59307bfd68aa0be41abaa5b003",
         "15e5a030716468dce4032fa0f398d840fa2756f6"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "355f76d45b4bddf95e15aab6f2ea9a036450386c",
+      "subject": "ovl: check ownership before changing system.* xattrs",
+      "source": "stable-queue",
+      "cves": [
+        "CVE-2026-157697"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0037-355f76d45b4b-ovl-check-ownership-before-changing-system-xattrs.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "1175b6b8d96331676f1d436b089b965807f23b4a"
+      ],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -784,7 +879,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0037-5fa1d7b4f529-tcp-don-t-queue-skb-to-listener-s-backlog.patch",
+      "filename": "0038-5fa1d7b4f529-tcp-don-t-queue-skb-to-listener-s-backlog.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -792,7 +887,9 @@
       "bug_commits": [
         "ade9628ed049242fac5dd94730881f8c5e244634"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -805,7 +902,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0038-83d0d5e0ca22-smb-client-validate-nt-transaction-response-layout-a.patch",
+      "filename": "0039-83d0d5e0ca22-smb-client-validate-nt-transaction-response-layout-a.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -813,7 +910,9 @@
       "bug_commits": [
         "0a4b92c05ed02ad7abdd165823eaf4bbcb33ae5c"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -826,7 +925,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0039-fecd3599f212-ksmbd-ignore-the-allocation-size-create-context-on-a.patch",
+      "filename": "0040-fecd3599f212-ksmbd-ignore-the-allocation-size-create-context-on-a.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -834,7 +933,9 @@
       "bug_commits": [
         "e2f34481b24db2fd634b5edb0a5bd0e4d38cc6e9"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -847,7 +948,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0040-1f150a0bb8a1-bluetooth-hci-conn-free-the-unset-handle-when-adding.patch",
+      "filename": "0041-1f150a0bb8a1-bluetooth-hci-conn-free-the-unset-handle-when-adding.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -858,7 +959,9 @@
         "e9f708beada55426c8d678e2f46af659eb5bf4f0",
         "f7e83f2278f06b577e3c92ea2f4e8e8c6fc72a8f"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -871,7 +974,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0041-49a768272ae1-nvme-limit-write-zeroes-to-65536-logical-blocks.patch",
+      "filename": "0042-49a768272ae1-nvme-limit-write-zeroes-to-65536-logical-blocks.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -882,7 +985,9 @@
         "b94e8cd2e6a94fc7563529ddc82726a7e77e04de",
         "fd9e2b99974019a717c975c2c2fa08729ab712f3"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -895,7 +1000,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0042-5c49f10c44a5-input-stinger-zero-initialise-driver-state-in-stinge.patch",
+      "filename": "0043-5c49f10c44a5-input-stinger-zero-initialise-driver-state-in-stinge.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -903,7 +1008,9 @@
       "bug_commits": [
         "17dd3f0f7aa729a042af5d3318ff9b3e7781b45b"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -916,7 +1023,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0043-2caf66eca1bc-can-bcm-do-not-remove-the-procfs-entry-in-bcm-notify.patch",
+      "filename": "0044-2caf66eca1bc-can-bcm-do-not-remove-the-procfs-entry-in-bcm-notify.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -931,7 +1038,9 @@
         "abb0a615569ec008e8a93d9f3ab2d5b418ea94d4",
         "aec92dbebdbec7567d9f56d7c9296a572b8fd849"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -944,7 +1053,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0044-40e0fcedf9c3-mm-rmap-avoid-reusing-batched-tlb-flush-generations.patch",
+      "filename": "0045-40e0fcedf9c3-mm-rmap-avoid-reusing-batched-tlb-flush-generations.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -952,7 +1061,9 @@
       "bug_commits": [
         "5ee2fa2f063649570c702164f47a558a3432dd9e"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -965,7 +1076,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0045-f116b7202308-misc-fastrpc-avoid-duplicate-dma-mappings-in-fastrpc.patch",
+      "filename": "0046-f116b7202308-misc-fastrpc-avoid-duplicate-dma-mappings-in-fastrpc.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -977,7 +1088,9 @@
         "d7513b47082c08105e837b06cebeb3f07a5fa56f",
         "f3f59bab68e9bc714f757ab22f3fb36153014043"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -990,7 +1103,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0046-083775310ce4-nvme-multipath-delete-the-anatt-timer-after-draining.patch",
+      "filename": "0047-083775310ce4-nvme-multipath-delete-the-anatt-timer-after-draining.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -998,7 +1111,9 @@
       "bug_commits": [
         "0d0b660f214dc4905db7b6bc998bad0c16dfb1ba"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1011,7 +1126,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0047-d2590da0412e-nvme-fcloop-initialize-port-structures-before-publis.patch",
+      "filename": "0048-d2590da0412e-nvme-fcloop-initialize-port-structures-before-publis.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1019,7 +1134,9 @@
       "bug_commits": [
         "38803fcffb5baf40cd403c1bd980f22308aefee8"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1032,7 +1149,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0048-26ad5e531d98-uprobes-skip-remove-breakpoint-if-uprobe-copy-insn-i.patch",
+      "filename": "0049-26ad5e531d98-uprobes-skip-remove-breakpoint-if-uprobe-copy-insn-i.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1040,7 +1157,9 @@
       "bug_commits": [
         "2b144498350860b6ee9dc57ff27a93ad488de5dc"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1053,7 +1172,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0049-fc4ad1758331-virtiofs-fix-lost-wakeup-on-a-full-virtqueue.patch",
+      "filename": "0050-fc4ad1758331-virtiofs-fix-lost-wakeup-on-a-full-virtqueue.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1061,7 +1180,9 @@
       "bug_commits": [
         "106e4df1206b2c239ba13a9ec2fd1e9b754bd455"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1074,7 +1195,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0050-79a2d4678ba9-bluetooth-hci-core-lookup-hci-conn-on-rx-path-on-pro.patch",
+      "filename": "0051-79a2d4678ba9-bluetooth-hci-core-lookup-hci-conn-on-rx-path-on-pro.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1085,7 +1206,9 @@
         "80265dd1d944c3f33e52375b5dbe654980bd2688",
         "cd55c13bbb3d093ae601aa97e588ed4c1390ebb1"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1098,7 +1221,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0051-35c42b20ac87-wifi-mac80211-clear-the-mbssid-options-when-starting.patch",
+      "filename": "0052-35c42b20ac87-wifi-mac80211-clear-the-mbssid-options-when-starting.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1106,7 +1229,9 @@
       "bug_commits": [
         "171964252189d8ad5672c730f2197aa73092db6e"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1119,7 +1244,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0052-c9852b827150-net-mlx5e-drain-pending-hardware-event-work-before-f.patch",
+      "filename": "0053-c9852b827150-net-mlx5e-drain-pending-hardware-event-work-before-f.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1128,7 +1253,9 @@
         "8c582ddfbb473c1d799c40b5140aed81278e2837",
         "d7dc6a860491f716389c9c876a10ed90bff45955"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1141,7 +1268,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0053-a2966c7be52f-vsock-only-undo-ss-connecting-when-connect-fails.patch",
+      "filename": "0054-a2966c7be52f-vsock-only-undo-ss-connecting-when-connect-fails.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1149,7 +1276,9 @@
       "bug_commits": [
         "d021c344051af91f42c5ba9fdedc176740cbd238"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1162,7 +1291,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0054-5e5ef708e7ca-tcp-pass-inet-sdif-to-inet-lookup-established-in-tcp.patch",
+      "filename": "0055-5e5ef708e7ca-tcp-pass-inet-sdif-to-inet-lookup-established-in-tcp.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1170,7 +1299,9 @@
       "bug_commits": [
         "3fa6f616a7a4d0bdf4d877d530456d8a5c3b109b"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1183,7 +1314,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0055-fa381479d45d-tls-avoid-recursion-in-tls-rx-rec-wait.patch",
+      "filename": "0056-fa381479d45d-tls-avoid-recursion-in-tls-rx-rec-wait.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1196,7 +1327,9 @@
         "ef50eaab631f9bf519ddbdfa42ccb0528adc1fc8",
         "f1fe99919f629f980d0b8a7ff16950bffe06a859"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1209,7 +1342,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0056-a21be382802e-bnxt-en-stop-dma-before-releasing-rings-the-firmware.patch",
+      "filename": "0057-a21be382802e-bnxt-en-stop-dma-before-releasing-rings-the-firmware.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1217,7 +1350,9 @@
       "bug_commits": [
         "74608fc98d2856fa7201a498b61c9dd9455b504a"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1230,7 +1365,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0057-1bea2c32f236-bnxt-en-refuse-to-open-a-device-with-stopped-dma.patch",
+      "filename": "0058-1bea2c32f236-bnxt-en-refuse-to-open-a-device-with-stopped-dma.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1238,7 +1373,9 @@
       "bug_commits": [
         "74608fc98d2856fa7201a498b61c9dd9455b504a"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1251,7 +1388,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0058-39938b43216c-net-update-rx-queue-kobjects-during-device-unregistr.patch",
+      "filename": "0059-39938b43216c-net-update-rx-queue-kobjects-during-device-unregistr.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1259,7 +1396,9 @@
       "bug_commits": [
         "bd0b2e7fe611953470ec7c533b455fb2abd382cd"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1272,7 +1411,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0059-d4cfe088dab7-perf-robustify-perf-ctx-dis-en-able-vs-event-flags.patch",
+      "filename": "0060-d4cfe088dab7-perf-robustify-perf-ctx-dis-en-able-vs-event-flags.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1282,7 +1421,9 @@
         "b0ebeb5956e5eae19c1520fb78197a252aabc4c3",
         "f06cc667f79909e9175460b167c277b7c64d3df0"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1295,7 +1436,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0060-ac39883b9532-rdma-bnxt-re-bound-frmr-page-list-by-max-num-sg.patch",
+      "filename": "0061-ac39883b9532-rdma-bnxt-re-bound-frmr-page-list-by-max-num-sg.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1303,7 +1444,9 @@
       "bug_commits": [
         "1ac5a404797523cedaf424a3aaa3cf8f9548dff8"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1316,7 +1459,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0061-d706625c62b4-rdma-irdma-fix-frwr-logic-for-page-size-4k.patch",
+      "filename": "0062-d706625c62b4-rdma-irdma-fix-frwr-logic-for-page-size-4k.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1324,7 +1467,9 @@
       "bug_commits": [
         "b48c24c2d710cf34810c555dcef883a3d35a9c08"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1337,7 +1482,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0062-cefc2270e42b-rdma-irdma-fix-paged-pble-and-virtual-aeq-for-page-s.patch",
+      "filename": "0063-cefc2270e42b-rdma-irdma-fix-paged-pble-and-virtual-aeq-for-page-s.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1345,7 +1490,9 @@
       "bug_commits": [
         "44d9e52977a1b90b0db1c7f8b197c218e9226520"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1358,7 +1505,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0063-ab5389ccf8bc-rdma-irdma-do-not-change-mr-pd-in-driver-during-rere.patch",
+      "filename": "0064-ab5389ccf8bc-rdma-irdma-do-not-change-mr-pd-in-driver-during-rere.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1367,7 +1514,9 @@
         "5ac388db27c443dadfbb0b8b23fa7ccf429d901a",
         "715fdb3b30541cc8180b7cdc6aa9f8c307afdf25"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1380,7 +1529,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0064-12c45473dfe7-bpf-sockmap-reset-the-copy-position-when-corking.patch",
+      "filename": "0065-12c45473dfe7-bpf-sockmap-reset-the-copy-position-when-corking.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1388,7 +1537,9 @@
       "bug_commits": [
         "91843d540a139eb8070bcff8aa10089164436deb"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1401,7 +1552,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0065-0048086bd361-bpf-sockmap-clear-the-end-mark-of-elements-added-by.patch",
+      "filename": "0066-0048086bd361-bpf-sockmap-clear-the-end-mark-of-elements-added-by.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1412,7 +1563,9 @@
         "4674c0da448b546e390a981b819cd4af5cb16cf9",
         "9974d37ea75f01b47d16072b5dad305bd8d23fcc"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1425,7 +1578,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0066-997ca6555b9f-rdma-uverbs-zero-the-qp-attrs-in-ib-uverbs-query-qp.patch",
+      "filename": "0067-997ca6555b9f-rdma-uverbs-zero-the-qp-attrs-in-ib-uverbs-query-qp.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1433,7 +1586,9 @@
       "bug_commits": [
         "7ccc9a24e01258a31ee2b964215e4ddddd2a02c4"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1446,7 +1601,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0067-e510b597d8af-scsi-ufs-mcq-poll-ocs-after-sq-cleanup-for-device-ma.patch",
+      "filename": "0068-e510b597d8af-scsi-ufs-mcq-poll-ocs-after-sq-cleanup-for-device-ma.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1454,7 +1609,9 @@
       "bug_commits": [
         "8d7290348992f27242dd6a696fa2eede709f0b14"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1467,7 +1624,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0068-686b5f47f8cc-net-stmmac-clear-dma-errors-for-multi-channel-interr.patch",
+      "filename": "0069-686b5f47f8cc-net-stmmac-clear-dma-errors-for-multi-channel-interr.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1475,7 +1632,9 @@
       "bug_commits": [
         "6ccf12ae111e49324b439410066e8cc359aeee6d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1488,7 +1647,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0069-cd057fd9c742-amt-stop-receiving-before-amt-dev-stop-tears-down-it.patch",
+      "filename": "0070-cd057fd9c742-amt-stop-receiving-before-amt-dev-stop-tears-down-it.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1496,7 +1655,9 @@
       "bug_commits": [
         "cbc21dc1cfe949e37b2a54c71511579f1899e8d4"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1509,7 +1670,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0070-5931fd2440de-amt-fix-use-after-free-when-a-membership-update-re-a.patch",
+      "filename": "0071-5931fd2440de-amt-fix-use-after-free-when-a-membership-update-re-a.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1517,7 +1678,9 @@
       "bug_commits": [
         "cbc21dc1cfe949e37b2a54c71511579f1899e8d4"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1530,7 +1693,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0071-b4fa7f8daed6-amt-reject-a-gateway-query-or-data-from-0-0-0-0-befo.patch",
+      "filename": "0072-b4fa7f8daed6-amt-reject-a-gateway-query-or-data-from-0-0-0-0-befo.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1538,7 +1701,9 @@
       "bug_commits": [
         "cbc21dc1cfe949e37b2a54c71511579f1899e8d4"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1551,7 +1716,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0072-8ddd3a1c207f-amt-create-relay-tunnels-only-from-authenticated-upd.patch",
+      "filename": "0073-8ddd3a1c207f-amt-create-relay-tunnels-only-from-authenticated-upd.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1559,7 +1724,9 @@
       "bug_commits": [
         "cbc21dc1cfe949e37b2a54c71511579f1899e8d4"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1572,7 +1739,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0073-c0c1d820ec64-btrfs-fix-loss-of-fsynced-file-after-link-into-new-d.patch",
+      "filename": "0074-c0c1d820ec64-btrfs-fix-loss-of-fsynced-file-after-link-into-new-d.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1580,7 +1747,9 @@
       "bug_commits": [
         "e02119d5a7b4396c5a872582fddc8bd6d305a70a"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1593,7 +1762,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0074-ffe0f6f3e264-alsa-core-seq-fix-race-at-sndrv-seq-ioctl-set-queue.patch",
+      "filename": "0075-ffe0f6f3e264-alsa-core-seq-fix-race-at-sndrv-seq-ioctl-set-queue.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1601,7 +1770,9 @@
       "bug_commits": [
         "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1614,7 +1785,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0075-0d5c19158682-alsa-ctxfi-wait-for-a-running-system-timer-callback.patch",
+      "filename": "0076-0d5c19158682-alsa-ctxfi-wait-for-a-running-system-timer-callback.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1622,7 +1793,9 @@
       "bug_commits": [
         "8cc72361481f00253f1e468ade5795427386d593"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1635,7 +1808,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0076-fb8fd1da808f-scsi-target-core-compare-all-six-isid-bytes-when-ide.patch",
+      "filename": "0077-fb8fd1da808f-scsi-target-core-compare-all-six-isid-bytes-when-ide.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1643,7 +1816,9 @@
       "bug_commits": [
         "c66ac9db8d4ad9994a02b3e933ea2ccc643e1fe5"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1656,7 +1831,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0077-e4284bb8eb05-tee-shm-don-t-warn-on-an-oversized-page-array-in-reg.patch",
+      "filename": "0078-e4284bb8eb05-tee-shm-don-t-warn-on-an-oversized-page-array-in-reg.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1664,7 +1839,9 @@
       "bug_commits": [
         "033ddf12bcf5326b93bd604f50a7474a434a35f9"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1677,7 +1854,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0078-affd5345aa4f-drm-amdkfd-fix-a-race-issue-at-svm-migrate-copy-to-r.patch",
+      "filename": "0079-affd5345aa4f-drm-amdkfd-fix-a-race-issue-at-svm-migrate-copy-to-r.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1685,7 +1862,9 @@
       "bug_commits": [
         "48ff079b28d82dbce000cc45c0fd35b6ae9ffbda"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1698,7 +1877,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0079-e88805eec297-drm-amdkfd-swap-order-of-svm-range-dma-unmap-dev-and.patch",
+      "filename": "0080-e88805eec297-drm-amdkfd-swap-order-of-svm-range-dma-unmap-dev-and.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1706,7 +1885,9 @@
       "bug_commits": [
         "0b0e518d61af8e1cb73cbbfb313b215640c8a6f3"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1719,7 +1900,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0080-8a37614bcd38-drm-amdkfd-correctly-handle-multi-xcc-mqd-size-in-cr.patch",
+      "filename": "0081-8a37614bcd38-drm-amdkfd-correctly-handle-multi-xcc-mqd-size-in-cr.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1727,7 +1908,9 @@
       "bug_commits": [
         "f19d8086f6644083c913d70bfdeee20e1b6f46a5"
       ],
-      "unaffected": true
+      "unaffected": true,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1740,7 +1923,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0081-0d3e282cfc35-mptcp-limit-an-orphan-probing-a-zero-window.patch",
+      "filename": "0082-0d3e282cfc35-mptcp-limit-an-orphan-probing-a-zero-window.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1748,7 +1931,9 @@
       "bug_commits": [
         "e16163b6e2b720fb74e5af758546f6dad27e6c9e"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1761,7 +1946,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0082-8d0127f2d6f4-mptcp-count-orphans-as-tcp-does.patch",
+      "filename": "0083-8d0127f2d6f4-mptcp-count-orphans-as-tcp-does.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1769,7 +1954,9 @@
       "bug_commits": [
         "e16163b6e2b720fb74e5af758546f6dad27e6c9e"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1782,7 +1969,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0083-108fabae9ab2-smb-smbdirect-use-separate-cqes-for-mr-registration.patch",
+      "filename": "0084-108fabae9ab2-smb-smbdirect-use-separate-cqes-for-mr-registration.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1790,7 +1977,9 @@
       "bug_commits": [
         "c7398583340a6d82b8bb7f7f21edcde27dc6a898"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1803,7 +1992,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0084-bb1a167d17eb-smb-smbdirect-don-t-expose-dma-addresses-as-iova-of.patch",
+      "filename": "0085-bb1a167d17eb-smb-smbdirect-don-t-expose-dma-addresses-as-iova-of.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1811,7 +2000,9 @@
       "bug_commits": [
         "c7398583340a6d82b8bb7f7f21edcde27dc6a898"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1824,7 +2015,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0085-512bf5c2e57d-drm-amdgpu-switch-vm-tlb-seq-to-dma-fence-chain-hand.patch",
+      "filename": "0086-512bf5c2e57d-drm-amdgpu-switch-vm-tlb-seq-to-dma-fence-chain-hand.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1832,7 +2023,55 @@
       "bug_commits": [
         "5255e146c99a677d4d55fdb988544bd20c539a0b"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "e6142a8bfc230c7263eb8b0475249c958ce49367",
+      "subject": "smb: client: reject short READ responses in CIFSSMBRead()",
+      "source": "stable-queue",
+      "cves": [
+        "CVE-2026-97565"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0087-e6142a8bfc23-smb-client-reject-short-read-responses-in-cifssmbrea.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+      ],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "5be5bdda5863eacc964b609ba927764f253431b3",
+      "subject": "smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()",
+      "source": "stable-queue",
+      "cves": [
+        "CVE-2026-97563"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0088-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2"
+      ],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1845,7 +2084,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0086-efe24898485c-drm-panthor-fix-for-dma-fence-safe-access-rules.patch",
+      "filename": "0089-efe24898485c-drm-panthor-fix-for-dma-fence-safe-access-rules.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1853,7 +2092,9 @@
       "bug_commits": [
         "de85488138247d034eb3241840424a54d660926b"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1866,7 +2107,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0087-062ea905fff7-drm-amd-fix-null-pointer-dereference-in-device-clean.patch",
+      "filename": "0090-062ea905fff7-drm-amd-fix-null-pointer-dereference-in-device-clean.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1876,7 +2117,9 @@
         "6d7ac4a0ebb6b7bc885274aa8b2bd9971f07013c",
         "fc58ef30e0a1524ce72a8e873d773ba3b0830c7d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1889,7 +2132,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0088-593980175389-bpf-use-array-map-meta-equal-for-percpu-array-inner.patch",
+      "filename": "0091-593980175389-bpf-use-array-map-meta-equal-for-percpu-array-inner.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1897,7 +2140,9 @@
       "bug_commits": [
         "db69718b8efac802c7cc20d5a6c7dfc913f99c43"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1910,7 +2155,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0089-a6b49d27c179-kvm-arm64-validate-the-offset-to-the-mem-access-desc.patch",
+      "filename": "0092-a6b49d27c179-kvm-arm64-validate-the-offset-to-the-mem-access-desc.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1918,7 +2163,9 @@
       "bug_commits": [
         "42fb33dde42b826d5505ec8d391ec473932d1694"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1931,7 +2178,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0090-0864a163783b-s390-zcrypt-improve-ep11-cprb-domain-handling-with-a.patch",
+      "filename": "0093-0864a163783b-s390-zcrypt-improve-ep11-cprb-domain-handling-with-a.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1941,7 +2188,9 @@
         "e2c6d91eb8b1533753755f07803e47eceed263d0",
         "f9da85d4780515f65983e0af151458599adaef3d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1954,7 +2203,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0091-17ac0bc866fc-s390-zcrypt-improve-ep11-cprb-length-and-overflow-ch.patch",
+      "filename": "0094-17ac0bc866fc-s390-zcrypt-improve-ep11-cprb-length-and-overflow-ch.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1964,7 +2213,9 @@
         "e2c6d91eb8b1533753755f07803e47eceed263d0",
         "f9da85d4780515f65983e0af151458599adaef3d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -1977,7 +2228,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0092-35ac6754ba6d-s390-zcrypt-improve-cca-cprb-length-and-overflow-che.patch",
+      "filename": "0095-35ac6754ba6d-s390-zcrypt-improve-cca-cprb-length-and-overflow-che.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -1987,7 +2238,9 @@
         "e2c6d91eb8b1533753755f07803e47eceed263d0",
         "f9da85d4780515f65983e0af151458599adaef3d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2000,7 +2253,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0093-eb3632544724-s390-zcrypt-pad-trailing-cca-or-ep11-message-with-ze.patch",
+      "filename": "0096-eb3632544724-s390-zcrypt-pad-trailing-cca-or-ep11-message-with-ze.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2010,7 +2263,9 @@
         "e2c6d91eb8b1533753755f07803e47eceed263d0",
         "f9da85d4780515f65983e0af151458599adaef3d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2023,7 +2278,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0094-8ed9bff906cf-arm-9481-2-breakpoint-cfi-breakpoints-only-on-demand.patch",
+      "filename": "0097-8ed9bff906cf-arm-9481-2-breakpoint-cfi-breakpoints-only-on-demand.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2031,7 +2286,9 @@
       "bug_commits": [
         "c3f89986fde7bb9ccc86a901bf28e1f7d69fc3b3"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2044,7 +2301,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0095-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch",
+      "filename": "0098-99c24a8968eb-rdma-rtrs-guard-against-null-kobj-name.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2052,7 +2309,9 @@
       "bug_commits": [
         "5a93929d9f9a1d82946ddd49e260b6dd1756ad6d"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2065,7 +2324,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0096-242757d109bd-arm-imx-fix-suspend-resume-crash-with-clang-cfi.patch",
+      "filename": "0099-242757d109bd-arm-imx-fix-suspend-resume-crash-with-clang-cfi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2073,7 +2332,9 @@
       "bug_commits": [
         "1a4fec49efe5273eb2fcf575175a117745f76f97"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2086,7 +2347,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0097-8879e3e0a84a-bluetooth-btmtksdio-btmtkuart-validate-wmt-event-len.patch",
+      "filename": "0100-8879e3e0a84a-bluetooth-btmtksdio-btmtkuart-validate-wmt-event-len.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2094,7 +2355,9 @@
       "bug_commits": [
         "e0b67035a90b58d01f911fed77b6e3da153da66e"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2107,7 +2370,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0098-6bdcdb31318c-wifi-mac80211-validate-tx-status-rate-metadata.patch",
+      "filename": "0101-6bdcdb31318c-wifi-mac80211-validate-tx-status-rate-metadata.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2115,7 +2378,9 @@
       "bug_commits": [
         "a5f69d94d8e239b48299abdd836840b7447866ab"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2128,7 +2393,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0099-b62a264163ca-edac-altera-drop-init-from-ecc-setup-paths-for-re-pr.patch",
+      "filename": "0102-b62a264163ca-edac-altera-drop-init-from-ecc-setup-paths-for-re-pr.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2136,7 +2401,9 @@
       "bug_commits": [
         "788586efd116d6d7d05985881eda503333e702b4"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2149,7 +2416,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0100-eef3b67f9c67-edac-altera-fix-use-after-free-in-error-paths.patch",
+      "filename": "0103-eef3b67f9c67-edac-altera-fix-use-after-free-in-error-paths.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2157,7 +2424,9 @@
       "bug_commits": [
         "588cb03ea208b303e6dee7e916f329043fd0fc26"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2170,7 +2439,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0101-6f63e919fe1e-wifi-mac80211-fix-slab-out-of-bounds-read-in-ieee802.patch",
+      "filename": "0104-6f63e919fe1e-wifi-mac80211-fix-slab-out-of-bounds-read-in-ieee802.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2178,7 +2447,9 @@
       "bug_commits": [
         "9b8a74e3482f9fc077a88c13fa0ceca8feb0b772"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2191,7 +2462,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0102-184b5ddf82d4-bonding-fix-the-program-leak-when-xdp-is-replaced.patch",
+      "filename": "0105-184b5ddf82d4-bonding-fix-the-program-leak-when-xdp-is-replaced.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2199,7 +2470,9 @@
       "bug_commits": [
         "9e2ee5c7e7c35d195e2aa0692a7241d47a433d1e"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2212,13 +2485,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0103-e498eb93f961-virtio-ring-use-shadow-flags-when-detaching-split-de.patch",
+      "filename": "0106-e498eb93f961-virtio-ring-use-shadow-flags-when-detaching-split-de.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-143299/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2231,13 +2506,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0104-6b1842775a46-mm-alloc-tag-clear-codetag-for-pages-allocated-befor.patch",
+      "filename": "0107-6b1842775a46-mm-alloc-tag-clear-codetag-for-pages-allocated-befor.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46279/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2250,13 +2527,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0105-a6dea58d8625-iommu-vt-d-fix-oops-due-to-out-of-scope-access.patch",
+      "filename": "0108-a6dea58d8625-iommu-vt-d-fix-oops-due-to-out-of-scope-access.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-52953/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2269,13 +2548,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0106-544576f0f05c-ceph-put-folios-not-suitable-for-writeback.patch",
+      "filename": "0109-544576f0f05c-ceph-put-folios-not-suitable-for-writeback.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-52960/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2288,13 +2569,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0107-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch",
+      "filename": "0110-ffb48dccce19-xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffe.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98444/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2307,13 +2590,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0108-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch",
+      "filename": "0111-da260bcb56fe-kvm-pfncache-use-a-dedicated-invalidation-sequence-f.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99472/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2326,13 +2611,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0109-c18ecd99e0c7-f2fs-fix-to-do-sanity-check-on-node-footer-for-non-i.patch",
+      "filename": "0112-c18ecd99e0c7-f2fs-fix-to-do-sanity-check-on-node-footer-for-non-i.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2025-40025/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2345,13 +2632,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0110-d2907cbe9ea0-arm64-fpsimd-signal-fix-restoration-of-sve-context.patch",
+      "filename": "0113-d2907cbe9ea0-arm64-fpsimd-signal-fix-restoration-of-sve-context.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23102/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2364,13 +2653,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0111-34abd408c8ba-smb-server-make-use-of-smbdirect-socket-send-io-bcre.patch",
+      "filename": "0114-34abd408c8ba-smb-server-make-use-of-smbdirect-socket-send-io-bcre.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31537/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2383,13 +2674,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0112-84ff995ae826-smb-server-avoid-double-free-in-smb-direct-free-send.patch",
+      "filename": "0115-84ff995ae826-smb-server-avoid-double-free-in-smb-direct-free-send.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31537/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2402,13 +2695,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0113-q-cxl-move-devm-cxl-add-nvdimm-bridge-to-cxl-pmem-ko.patch",
+      "filename": "0116-q-cxl-move-devm-cxl-add-nvdimm-bridge-to-cxl-pmem-ko.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23348/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2421,13 +2716,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0114-96a1fd0d84b1-cxl-fix-race-of-nvdimm-bus-object-when-creating-nvdi.patch",
+      "filename": "0117-96a1fd0d84b1-cxl-fix-race-of-nvdimm-bus-object-when-creating-nvdi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23348/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2440,13 +2737,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0115-q-cxl-acpi-fix-cxl-acpi-and-cxl-pmem-kconfig-tristate.patch",
+      "filename": "0118-q-cxl-acpi-fix-cxl-acpi-and-cxl-pmem-kconfig-tristate.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23348/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2459,13 +2758,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0116-q-cxl-adjust-the-startup-priority-of-cxl-pmem-to-be-hi.patch",
+      "filename": "0119-q-cxl-adjust-the-startup-priority-of-cxl-pmem-to-be-hi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23348/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2478,13 +2779,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0117-72ecb1dae727-drm-amd-fix-a-few-more-null-pointer-dereference-in-d.patch",
+      "filename": "0120-72ecb1dae727-drm-amd-fix-a-few-more-null-pointer-dereference-in-d.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43367/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2497,13 +2800,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0118-350de5b8a9be-bpf-do-not-allow-deleting-local-storage-in-nmi.patch",
+      "filename": "0121-350de5b8a9be-bpf-do-not-allow-deleting-local-storage-in-nmi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53106/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2516,13 +2821,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0119-277c6960d4dd-alsa-ctxfi-check-the-error-for-index-mapping.patch",
+      "filename": "0122-277c6960d4dd-alsa-ctxfi-check-the-error-for-index-mapping.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31777/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2535,13 +2842,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0120-415cb193bb97-sched-ext-fix-scx-kick-wait-deadlock-by-deferring-wa.patch",
+      "filename": "0123-415cb193bb97-sched-ext-fix-scx-kick-wait-deadlock-by-deferring-wa.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43326/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2554,13 +2863,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0121-7b735ef81286-rtnetlink-add-missing-netlink-ns-capable-check-for-p.patch",
+      "filename": "0124-7b735ef81286-rtnetlink-add-missing-netlink-ns-capable-check-for-p.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31692/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2573,13 +2884,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0122-3bac01168982-mm-fix-deferred-split-queue-races-during-migration.patch",
+      "filename": "0125-3bac01168982-mm-fix-deferred-split-queue-races-during-migration.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46017/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2592,13 +2905,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0123-cb923ee6a80f-kvm-sev-lock-all-vcpus-when-synchronzing-vmsas-for-s.patch",
+      "filename": "0126-cb923ee6a80f-kvm-sev-lock-all-vcpus-when-synchronzing-vmsas-for-s.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-31591/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2611,13 +2926,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0124-50ac3ecd8e05-f2fs-fix-to-do-sanity-check-on-node-footer-in-read-w.patch",
+      "filename": "0127-50ac3ecd8e05-f2fs-fix-to-do-sanity-check-on-node-footer-in-read-w.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23265/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2630,13 +2947,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0125-7b9161a605e9-f2fs-fix-to-avoid-uninit-value-access-in.patch",
+      "filename": "0128-7b9161a605e9-f2fs-fix-to-avoid-uninit-value-access-in.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-23265/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2649,13 +2968,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0126-10f79dbd7719-netfilter-nf-tables-add-hook-transactions-for-device.patch",
+      "filename": "0129-10f79dbd7719-netfilter-nf-tables-add-hook-transactions-for-device.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63858/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2668,13 +2989,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0127-fc69decc811b-8021q-use-rcu-for-egress-qos-mappings.patch",
+      "filename": "0130-fc69decc811b-8021q-use-rcu-for-egress-qos-mappings.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46153/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2687,13 +3010,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0128-7dddc74af369-8021q-delete-cleared-egress-qos-mappings.patch",
+      "filename": "0131-7dddc74af369-8021q-delete-cleared-egress-qos-mappings.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-46153/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2706,13 +3031,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0129-q-firmware-arm-ffa-fix-big-endian-support-in-ffa-parti.patch",
+      "filename": "0132-q-firmware-arm-ffa-fix-big-endian-support-in-ffa-parti.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64520/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2725,13 +3052,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0130-3974ea193840-firmware-arm-ffa-bound-partition-info-get-regs-copie.patch",
+      "filename": "0133-3974ea193840-firmware-arm-ffa-bound-partition-info-get-regs-copie.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64520/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2744,13 +3073,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0131-q-firmware-loader-add-cancel-helper-for-async-requests.patch",
+      "filename": "0134-q-firmware-loader-add-cancel-helper-for-async-requests.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80872/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2763,13 +3094,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0132-5367e2ad14f0-alsa-hda-tas2781-cancel-async-firmware-request-at-un.patch",
+      "filename": "0135-5367e2ad14f0-alsa-hda-tas2781-cancel-async-firmware-request-at-un.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80872/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2782,13 +3115,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0133-527d6931473b-netfilter-x-tables-add-and-use-xt-unregister-table-p.patch",
+      "filename": "0136-527d6931473b-netfilter-x-tables-add-and-use-xt-unregister-table-p.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64078/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2801,13 +3136,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0134-b4597d5fd7d2-netfilter-x-tables-add-and-use-xtables-unregister-ta.patch",
+      "filename": "0137-b4597d5fd7d2-netfilter-x-tables-add-and-use-xtables-unregister-ta.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64078/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2820,13 +3157,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0135-f37bc31447c0-coresight-perf-retrieve-path-and-source-from-event-d.patch",
+      "filename": "0138-f37bc31447c0-coresight-perf-retrieve-path-and-source-from-event-d.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-97499/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2839,7 +3178,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0136-27ef1795bc4e-drm-amdgpu-cap-atom-command-table-nesting-depth.patch",
+      "filename": "0139-27ef1795bc4e-drm-amdgpu-cap-atom-command-table-nesting-depth.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2847,7 +3186,9 @@
       "bug_commits": [
         "a2e73f56fa6282481927ec43aa9362c03c2e2104"
       ],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2860,13 +3201,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0137-604d0efb17cc-drm-nouveau-gsp-add-sec2-to-ga100-chip-table.patch",
+      "filename": "0140-604d0efb17cc-drm-nouveau-gsp-add-sec2-to-ga100-chip-table.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98875/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2879,13 +3222,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0138-837263307489-kvm-arm64-correctly-cap-zcr-el2-provided-by-a-guest.patch",
+      "filename": "0141-837263307489-kvm-arm64-correctly-cap-zcr-el2-provided-by-a-guest.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63941/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2898,13 +3243,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0139-650716f23eac-i3c-mipi-i3c-hci-fix-race-in-i3c-hci-addr-to-dev.patch",
+      "filename": "0142-650716f23eac-i3c-mipi-i3c-hci-fix-race-in-i3c-hci-addr-to-dev.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72454/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2917,13 +3264,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0140-8a8c0cfdf465-netfs-fix-netfs-read-to-pagecache-to-pause-on-subreq.patch",
+      "filename": "0143-8a8c0cfdf465-netfs-fix-netfs-read-to-pagecache-to-pause-on-subreq.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64066/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2936,13 +3285,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0141-b5782e2d462c-netfs-fix-missing-barriers-when-accessing-stream-sub.patch",
+      "filename": "0144-b5782e2d462c-netfs-fix-missing-barriers-when-accessing-stream-sub.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-64067/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2955,13 +3306,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0142-5c6ce05e4065-netfs-fix-barriering-when-walking-subrequest-list.patch",
+      "filename": "0145-5c6ce05e4065-netfs-fix-barriering-when-walking-subrequest-list.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72355/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2974,13 +3327,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0143-8712353ed80f-f2fs-fix-to-do-sanity-check-on-f2fs-get-node-folio-r.patch",
+      "filename": "0146-8712353ed80f-f2fs-fix-to-do-sanity-check-on-f2fs-get-node-folio-r.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-63819/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -2993,13 +3348,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0144-097f50384e18-rdma-irdma-deduplicate-the-irdma-del-memlist-logic.patch",
+      "filename": "0147-097f50384e18-rdma-irdma-deduplicate-the-irdma-del-memlist-logic.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3012,13 +3369,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0145-a7d0a6b58256-rdma-irdma-add-a-refcount-to-track-user-ring-mr-asso.patch",
+      "filename": "0148-a7d0a6b58256-rdma-irdma-add-a-refcount-to-track-user-ring-mr-asso.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3031,13 +3390,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0146-971e99623ed7-rdma-irdma-add-irdma-cq-fields-to-track-pbl-allocati.patch",
+      "filename": "0149-971e99623ed7-rdma-irdma-add-irdma-cq-fields-to-track-pbl-allocati.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3050,13 +3411,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0147-f67d8a08f60c-rdma-irdma-add-refcounting-to-user-ring-mrs.patch",
+      "filename": "0150-f67d8a08f60c-rdma-irdma-add-refcounting-to-user-ring-mrs.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93154/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3069,13 +3432,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0148-dc76258d0132-pci-sysfs-fix-out-of-bounds-read-in-pci-write-legacy.patch",
+      "filename": "0151-dc76258d0132-pci-sysfs-fix-out-of-bounds-read-in-pci-write-legacy.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-89722/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3088,13 +3453,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0149-2566b5cd6a27-fs-resctrl-fix-uaf-from-worker-threads-when-domains.patch",
+      "filename": "0152-2566b5cd6a27-fs-resctrl-fix-uaf-from-worker-threads-when-domains.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93099/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3107,13 +3474,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0150-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch",
+      "filename": "0153-8fa813b7fd1e-drm-amd-display-remove-sink-usage-from-dpms.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98926/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3126,13 +3495,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0151-q-nvme-add-nvme-get-ns-head.patch",
+      "filename": "0154-q-nvme-add-nvme-get-ns-head.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98815/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3145,13 +3516,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0152-9952f3882ecb-nvme-fix-cdev-lifetime.patch",
+      "filename": "0155-9952f3882ecb-nvme-fix-cdev-lifetime.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98815/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3164,13 +3537,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0153-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch",
+      "filename": "0156-fa98563ab00d-drm-v3d-associate-bos-with-every-job-that-accesses-t.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93047/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3183,13 +3558,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0154-52fb1756ea1d-riscv-bpf-fix-kernel-stack-corruption-in-tailcall-wi.patch",
+      "filename": "0157-52fb1756ea1d-riscv-bpf-fix-kernel-stack-corruption-in-tailcall-wi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-92518/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3202,13 +3579,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0155-a3c8382ebce4-xsk-fix-buffer-leak-in-xsk-drop-skb-for-af-xdp-multi.patch",
+      "filename": "0158-a3c8382ebce4-xsk-fix-buffer-leak-in-xsk-drop-skb-for-af-xdp-multi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-74560/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3221,13 +3600,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0156-915672c5ae32-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-pre.patch",
+      "filename": "0159-915672c5ae32-wifi-mt76-mt7921-add-pcie-aer-handler-support-to-pre.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90379/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3240,13 +3621,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0157-49c9b71b4508-phy-renesas-phy-rcar-gen3-usb2-fix-devm-action-regis.patch",
+      "filename": "0160-49c9b71b4508-phy-renesas-phy-rcar-gen3-usb2-fix-devm-action-regis.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-93276/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3259,13 +3642,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0158-ecc05eda9a34-btrfs-zoned-flush-active-metadata-block-group-at-btr.patch",
+      "filename": "0161-ecc05eda9a34-btrfs-zoned-flush-active-metadata-block-group-at-btr.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90261/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3278,13 +3663,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0159-180c7000712d-bpf-invalidate-rcu-pointers-after-final-spin-unlock.patch",
+      "filename": "0162-180c7000712d-bpf-invalidate-rcu-pointers-after-final-spin-unlock.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90317/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3297,13 +3684,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0160-747b9bbbbdfd-pci-sysfs-add-lockdown-checks-to-legacy-i-o-and-memo.patch",
+      "filename": "0163-747b9bbbbdfd-pci-sysfs-add-lockdown-checks-to-legacy-i-o-and-memo.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90315/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3316,32 +3705,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0161-dae5c0292080-sched-rt-dl-skip-migrate-disabled-tasks-when-picking.patch",
+      "filename": "0164-dae5c0292080-sched-rt-dl-skip-migrate-disabled-tasks-when-picking.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98087/6.12",
       "bug_commits": [],
-      "unaffected": false
-    },
-    {
-      "series": "6.12",
-      "upstream": "e6142a8bfc230c7263eb8b0475249c958ce49367",
-      "subject": "smb: client: reject short READ responses in CIFSSMBRead()",
-      "source": "claude",
-      "cves": [
-        "CVE-2026-97565"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0162-e6142a8bfc23-smb-client-reject-short-read-responses-in-cifssmbrea.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "CVE-2026-97565/6.12",
-      "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3354,13 +3726,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0163-dab68a74e90b-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch",
+      "filename": "0165-dab68a74e90b-wifi-cfg80211-don-t-free-driver-owned-scan-requests.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98341/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3373,13 +3747,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0164-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch",
+      "filename": "0166-708f9d43d6a2-wifi-cfg80211-ibss-ref-bss-entry-for-joined-event.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98338/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3392,13 +3768,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0165-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch",
+      "filename": "0167-78183e833195-wifi-mac80211-reset-the-led-state-when-ifup-fails.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98333/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3411,13 +3789,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0166-e249a6e2a130-drm-msm-dp-skip-push-idle-when-the-link-was-never-en.patch",
+      "filename": "0168-e249a6e2a130-drm-msm-dp-skip-push-idle-when-the-link-was-never-en.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98313/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3430,13 +3810,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0167-4e93c65f8782-bluetooth-hci-qca-do-not-write-to-the-serial-port-af.patch",
+      "filename": "0169-4e93c65f8782-bluetooth-hci-qca-do-not-write-to-the-serial-port-af.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98294/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3449,13 +3831,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0168-c391a40f7188-drop-monitor-use-timer-shutdown-sync-to-prevent-time.patch",
+      "filename": "0170-c391a40f7188-drop-monitor-use-timer-shutdown-sync-to-prevent-time.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98286/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3468,13 +3852,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0169-76bf149cd029-btrfs-handle-lack-of-space-when-cleaning-up-verity-i.patch",
+      "filename": "0171-76bf149cd029-btrfs-handle-lack-of-space-when-cleaning-up-verity-i.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98279/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3487,13 +3873,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0170-490599ab2313-eth-fbnic-ring-the-doorbell-if-a-burst-ends-in-a-dro.patch",
+      "filename": "0172-490599ab2313-eth-fbnic-ring-the-doorbell-if-a-burst-ends-in-a-dro.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98277/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3506,13 +3894,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0171-a5f7a5bb3b7f-x86-kprobes-fix-crash-when-probing-cs-call-instructi.patch",
+      "filename": "0173-a5f7a5bb3b7f-x86-kprobes-fix-crash-when-probing-cs-call-instructi.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98273/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3525,13 +3915,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0172-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch",
+      "filename": "0174-261b61d3735b-bpf-make-post-verification-instruction-rewrites-kill.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98628/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3544,13 +3936,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0173-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch",
+      "filename": "0175-79a9172f3ab4-bpf-reject-non-negative-offsets-in-stack-slot-obj-ge.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98599/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3563,32 +3957,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0174-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch",
+      "filename": "0176-a6c1edfbe240-bpf-reject-pkt-arguments-in-mutating-subprogs.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98589/6.12",
       "bug_commits": [],
-      "unaffected": false
-    },
-    {
-      "series": "6.12",
-      "upstream": "5be5bdda5863eacc964b609ba927764f253431b3",
-      "subject": "smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()",
-      "source": "claude",
-      "cves": [
-        "CVE-2026-97563"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0175-5be5bdda5863-smb-client-reject-out-of-bounds-dataoffset-in-cifssm.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "CVE-2026-97563/6.12",
-      "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3601,13 +3978,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0176-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch",
+      "filename": "0177-499485a67fba-serial-core-fix-null-pointer-dereference-in-serial-c.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98747/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3620,13 +3999,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0177-c2de369c5c5b-macsec-initialize-secy-before-registering-the-netdev.patch",
+      "filename": "0178-c2de369c5c5b-macsec-initialize-secy-before-registering-the-netdev.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98929/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3639,13 +4020,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0178-06e3f54e8b22-net-flush-skb-defer-nodes-in-dev-cpu-dead.patch",
+      "filename": "0179-06e3f54e8b22-net-flush-skb-defer-nodes-in-dev-cpu-dead.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98558/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3658,13 +4041,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0179-296c83b5ccc8-gve-dqo-reject-tso-packets-with-an-out-of-range-mss.patch",
+      "filename": "0180-296c83b5ccc8-gve-dqo-reject-tso-packets-with-an-out-of-range-mss.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98556/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3677,13 +4062,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0180-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch",
+      "filename": "0181-ad139384ecdd-bpf-fix-overflow-of-jump-offset-in-constant-blinding.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98816/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3696,13 +4083,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0181-93de2a6a4b91-kvm-sev-do-cache-maintenance-on-the-source-vm-during.patch",
+      "filename": "0182-93de2a6a4b91-kvm-sev-do-cache-maintenance-on-the-source-vm-during.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98471/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3715,13 +4104,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0182-0d2c49915bc3-net-sparx5-skip-ptp-deinit-if-init-was-skipped.patch",
+      "filename": "0183-0d2c49915bc3-net-sparx5-skip-ptp-deinit-if-init-was-skipped.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98795/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3734,13 +4125,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0183-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch",
+      "filename": "0184-e06b678e3b4e-cgroup-cpuset-don-t-access-cpuset-cgrp-subsys-root-i.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98972/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3753,13 +4146,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0184-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch",
+      "filename": "0185-fbd97dd1d3ce-bpf-fix-objects-stuck-in-free-by-rcu-ttrace.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98789/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3772,13 +4167,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0185-cf238c067eaa-drm-xe-fix-stale-pinned-link-entry-when-fb-pin-perfo.patch",
+      "filename": "0186-cf238c067eaa-drm-xe-fix-stale-pinned-link-entry-when-fb-pin-perfo.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98999/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3791,13 +4188,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0186-752770d7a58c-wifi-mt76-account-non-aql-frames-per-peer-rather-tha.patch",
+      "filename": "0187-752770d7a58c-wifi-mt76-account-non-aql-frames-per-peer-rather-tha.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98958/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3810,13 +4209,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0187-44378d02c5aa-net-always-dissect-gso-packets-in-virtio-net-hdr-to.patch",
+      "filename": "0188-44378d02c5aa-net-always-dissect-gso-packets-in-virtio-net-hdr-to.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98954/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3829,13 +4230,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0188-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch",
+      "filename": "0189-59052a88ba5f-riscv-ptrace-zero-initialize-regset-buffers-before-c.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98951/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3848,13 +4251,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0189-448e76cbdc66-drm-xe-skip-eviction-of-a-bo-with-no-resource.patch",
+      "filename": "0190-448e76cbdc66-drm-xe-skip-eviction-of-a-bo-with-no-resource.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99209/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3867,13 +4272,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0190-38d44f78f041-gpio-mxc-fix-race-between-chained-irq-handler-instal.patch",
+      "filename": "0191-38d44f78f041-gpio-mxc-fix-race-between-chained-irq-handler-instal.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99189/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3886,13 +4293,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0191-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch",
+      "filename": "0192-55a67aa89342-drm-amd-display-fix-null-sink-dereference-in-usb4-ba.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99151/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3905,13 +4314,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0192-973ea70393e8-kvm-sev-do-cache-maintenance-on-the-source-vm-before.patch",
+      "filename": "0193-973ea70393e8-kvm-sev-do-cache-maintenance-on-the-source-vm-before.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98718/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3924,13 +4335,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0193-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch",
+      "filename": "0194-d7fd1f98607f-ksmbd-follow-smb2-session-expiration-semantics.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98420/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3943,13 +4356,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0194-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch",
+      "filename": "0195-d12168084c8c-ksmbd-safely-drain-sessions-during-logoff.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98115/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3962,13 +4377,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0195-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch",
+      "filename": "0196-636abbe7a66d-ksmbd-fix-sparc-build-with-atomic-work-state.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98115/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -3981,13 +4398,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0196-707104682e3c-ceph-do-not-propagate-page-array-emplacement-errors.patch",
+      "filename": "0197-707104682e3c-ceph-do-not-propagate-page-array-emplacement-errors.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-43188/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4000,13 +4419,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0197-a57f35fc19ad-wifi-libertas-use-usb-anchors-for-tracking-in-flight.patch",
+      "filename": "0198-a57f35fc19ad-wifi-libertas-use-usb-anchors-for-tracking-in-flight.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53107/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4019,13 +4440,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0198-7c5c2b661bdb-wifi-libertas-don-t-kill-urbs-in-interrupt-context.patch",
+      "filename": "0199-7c5c2b661bdb-wifi-libertas-don-t-kill-urbs-in-interrupt-context.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-53107/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4038,13 +4461,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0199-0f0e4ae6975c-net-mlx5-lag-fix-off-by-one-in-single-fdb-error-roll.patch",
+      "filename": "0200-0f0e4ae6975c-net-mlx5-lag-fix-off-by-one-in-single-fdb-error-roll.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-72345/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4057,13 +4482,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0200-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch",
+      "filename": "0201-a44a3f175eae-rdma-uverbs-fix-mmap-lock-disassociation-lock-circul.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98431/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4076,13 +4503,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0201-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch",
+      "filename": "0202-84c6089a365f-iommu-arm-smmu-v3-handle-arm-erratum-for-cont-under.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99586/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4095,13 +4524,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0202-79cb51d538ab-mm-gup-recheck-the-pud-under-ptl-in-follow-pud-mask.patch",
+      "filename": "0203-79cb51d538ab-mm-gup-recheck-the-pud-under-ptl-in-follow-pud-mask.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99664/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4114,13 +4545,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0203-bbfa823f624d-nfsd-destroy-a-recalled-delegation-the-client-does-n.patch",
+      "filename": "0204-bbfa823f624d-nfsd-destroy-a-recalled-delegation-the-client-does-n.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99369/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4133,13 +4566,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0204-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch",
+      "filename": "0205-531aa4239b0d-smb-client-reject-short-or-out-of-range-find-respons.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99381/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4152,13 +4587,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0205-23ca4ddc4fce-net-bcmgenet-restore-the-hardware-filters-on-open.patch",
+      "filename": "0206-23ca4ddc4fce-net-bcmgenet-restore-the-hardware-filters-on-open.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98304/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4171,13 +4608,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0206-8d31bb145164-cpufreq-amd-pstate-ut-skip-tests-when-amd-pstate-dri.patch",
+      "filename": "0207-8d31bb145164-cpufreq-amd-pstate-ut-skip-tests-when-amd-pstate-dri.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-92493/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4190,13 +4629,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0207-17637e1a581a-bpf-skip-detached-progs-in-trampoline-images-that-ar.patch",
+      "filename": "0208-17637e1a581a-bpf-skip-detached-progs-in-trampoline-images-that-ar.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98799/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4209,13 +4650,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0208-5b4bd13e0552-power-supply-core-prevent-unregistering-a-power-supp.patch",
+      "filename": "0209-5b4bd13e0552-power-supply-core-prevent-unregistering-a-power-supp.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99215/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4228,13 +4671,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0209-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch",
+      "filename": "0210-7b88e8b6d714-s390-zcrypt-guard-domain-index-uses-against-speculat.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99493/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4247,13 +4692,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0210-d03df42ddae1-mm-fix-deadlock-of-mremap-against-uffdio-move.patch",
+      "filename": "0211-d03df42ddae1-mm-fix-deadlock-of-mremap-against-uffdio-move.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99652/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4266,13 +4713,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0211-309d28576f0a-kvm-svm-fix-snp-ap-destroy-race-with-vmrun.patch",
+      "filename": "0212-309d28576f0a-kvm-svm-fix-snp-ap-destroy-race-with-vmrun.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90040/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4285,13 +4734,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0212-d1a3c2162334-kvm-sev-forcefully-invalidate-snp-vmsa-if-its-backin.patch",
+      "filename": "0213-d1a3c2162334-kvm-sev-forcefully-invalidate-snp-vmsa-if-its-backin.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-90040/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4304,13 +4755,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0213-8276a44f0a0b-serial-8250-omap-set-priv-line-before-enabling-the-i.patch",
+      "filename": "0214-8276a44f0a0b-serial-8250-omap-set-priv-line-before-enabling-the-i.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-100085/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4323,13 +4776,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0214-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch",
+      "filename": "0215-780cd10c8e78-crypto-sa2ul-fix-hmac-key-preparation.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-138922/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4342,13 +4797,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0215-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch",
+      "filename": "0216-415ad9147484-ocfs2-reject-inconsistent-local-xattr-entries.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139080/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4361,13 +4818,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0216-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch",
+      "filename": "0217-79ff49a72c06-bluetooth-l2cap-fix-race-condition-in-l2cap-sock-shu.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139085/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4380,13 +4839,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0217-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch",
+      "filename": "0218-c6dc0a288d4e-bpf-forbid-sleeping-in-bpf-find-vma-callbacks.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139321/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4399,13 +4860,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0218-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch",
+      "filename": "0219-309f7a5585ae-libfs-walk-offset-directories-in-offset-order.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-143261/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4418,13 +4881,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0219-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch",
+      "filename": "0220-085bb18a0b91-scsi-sd-mark-the-disk-dead-if-runtime-resume-fails-i.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99934/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4437,13 +4902,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0220-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch",
+      "filename": "0221-4cf50332b538-crypto-rsassa-pkcs1-reject-undersized-keys-when-sign.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139706/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4456,13 +4923,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0221-68c11eed4f80-kvm-arm64-sanitise-id-aa64mmfr3-el1-s1p-io-e.patch",
+      "filename": "0222-68c11eed4f80-kvm-arm64-sanitise-id-aa64mmfr3-el1-s1p-io-e.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99906/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4475,13 +4944,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0222-c8b349f9daf6-ublk-let-stop-dev-cancel-the-server-s-commands-befor.patch",
+      "filename": "0223-c8b349f9daf6-ublk-let-stop-dev-cancel-the-server-s-commands-befor.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-100053/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4494,13 +4965,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0223-33154da9f780-media-saa7134-specify-rc-type-at-rc-allocate-type.patch",
+      "filename": "0224-33154da9f780-media-saa7134-specify-rc-type-at-rc-allocate-type.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139079/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4513,13 +4986,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0224-32d86e048d8e-bluetooth-l2cap-hold-conn-lock-for-l2cap-ecred-conn.patch",
+      "filename": "0225-32d86e048d8e-bluetooth-l2cap-hold-conn-lock-for-l2cap-ecred-conn.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139082/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4532,13 +5007,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0225-db2c610df81e-eth-bnxt-recycle-agg-buffers-when-rx-head-buffer-all.patch",
+      "filename": "0226-db2c610df81e-eth-bnxt-recycle-agg-buffers-when-rx-head-buffer-all.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139104/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4551,13 +5028,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0226-d5d859a6efff-ice-use-reference-counting-and-srcu-for-ptp-port-acc.patch",
+      "filename": "0227-d5d859a6efff-ice-use-reference-counting-and-srcu-for-ptp-port-acc.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139138/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4570,13 +5049,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0227-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch",
+      "filename": "0228-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139165/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4589,13 +5070,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0228-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch",
+      "filename": "0229-9bdd5e7f5d83-bpf-forbid-sleeping-in-hash-map-for-each-callbacks.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139325/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4608,13 +5091,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0229-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch",
+      "filename": "0230-20bed0d6ff62-ksmbd-evaluate-the-dacl-in-order-for-explicit-access.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-143060/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4627,13 +5112,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0230-6fb4e32f2ce3-inet-frags-prevent-acceptance-of-partially-authentic.patch",
+      "filename": "0231-6fb4e32f2ce3-inet-frags-prevent-acceptance-of-partially-authentic.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99860/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4646,13 +5133,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0231-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch",
+      "filename": "0232-10463bcd4349-fbcon-include-font-geometry-in-the-rotated-font-cach.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-99975/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4665,13 +5154,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0232-69a75e4f3776-cgroup-cpuset-properly-compute-effective-xcpus-in-up.patch",
+      "filename": "0233-69a75e4f3776-cgroup-cpuset-properly-compute-effective-xcpus-in-up.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139193/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4684,13 +5175,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0233-f693030a187b-bpf-keep-values-of-a-dead-owner-for-sleepable-progra.patch",
+      "filename": "0234-f693030a187b-bpf-keep-values-of-a-dead-owner-for-sleepable-progra.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139296/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4703,13 +5196,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0234-5bdd61e98da5-bpf-free-what-map-free-unlinks-for-sleepable-readers.patch",
+      "filename": "0235-5bdd61e98da5-bpf-free-what-map-free-unlinks-for-sleepable-readers.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139299/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4722,13 +5217,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0235-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch",
+      "filename": "0236-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139304/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4741,13 +5238,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0236-5484b43a0ec8-perf-tools-use-perf-env-get-cpu-topology-in-machine.patch",
+      "filename": "0237-5484b43a0ec8-perf-tools-use-perf-env-get-cpu-topology-in-machine.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-80670/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4760,13 +5259,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0237-070a96b2a98f-bpf-hold-the-socket-in-the-sk-storage-map-iterator.patch",
+      "filename": "0238-070a96b2a98f-bpf-hold-the-socket-in-the-sk-storage-map-iterator.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-139310/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4779,13 +5280,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0238-3bc4e4410830-vfs-remove-unnecessary-list-for-each-entry-safe-from.patch",
+      "filename": "0239-3bc4e4410830-vfs-remove-unnecessary-list-for-each-entry-safe-from.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98924/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     },
     {
       "series": "6.12",
@@ -4798,13 +5301,15 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0239-7459c0218742-fs-avoid-repeated-scans-in-evict-inodes.patch",
+      "filename": "0240-7459c0218742-fs-avoid-repeated-scans-in-evict-inodes.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
       "backport": "CVE-2026-98924/6.12",
       "bug_commits": [],
-      "unaffected": false
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     }
   ]
 }

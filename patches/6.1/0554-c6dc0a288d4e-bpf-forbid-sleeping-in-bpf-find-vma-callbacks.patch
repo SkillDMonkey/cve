@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: c6dc0a288d4e787c578d7ab0464b9c943ad88ecc
+X-Fasttrack-CVE: CVE-2026-139321
+X-Fasttrack-Backport: cve/CVE-2026-139321/6.1
+From: Josef Bacik <josef@toxicpanda.com>
+Date: Sat, 17 Oct 2026 16:37:08 +0000
+Subject: [PATCH] bpf: Forbid sleeping in bpf_find_vma() callbacks
+
+commit c6dc0a288d4e787c578d7ab0464b9c943ad88ecc upstream.
+
+[ Backport:
+- The task_iter.c hunk applies unchanged: rcu_read_lock() around callback_fn() under mmap_lock, with the upstream comment.
+- The verifier.c hunk does not apply by context: this series has __mark_reg_not_init() and tnum_range() where mainline has bpf_mark_reg_not_init() and retval_range(), so the two lines are inserted by hand at the same position in set_find_vma_callback_state() (kernel/bpf/verifier.c:7310-7311), right after callee->in_callback_fn = true; the changed lines are identical to upstream.
+- No verifier header or helper change is needed: the in_rcu_callback_fn field (include/linux/bpf_verifier.h:262), in_rcu_callback() (kernel/bpf/verifier.c:7628), in_sleepable_context() (kernel/bpf/verifier.c:7640), the func_states_equal() comparison (kernel/bpf/verifier.c:12275), the copy_func_state() copy (kernel/bpf/verifier.c:1138), the helper gate in check_helper_call() (kernel/bpf/verifier.c:7685) and the kfunc gate in btf_check_func_arg_match() (kernel/bpf/btf.c:6645) are already in this tree (the hash map for_each callback fix backport, CVE-2026-139325, brought them), so marking the callback frame rejects sleepable helpers and KF_SLEEPABLE kfuncs inside the callback of a sleepable program, the same effect as upstream.
+- This series has no might_sleep tracking for global functions (struct bpf_subprog_info in include/linux/bpf_verifier.h:482 has no such field), so the part of the upstream rejection concerning global subprograms cannot be enforced here; that is a pre-existing limitation, not a regression from this fix.
+]
+
+A sleepable program can call bpf_find_vma() and use a sleepable helper
+such as bpf_copy_from_user() or bpf_copy_from_user_task() in the
+callback. The verifier accepts this, but bpf_find_vma() runs the callback
+with the mmap_lock of the mm held for read. If the user copy faults on
+that mm, the fault handler has to take mmap_lock again. Lockdep reports
+recursive locking, and if a writer queued up in between, the fault blocks
+behind the writer, which waits for the read lock the helper already
+holds:
+
+    sleepable prog                  other thread of the same mm
+    bpf_find_vma(current, ...)
+      mmap_read_trylock(mm)
+                                    mmap_write_lock(mm)  <- waits
+      callback: copy_from_user()
+        page fault
+          mmap_read_lock(mm)        <- queued behind the writer
+
+This is the same problem as with sleepable task_vma iterator programs.
+The verifier checks synchronous callbacks in the caller's context, so
+in_sleepable_context() is true in the callback of a sleepable program.
+
+Verify the callback like a hash map for_each callback, as running in an
+RCU read-side critical section where sleeping is not allowed, and actually
+hold rcu_read_lock() around it, so that global functions the callback
+calls, which are then verified for a non-sleepable context, see the RCU
+protection they are verified with.
+
+Non-sleepable programs already run the callback under RCU, nothing changes
+for them. A sleepable program whose bpf_find_vma() callback calls any
+helper, kfunc or global function that may sleep is now rejected by the
+verifier, including ones that would be harmless under mmap_lock as they
+don't touch user memory.
+
+Fixes: 7c7e3d31e785 ("bpf: Introduce helper bpf_find_vma")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261017163745.3341787-7-alexei.starovoitov@gmail.com
+---
+ kernel/bpf/task_iter.c | 6 ++++++
+ kernel/bpf/verifier.c  | 2 ++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/kernel/bpf/task_iter.c b/kernel/bpf/task_iter.c
+index 4163f8be4368..8f6e6eb201ea 100644
+--- a/kernel/bpf/task_iter.c
++++ b/kernel/bpf/task_iter.c
+@@ -837,8 +837,14 @@ BPF_CALL_5(bpf_find_vma, struct task_struct *, task, u64, start,
+ 	vma = find_vma(mm, start);
+ 
+ 	if (vma && vma->vm_start <= start && vma->vm_end > start) {
++		/*
++		 * The callback must not sleep while mmap_lock is held, and the
++		 * verifier checks it as an RCU read-side critical section.
++		 */
++		rcu_read_lock();
+ 		callback_fn((u64)(long)task, (u64)(long)vma,
+ 			    (u64)(long)callback_ctx, 0, 0);
++		rcu_read_unlock();
+ 		ret = 0;
+ 	}
+ 	bpf_mmap_unlock_mm(work, mm);
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index edd20b88f30d..28880c63cd14 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -7307,6 +7307,8 @@ static int set_find_vma_callback_state(struct bpf_verifier_env *env,
+ 	__mark_reg_not_init(env, &callee->regs[BPF_REG_4]);
+ 	__mark_reg_not_init(env, &callee->regs[BPF_REG_5]);
+ 	callee->in_callback_fn = true;
++	/* bpf_find_vma() runs the callback under mmap_lock and RCU. */
++	callee->in_rcu_callback_fn = true;
+ 	callee->callback_ret_range = tnum_range(0, 1);
+ 	return 0;
+ }

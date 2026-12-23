@@ -1438,232 +1438,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-157601"
-    ],
-    "kev": false,
-    "upstream": "ac39883b95322df170461d980953b0fcbf993332",
-    "subject": "RDMA/bnxt_re: Bound FRMR page list by max_num_sg",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/hw/bnxt_re/ib_verbs.c",
-      "drivers/infiniband/hw/bnxt_re/ib_verbs.h"
-    ],
-    "prerequisites": [
-      "e72d45d274d8 RDMA/bnxt_re: Add support for QP rate limiting",
-      "13edc7d4e0aa RDMA/bnxt_re: Report packet pacing capabilities when querying device",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "b33d860a13b4 RDMA/bnxt_re: Add compatibility checks to the uapi path",
-      "3f6b103c4bf2 RDMA/bnxt_re: Add compatibility checks to the uapi path for no data",
-      "0cee3acab27a RDMA/bnxt_re: Add missing comp_mask validation",
-      "bc30311e492e RDMA/bnxt_re: Use ib_respond_udata()",
-      "bed686d8dcd4 RDMA/bnxt_re: Use ib_respond_empty_udata()",
-      "13f9a813eee5 RDMA/bnxt_re: Refactor bnxt_qplib_create_qp() function",
-      "1234a9d8aebb RDMA/bnxt_re: Support doorbell extensions",
-      "3d4a42360c33 RDMA/bnxt_re: Refactor bnxt_re_create_cq()",
-      "cec5157b6c73 RDMA/bnxt_re: Separate kernel and user CQ creation paths",
-      "a06165a705ee RDMA/bnxt_re: Support application specific CQs"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157599"
-    ],
-    "kev": false,
-    "upstream": "cefc2270e42baed46d64d7d79fa23172bbad9533",
-    "subject": "RDMA/irdma: Fix paged PBLE and virtual AEQ for PAGE_SIZE > 4K",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/hw/irdma/hw.c",
-      "drivers/infiniband/hw/irdma/utils.c"
-    ],
-    "prerequisites": [
-      "153243086eef RDMA/irdma: Initialize cqp_cmds_info to prevent resource leaks",
-      "0a192745551c RDMA/irdma: CQ size and shadow update changes for GEN3",
-      "5c3f795d17dc RDMA/irdma: Remove fixed 1 ms delay during AH wait loop",
-      "2b7c2ba1308a RDMA/irdma: Add enum defs for reserved CQs/QPs",
-      "2529aead5167 RDMA/irdma: Use CQ ID for CEQE context",
-      "959d2c356e32 RDMA/irdma: Use kvzalloc for paged memory DMA address array",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "94ff7c59cdfd RDMA: Complete k[z|m|c]alloc-to-k[z|m]alloc_obj conversion",
-      "9d6ba4ced734 RDMA/irdma: Provide scratch buffers to firmware for internal use",
-      "f3cf74933c9c RDMA/irdma: Add support for GEN4 hardware",
-      "4a93466061d3 RDMA/irdma: Remove unused post_sq arguments"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/infiniband/hw/irdma/utils.c\ndrivers/infiniband/hw/irdma/utils.c:2210:38: error: \u2018IRDMA_HW_PAGES_PER_PAGE\u2019 undeclared (first use in this function); did you mean \u2018IRDMA_MIN_PAGES_PER_FMR\u2019?\ndrivers/infiniband/hw/irdma/utils.c:2237:38: error: \u2018IRDMA_HW_PAGES_PER_PAGE\u2019 undeclared (first use in this function); did you mean \u2018IRDMA_MIN_PAGES_PER_FMR\u2019?"
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157600"
-    ],
-    "kev": false,
-    "upstream": "d706625c62b45135ffd6f40b669081c4896dde6f",
-    "subject": "RDMA/irdma: Fix FRWR logic for PAGE_SIZE > 4K",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/hw/irdma/ctrl.c",
-      "drivers/infiniband/hw/irdma/defs.h",
-      "drivers/infiniband/hw/irdma/verbs.c"
-    ],
-    "prerequisites": [
-      "69e8e429bca2 RDMA/irdma: Enforce local fence for LOCAL_INV WRs",
-      "153243086eef RDMA/irdma: Initialize cqp_cmds_info to prevent resource leaks",
-      "0a192745551c RDMA/irdma: CQ size and shadow update changes for GEN3",
-      "da58d4223b16 RDMA/irdma: Take a lock before moving SRQ tail in poll_cq",
-      "5dd68a59145e RDMA/irdma: Remove unused CQ registry",
-      "a49a9f4555bd RDMA/irdma: Remove redundant NULL check of udata in irdma_create_user_ah()",
-      "80351761facb RDMA/irdma: Simplify bool conversion",
-      "52f3d34c292b RDMA/irdma: Remove redundant dma_wmb() before writel()",
-      "5c3f795d17dc RDMA/irdma: Remove fixed 1 ms delay during AH wait loop",
-      "2529aead5167 RDMA/irdma: Use CQ ID for CEQE context",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "4707bf5f6c86 RDMA/irdma: Add support for revocable pinned dmabuf import",
-      "9d6ba4ced734 RDMA/irdma: Provide scratch buffers to firmware for internal use"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157596"
-    ],
-    "kev": false,
-    "upstream": "ab5389ccf8bcd312a620f974ef94c174067ac1c8",
-    "subject": "RDMA/irdma: Do not change mr->pd in driver during rereg_mr",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/hw/irdma/verbs.c"
-    ],
-    "prerequisites": [
-      "69e8e429bca2 RDMA/irdma: Enforce local fence for LOCAL_INV WRs",
-      "153243086eef RDMA/irdma: Initialize cqp_cmds_info to prevent resource leaks",
-      "0a192745551c RDMA/irdma: CQ size and shadow update changes for GEN3",
-      "da58d4223b16 RDMA/irdma: Take a lock before moving SRQ tail in poll_cq",
-      "a49a9f4555bd RDMA/irdma: Remove redundant NULL check of udata in irdma_create_user_ah()",
-      "5c3f795d17dc RDMA/irdma: Remove fixed 1 ms delay during AH wait loop",
-      "2529aead5167 RDMA/irdma: Use CQ ID for CEQE context",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "4707bf5f6c86 RDMA/irdma: Add support for revocable pinned dmabuf import",
-      "ce68351be075 RDMA: Clarify that CQ resize is a user\u2011space verb",
-      "dc76086a2d94 RDMA: Properly propagate the number of CQEs as unsigned int",
-      "ae638288b202 RDMA: Consolidate patterns with offsetofend() to ib_copy_validate_udata_in()",
-      "69309e17293c RDMA/irdma: Add missing comp_mask check in alloc_ucontext"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157582"
-    ],
-    "kev": false,
-    "upstream": "0048086bd3616b2b3b1b0f122f6268360769a756",
-    "subject": "bpf, sockmap: Clear the end mark of elements added by push and pop",
-    "verdict": "needs-backport",
-    "files": [
-      "net/core/filter.c"
-    ],
-    "prerequisites": [
-      "5ed17896a09e bpf: Support bpf_setsockopt() for BPF_CGROUP_INET_SOCK_CREATE.",
-      "38163af06881 bpf: Introduce SK_BPF_BYPASS_PROT_MEM.",
-      "449f68f8fffa net: Convert proto callbacks from sockaddr to sockaddr_unsized",
-      "8cfc172ce28e bpf: Make bpf_skb_change_proto helper metadata-safe",
-      "fb206fc3129b bpf: Make bpf_skb_change_head helper metadata-safe",
-      "7646c7afd9a9 bpf: Remove redundant KF_TRUSTED_ARGS flag from all kfuncs",
-      "c26b098bf42c bpf: Don't check sk_fullsock() in bpf_skc_to_unix_sock().",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "dcb4e2231469 bpf: bpf_out_neigh_v4: Fix nd_tbl NULL dereference when IPv6 is disabled",
-      "d56b5d163458 bpf: bpf_out_neigh_v6: Fix nd_tbl NULL dereference when IPv6 is disabled",
-      "deffb85478a4 udp: Don't pass udptable to IPv6 socket lookup functions.",
-      "68aeb21ef0e1 udp: Don't pass udptable to IPv4 socket lookup functions.",
-      "fde39f7df10b ipv6: replace IS_BUILTIN(CONFIG_IPV6) with IS_ENABLED(CONFIG_IPV6)",
-      "ad84b1eefe28 bpf: remove ipv6_bpf_stub completely and use direct function calls"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157587"
-    ],
-    "kev": false,
-    "upstream": "12c45473dfe7b5438d253e67bc7bdf2bb98e3108",
-    "subject": "bpf, sockmap: Reset the copy position when corking",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/skmsg.h",
-      "net/core/filter.c",
-      "net/ipv4/tcp_bpf.c"
-    ],
-    "prerequisites": [
-      "5ed17896a09e bpf: Support bpf_setsockopt() for BPF_CGROUP_INET_SOCK_CREATE.",
-      "38163af06881 bpf: Introduce SK_BPF_BYPASS_PROT_MEM.",
-      "449f68f8fffa net: Convert proto callbacks from sockaddr to sockaddr_unsized",
-      "8cfc172ce28e bpf: Make bpf_skb_change_proto helper metadata-safe",
-      "fb206fc3129b bpf: Make bpf_skb_change_head helper metadata-safe",
-      "7646c7afd9a9 bpf: Remove redundant KF_TRUSTED_ARGS flag from all kfuncs",
-      "c26b098bf42c bpf: Don't check sk_fullsock() in bpf_skc_to_unix_sock().",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "7a70c15bd144 kmalloc_obj: Clean up after treewide replacements",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "dcb4e2231469 bpf: bpf_out_neigh_v4: Fix nd_tbl NULL dereference when IPv6 is disabled",
-      "d56b5d163458 bpf: bpf_out_neigh_v6: Fix nd_tbl NULL dereference when IPv6 is disabled",
-      "deffb85478a4 udp: Don't pass udptable to IPv6 socket lookup functions.",
-      "68aeb21ef0e1 udp: Don't pass udptable to IPv4 socket lookup functions.",
-      "fde39f7df10b ipv6: replace IS_BUILTIN(CONFIG_IPV6) with IS_ENABLED(CONFIG_IPV6)"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157580"
-    ],
-    "kev": false,
-    "upstream": "997ca6555b9fc38a4048fcc477e5f3a26cbe4415",
-    "subject": "RDMA/uverbs: Zero the QP attrs in ib_uverbs_query_qp",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/core/uverbs_cmd.c"
-    ],
-    "prerequisites": [
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "25c741048891 RDMA/core: Manage CQ umem in core code",
-      "584ec74748e6 RDMA/core: Prepare create CQ path for API unification",
-      "a2917582887a RDMA/core: Reject zero CQE count",
-      "38a6e5579d0d RDMA: Use copy_struct_from_user() instead of open coding",
-      "ce68351be075 RDMA: Clarify that CQ resize is a user\u2011space verb",
-      "dc76086a2d94 RDMA: Properly propagate the number of CQEs as unsigned int",
-      "1f3b337af223 RDMA/core: Fix rereg_mr use-after-free race",
-      "9733e9f580fd RDMA/core: Move flow related functions to ib_uverbs_support.ko",
-      "7c5bbaaf4441 RDMA/uverbs: Remove legacy umem field from struct ib_cq",
-      "d7a40b519497 RDMA/uverbs: Expose CoCo DMA bounce requirement to userspace",
-      "43b57d73ebbe RDMA/core: Don't make a dummy ib_udata on the stack in create_qp"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-157687"
     ],
     "kev": false,
@@ -1694,35 +1468,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-157577"
-    ],
-    "kev": false,
-    "upstream": "e510b597d8afca2e790e2b5429bc5e01e3386f65",
-    "subject": "scsi: ufs: mcq: Poll OCS after sq cleanup for device management commands",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/ufs/core/ufs-mcq.c"
-    ],
-    "prerequisites": [
-      "bfe5f5dacfba scsi: ufs: core: Simplify ufshcd_mcq_sq_cleanup() using guard()",
-      "e8ea985a8314 scsi: ufs: core: Rework the SCSI host queue depth calculation code",
-      "d3fd0fd77686 scsi: ufs: core: Use hba->reserved_slot",
-      "22089c218037 scsi: ufs: core: Optimize the hot path",
-      "08b12cda6c44 scsi: ufs: core: Switch to scsi_get_internal_cmd()",
-      "e642331c9420 scsi: ufs: core: mcq: Use ufshcd_rmwl() instead of open-coding it",
-      "4d0538dd5d7e scsi: ufs: core: Use a host-wide tagset in SDB mode",
-      "f707860ebc84 scsi: ufs: core: Support UFSHCI 4.1 CQ entry tag",
-      "98eff361647e scsi: ufs: core: Handle MCQ IAG events",
-      "4cf752f6b99a scsi: ufs: core: Fix NULL pointer dereference in scsi_cmd_priv() calls",
-      "8f5bbff8749a scsi: ufs: Add support for the aggregated read query opcode",
-      "a7ac98eb6c39 scsi: ufs: core: Fix stale comment in ufshcd_mcq_config_nr_queues()"
-    ],
-    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/ufs/core/ufs-mcq.c\ndrivers/ufs/core/ufs-mcq.c:638:43: error: \u2018rq\u2019 undeclared (first use in this function)"
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-143109"
     ],
     "kev": false,
@@ -1749,177 +1494,6 @@
       "21945e6cb516 fs: report filesystem and file I/O errors to fsnotify",
       "c3a3577cdb35 struct filename: use names_cachep only for getname() and friends",
       "79d11311f64d vfs: document d_dispose_if_unused()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157541"
-    ],
-    "kev": false,
-    "upstream": "686b5f47f8cc6ec8ad092dd10d944a75d731ea5b",
-    "subject": "net: stmmac: Clear DMA errors for multi-channel interrupts",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/ethernet/stmicro/stmmac/common.h",
-      "drivers/net/ethernet/stmicro/stmmac/dwmac4_dma.h",
-      "drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c",
-      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
-    ],
-    "prerequisites": [
-      "0bc832a54d27 net: stmmac: place .mac_finish() method more appropriately",
-      "e82c64be9b45 net: stmmac: avoid PHY speed change when configuring MTU",
-      "4a4094ba7ad2 net: stmmac: rename stmmac_phy_setup() to include phylink",
-      "19064a58bd3c net: stmmac: remove unused PCS loopback support",
-      "70589b05a03e net: stmmac: remove RGMII \"pcs\" mode",
-      "c7b0d7874de0 net: stmmac: move reverse-\"pcs\" mode setup to stmmac_check_pcs_mode()",
-      "412d5f32cb36 net: stmmac: simplify stmmac_check_pcs_mode()",
-      "5d1e7621f869 net: stmmac: hw->ps becomes hw->reverse_sgmii_enable",
-      "5c61db08d9ae net: stmmac: do not require snps,ps-speed for SGMII",
-      "045d7e5727c4 net: stmmac: only call stmmac_pcs_ctrl_ane() for integrated SGMII PCS",
-      "237e54caeaef net: stmmac: provide PCS initialisation hook",
-      "2c81f3357136 net: stmmac: convert to phylink PCS support",
-      "6911308d7d11 net: stmmac: convert to phylink-managed Wake-on-Lan",
-      "d65cb2e27e6e net: stmmac: convert to phylink managed WoL PHY speed",
-      "442a8c68f083 net: stmmac: add stmmac_mac_irq_modify()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157529"
-    ],
-    "kev": false,
-    "upstream": "5931fd2440de6ade0b0017d718635c6dceb0d95a",
-    "subject": "amt: fix use-after-free when a Membership Update re-arms a freed tunnel",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/amt.c",
-      "include/net/amt.h"
-    ],
-    "prerequisites": [
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "944bfc1b1c6f udp_tunnel: Pass struct sock to udp_tunnel_sock_release().",
-      "2cba193628fe udp_tunnel: Pass struct sock to setup_udp_tunnel_sock().",
-      "65c6e06d5aba amt: Store struct sock in struct amt_dev.",
-      "586c4dcf28eb amt: no longer rely on RTNL in amt_fill_info()",
-      "5329647dad1b net: Use helpers to get/set UDP len tree-wide",
-      "47bb8dfbe1d2 amt: mark relay data as a UDP tunnel packet before sending it",
-      "cd057fd9c742 amt: stop receiving before amt_dev_stop() tears down its state"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157530"
-    ],
-    "kev": false,
-    "upstream": "cd057fd9c742cd37a210452c8ffff1777a3fd205",
-    "subject": "amt: stop receiving before amt_dev_stop() tears down its state",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/amt.c"
-    ],
-    "prerequisites": [
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "944bfc1b1c6f udp_tunnel: Pass struct sock to udp_tunnel_sock_release().",
-      "2cba193628fe udp_tunnel: Pass struct sock to setup_udp_tunnel_sock().",
-      "65c6e06d5aba amt: Store struct sock in struct amt_dev.",
-      "586c4dcf28eb amt: no longer rely on RTNL in amt_fill_info()",
-      "5329647dad1b net: Use helpers to get/set UDP len tree-wide",
-      "47bb8dfbe1d2 amt: mark relay data as a UDP tunnel packet before sending it"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157527"
-    ],
-    "kev": false,
-    "upstream": "8ddd3a1c207f2f777f01d02110e556a187da73c6",
-    "subject": "amt: create relay tunnels only from authenticated Updates",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/amt.c",
-      "include/net/amt.h"
-    ],
-    "prerequisites": [
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "944bfc1b1c6f udp_tunnel: Pass struct sock to udp_tunnel_sock_release().",
-      "2cba193628fe udp_tunnel: Pass struct sock to setup_udp_tunnel_sock().",
-      "65c6e06d5aba amt: Store struct sock in struct amt_dev.",
-      "586c4dcf28eb amt: no longer rely on RTNL in amt_fill_info()",
-      "5329647dad1b net: Use helpers to get/set UDP len tree-wide",
-      "47bb8dfbe1d2 amt: mark relay data as a UDP tunnel packet before sending it",
-      "cd057fd9c742 amt: stop receiving before amt_dev_stop() tears down its state",
-      "5931fd2440de amt: fix use-after-free when a Membership Update re-arms a freed tunnel",
-      "b4fa7f8daed6 amt: reject a gateway Query or Data from 0.0.0.0 before a relay is learned"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157528"
-    ],
-    "kev": false,
-    "upstream": "b4fa7f8daed658c122bf0407dca9d5a26863f37c",
-    "subject": "amt: reject a gateway Query or Data from 0.0.0.0 before a relay is learned",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/amt.c"
-    ],
-    "prerequisites": [
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "944bfc1b1c6f udp_tunnel: Pass struct sock to udp_tunnel_sock_release().",
-      "2cba193628fe udp_tunnel: Pass struct sock to setup_udp_tunnel_sock().",
-      "65c6e06d5aba amt: Store struct sock in struct amt_dev.",
-      "586c4dcf28eb amt: no longer rely on RTNL in amt_fill_info()",
-      "5329647dad1b net: Use helpers to get/set UDP len tree-wide",
-      "47bb8dfbe1d2 amt: mark relay data as a UDP tunnel packet before sending it",
-      "cd057fd9c742 amt: stop receiving before amt_dev_stop() tears down its state",
-      "5931fd2440de amt: fix use-after-free when a Membership Update re-arms a freed tunnel"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157496"
-    ],
-    "kev": false,
-    "upstream": "f0872c44eda1f936b766bf87a384286986ef1b7c",
-    "subject": "ext4: skip eof zeroing when the zero range covers the eof block",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/ext4/extents.c"
-    ],
-    "prerequisites": [
-      "7da5565cab40 ext4: make ext4_es_lookup_extent() pass out the extent seq counter",
-      "dac092195b6a ext4: rename EXT4_GET_BLOCKS_PRE_IO",
-      "125d1f6a5a77 ext4: add EXT4_LBLK_TO_B macro for logical block to bytes conversion",
-      "5f1a1cccebf8 ext4: correct the mapping status if the extent has been zeroed",
-      "c0329d0288de ext4: cleanup zeroout in ext4_split_extent_at()",
-      "a5567347b6f5 ext4: replace ext4_es_insert_extent() when caching on-disk extents",
-      "ea96cb5c4ae3 ext4: don't split extent before submitting I/O",
-      "5f18f60d56c0 ext4: remove EXT4_GET_BLOCKS_IO_CREATE_EXT",
-      "591a4ab9b8b1 ext4: remove redundant NULL check after __GFP_NOFAIL",
-      "cb1e0c1d1fad ext4: kunit tests for extent splitting and conversion",
-      "82f80e2e3b23 ext4: add extent status cache support to kunit tests",
-      "6066990c99c4 ext4: propagate flags to ext4_convert_unwritten_extents_endio()",
-      "a985e07c2645 ext4: refactor zeroout path and handle all cases",
-      "716b9c23b862 ext4: refactor split and convert extents",
-      "4f5e8e6f0123 et4: allow zeroout when doing written to unwritten split"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -1959,140 +1533,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-146367"
-    ],
-    "kev": false,
-    "upstream": "66553146ef02aecf683bdca922a92e5471f8ffdd",
-    "subject": "mm/hmm: account for subpage offsets in device-private PMDs",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/hmm.c"
-    ],
-    "prerequisites": [
-      "d4504262f745 PCI/P2PDMA: Simplify bus address mapping API",
-      "c093cf451094 mm: correctly handle UFFD PTE markers",
-      "68aa2fdbf57f mm: introduce leaf entry type and use to simplify leaf entry logic",
-      "9ff30bb9ab40 mm: remove non_swap_entry() and use softleaf helpers instead",
-      "93976a20345b mm: eliminate further swapops predicates",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "f5ebf241c407 mm/hmm: Indicate that HMM requires DMA coherency",
-      "d99167df047a driver core: Replace dev->dma_skip_sync with dev_dma_skip_sync()",
-      "d547b1001755 mm: rename ARCH_ENABLE_THP_MIGRATION to ARCH_HAS_PMD_SOFTLEAVES",
-      "1ef12d3b3068 mm/hmm: move page fault handling out of walk callbacks",
-      "121170831228 mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support",
-      "556147fc27b5 mm/hmm.c:hmm_do_fault(): suppress sparse warning",
-      "0af298e62e5c treewide: refresh kmalloc_obj() conversions"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157671"
-    ],
-    "kev": false,
-    "upstream": "c9852b827150972037028e893266d4de1058474d",
-    "subject": "net/mlx5e: Drain pending hardware event work before freeing IPsec SA",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c",
-      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h",
-      "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_offload.c"
-    ],
-    "prerequisites": [
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "29ae61b2fe7e drivers: net: drop ipv6_stub usage and use direct function calls",
-      "2430df635a59 ipv4: Replace &arp_tbl with arp_table(net).",
-      "f2f25d59f56a ipv4: Use ipv4_neigh_lookup() and friends."
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157667"
-    ],
-    "kev": false,
-    "upstream": "a2966c7be52ff8f9833cb28ca82af908bef3cb92",
-    "subject": "vsock: only undo SS_CONNECTING when connect() fails",
-    "verdict": "needs-backport",
-    "files": [
-      "net/vmw_vsock/af_vsock.c"
-    ],
-    "prerequisites": [
-      "85cb0757d7e1 net: Convert proto_ops connect() callbacks to use sockaddr_unsized",
-      "eafb64f40ca4 vsock: add netns to vsock core",
-      "9dd391493a72 vsock: fix child netns mode initialization",
-      "6a997f38bdf8 vsock: prevent child netns mode switch from local to global",
-      "5cc619583c7e vsock: Use container_of() to get net namespace in sysctl handlers",
-      "102eab95f025 vsock: lock down child_ns_mode as write-once",
-      "0de607dc4fd8 vsock: add G2H fallback for CIDs not owned by H2G transport",
-      "b18c83388874 vsock: initialize child_ns_mode_locked in vsock_net_init()",
-      "e21bf72954df vsock: convert to getsockopt_iter",
-      "77eee189397d vsock: introduce vsock_pending_to_accept() helper",
-      "a6fd2cfdcdf5 vsock: fold sk_acceptq_added() into vsock_add_pending()",
-      "6f6f9b65a991 vsock: fold sk_acceptq_added() into vsock_enqueue_accept()",
-      "27fc25bb82e6 vsock: fold sk_acceptq_removed() into vsock_remove_pending()",
-      "0abc76bc2082 net: Const qualify network templated ctl_tables Arrays",
-      "81fc0f369637 vsock: remove the now-unused rejected flag"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157651"
-    ],
-    "kev": false,
-    "upstream": "ba743a69106a8bfdefe5b2c51887f3e51bfa8896",
-    "subject": "net/mlx5e: Fix channel stall after NAPI moves to another CPU",
-    "verdict": "needs-backport",
-    "files": [
-      "Documentation/networking/device_drivers/ethernet/mellanox/mlx5/counters.rst",
-      "drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c"
-    ],
-    "prerequisites": [
-      "1b080bd74840 net/mlx5e: Move async ICOSQ to dynamic allocation",
-      "abed42f9cd80 net/mlx5e: Conditionally create async ICOSQ",
-      "cc199cd1b912 net/mlx5e: Reduce branches in napi poll",
-      "425d0e2df5c2 net/mlx5e: Let kTLS RX get async ICOSQ param in napi poll"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157649"
-    ],
-    "kev": false,
-    "upstream": "fa381479d45d84171c19aa0d4ed7335030fe0c71",
-    "subject": "tls: avoid recursion in tls_rx_rec_wait()",
-    "verdict": "needs-backport",
-    "files": [
-      "net/tls/tls_sw.c"
-    ],
-    "prerequisites": [
-      "82cb5be6ad64 net/tls: support setting the maximum payload size",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "4da7925c124a tls: Avoid evaluating freed skb in tls_sw_read_sock() loop",
-      "3f05d3bf9422 tls: Re-present partially-consumed records in tls_sw_read_sock()",
-      "524bc67509ff tls: Move decrypt-failure abort into tls_rx_one_record()",
-      "22f8bf8808dc tls: Suppress spurious saved_data_ready on all receive paths",
-      "79511603a65b tls: remove dead sockmap (psock) handling from the SW path",
-      "6ba48a271bdb net: add sk_set_nospace() and sk_clear_nospace()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-146287"
     ],
     "kev": false,
@@ -2118,39 +1558,6 @@
       "2002286e68c9 trace: mptcp: add mptcp_rcvbuf_grow tracepoint",
       "b582090005d5 mptcp: Change some dubious min_t(int, ...) to min()",
       "e5e2e4300228 mptcp: allow overridden write_space to be invoked"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157628"
-    ],
-    "kev": false,
-    "upstream": "39938b43216c6b673630304413616042d6cced3f",
-    "subject": "net: update RX queue kobjects during device unregistration",
-    "verdict": "needs-backport",
-    "files": [
-      "net/core/dev.c",
-      "net/core/net-sysfs.c"
-    ],
-    "prerequisites": [
-      "4a7708443dec net: allow busy connected flows to switch tx queues",
-      "178ca30889a1 Revert \"net/sched: Fix mirred deadlock on device recursion\"",
-      "100dfa74cad9 net: dev_queue_xmit() llist adoption",
-      "f8a55d5e71e6 net: add a fast path in __netif_schedule()",
-      "d12d04d221f8 ipv6: icmp: Add RFC 5837 support",
-      "c18d4b190a46 net: Extend NAPI threaded polling to allow kthread based busy polling",
-      "46173144e03d net: mark deliver_skb() as unlikely and not inlined",
-      "2b5e9f9b7e41 net: Convert struct sockaddr to fixed-size \"sa_data[14]\"",
-      "fd9557c3606b net: add prefetch() in skb_defer_free_flush()",
-      "b2a38f6df9da net_sched: make room for (struct qdisc_skb_cb)->pkt_segs",
-      "874c1928d372 net_sched: initialize qdisc_skb_cb(skb)->pkt_segs in qdisc_pkt_len_init()",
-      "f9e00e51e391 net: use qdisc_pkt_len_segs_init() in sch_handle_ingress()",
-      "b2e9821cff6c net: prefech skb->priority in __dev_xmit_skb()",
-      "4792c3a4c147 net: annotate a data-race in __dev_xmit_skb()",
-      "0170d7f47c8b net_sched: add tcf_kfree_skb_list() helper"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -2320,107 +1727,6 @@
       "bb1a167d17eb smb: smbdirect: don't expose DMA addresses as iova of our MRs",
       "6fea946cc9b6 smb: smbdirect: don't let MR work requests miss the QP drain",
       "27f6326f295b smb: smbdirect: use the socket argument in __SMBDIRECT_CHECK_STATUS_WARN()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-146249"
-    ],
-    "kev": false,
-    "upstream": "512bf5c2e57d4b4a139fdc3ab055e069630ac897",
-    "subject": "drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c"
-    ],
-    "prerequisites": [
-      "2e7ceac0ea41 drm/amdgpu: validate userq va for GEM unmap",
-      "db36632ea51e drm/amdgpu: clean up and unify hw fence handling",
-      "c72d41a8f309 drm/amdgpu: grab a BO reference in vm_lock_done_list.",
-      "f903b85ed0f1 drm/amdgpu: fix possible fence leaks from job structure",
-      "20459c098d68 drm/amdgpu: avoid memory allocation in the critical code path v3",
-      "8feeab26c806 drm/amdgpu/vm: Check PRT uAPI flag instead of PTE flag",
-      "f3854e04b708 drm/amdgpu: attach tlb fence to the PTs update",
-      "2718942f48d4 drm/amdgpu: add PCIe atomics bit in PTE",
-      "0bebe9b9fcb4 drm/amdkfd: refactor rlc/gfx spm",
-      "f6b1c1f5fd72 drm/amdgpu: GPU vm support 5-level page table",
-      "7d08e0916a59 drm/amdgpu: don't abuse current->group_leader",
-      "a87da7a9fa7b drm/amd: kill the outdated \"Only the pthreads threading model is supported\" checks",
-      "3b948dd0366a drm/amdgpu: Use 5-level paging if gmc support 57-bit VA",
-      "fd1fa48b935f drm/amdgpu: lock both VM and BO in amdgpu_gem_object_open",
-      "aa25c111a782 drm/amdgpu: fix 4-level paging if GMC supports 57-bit VA v2"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157483"
-    ],
-    "kev": false,
-    "upstream": "c0c1d820ec6485511775521d7b9368a5ca5ef901",
-    "subject": "btrfs: fix loss of fsynced file after link into new dir and unlink",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/btrfs/tree-log.c"
-    ],
-    "prerequisites": [
-      "aebe2bb0b861 btrfs: fix trivial -Wshadow warnings",
-      "39bc80216a36 btrfs: relax btrfs_inode::ordered_tree_lock IRQ locking context",
-      "1c094e6ccead btrfs: make a few more ASSERTs verbose",
-      "1361f7d8da3e btrfs: remove root argument from btrfs_del_dir_entries_in_log()",
-      "139e3167d811 btrfs: reduce arguments to btrfs_del_inode_ref_in_log()",
-      "9e0e6577b3e5 btrfs: remove unnecessary inode key in btrfs_log_all_parents()",
-      "ea7ab405c55b btrfs: use the btrfs_extent_map_end() helper everywhere",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "2b4cb4e58f34 btrfs: check for NULL root after calls to btrfs_csum_root()",
-      "98d9df251591 btrfs: pass transaction handle to write_all_supers()",
-      "8f3fc2d8973a btrfs: remove max_mirrors argument from write_all_supers()",
-      "09664971b337 btrfs: rename btrfs_ordered_extent::list to csum_list",
-      "b943097758ff btrfs: rename btrfs_csum_file_blocks() to btrfs_insert_data_csums()",
-      "6fa972956830 btrfs: pass literal booleans to functions that take boolean arguments",
-      "2c4648a39b23 btrfs: pass a btrfs inode to tree-log.c:fill_inode_item()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-157452"
-    ],
-    "kev": false,
-    "upstream": "ffe0f6f3e264b2b1893b02b6568d1192833b651d",
-    "subject": "ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/core/seq/seq_clientmgr.c",
-      "sound/core/seq/seq_queue.c",
-      "sound/core/seq/seq_queue.h"
-    ],
-    "prerequisites": [
-      "13bc5c5394b2 ALSA: seq: Relax __free() variable declarations",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "2ee646353cd5 ALSA: seq: Register kernel port with full information",
-      "f8e357ac28c3 ALSA: seq: Restore created port information after insertion",
-      "9420958c5151 ALSA: seq: Don't re-bounce the error event",
-      "b1d9880aaa21 ALSA: seq: Drop redundant stream_open() return check",
-      "a9760db775ef ALSA: seq: Use RCU for the port subscriber list",
-      "4c252fbc06d6 ALSA: seq: Use RCU for the client port list",
-      "7a287e4615d6 ALSA: seq: Use RCU for the client table",
-      "0414dd7b6f8b ALSA: seq: Drop the dead struct snd_seq_event_bounce",
-      "3a2c4d55e32a treewide: refresh kmalloc_obj() conversions",
-      "8bd561f8a605 ALSA: seq: Drop the bogus RCU guard from clientptr()",
-      "7e1f297fcef8 ALSA: seq: Don't lose partial read failure"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -2859,7 +2165,9 @@
       "3880d8e3c6ef amdkfd: find_process_by_mm always return the primary context"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/amdkfd/kfd_process.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -3011,7 +2319,9 @@
       "2298e37ac058 wifi: ath12k: fix struct hal_rx_ppdu_start"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -3069,7 +2379,9 @@
       "3318ef9888d5 drm/xe: Remove unused \"mmio_ext\" code"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/gpu/drm/xe/xe_pci.c\ndrivers/gpu/drm/xe/xe_pci.c:500:17: error: implicit declaration of function \u2018xe_gt_mmio_init\u2019; did you mean \u2018xe_mmio_init\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## drivers/gpu/drm/xe/xe_pci.c\ndrivers/gpu/drm/xe/xe_pci.c:500:17: error: implicit declaration of function \u2018xe_gt_mmio_init\u2019; did you mean \u2018xe_mmio_init\u2019? [-Wimplicit-function-declaration]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/xe/xe_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -3163,7 +2475,9 @@
       "d016d0dd5a57 drm/amd/display: Update Interface to Check UCLK DPM"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/display/dc/core/dc.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -3686,7 +3000,9 @@
       "845c62c543d6 net: mana: Allow irq_setup() to skip cpus for affinity"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/microsoft/mana/gdma_main.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4798,7 +4114,9 @@
       "b074c5e6c542 net: sparx5: use is_sparx5() macro throughout"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:249:10: error: \u2018const struct net_device_ops\u2019 has no member named \u2018ndo_set_rx_mode_async\u2019; did you mean \u2018ndo_set_rx_mode\u2019?\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:249:35: error: initialization of \u2018netdev_features_t (*)(struct sk_buff *, struct net_device *, netdev_features_t)\u2019 {aka \u2018long long unsigned int (*)(struct sk_buff *, struct net_device *, long long unsigned int)\u2019} from incompatible pointer type \u2018int (*)(struct net_device *, struct netdev_hw_addr_list *, struct netdev_hw_addr_list *)\u2019 [-Wincompatible-pointer-types]"
+    "build_log": "## drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:249:10: error: \u2018const struct net_device_ops\u2019 has no member named \u2018ndo_set_rx_mode_async\u2019; did you mean \u2018ndo_set_rx_mode\u2019?\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:249:35: error: initialization of \u2018netdev_features_t (*)(struct sk_buff *, struct net_device *, netdev_features_t)\u2019 {aka \u2018long long unsigned int (*)(struct sk_buff *, struct net_device *, long long unsigned int)\u2019} from incompatible pointer type \u2018int (*)(struct net_device *, struct netdev_hw_addr_list *, struct netdev_hw_addr_list *)\u2019 [-Wincompatible-pointer-types]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5057,7 +4375,9 @@
       "256ab9520d15 Bluetooth: btintel_pcie: Support Function level reset"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/bluetooth/btintel_pcie.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5121,7 +4441,9 @@
       "bcf54e5d7cd0 eth: fbnic: Reset MAC stats"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/meta/fbnic/fbnic_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5533,7 +4855,9 @@
       "3a265bd6a3ba eth: fbnic: add IP TCAM programming"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/meta/fbnic/fbnic.h: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_fw.c: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_fw.h: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_rpc.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5794,7 +5118,9 @@
       "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5826,7 +5152,9 @@
       "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5851,7 +5179,9 @@
       "e4358093816d spi: Consistently define pci_device_ids using named initializers"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/spi/spi-pci1xxxx.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -6040,7 +5370,9 @@
       "8debe7a22309 net/ibmveth: fix comment typos in ibmveth.c"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
   },
   {
     "series": "6.12",
@@ -6066,7 +5398,9 @@
       "141223544786 ibmveth: disable the reset work before unregister in remove"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -6095,7 +5429,9 @@
       "c9b95adc755f ibmveth: step past bad RX correlators instead of spinning or oopsing"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
   },
   {
     "series": "6.12",
@@ -6123,7 +5459,9 @@
       "fd052c6823b3 ibmveth: release the pool kobjects when probe fails"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -6402,7 +5740,9 @@
       "47dfd7a72257 net: mana: Add debug logs in MANA network driver"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/microsoft/mana/gdma_main.c: not compiled or included; drivers/net/ethernet/microsoft/mana/hw_channel.c: not compiled or included; drivers/net/ethernet/microsoft/mana/mana_en.c: not compiled or included; drivers/net/ethernet/microsoft/mana/mana_ethtool.c: not compiled or included; include/net/mana/gdma.h: not compiled or included; include/net/mana/mana.h: not compiled or included"
   },
   {
     "series": "6.12",
@@ -7488,7 +6828,9 @@
       "81a1962cb281 thunderbolt: Update xdomain.c function documentation"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/thunderbolt/xdomain.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -7593,7 +6935,9 @@
       "9f91e983ee82 drm/amdgpu: MCA supports recording umc address information"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_mca.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -7625,7 +6969,9 @@
       "0788a47e7cec drm/amdgpu: stop resubmittting jobs in amdgpu_pci_resume"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/gpu/drm/amd/amdgpu/amdgpu_device.c\ndrivers/gpu/drm/amd/amdgpu/amdgpu_device.c:6124:54: error: \u2018struct amdgpu_hive_info\u2019 has no member named \u2018ras_recovery\u2019\ndrivers/gpu/drm/amd/amdgpu/amdgpu_device.c:6128:14: error: implicit declaration of function \u2018amdgpu_ip_version\u2019; did you mean \u2018amdgpu_in_reset\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## drivers/gpu/drm/amd/amdgpu/amdgpu_device.c\ndrivers/gpu/drm/amd/amdgpu/amdgpu_device.c:6124:54: error: \u2018struct amdgpu_hive_info\u2019 has no member named \u2018ras_recovery\u2019\ndrivers/gpu/drm/amd/amdgpu/amdgpu_device.c:6128:14: error: implicit declaration of function \u2018amdgpu_ip_version\u2019; did you mean \u2018amdgpu_in_reset\u2019? [-Wimplicit-function-declaration]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_device.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -7682,7 +7028,9 @@
       "bad3a066a4ee drm/amd/display: Clear link res when merging a pipe split"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/dc/dml/dcn32/dcn32_fpu.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -7875,7 +7223,9 @@
       "318d97849fc2 platform/x86: think-lmi: Add bulk save feature"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/platform/x86/think-lmi.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8075,7 +7425,9 @@
       "d82e6ae67ac2 iommu/vt-d: Remove include/linux/intel-svm.h"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/iommu/intel/iommu.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8168,7 +7520,9 @@
       "1068e987ad0b drm/amd/display: Update scaler recout data for visual confirm"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/dc/core/dc_resource.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8239,7 +7593,9 @@
       "1068e987ad0b drm/amd/display: Update scaler recout data for visual confirm"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/dc/core/dc_resource.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8513,7 +7869,9 @@
       "b0fcf88b3f10 drm/amd/display: Adding braces to prepare for future changes to behavior of if block"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/dc/core/dc.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8577,7 +7935,9 @@
       "edc528731548 bnxt: Defer PTP initialization to after querying function caps"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/broadcom/bnxt/bnxt.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8609,7 +7969,9 @@
       "1b11ff764aef drm/amd/display: Implement multiple secure display"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8666,7 +8028,9 @@
       "d6667f0ddf46 drm/vmwgfx: Fix handling of dumb buffers"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/vmwgfx/vmwgfx_surface.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8863,7 +8227,9 @@
       "b0fcf88b3f10 drm/amd/display: Adding braces to prepare for future changes to behavior of if block"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/dc/core/dc.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -8992,7 +8358,9 @@
       "6ec429d5887a RDMA/hns: Support userspace configuring congestion control algorithm with QP granularity"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/infiniband/hw/hns/hns_roce_hw_v2.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9121,7 +8489,9 @@
       "11fa52fe619a cpufreq: amd-pstate: Make varaiable mode_state_machine static"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/cpufreq/amd-pstate.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9265,7 +8635,9 @@
     ],
     "prerequisites": [],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/media/test-drivers/vimc/vimc-streamer.c\ndrivers/media/test-drivers/vimc/vimc-streamer.c:66:22: error: implicit declaration of function \u2018v4l2_subdev_is_streaming\u2019 [-Wimplicit-function-declaration]"
+    "build_log": "## drivers/media/test-drivers/vimc/vimc-streamer.c\ndrivers/media/test-drivers/vimc/vimc-streamer.c:66:22: error: implicit declaration of function \u2018v4l2_subdev_is_streaming\u2019 [-Wimplicit-function-declaration]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/media/test-drivers/vimc/vimc-streamer.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9297,7 +8669,9 @@
       "944131fa65d7 net: ethernet: ti: am65-cpsw: Enable QSGMII mode for J721e CPSW9G"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/ti/am65-cpsw-nuss.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9581,7 +8955,9 @@
       "979f6ded93ac dmaengine: idxd: Add support for device/wq defaults"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/dma/idxd/init.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9613,7 +8989,9 @@
       "8d0191a6020e dmaengine: idxd: Remove a useless mutex"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/dma/idxd/cdev.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9706,7 +9084,9 @@
       "1978d3ead82c intel: fix string truncation warnings"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/intel/iavf/iavf.h: not compiled or included; drivers/net/ethernet/intel/iavf/iavf_ethtool.c: not compiled or included; drivers/net/ethernet/intel/iavf/iavf_main.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9737,7 +9117,9 @@
       "1efe8c0670d6 RDMA/core: Convert UMEM ODP DMA mapping to caching IOVA and page linkage"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/infiniband/hw/mlx5/odp.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9769,7 +9151,9 @@
       "8c29e78b8ecb ASoC: SOF: Intel: hda: remove redundant DAI config during hw_free"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): sound/soc/sof/intel/hda.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9801,7 +9185,9 @@
       "a53e215f9007 RDMA/mlx5: Fix mkey cache WQ flush"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/infiniband/hw/mlx5/mr.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9833,7 +9219,9 @@
       "b0fcf88b3f10 drm/amd/display: Adding braces to prepare for future changes to behavior of if block"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/dc/core/dc.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9963,7 +9351,9 @@
       "51d86ee5e07c drm/msm: Switch to fdinfo helper"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/msm/msm_drv.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -9995,7 +9385,9 @@
       "200c7c813231 drm/amd: Drop debugfs access to the DPCD"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10059,7 +9451,9 @@
       "af152c212058 amd/amdgpu: Inherit coherence flags base on original BO flags"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10125,7 +9519,9 @@
       "b3af12a0b468 drm/mediatek: Convert to platform remove callback returning void"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/mediatek/mtk_drm_drv.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10190,7 +9586,9 @@
       "22f16c50beb6 drm/vkms: Code formatting"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/vkms/vkms_crtc.c: not compiled or included; drivers/gpu/drm/vkms/vkms_drv.h: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10222,7 +9620,9 @@
       "f4ca529de235 drm/msm: Fix pagetables setup/teardown serialization"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/msm/msm_iommu.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10490,7 +9890,9 @@
       "2d913c1b0cac USB: phy: Use str_enable_disable-like helpers"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/usb/phy/phy-fsl-usb.c\ndrivers/usb/phy/phy-fsl-usb.c:990:9: error: implicit declaration of function \u2018disable_delayed_work_sync\u2019; did you mean \u2018cancel_delayed_work_sync\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## drivers/usb/phy/phy-fsl-usb.c\ndrivers/usb/phy/phy-fsl-usb.c:990:9: error: implicit declaration of function \u2018disable_delayed_work_sync\u2019; did you mean \u2018cancel_delayed_work_sync\u2019? [-Wimplicit-function-declaration]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/usb/phy/phy-fsl-usb.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10587,7 +9989,9 @@
       "2d786e66c966 block: ublk: switch to ioctl command encoding"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/block/ublk_drv.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10652,7 +10056,9 @@
       "c4d6b5438116 tracing/synthetic: Allocate one additional element for size"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## kernel/trace/trace_events_hist.c\nkernel/trace/trace_events_hist.c:2038:42: error: \u2018FILTER_STACKTRACE\u2019 undeclared (first use in this function); did you mean \u2018ETT_STACKTRACE\u2019?\nkernel/trace/trace_events_hist.c:2046:38: error: \u2018HIST_FIELD_FN_STACK\u2019 undeclared (first use in this function); did you mean \u2018HIST_FIELD_FN_S8\u2019?\n## kernel/trace/trace_events_synth.c\nkernel/trace/trace_events_synth.c:152:42: error: \u2018FILTER_STACKTRACE\u2019 undeclared (first use in this function); did you mean \u2018ETT_STACKTRACE\u2019?"
+    "build_log": "## kernel/trace/trace_events_hist.c\nkernel/trace/trace_events_hist.c:2038:42: error: \u2018FILTER_STACKTRACE\u2019 undeclared (first use in this function); did you mean \u2018ETT_STACKTRACE\u2019?\nkernel/trace/trace_events_hist.c:2046:38: error: \u2018HIST_FIELD_FN_STACK\u2019 undeclared (first use in this function); did you mean \u2018HIST_FIELD_FN_S8\u2019?\n## kernel/trace/trace_events_synth.c\nkernel/trace/trace_events_synth.c:152:42: error: \u2018FILTER_STACKTRACE\u2019 undeclared (first use in this function); did you mean \u2018ETT_STACKTRACE\u2019?",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): kernel/trace/trace_events_hist.c: not compiled or included; kernel/trace/trace_events_synth.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10686,7 +10092,9 @@
       "0d571dcbe7c6 iommu/amd: Allocate page table using numa locality info"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/iommu/amd/amd_iommu_types.h: not compiled or included; drivers/iommu/amd/init.c: not compiled or included; drivers/iommu/amd/iommu.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10750,7 +10158,9 @@
       "e7de2c4521ce smb: server: make use of common smbdirect.h"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): fs/smb/server/transport_rdma.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10777,7 +10187,9 @@
       "e924c7004b08 drm/amd/display: Only poll analog connectors"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10809,7 +10221,9 @@
       "9397204ffae8 drm/amdgpu: Fail DMABUF map of XGMI-accessible memory"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10939,7 +10353,9 @@
       "0788a47e7cec drm/amdgpu: stop resubmittting jobs in amdgpu_pci_resume"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_device.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10971,7 +10387,9 @@
       "0788a47e7cec drm/amdgpu: stop resubmittting jobs in amdgpu_pci_resume"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_device.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -11067,7 +10485,9 @@
       "8afefc361209 net: mana: Assigning IRQ affinity on HT cores"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/microsoft/mana/gdma_main.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -11131,7 +10551,9 @@
       "9625607f15aa usb: typec: ucsi: properly register partner's PD device"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/usb/typec/ucsi/ucsi.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -11260,7 +10682,9 @@
       "6a080670d688 mm/damon/sysfs: handle 'state' file inputs for every sampling interval if possible"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): mm/damon/sysfs.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12004,7 +11428,9 @@
       "3459ffe8a8bc drm/amdgpu: Fix implicit assumtion in gfx11 debug flags"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12314,7 +11740,9 @@
       "a343b174b4bd rxrpc: Only set/transmit aborts in the I/O thread"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): net/rxrpc/recvmsg.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12378,7 +11806,9 @@
       "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): fs/afs/cell.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12402,7 +11832,9 @@
       "3b1601471a88 afs: Use scoped_seqlock_read() rather than manually doing seqlock stuff"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): fs/afs/callback.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12467,7 +11899,9 @@
       "fc6efed2c728 drm/amdkfd: Update CU masking for GFX 9.4.3"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager.h: not compiled or included; drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12522,7 +11956,9 @@
       "2aad477b5b73 irqchip/renesas-irqc: Convert to DEFINE_SIMPLE_DEV_PM_OPS()"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/irqchip/irq-renesas-irqc.c\ndrivers/irqchip/irq-renesas-irqc.c:179:33: error: \u2018IRQ_DOMAIN_FLAG_DESTROY_GC\u2019 undeclared (first use in this function); did you mean \u2018IRQ_DOMAIN_FLAG_NONCORE\u2019?"
+    "build_log": "## drivers/irqchip/irq-renesas-irqc.c\ndrivers/irqchip/irq-renesas-irqc.c:179:33: error: \u2018IRQ_DOMAIN_FLAG_DESTROY_GC\u2019 undeclared (first use in this function); did you mean \u2018IRQ_DOMAIN_FLAG_NONCORE\u2019?",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/irqchip/irq-renesas-irqc.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12651,7 +12087,9 @@
       "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/dc/dce/dce_clock_source.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12725,7 +12163,9 @@
       "77a1396f9ff1 xfs: rearrange xrep_reap_block to make future code flow easier"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): fs/xfs/scrub/agheader.c: not compiled or included; fs/xfs/scrub/agheader_repair.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12772,7 +12212,9 @@
       "0267b4fbaba1 scsi: qla2xxx: Adjust feature gating in BSG paths for 29xx support"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/scsi/qla2xxx/qla_bsg.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12836,7 +12278,9 @@
       "6afc770048ed s390/vfio-ap: realize the VFIO_DEVICE_GET_IRQ_INFO ioctl"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/s390/crypto/vfio_ap_ops.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12924,7 +12368,9 @@
       "b074c5e6c542 net: sparx5: use is_sparx5() macro throughout"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:240:10: error: \u2018const struct net_device_ops\u2019 has no member named \u2018ndo_set_rx_mode_async\u2019; did you mean \u2018ndo_set_rx_mode\u2019?\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:240:35: error: initialization of \u2018netdev_features_t (*)(struct sk_buff *, struct net_device *, netdev_features_t)\u2019 {aka \u2018long long unsigned int (*)(struct sk_buff *, struct net_device *, long long unsigned int)\u2019} from incompatible pointer type \u2018int (*)(struct net_device *, struct netdev_hw_addr_list *, struct netdev_hw_addr_list *)\u2019 [-Wincompatible-pointer-types]"
+    "build_log": "## drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:240:10: error: \u2018const struct net_device_ops\u2019 has no member named \u2018ndo_set_rx_mode_async\u2019; did you mean \u2018ndo_set_rx_mode\u2019?\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:240:35: error: initialization of \u2018netdev_features_t (*)(struct sk_buff *, struct net_device *, netdev_features_t)\u2019 {aka \u2018long long unsigned int (*)(struct sk_buff *, struct net_device *, long long unsigned int)\u2019} from incompatible pointer type \u2018int (*)(struct net_device *, struct netdev_hw_addr_list *, struct netdev_hw_addr_list *)\u2019 [-Wincompatible-pointer-types]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12946,7 +12392,9 @@
       "dccc0c3ddf8f media: rc: fix race between unregister and urb/irq callbacks"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/media/rc/sunxi-cir.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12978,42 +12426,9 @@
       "72a03627443d RDMA/rxe: Remove rxe_alloc()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139355"
-    ],
-    "kev": false,
-    "upstream": "19881618ffa454c63e6b6bf34acd7cac28c695dc",
-    "subject": "RDMA/rxe: Hold netdev reference for transmit skbs",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/sw/rxe/rxe_loc.h",
-      "drivers/infiniband/sw/rxe/rxe_net.c",
-      "drivers/infiniband/sw/rxe/rxe_req.c",
-      "drivers/infiniband/sw/rxe/rxe_resp.c"
-    ],
-    "prerequisites": [
-      "5ebc548f4f54 RDMA/rxe: Make responder handle RDMA Read failures",
-      "686d348476ee RDMA/rxe: Remove unnecessary mr testing",
-      "837a55847ead RDMA/rxe: Implement packet length validation on responder",
-      "0edfb15e30a5 RDMA/rxe: Replace pr_xxx by rxe_dbg_xxx in rxe_req.c",
-      "74ddf7233c57 RDMA/rxe: Replace pr_xxx by rxe_dbg_xxx in rxe_resp.c",
-      "25fd735a4c9e RDMA/rxe: Replace pr_xxx by rxe_dbg_xxx in rxe_av.c",
-      "abb633cf2804 RDMA/rxe: Make requester support atomic write on RC service",
-      "034e285f8b99 RDMA/rxe: Make responder support atomic write on RC service",
-      "3282a549cf9b RDMA/rxe: Fix oops with zero length reads",
-      "689c5421bfe0 RDMA/rxe: Fix incorrect responder length checking",
-      "fa1fd682ad3e RDMA/rxe: Implement RC RDMA FLUSH service in requester side",
-      "ea1bb00ee9a5 RDMA/rxe: Implement flush execution in responder side",
-      "5fc24e6022d4 RDMA/rxe: Fix compile warnings on 32-bit",
-      "db4729a52519 RDMA/rxe: Move rxe_map_mr_sg to rxe_mr.c",
-      "f04d5b3d916c RDMA-rxe: Isolate mr code from atomic_reply()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/infiniband/sw/rxe/rxe_mr.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -13258,7 +12673,9 @@
       "27ef1795bc4e drm/amdgpu: cap ATOM command table nesting depth"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/atom.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -13290,7 +12707,9 @@
       "d35b495ddf92 cxl/port: Fix find_cxl_root() for RCDs and simplify it"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/cxl/core/port.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -13553,7 +12972,9 @@
       "5fcf5fa61218 mm: pgtable: add statistics for P4D level page table"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): arch/x86/mm/pgtable.c: arch x86"
   },
   {
     "series": "6.1",
@@ -13585,7 +13006,9 @@
       "80d0f521d59e KVM: SVM: Require nrips support for SEV guests (and beyond)"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): arch/x86/kvm/svm/sev.c: arch x86"
   },
   {
     "series": "6.1",
@@ -13642,7 +13065,9 @@
       "fbf03a08679e RDMA: Use ib_no_udata_io() in query_device callbacks"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/infiniband/hw/cxgb4/provider.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -13833,7 +13258,9 @@
       "e2c6d91eb8b1 s390/zcrypt: Rework domain processing within zcrypt device driver"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/s390/crypto/zcrypt_msgtype50.c: not compiled or included; drivers/s390/crypto/zcrypt_msgtype6.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -13898,7 +13325,9 @@
       "3b97a3ec4205 dmaengine: add (dmaengine|vchan)_chan_dev() helper"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/dma/ste_dma40.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -13930,7 +13359,9 @@
       "3b97a3ec4205 dmaengine: add (dmaengine|vchan)_chan_dev() helper"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/dma/ste_dma40.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14060,7 +13491,9 @@
       "b69b65f51148 s390/zcrypt: add debug possibility for CCA and EP11 messages"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/s390/crypto/zcrypt_api.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14124,7 +13557,9 @@
       "d35b495ddf92 cxl/port: Fix find_cxl_root() for RCDs and simplify it"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/cxl/core/port.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14189,7 +13624,9 @@
       "0af932c5fc44 mailbox: mtk-cmdq: Move and partially refactor clocks probe"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/mailbox/mtk-cmdq-mailbox.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14253,39 +13690,9 @@
       "e63c46639873 hisi_acc_vfio_pci: bugfix cache write-back issue"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139402"
-    ],
-    "kev": false,
-    "upstream": "a80597900b8a0f1a9e87360164695f6a0a10556c",
-    "subject": "hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c"
-    ],
-    "prerequisites": [
-      "4e016f969529 vfio: Add an option to get migration data size",
-      "a4d1f91db502 vfio-iommufd: Support iommufd for physical VFIO devices",
-      "64ffbbb1e948 hisi_acc_vfio_pci: Add support for precopy IOCTL",
-      "d9a871e4a143 hisi_acc_vfio_pci: Introduce support for PRE_COPY state transitions",
-      "190125adcad4 hisi_acc_vfio_pci: Move the dev compatibility tests for early check",
-      "f2240b4441cc hisi_acc_vfio_pci: Enable PRE_COPY flag",
-      "cb8285b89f2c vfio/hisi: Use GFP_KERNEL_ACCOUNT for userspace persistent allocations",
-      "9048c7341c4d vfio-iommufd: Add detach_ioas support for physical VFIO devices",
-      "be12ad45e15b hisi_acc_vfio_pci: Update migration data pointer correctly on saving/resume",
-      "fd94213e1417 hisi_acc_vfio_pci: Remove the deferred_reset logic",
-      "cb787f4ac0c2 [tree-wide] finally take no_llseek out",
-      "ece8a2c77b88 hisi_acc_vfio_pci: extract public functions for container_of",
-      "19629206894f hisi_acc_vfio_pci: create subfunction for data reading",
-      "b398f91779b8 hisi_acc_vfio_pci: register debugfs for hisilicon migration driver",
-      "e63c46639873 hisi_acc_vfio_pci: bugfix cache write-back issue"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14418,71 +13825,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139321"
-    ],
-    "kev": false,
-    "upstream": "c6dc0a288d4e787c578d7ab0464b9c943ad88ecc",
-    "subject": "bpf: Forbid sleeping in bpf_find_vma() callbacks",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/bpf/task_iter.c",
-      "kernel/bpf/verifier.c"
-    ],
-    "prerequisites": [
-      "9ef40974a82a bpf: Allow ringbuf memory to be used as map key",
-      "d1673304097c bpf: Consider all mem_types compatible for map_{key,value} args",
-      "c4bcfb38a95e bpf: Implement cgroup storage available to non-cgroup-attached bpf progs",
-      "b6d207999c35 bpf: Fix a typo in comment for DFS algorithm",
-      "a28ace782e68 bpf: Drop reg_type_may_be_refcounted_or_null",
-      "aa3496accc41 bpf: Refactor kptr_off_tab into btf_record",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "f0c5941ff5b2 bpf: Support bpf_list_head in map values",
-      "2de2669b4e52 bpf: Rename RET_PTR_TO_ALLOC_MEM",
-      "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF",
-      "6728aea7216c bpf: Refactor btf_struct_access",
-      "32637e33003f bpf: Expand map key argument of bpf_redirect_map to u64",
-      "befae75856ab bpf: propagate nullness information for reg to reg comparisons",
-      "282de143ead9 bpf: Introduce allocated objects support",
-      "4e814da0d599 bpf: Allow locking bpf_spin_lock in allocated objects"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139323"
-    ],
-    "kev": false,
-    "upstream": "ccb88db8dac8fabde58656d5d4a33711e89c480a",
-    "subject": "bpf: Don't hand out a linked element as extra element",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/bpf/hashtab.c"
-    ],
-    "prerequisites": [
-      "aa3496accc41 bpf: Refactor kptr_off_tab into btf_record",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "d7f5ef653c3d bpf: Do btf_record_free outside map_free callback",
-      "65334e64a493 bpf: Support kptrs in percpu hashmap and percpu LRU hashmap",
-      "304849a27b34 bpf: hashtab memory usage",
-      "d7ba4cc900bf bpf: return long from bpf_map_ops funcs",
-      "5b85575ad428 bpf: optimize hashmap lookups when key_size is divisible by 4",
-      "6c3eba1c5e28 bpf: Centralize permissions checks for all BPF map types",
-      "9bc421b6be95 bpf: populate the per-cpu insertions/deletions counters for hashmaps",
-      "8f82583f9527 bpf: Reduce the scope of rcu_read_lock when updating fd map",
-      "1e2f2d31997a Kill sched.h dependency on rcupdate.h",
-      "ee3bad033d01 bpf: Mitigate latency spikes associated with freeing non-preallocated htab",
-      "0b56e637f705 bpf: inline bpf_map_lookup_elem() helper for PERCPU_HASH map",
-      "a7de265cb2d8 bpf: Fix typos in comments",
-      "246331e3f1ea bpf: allow struct bpf_wq to be embedded in arraymaps and hashmaps"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-139311"
     ],
     "kev": false,
@@ -14542,7 +13884,9 @@
       "a01e7214bef9 PCI: endpoint: Remove \"core_init_notifier\" flag"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/pci/controller/dwc/pcie-qcom-ep.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14572,7 +13916,9 @@
       "8debe7a22309 net/ibmveth: fix comment typos in ibmveth.c"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14602,7 +13948,9 @@
       "141223544786 ibmveth: disable the reset work before unregister in remove"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14635,7 +13983,9 @@
       "c9b95adc755f ibmveth: step past bad RX correlators instead of spinning or oopsing"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14667,7 +14017,9 @@
       "fd052c6823b3 ibmveth: release the pool kobjects when probe fails"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14912,7 +14264,9 @@
       "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): net/mctp/route.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -14982,7 +14336,9 @@
       "30f89e524bec x86/cacheinfo: Switch cache_ap_init() to hotplug callback"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): arch/x86/include/asm/cpufeatures.h: arch x86; arch/x86/kernel/cpu/amd.c: arch x86; arch/x86/kernel/cpu/common.c: arch x86; arch/x86/kernel/cpu/scattered.c: arch x86; arch/x86/kvm/cpuid.c: arch x86; arch/x86/kvm/reverse_cpuid.h: arch x86"
   },
   {
     "series": "6.1",
@@ -15210,7 +14566,9 @@
       "37d244ad183f net/mlx5e: Open mlx5 driver to accept IPsec packet offload"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -15608,7 +14966,9 @@
       "47c07e46c86f drm/vc4: replace drm_gem_dma_object for drm_gem_object in vc4_exec_info"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/vc4/vc4_crtc.c: not compiled or included; drivers/gpu/drm/vc4/vc4_drv.h: not compiled or included"
   },
   {
     "series": "6.1",
@@ -15694,7 +15054,9 @@
       "f386bfad038d USB: Use str_enable_disable-like helpers"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/usb/mtu3/mtu3_dr.c\ndrivers/usb/mtu3/mtu3_dr.c:327:9: error: implicit declaration of function \u2018disable_work_sync\u2019; did you mean \u2018disable_irq_nosync\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## drivers/usb/mtu3/mtu3_dr.c\ndrivers/usb/mtu3/mtu3_dr.c:327:9: error: implicit declaration of function \u2018disable_work_sync\u2019; did you mean \u2018disable_irq_nosync\u2019? [-Wimplicit-function-declaration]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/usb/mtu3/mtu3_dr.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -16235,7 +15597,9 @@
       "4dd10fbbeb9c treewide: Convert devm_kmalloc() family to the devm_kmalloc_obj() family"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/watchdog/aspeed_wdt.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -16452,7 +15816,9 @@
       "dab5825491f7 RDMA/efa: Improve admin completion context state machine"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/infiniband/hw/efa/efa_com.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -16652,7 +16018,9 @@
       "bc91df5c70ac vhost-vdpa: clean iotlb map during reset for older userspace"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/vhost/vdpa.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -16745,7 +16113,9 @@
       "1caf27297215 ipv6: adopt dst_dev() helper"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): net/ipv6/seg6_local.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -17031,7 +16401,9 @@
       "2cba193628fe udp_tunnel: Pass struct sock to setup_udp_tunnel_sock()."
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/amt.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -17063,7 +16435,9 @@
       "d24cb52b2d8a enic: Use the Page Pool API for RX"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/net/ethernet/cisco/enic/enic_main.c\ndrivers/net/ethernet/cisco/enic/enic_main.c:3020:17: error: implicit declaration of function \u2018disable_work_sync\u2019; did you mean \u2018disable_irq_nosync\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## drivers/net/ethernet/cisco/enic/enic_main.c\ndrivers/net/ethernet/cisco/enic/enic_main.c:3020:17: error: implicit declaration of function \u2018disable_work_sync\u2019; did you mean \u2018disable_irq_nosync\u2019? [-Wimplicit-function-declaration]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/cisco/enic/enic_main.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -17092,7 +16466,9 @@
       "aa5f4decedfb power: supply: ab8500_fg: Remove redundant dev_err()/dev_err_probe()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/power/supply/ab8500_fg.c: not compiled or included"
   },
   {
     "series": "6.1",
