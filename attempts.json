@@ -1448,6 +1448,118 @@
       "run": null
     }
   },
+  "CVE-2026-146287": {
+    "6.18": {
+      "cost": 3.985238749999999,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "not-affected-needs-review",
+      "reason": "mptcp_graft_subflows()/__mptcp_inherit_memcg() (68c7c3867145) not in 6.18; __inet_accept() does no memcg charge",
+      "reviewed": "2026-12-23",
+      "run": null
+    }
+  },
+  "CVE-2026-146381": {
+    "6.18": {
+      "cost": 0.8865382500000002,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "not-affected-needs-review",
+      "reason": "__pci_legacy_is_visible() not in 6.18; pci_write_legacy_io() already has the lockdown check (3556caa31a2b)",
+      "reviewed": "2026-12-23",
+      "run": null
+    }
+  },
+  "CVE-2026-157452": {
+    "6.18": {
+      "cost": 0.9012499999999999,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-157483": {
+    "6.18": {
+      "cost": 1.9088800000000001,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-157496": {
+    "6.18": {
+      "cost": 6.725814999999996,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-157541": {
+    "6.18": {
+      "cost": 2.0460735000000003,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "partial",
+      "run": null
+    }
+  },
+  "CVE-2026-157577": {
+    "6.18": {
+      "cost": 1.3376217500000003,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "partial",
+      "run": null
+    }
+  },
+  "CVE-2026-157582": {
+    "6.18": {
+      "cost": 1.03863975,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "partial",
+      "run": null
+    }
+  },
+  "CVE-2026-157587": {
+    "6.18": {
+      "cost": 0.9730434999999998,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-157628": {
+    "6.18": {
+      "cost": 1.0844612500000002,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-157649": {
+    "6.18": {
+      "cost": 0.8935737499999998,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "partial",
+      "run": null
+    }
+  },
+  "CVE-2026-157667": {
+    "6.18": {
+      "cost": 1.0268777500000001,
+      "date": "2026-12-23",
+      "head": "6.18.70",
+      "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
   "CVE-2026-22983": {
     "6.1": {
       "cost": null,
