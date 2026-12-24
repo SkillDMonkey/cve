@@ -1,5 +1,9 @@
 # Kernel security fast-track
 
+**Events this run**
+
+- added 6.1: 5 patch(es)
+
 ## 6.18 (base 6.18.71, `68322516d397`)
 
 Already in tree: 152 · Other architectures (not built): 4 · cve/ backports no longer needed: 12
@@ -681,7 +685,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no longer needed: 5
 
-### Included (558)
+### Included (563)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -811,6 +815,11 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-157697 | `355f76d45b4b` | stable-queue | ovl: check ownership before changing system.* xattrs |
 |  | CVE-2026-97565 | `e6142a8bfc23` | stable-queue | smb: client: reject short READ responses in CIFSSMBRead() |
 |  | CVE-2026-97563 | `5be5bdda5863` | stable-queue | smb: client: reject out-of-bounds DataOffset in CIFSSMBRead() |
+|  | CVE-2026-143559 | `26b8f029ce52` | stable-queue | mm: limit pagecache folio refcount when mapping pages |
+|  | CVE-2026-143558 | `c6c9a4c1c9a1` | stable-queue | mm: limit pagecache folio refcount when splicing into pipes |
+|  | CVE-2026-143557 | `2d9bcd380585` | stable-queue | mm/gup: limit pagecache folio refcount when grabbing references |
+|  | CVE-2026-146038 | `ee5c8fcd0263` | stable-queue | net: skbuff: limit folio refcount when copying skb frag references |
+|  | CVE-2026-146177 | `7cdb6670b716` | stable-queue | net: skbuff: limit folio refcount when splicing pages into skbs |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
 |  | CVE-2026-93184 | `3359ba93d01a` | mainline | ASoC: fsl_audmix: rework runtime PM handling in probe |
@@ -1244,7 +1253,7 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139355 | `19881618ffa4` | claude | RDMA/rxe: Hold netdev reference for transmit skbs |
 |  | CVE-2026-139402 | `a80597900b8a` | claude | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
 
-### Needs a backport (106)
+### Needs a backport (101)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1302,9 +1311,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143109 | `32e564e222b7` | mainline | dcache: let umount find a disconnected ex-mountpoint |
 |  | CVE-2026-145909 | `9bd8ee0c1614` | mainline | smb: client: don't replay handle reopens inside SMB2_open() |
 |  | CVE-2026-143186 | `3921fb102d78` | mainline | nsh: limit recursion in nsh_gso_segment() |
-|  | CVE-2026-143559 | `26b8f029ce52` | mainline | mm: limit pagecache folio refcount when mapping pages |
-|  | CVE-2026-143557 | `2d9bcd380585` | mainline | mm/gup: limit pagecache folio refcount when grabbing references |
-|  | CVE-2026-143558 | `c6c9a4c1c9a1` | mainline | mm: limit pagecache folio refcount when splicing into pipes |
 |  | CVE-2026-143574 | `5367e14e92bb` | mainline | ipvs: wait grace period before reusing destinations |
 |  | CVE-2026-145970 | `1eaa31fa4112` | mainline | x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds |
 |  | CVE-2026-143784 | `5beb86f98c3d` | mainline | Bluetooth: L2CAP: return LE credits from recvmsg under the conn lock |
@@ -1315,8 +1321,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-157441 | `0778833b9602` | mainline | ionic: limit TSO segments to the minimum Tx ring size |
 |  | CVE-2026-157410 | `a3a1dbaf7460` | mainline | gpiolib: cdev: don't sleep in the SRCU read section in read() |
 |  | CVE-2026-143702 | `98ff9cff0b94` | mainline | bpf: Compare what a hook tells next to its prototype at tail calls |
-|  | CVE-2026-146177 | `7cdb6670b716` | mainline | net: skbuff: limit folio refcount when splicing pages into skbs |
-|  | CVE-2026-146038 | `ee5c8fcd0263` | mainline | net: skbuff: limit folio refcount when copying skb frag references |
 |  | CVE-2026-157428 | `f38b29f3e677` | mainline | scsi: ufs: core: Disable exception work before removing hwmon |
 |  | CVE-2026-146085 | `858187069c79` | mainline | mm/hugetlb: charge the copy made at fork to the parent |
 |  | CVE-2026-146023 | `5584a17feee0` | mainline | ipv6: do not wait for a running gc in ip6_dst_gc() |
