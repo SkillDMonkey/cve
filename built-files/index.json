@@ -1,5 +1,5 @@
 {
- "armbian_build": "64bb57ec76dd282a621f4e6f0764ad82aadcc4fe",
+ "armbian_build": "bb6d55e3b72d8b4df8de9c8f8180d0921613d022",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
