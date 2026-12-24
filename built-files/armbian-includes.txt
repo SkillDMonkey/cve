@@ -55,6 +55,7 @@ arm_sdei.h
 array_size.h
 asm-offsets.h
 asoundef.h
+assert.h
 async.h
 atomic.h
 audio.h
@@ -86,6 +87,7 @@ boot_postcode.h
 bootinfo.h
 bpf.h
 bpf_helpers.h
+bpf_lsm.h
 bpf_tracing.h
 bq25970_reg.h
 btrfs_tree.h
@@ -94,7 +96,6 @@ bug.h
 build_bug.h
 bus.h
 busy_poll.h
-byteorder.h
 cache-l2x0.h
 cache.h
 cache_exception_interface.h
@@ -481,6 +482,7 @@ if_ether.h
 if_team.h
 if_vlan.h
 in.h
+inet_connection_sock.h
 init.h
 init_task.h
 initval.h
@@ -490,6 +492,7 @@ input.h
 insn-eval.h
 insn.h
 instrumented.h
+int-ll64.h
 intel_dpcd.h
 intel_gt.h
 intel_gt_regs.h
@@ -736,6 +739,7 @@ mutex_types.h
 namei.h
 neon.h
 net.h
+net_namespace.h
 net_tstamp.h
 netdev_queues.h
 netdevice.h
@@ -768,7 +772,6 @@ octep_main.h
 octep_regs_cnxk_pf.h
 of.h
 of_address.h
-of_clk.h
 of_device.h
 of_display_timing.h
 of_dma.h
@@ -906,6 +909,7 @@ psp.h
 pstore.h
 ptp_classify.h
 ptp_clock_kernel.h
+ptrace-abi.h
 ptrace.h
 pvr_ccb.h
 pvr_devfreq.h
@@ -1162,6 +1166,7 @@ sky1-reset-fch.h
 sky1-reset.h
 slab.h
 slc_host_register.h
+sm8250-oneplus-common.dtsi
 sm8250-xiaomi-elish-common.dtsi
 sm8250.dtsi
 sm8750-pmics.dtsi
@@ -1188,8 +1193,6 @@ sof.h
 sophgo,cv1800.h
 sort.h
 spacemit,k1-syscon.h
-spacemit,k3-clocks.h
-spacemit,k3-resets.h
 sparse-keymap.h
 spdif.h
 spi-hid-apple.h
@@ -1458,6 +1461,7 @@ wmi.h
 workqueue.h
 xarray.h
 xattr.h
+xdp.h
 xen.h
 xenbus.h
 xfs_health.h
@@ -1465,5 +1469,7 @@ xfs_trans_priv.h
 xhci-plat.h
 xhci.h
 xlnx-zynq-clk.h
+xor-neon.h
+xor.h
 xtensa.h
 zlib.h
