@@ -119,6 +119,8 @@ cdev.h
 cdnsp-sky1.h
 cec-notifier.h
 cec.h
+cedrus-dec.h
+cedrus-enc.h
 cedrus.h
 cedrus_dec.h
 cedrus_enc.h

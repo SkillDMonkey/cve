@@ -7,10 +7,10 @@ armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fastt
 
 | Step | Configs | Meaning |
 |---|---|---|
-| files in `config/kernel/` | 127 | every kernel config in armbian/build |
-| used by at least one board | 106 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (432 boards) |
-| on a series this repository follows | 83 | 6.1, 6.12, 6.18, 7.3 |
-| with a list of built files | 79 | `built-files/<series>--<config>--<arch>.txt.xz` |
+| files in `config/kernel/` | 130 | every kernel config in armbian/build |
+| used by at least one board | 107 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (434 boards) |
+| on a series this repository follows | 81 | 6.1, 6.12, 6.18, 7.3 |
+| with a list of built files | 78 | `built-files/<series>--<config>--<arch>.txt.xz` |
 
 A config counts when a board builds it and its kernel is of a followed series, from the stable tree or from a
 vendor tree. The fixes reach stable-tree kernels only; the lists say what Armbian builds of a series. A series
@@ -22,8 +22,8 @@ with a missing list is not complete, and nothing in it gets low priority.
 |---|---|---|---|---|
 | 6.1 | 0 | 5 | 5 of 5 | 101 |
 | 6.12 | 7 | 4 | 11 of 11 | 77 |
-| 6.18 | 24 | 9 | 31 of 33 | 318 |
-| 7.3 | 31 | 3 | 32 of 34 | 342 |
+| 6.18 | 21 | 9 | 29 of 30 | 162 |
+| 7.3 | 32 | 3 | 33 of 35 | 318 |
 
 ## The configs that count
 
@@ -50,18 +50,15 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.18 | `linux-imx6-current` | armhf | stable | 2 | yes |
 | 6.18 | `linux-imx8m-current` | arm64 | stable | 5 | yes |
 | 6.18 | `linux-imx93-current` | arm64 | stable | 3 | yes |
-| 6.18 | `linux-meson64-current` | arm64 | stable | 29 | yes |
 | 6.18 | `linux-mt7623-current` | armhf | stable | 1 | yes |
 | 6.18 | `linux-mvebu-current` | armhf | stable | 4 | **missing** |
 | 6.18 | `linux-mvebu64-current` | arm64 | stable | 1 | yes |
 | 6.18 | `linux-odroidu2-current` | armhf | stable | 3 | yes |
 | 6.18 | `linux-realtek-rtd129x-current` | arm64 | stable | 2 | yes |
-| 6.18 | `linux-rockchip-current` | armhf | stable | 3 | yes |
-| 6.18 | `linux-rockchip64-current` | arm64 | stable | 125 | **missing** |
 | 6.18 | `linux-sm8250-current` | arm64 | stable | 3 | yes |
 | 6.18 | `linux-sm8550-current` | arm64 | stable | 4 | yes |
 | 6.18 | `linux-sunxi-current` | armhf | stable | 43 | yes |
-| 6.18 | `linux-sunxi64-current` | arm64 | stable | 54 | yes |
+| 6.18 | `linux-sunxi64-current` | arm64 | stable | 55 | yes |
 | 6.18 | `linux-uefi-arm64-cloud` | arm64 | stable | 1 | yes |
 | 6.18 | `linux-uefi-arm64-current` | arm64 | stable | 3 | yes |
 | 6.18 | `linux-uefi-arm64-dt-current` | arm64 | stable | 1 | yes |
@@ -87,15 +84,16 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-k3-edge` | arm64 | stable | 11 | yes |
 | 7.3 | `linux-k3-tq-edge` | arm64 | stable | 2 | yes |
 | 7.3 | `linux-meson-s4t7-edge` | arm64 | stable | 2 | yes |
-| 7.3 | `linux-meson64-edge` | arm64 | stable | 30 | yes |
+| 7.3 | `linux-meson64-current` | arm64 | stable | 29 | yes |
 | 7.3 | `linux-mvebu-edge` | armhf | stable | 4 | **missing** |
 | 7.3 | `linux-mvebu64-edge` | arm64 | stable | 1 | yes |
 | 7.3 | `linux-odroidu2-edge` | armhf | stable | 3 | yes |
 | 7.3 | `linux-odroidxu4-edge` | armhf | stable | 1 | yes |
 | 7.3 | `linux-qcs6490-edge` | arm64 | stable | 1 | **missing** |
-| 7.3 | `linux-qrb2210-edge` | arm64 | stable | 1 | yes |
+| 7.3 | `linux-qrb2210-current` | arm64 | stable | 1 | yes |
 | 7.3 | `linux-realtek-rtd129x-edge` | arm64 | stable | 2 | yes |
-| 7.3 | `linux-rockchip64-edge` | arm64 | stable | 152 | yes |
+| 7.3 | `linux-rockchip-current` | armhf | stable | 3 | yes |
+| 7.3 | `linux-rockchip64-current` | arm64 | stable | 125 | yes |
 | 7.3 | `linux-s5p6818-edge` | arm64 | stable | 3 | yes |
 | 7.3 | `linux-sc8280xp-edge` | arm64 | stable | 2 | yes |
 | 7.3 | `linux-sm8750-edge` | arm64 | stable | 2 | yes |
@@ -103,7 +101,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-sophgo-sg200x-riscv64-edge` | riscv64 | stable | 1 | yes |
 | 7.3 | `linux-sun60iw2-edge` | arm64 | stable | 1 | yes |
 | 7.3 | `linux-sunxi-edge` | armhf | stable | 42 | yes |
-| 7.3 | `linux-sunxi64-edge` | arm64 | stable | 55 | yes |
+| 7.3 | `linux-sunxi64-edge` | arm64 | stable | 56 | yes |
 | 7.3 | `linux-uefi-arm64-dt-edge` | arm64 | stable | 3 | yes |
 | 7.3 | `linux-uefi-arm64-edge` | arm64 | stable | 3 | yes |
 | 7.3 | `linux-uefi-loong64-edge` | loong64 | stable | 1 | yes |
@@ -128,7 +126,7 @@ No patch set exists for these series, so no list is made.
 | 6.6 | `linux-phytium-embedded-vendor` | arm64 | armbian/phytium-linux-kernel linux-6.6 | 1 |
 | 6.6 | `linux-spacemit-legacy` | riscv64 | jmontleon/linux-bianbu linux-6.6.y | 5 |
 | 6.6 | `linux-starfive2-vendor` | riscv64 | starfive-tech/linux JH7110_VisionFive2_6.6.y | 1 |
-| 6.6 | `linux-sun60iw2-vendor` | arm64 | orangepi-xunlong/linux-orangepi orange-pi-6.6-sun60iw2 | 5 |
+| 6.6 | `linux-sun60iw2-vendor` | arm64 | orangepi-xunlong/linux-orangepi orange-pi-6.6-sun60iw2 | 7 |
 | 6.6 | `linux-xpressreal-t3-6.6` | arm64 | XpressReal/linux v6.6.54-xpressreal-t3 | 1 |
 | 6.19 | `linux-sm8250-edge` | arm64 | stable | 3 |
 | 7.0 | `linux-qcs6490-vendor` | arm64 | radxa/kernel linux-7.0.11 | 1 |
@@ -138,8 +136,11 @@ No patch set exists for these series, so no list is made.
 | 7.2 | `linux-filogic-edge` | arm64 | stable | 3 |
 | 7.2 | `linux-mt7623-edge` | armhf | stable | 1 |
 | 7.2 | `linux-sm8550-edge` | arm64 | stable | 3 |
+| 7.4 | `linux-meson64-edge` | arm64 | stable | 30 |
+| 7.4 | `linux-qrb2210-edge` | arm64 | stable | 1 |
 | 7.4 | `linux-rockchip-edge` | armhf | stable | 3 |
 | 7.4 | `linux-rockchip64-bleedingedge` | arm64 | stable | 1 |
+| 7.4 | `linux-rockchip64-edge` | arm64 | stable | 152 |
 | 7.4 | `linux-spacemit-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 2 |
 | 7.4 | `linux-spacemit-k3-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 1 |
 
@@ -147,4 +148,4 @@ No patch set exists for these series, so no list is made.
 
 Not in `image-info.json`: no Armbian image builds them.
 
-`linux-arm64-wdk2023`, `linux-genio-vendor`, `linux-imx6-legacy`, `linux-imx7d-current`, `linux-imx7d-legacy`, `linux-ls1046a-current`, `linux-meson64-bleedingedge`, `linux-meson64-oldlts`, `linux-mvebu64-legacy`, `linux-odroidu2-bleedingedge`, `linux-sm8550-sheng-bleedingedge`, `linux-sophgo-sg200x-arm64-bleedingedge`, `linux-sophgo-sg200x-riscv64-bleedingedge`, `linux-starfive-edge`, `linux-thead-current`, `linux-thead-edge`, `linux-thead-legacy`, `linux-uefi-arm64-bleedingedge`, `linux-uefi-x86-bleedingedge`, `linux-virtual-current`, `linux-zynq-legacy`
+`linux-arm64-wdk2023`, `linux-genio-vendor`, `linux-imx6-legacy`, `linux-imx7d-current`, `linux-imx7d-legacy`, `linux-ls1046a-current`, `linux-meson64-bleedingedge`, `linux-meson64-oldlts`, `linux-mvebu64-legacy`, `linux-odroidu2-bleedingedge`, `linux-rockchip-oldlts`, `linux-rockchip64-oldlts`, `linux-sm8550-sheng-bleedingedge`, `linux-sophgo-sg200x-arm64-bleedingedge`, `linux-sophgo-sg200x-riscv64-bleedingedge`, `linux-starfive-edge`, `linux-thead-current`, `linux-thead-edge`, `linux-thead-legacy`, `linux-uefi-arm64-bleedingedge`, `linux-uefi-x86-bleedingedge`, `linux-virtual-current`, `linux-zynq-legacy`

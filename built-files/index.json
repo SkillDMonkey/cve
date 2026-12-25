@@ -1,5 +1,5 @@
 {
- "armbian_build": "b27edea0bba914ba0ed68fb0262d4c03541e033c",
+ "armbian_build": "c5df587e308fe50ab151ccf4cb6aa7877a435d74",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -179,12 +179,6 @@
    "tree": "github.com/TexasInstruments/ti-linux-kernel tag:12.00.00.07",
    "weekly_patches": ""
   },
-  "6.18--linux-meson64-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "aml-a311d-cc current",
-   "config_sha256": "7950dbd6f6deba990bcc8b8c9eda8de636e9c6747324f3be08e60c8d7cc10ac5",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
-  },
   "6.18--linux-mt7623-current--armhf": {
    "armbian_build": "64bb57ec76dd",
    "board": "bananapir2 current",
@@ -207,12 +201,6 @@
    "armbian_build": "64bb57ec76dd",
    "board": "bananapim4 current",
    "config_sha256": "44e431286853a54c6a0edf4cfb6678bba89e23ebf8f644eabced528656f375f0",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
-  },
-  "6.18--linux-rockchip-current--armhf": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "rk322x-box current",
-   "config_sha256": "8426e3f64dd17944db6fcc24a3c215d8a0932f68b6861a1ebeb1c4726149586c",
    "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
   },
   "6.18--linux-sm8250-current--arm64": {
@@ -363,9 +351,9 @@
    "config_sha256": "9db89f70ef494a4e679f408b0c09e4de350fc3fee788934aed773da3cc9165b5",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
-  "7.3--linux-meson64-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "aml-a311d-cc edge",
+  "7.3--linux-meson64-current--arm64": {
+   "armbian_build": "c5df587e308f",
+   "board": "aml-a311d-cc current",
    "config_sha256": "29e0b63736f7d0e513fb22f32a1a206ef7bbe89c6d7c0b596214602eeeefbad0",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
@@ -387,10 +375,10 @@
    "config_sha256": "7f82c2c65ec2b17a2a54303ceb1c3204c2b2088b31a7a0eb7e96178e912cf5ac",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
-  "7.3--linux-qrb2210-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "arduino-uno-q edge",
-   "config_sha256": "a5c8d19688d2427eac71a2b8fad34391e57e75f49fbfb9d95b52363ecdd2ac6c",
+  "7.3--linux-qrb2210-current--arm64": {
+   "armbian_build": "c5df587e308f",
+   "board": "arduino-uno-q current",
+   "config_sha256": "6f3e54f97f8ad6fef84de5d07b6cbe56ee9a3a28b714ef1f3c8a212d64198b1e",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
   "7.3--linux-realtek-rtd129x-edge--arm64": {
@@ -399,16 +387,22 @@
    "config_sha256": "f30f4b185f104923faffa6dd59f523c7c8453628377774c9f287700ba2f69192",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
-  "7.3--linux-rockchip64-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "9tripod-x3568-v4 edge",
+  "7.3--linux-rockchip-current--armhf": {
+   "armbian_build": "c5df587e308f",
+   "board": "rk322x-box current",
+   "config_sha256": "8f7f3606b2c942f82552844f62be322f8e11106fd6f85b5a0874a7c47c6305c8",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
+  "7.3--linux-rockchip64-current--arm64": {
+   "armbian_build": "c5df587e308f",
+   "board": "9tripod-x3568-v4 current",
    "config_sha256": "5d1f0f8b367aec351ecee5139e4bdde2650f9e584a69661378e98da4d0dbcd4f",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
   "7.3--linux-s5p6818-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "c5df587e308f",
    "board": "nanopct3plus edge",
-   "config_sha256": "8f9adc56845a2b7b342f6f8ba61475cc3a3c183d57dbf5f6ae3fe767ca4d049c",
+   "config_sha256": "0d22a4d34bfddd353438be0735e9fb49e6851c4ad0183d6f31bee3318489c23c",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
   "7.3--linux-sc8280xp-edge--arm64": {
@@ -541,12 +535,10 @@
     "linux-k3-vendor--arm64",
     "linux-k3-vendor-edge--arm64",
     "linux-k3-vendor-rt--arm64",
-    "linux-meson64-current--arm64",
     "linux-mt7623-current--armhf",
     "linux-mvebu64-current--arm64",
     "linux-odroidu2-current--armhf",
     "linux-realtek-rtd129x-current--arm64",
-    "linux-rockchip-current--armhf",
     "linux-sm8250-current--arm64",
     "linux-sm8550-current--arm64",
     "linux-spacemit-current--riscv64",
@@ -563,8 +555,7 @@
     "linux-uefi-x86-current--amd64"
    ],
    "missing": [
-    "6.18--linux-mvebu-current--armhf",
-    "6.18--linux-rockchip64-current--arm64"
+    "6.18--linux-mvebu-current--armhf"
    ]
   },
   "7.3": {
@@ -580,13 +571,14 @@
     "linux-k3-edge--arm64",
     "linux-k3-tq-edge--arm64",
     "linux-meson-s4t7-edge--arm64",
-    "linux-meson64-edge--arm64",
+    "linux-meson64-current--arm64",
     "linux-mvebu64-edge--arm64",
     "linux-odroidu2-edge--armhf",
     "linux-odroidxu4-edge--armhf",
-    "linux-qrb2210-edge--arm64",
+    "linux-qrb2210-current--arm64",
     "linux-realtek-rtd129x-edge--arm64",
-    "linux-rockchip64-edge--arm64",
+    "linux-rockchip-current--armhf",
+    "linux-rockchip64-current--arm64",
     "linux-s5p6818-edge--arm64",
     "linux-sc8280xp-edge--arm64",
     "linux-sm8450-negroni-edge--arm64",
