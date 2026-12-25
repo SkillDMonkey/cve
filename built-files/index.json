@@ -1,5 +1,5 @@
 {
- "armbian_build": "c5df587e308fe50ab151ccf4cb6aa7877a435d74",
+ "armbian_build": "f9c81c0dea53d67920375ae64e582152005a59dd",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -185,6 +185,12 @@
    "config_sha256": "5f1ed4319de93d79168b84240b645e2870f459442f03a35d6586263ad7191d90",
    "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
   },
+  "6.18--linux-mvebu-current--armhf": {
+   "armbian_build": "f9c81c0dea53",
+   "board": "clearfogbase current",
+   "config_sha256": "d60d134be8a0de2e1fa220ef3e8501018aa244d69ee44c7aad9cbfc7124a669d",
+   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+  },
   "6.18--linux-mvebu64-current--arm64": {
    "armbian_build": "64bb57ec76dd",
    "board": "espressobin current",
@@ -357,6 +363,12 @@
    "config_sha256": "29e0b63736f7d0e513fb22f32a1a206ef7bbe89c6d7c0b596214602eeeefbad0",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
+  "7.3--linux-mvebu-edge--armhf": {
+   "armbian_build": "f9c81c0dea53",
+   "board": "clearfogbase edge",
+   "config_sha256": "3657fd59a0c89ab6f51cac7c3b51e91ac397eb524ef551ea2c3a8178558540c6",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
   "7.3--linux-mvebu64-edge--arm64": {
    "armbian_build": "64bb57ec76dd",
    "board": "espressobin edge",
@@ -522,7 +534,7 @@
    "missing": []
   },
   "6.18": {
-   "complete": false,
+   "complete": true,
    "configs": [
     "linux-agilex5-current--arm64",
     "linux-bcm2711-current--arm64",
@@ -536,6 +548,7 @@
     "linux-k3-vendor-edge--arm64",
     "linux-k3-vendor-rt--arm64",
     "linux-mt7623-current--armhf",
+    "linux-mvebu-current--armhf",
     "linux-mvebu64-current--arm64",
     "linux-odroidu2-current--armhf",
     "linux-realtek-rtd129x-current--arm64",
@@ -554,9 +567,7 @@
     "linux-uefi-x86-cloud--amd64",
     "linux-uefi-x86-current--amd64"
    ],
-   "missing": [
-    "6.18--linux-mvebu-current--armhf"
-   ]
+   "missing": []
   },
   "7.3": {
    "complete": false,
@@ -572,6 +583,7 @@
     "linux-k3-tq-edge--arm64",
     "linux-meson-s4t7-edge--arm64",
     "linux-meson64-current--arm64",
+    "linux-mvebu-edge--armhf",
     "linux-mvebu64-edge--arm64",
     "linux-odroidu2-edge--armhf",
     "linux-odroidxu4-edge--armhf",
@@ -596,7 +608,6 @@
     "linux-uefi-x86-edge--amd64"
    ],
    "missing": [
-    "7.3--linux-mvebu-edge--armhf",
     "7.3--linux-qcs6490-edge--arm64"
    ]
   }
