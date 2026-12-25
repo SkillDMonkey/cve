@@ -1,0 +1,204 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 566ed98e48be75a76eea34745815a51ba36687a8
+X-Fasttrack-CVE: CVE-2026-143655
+X-Fasttrack-Backport: cve/CVE-2026-143655/6.12
+From: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Date: Thu, 8 Oct 2026 14:10:14 +0200
+Subject: [PATCH] drm/amdgpu: fix TLB invalidation fence handling v4
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+commit 566ed98e48be75a76eea34745815a51ba36687a8 upstream.
+
+[ Backport:
+- The TLB invalidation fence is tracked in the new vm->last_tlb_inv
+  instead of replacing the caller's update fence, so it cannot be
+  overwritten by later PDE updates: amdgpu_vm_tlb_fence_create() now
+  takes the dependency fence by value and stores the resulting fence in
+  &vm->last_tlb_inv (drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c).
+- amdgpu_vm_tlb_flush() here is chain-based and appends to the
+  vm->last_seq_flush dma_fence_chain, with no tlb_cb callback: the
+  signature and chain handling stay as they are, only the
+  amdgpu_vm_tlb_fence_create() call and the dma_resv_add_fence()
+  bookkeeping fence use vm->last_tlb_inv.
+- The last_tlb_flush to last_seq_flush rename the upstream patch
+  carries is already in effect in this series: the struct field, the
+  init, the error path and amdgpu_vm_fini() all use vm->last_seq_flush
+  with the dma_fence_chain design, so those upstream lines have no
+  counterpart here.
+- The amdgpu_gem.c hunk does not apply: amdgpu_gem_va_update_vm() is
+  void in this series and the GEM VA ioctl does not return a fence, so
+  there is nothing to merge with vm->last_tlb_inv; the DRM_ERROR line
+  it moves is already in the error path of the void function. Userspace
+  is covered by the VMID grab path, which flushes the TLB with the next
+  job when the TLB sequence changed
+  (drivers/gpu/drm/amd/amdgpu/amdgpu_ids.c).
+- The amdgpu_vm.h hunk inside amdgpu_vm_tlb_seq() has no counterpart:
+  this series reads vm->last_seq_flush under RCU and walks the chain,
+  there is no dma_fence_spinlock() in the tree.
+- The OOM fallback of amdgpu_vm_tlb_fence_create() only waits for the
+  dependency and flushes the TLB synchronously, as upstream: it no
+  longer consumes the caller's fence and replaces it with a stub, and
+  the old vm->last_tlb_inv reference is dropped when the new fence is
+  stored.
+- amdgpu_vm_fini() only drops vm->last_tlb_inv next to the
+  vm->last_seq_flush put, as upstream does; this series does not wait
+  for the RCU chain in fini.
+]
+
+After each unmap it might be necessary to invalidate the TLB to flush out
+VM changes to the HW and make it visible to executing work.
+
+We tracked that as part of the vm->last_update fence, but as pointed out
+by David it can be that this is overwritten by PDE updates when we have a
+combined unmap/map operation.
+
+In that case userspace doesn't correctly wait for the TLB invalidation to
+finish leading to all kind of problems (sq_int, page faults etc...).
+
+v2: fix ref leaking and error handling as pointed out by AI
+v3: fix inverted ! pointed out by Benjamin
+v4: fix || / && pointed out by Benjamin
+
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 892f46c7ae70969dbe0e0b88b5864df6f5582b98)
+Cc: stable@vger.kernel.org
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        | 12 ++++++----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h        |  6 +++--
+ .../gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c  | 23 ++++++++++++++-----
+ 3 files changed, 29 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 4120b3b73be2..1f1bda982359 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -825,7 +825,7 @@ uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
+  *
+  * @params: parameters for update
+  * @chain: preallocated node for the update fence
+- * @fence: optional update fence, replaced by the TLB fence for compute VMs
++ * @fence: optional update fence the TLB fence for compute VMs waits for
+  *
+  * Increments the tlb sequence to make sure that future CS execute a VM flush.
+  */
+@@ -850,11 +850,12 @@ amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
+ 
+ 	/* Prepare a TLB flush fence to be attached to PTs */
+ 	if (update && !params->unlocked && vm->is_compute_context) {
+-		amdgpu_vm_tlb_fence_create(params->adev, vm, fence);
++		amdgpu_vm_tlb_fence_create(params->adev, vm, update,
++					   &vm->last_tlb_inv);
+ 
+ 		/* Makes sure no PD/PT is freed before the flush */
+-		dma_resv_add_fence(vm->root.bo->tbo.base.resv, *fence,
+-				   DMA_RESV_USAGE_BOOKKEEP);
++		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
++				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
+ 	}
+ }
+ 
+@@ -2476,6 +2477,7 @@ int amdgpu_vm_init(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 	vm->last_update = dma_fence_get_stub();
+ 	vm->last_unlocked = dma_fence_get_stub();
+ 	RCU_INIT_POINTER(vm->last_seq_flush, dma_fence_get_stub());
++	vm->last_tlb_inv = dma_fence_get_stub();
+ 	vm->generation = amdgpu_vm_generation(adev, NULL);
+ 
+ 	mutex_init(&vm->eviction_lock);
+@@ -2520,6 +2522,7 @@ int amdgpu_vm_init(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ error_free_delayed:
+ 	dma_fence_put(vm->last_update);
+ 	dma_fence_put(rcu_dereference_protected(vm->last_seq_flush, true));
++	dma_fence_put(vm->last_tlb_inv);
+ 	dma_fence_put(vm->last_unlocked);
+ 	ttm_lru_bulk_move_fini(&adev->mman.bdev, &vm->lru_bulk_move);
+ 	amdgpu_vm_fini_entities(vm);
+@@ -2627,6 +2630,7 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
+ 	dma_fence_wait(vm->last_unlocked, false);
+ 	dma_fence_put(vm->last_unlocked);
+ 	dma_fence_put(rcu_dereference_protected(vm->last_seq_flush, true));
++	dma_fence_put(vm->last_tlb_inv);
+ 
+ 	list_for_each_entry_safe(mapping, tmp, &vm->freed, list) {
+ 		if (mapping->flags & AMDGPU_PTE_PRT_FLAG(adev) && prt_fini_needed) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+index 8a23a408bd6b..425199190f0c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -373,6 +373,7 @@ struct amdgpu_vm {
+ 	struct dma_fence __rcu	*last_seq_flush;
+ 	atomic64_t		kfd_last_flushed_seq;
+ 	uint64_t		tlb_fence_context;
++	struct dma_fence	*last_tlb_inv;
+ 
+ 	/* How many times we had to re-generate the page tables */
+ 	uint64_t		generation;
+@@ -621,7 +622,8 @@ void amdgpu_vm_update_fault_cache(struct amdgpu_device *adev,
+ 				  unsigned int vmhub);
+ uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm);
+ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
+-				 struct amdgpu_vm *vm,
+-				 struct dma_fence **fence);
++				struct amdgpu_vm *vm,
++				struct dma_fence *dep,
++				struct dma_fence **fence);
+ 
+ #endif
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
+index 8bc71d006f76..92d161b6aaf8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
+@@ -76,7 +76,19 @@ static const struct dma_fence_ops amdgpu_tlb_fence_ops = {
+ 	.get_timeline_name = amdgpu_tlb_fence_get_timeline_name
+ };
+ 
+-void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev, struct amdgpu_vm *vm,
++/**
++ * amdgpu_vm_tlb_fence_create - create a TLB invalidation fence
++ * @adev: the amdgpu device
++ * @vm: the vm to use
++ * @dep: the dependency to wait for
++ * @fence: the resulting fence
++ *
++ * Creates a TLB invalidation fence which signals when all the VMIDs assigned to
++ * the PASID of the VM are invalidated.
++ */
++void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
++				struct amdgpu_vm *vm,
++				struct dma_fence *dep,
+ 				struct dma_fence **fence)
+ {
+ 	struct amdgpu_tlb_fence *f;
+@@ -87,17 +99,15 @@ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev, struct amdgpu_vm *vm
+ 		 * We can't fail since the PDEs and PTEs are already updated, so
+ 		 * just block for the dependency and execute the TLB flush
+ 		 */
+-		if (*fence)
+-			dma_fence_wait(*fence, false);
++		if (dep)
++			dma_fence_wait(dep, false);
+ 
+ 		amdgpu_gmc_flush_gpu_tlb_pasid(adev, vm->pasid, 2, true, 0);
+-		dma_fence_put(*fence);
+-		*fence = dma_fence_get_stub();
+ 		return;
+ 	}
+ 
+ 	f->adev = adev;
+-	f->dependency = *fence;
++	f->dependency = dma_fence_get(dep);
+ 	f->pasid = vm->pasid;
+ 	INIT_WORK(&f->work, amdgpu_tlb_fence_work);
+ 	spin_lock_init(&f->lock);
+@@ -109,5 +119,6 @@ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev, struct amdgpu_vm *vm
+ 	dma_fence_get(&f->base);
+ 	schedule_work(&f->work);
+ 
++	dma_fence_put(*fence);
+ 	*fence = &f->base;
+ }

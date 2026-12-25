@@ -2,6 +2,24 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2025-71074"
+    ],
+    "kev": false,
+    "upstream": "e5bf5ee266633cb18fff6f98f0b7d59a62819eee",
+    "subject": "functionfs: fix the open/removal races",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/usb/gadget/function/f_fs.c"
+    ],
+    "prerequisites": [
+      "1544775687f0 functionfs: need to cancel ->reset_work in ->kill_sb()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2025-68226"
     ],
     "kev": false,
@@ -106,7 +124,9 @@
       "57aa3917a3b3 accel/amdxdna: Reduce log noise during process termination"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -138,7 +158,9 @@
       "07efce5a6611 accel/amdxdna: Fix command hang on suspended hardware context"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -228,7 +250,9 @@
       "c83ad8ea6b0a accel/amdxdna: Fix order of canceled mailbox messages"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -559,7 +583,9 @@
       "c8d2530791cb accel/amdxdna: Fix deadlock on debug BO command timeout"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -641,7 +667,9 @@
       "6b13cb8f48a4 accel/amdxdna: Fix runtime suspend deadlock when there is pending job"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -699,7 +727,9 @@
       "66ff5c0eee02 accel/amdxdna: fix open_ref leak and stale client pointer on dma map failure"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -763,67 +793,6 @@
       "4f7bc83b9837 bpf: verifier: Move desc->imm setup to sort_kfunc_descs_by_imm_off()",
       "4dd3a48d13a3 bpf: Add a check to make static analysers happy",
       "e40f5a6bf88a bpf: correct stack liveness for tail calls"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-139566"
-    ],
-    "kev": false,
-    "upstream": "66444f06a9fe96ac49f5c168d06aaebbfa109c9e",
-    "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/ethernet/intel/ice/ice_lib.c"
-    ],
-    "prerequisites": [
-      "c35c178fcdff ice: enforce RTNL assumption of queue NAPI manipulation",
-      "ee13aa1a2c5a ice: use netif_get_num_default_rss_queues()",
-      "b470944ee6e8 ice: remove ice_q_stats struct and use struct_group",
-      "b1c16d9cb21e ice: use u64_stats API to access pkts/bytes in dim sample",
-      "b38a418db366 ice: convert all ring stats to u64_stats_t",
-      "ad1df4f2d591 ice: dpll: Support E825-C SyncE and dynamic pin discovery",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "4128bda8fc1d ice: add Tx reference clock index handling to AN restart command",
-      "db61b199031c ice: extract __ice_vsi_free_stats()",
-      "ed3cbc4430c2 ice: extract ice_vsi_new_stat_arrays()",
-      "4425fa055c0d ice: extract ice_vsi_get_num_qs()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-139565"
-    ],
-    "kev": false,
-    "upstream": "f1c3b87896e656c1940a1dc3e2f286e000c62da8",
-    "subject": "ice: size ring stats arrays from the final queue count",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/ethernet/intel/ice/ice_lib.c"
-    ],
-    "prerequisites": [
-      "c35c178fcdff ice: enforce RTNL assumption of queue NAPI manipulation",
-      "ee13aa1a2c5a ice: use netif_get_num_default_rss_queues()",
-      "b470944ee6e8 ice: remove ice_q_stats struct and use struct_group",
-      "b1c16d9cb21e ice: use u64_stats API to access pkts/bytes in dim sample",
-      "b38a418db366 ice: convert all ring stats to u64_stats_t",
-      "ad1df4f2d591 ice: dpll: Support E825-C SyncE and dynamic pin discovery",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "4128bda8fc1d ice: add Tx reference clock index handling to AN restart command",
-      "db61b199031c ice: extract __ice_vsi_free_stats()",
-      "ed3cbc4430c2 ice: extract ice_vsi_new_stat_arrays()",
-      "4425fa055c0d ice: extract ice_vsi_get_num_qs()",
-      "66444f06a9fe ice: rebuild ring stats arrays instead of reallocating them in place"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -900,45 +869,9 @@
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-139455"
-    ],
-    "kev": false,
-    "upstream": "b72a03ebd9586d59992ecaa6ceed11ea96835734",
-    "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/cxl/core/core.h",
-      "drivers/cxl/core/pci.c",
-      "drivers/cxl/core/port.c",
-      "drivers/cxl/core/ras_rch.c",
-      "drivers/cxl/cxl.h",
-      "drivers/cxl/mem.c",
-      "drivers/cxl/pci.c"
-    ],
-    "prerequisites": [
-      "3f5b8f7f34f6 cxl/port: Remove devm_cxl_port_enumerate_dports()",
-      "952e9057e66c cxl/pci: replace use of system_wq with system_percpu_wq",
-      "b78b9e7b7979 cxl/region: Refactor address translation funcs for testing",
-      "4fe516d2ad1a cxl/acpi: Make the XOR calculations available for testing",
-      "2230c4bdc412 cxl: Add handling of locked CXL decoder",
-      "6123133ee90f cxl: Simplify cxl_rd_ops allocation and handling",
-      "1f1cb7f0c255 cxl/mem: Arrange for always-synchronous memdev attach",
-      "ae201a009236 cxl/port: Arrange for always synchronous endpoint attach",
-      "f2546eba53bb cxl/mem: Drop @host argument to devm_cxl_add_memdev()",
-      "29317f8dc6ed cxl/mem: Introduce cxl_memdev_attach for CXL-dependent operation",
-      "6612bd9ff0b1 PCI: Update CXL DVSEC definitions",
-      "f953b7d5e19a cxl/mem: Clarify @host for devm_cxl_add_nvdimm()",
-      "9a8920ca8ebf cxl: Update RAS handler interfaces to also support CXL Ports",
-      "4dd05f02f1d6 cxl/pci: Remove outdated FIXME comment and BUILD_BUG_ON",
-      "ef1df6cf6978 cxl/port: Map Port RAS registers"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): rust/kernel/irq/request.rs: not compiled or included"
   },
   {
     "series": "6.18",
@@ -970,7 +903,9 @@
       "66ff5c0eee02 accel/amdxdna: fix open_ref leak and stale client pointer on dma map failure"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -1028,7 +963,9 @@
       "6a5f427bee12 vfio/pci: Remove the core dependency on driver data"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -1196,78 +1133,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-142815"
-    ],
-    "kev": false,
-    "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
-    "subject": "ksmbd: track delivery of queued TCP writes",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/connection.c",
-      "fs/smb/server/connection.h",
-      "fs/smb/server/transport_tcp.c"
-    ],
-    "prerequisites": [
-      "b38f99c1217a ksmbd: add procfs interface for runtime monitoring and statistics",
-      "8f7df60fe063 ksmbd: fix non-IPv6 build",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "98bdc5fda9cc smb: server: remove unused ksmbd_transport_ops.prepare()",
-      "649c47559a37 smb: server: no longer use smbdirect_socket_set_custom_workqueue()",
-      "6fd7dd4e44d7 ksmbd: fix kernel-doc warnings from ksmbd_conn_get/put()",
-      "a08de24c2b85 ksmbd: negotiate and decode SMB2 compression",
-      "ab88cb66cb00 ksmbd: apply the pre-authentication PDU limit when decompressing",
-      "0977715850ac smb/server: introduce struct ksmbd_transport_write",
-      "49f6a485868e smb/server: use MSG_EOR for async interim response",
-      "8f1b796ff113 ksmbd: add AAPL kAAPL_SERVER_QUERY create context support",
-      "9907ed8457af ksmbd: add AAPL READDIR_ATTR V2 support",
-      "1f7dd03a88a8 ksmbd: fix malformed procfs status output",
-      "fe4dc5987d7d ksmbd: expose connection runtime state in procfs",
-      "fd8c97d7c1cc ksmbd: implement the command sequence window"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-142814"
-    ],
-    "kev": false,
-    "upstream": "14ad1f21fbf05179116dd6ef4ab3b6556478fa50",
-    "subject": "ksmbd: retry break notifications on another connection",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/ksmbd_work.c",
-      "fs/smb/server/ksmbd_work.h",
-      "fs/smb/server/mgmt/user_session.c",
-      "fs/smb/server/mgmt/user_session.h",
-      "fs/smb/server/oplock.c",
-      "fs/smb/server/oplock.h",
-      "fs/smb/server/vfs_cache.c"
-    ],
-    "prerequisites": [
-      "b38f99c1217a ksmbd: add procfs interface for runtime monitoring and statistics",
-      "0080608706b3 ksmbd: fix missing chann_lock while iterating session channel list",
-      "8f7df60fe063 ksmbd: fix non-IPv6 build",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "40955015fae4 ksmbd: fix use-after-free in proc_show_files due to early rcu_read_unlock",
-      "904901561e61 ksmbd: fix null pointer dereference in proc_show_files()",
-      "2f15dcd0d4b5 ksmbd: release ksmbd_inode ref via ksmbd_inode_put on lookup paths",
-      "08f641e2e2e0 ksmbd: compress SMB2 READ responses",
-      "0fa8abc6ab6d ksmbd: clean up lease response flags and directory leases",
-      "079927f5fda5 ksmbd: share SMB2 lease state across opens",
-      "890825ed5c42 ksmbd: compute lease break-in-progress flag on response",
-      "7efb3f2458a8 ksmbd: chain pending lease breaks before waking waiters",
-      "752bbd323e77 ksmbd: do not wait for RH lease break ack on overwrite",
-      "dc2264a9efe7 ksmbd: honor SMB2 v2 lease epochs",
-      "2145945feb2c ksmbd: route v2 lease breaks on the client lease channel"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-139204"
     ],
     "kev": false,
@@ -1329,38 +1194,6 @@
       "07009df6494d drm/amdgpu: Introduce SRIOV critical regions v2 during VF init",
       "f18719ef4bb7 drm/amdgpu: Convert amdgpu userqueue management from IDR to XArray",
       "f44aad39b662 drm/amdgpu: Use DC by default for Bonaire"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.18",
-    "cves": [
-      "CVE-2026-143367"
-    ],
-    "kev": false,
-    "upstream": "91068ed2d3ee0713d7566c7977b995f8a0936bea",
-    "subject": "bpf, x86: Fix bpf_throw() in a prog with a private stack",
-    "verdict": "needs-backport",
-    "files": [
-      "arch/x86/net/bpf_jit_comp.c"
-    ],
-    "prerequisites": [
-      "b4ce5923e780 bpf, x86: add new map type: instructions array",
-      "5bef46ac9c57 bpf, x86: allow indirect jumps to r8...r15",
-      "493d9e0d6083 bpf, x86: add support for indirect jumps",
-      "47c9214dcbea bpf: fix the usage of BPF_TRAMP_F_SKIP_FRAME",
-      "373f2f44c300 bpf,x86: adjust the \"jmp\" mode for bpf trampoline",
-      "ae4a3160d19c bpf: specify the old and new poke_type for bpf_arch_text_poke",
-      "ca45c84afb8c bpf: Add bpf_has_frame_pointer()",
-      "e09f6be4a355 x86/bpf: Avoid emitting LOCK prefix for XCHG atomic ops",
-      "37c7ba1b39c4 bpf,x86: introduce emit_store_stack_imm64() for trampoline",
-      "98770bd4e6df bpf,x86: add fsession support for x86_64",
-      "8798902f2b8b bpf: Add bpf_jit_supports_fsession()",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "d3e945223e01 bpf: Move constants blinding out of arch-specific JITs",
-      "d9ef13f72711 bpf: Pass bpf_verifier_env to JIT"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -1974,7 +1807,9 @@
       "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -3032,6 +2867,38 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-43115"
+    ],
+    "kev": false,
+    "upstream": "a6fc88b22bc8d12ad52e8412c667ec0f5bf055af",
+    "subject": "srcu: Use irq_work to start GP in tiny SRCU",
+    "verdict": "needs-backport",
+    "files": [
+      "include/linux/srcutiny.h",
+      "kernel/rcu/srcutiny.c"
+    ],
+    "prerequisites": [
+      "9407f5c3ec10 srcu: Unconditionally record srcu_read_lock_lite() in ->srcu_reader_flavor",
+      "4dca1af414fb rcu: rename PREEMPT_AUTO to PREEMPT_LAZY",
+      "da2ac5623716 srcu: Make Tiny SRCU able to operate in preemptible kernels",
+      "780818a68132 srcu: Rename srcu_check_read_flavor_lite() to srcu_check_read_flavor_force()",
+      "443971156ceb srcu: Move SRCU Tree/Tiny definitions from srcu.h",
+      "c4020620528e srcu: Add SRCU-fast readers",
+      "623baa01d5b4 srcu: Remove SRCU-lite implementation",
+      "e6a43aeb7185 srcu/tiny: Remove preempt_disable/enable() in srcu_gp_start_if_needed()",
+      "58ac42f27805 srcu: Permit Tiny SRCU srcu_read_unlock() with interrupts disabled",
+      "34dc27f02cb3 srcu: Create an srcu_expedite_current() function",
+      "ee90848499b1 srcu: Create a DEFINE_SRCU_FAST()",
+      "ac51c40c2c14 srcu: Make SRCU-fast readers enforce use of SRCU-fast definition/init",
+      "d3f52f53a562 srcu: Create an SRCU-fast-updown API",
+      "f0b7ce22d718 srcu: Support Clang's context analysis"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-31742"
     ],
     "kev": false,
@@ -3820,6 +3687,40 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-93216"
+    ],
+    "kev": false,
+    "upstream": "90f095b816e25c6a9e4446d299bac5007fdcb3df",
+    "subject": "mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()",
+    "verdict": "needs-backport",
+    "files": [
+      "mm/page_owner.c"
+    ],
+    "prerequisites": [
+      "8c57b687e833 mm, bpf: Introduce free_pages_nolock()",
+      "4996fc547f5b mm: let _folio_nr_pages overlay memcg_data in first tail page",
+      "3a812bed3d32 mm: page_owner: use new iteration API",
+      "2aad4edf6e10 mm: rename try_alloc_pages() to alloc_pages_nolock()",
+      "9989db9f2305 mm/page_owner: convert set_page_owner_migrate_reason() to folios",
+      "c83aab85e181 mm: don't spin in add_stack_record when gfp flags don't allow",
+      "156c0c5d1463 mm/page_owner: introduce struct stack_print_ctx",
+      "5c8ca473d5cb mm/page_owner: add struct stack_print_ctx.flags",
+      "3b52b9e31a86 mm/page_owner: add debugfs file 'show_handles'",
+      "5513cfbcf4da mm/page_owner: add debugfs file 'show_stacks_handles'",
+      "9686080d627a mm/page_owner: rename proc-prefixed variables for clarity",
+      "ca30ac479e6c mm/page_owner: simplify zone iteration logic in init_early_allocated_pages()",
+      "82d7e59ea707 cgroup: switch to css_is_online() helper",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "781b0e74748f mm/page_owner: fix %pGp format specifier argument type"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (11 configs): mm/page_owner.c: not compiled or included"
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-89826"
     ],
     "kev": false,
@@ -4219,70 +4120,6 @@
       "5de0219a9bb9 netfs: Fix setting NETFS_RREQ_ALL_QUEUED to be after all subreqs queued",
       "f298e3765528 netfs: Fix collection of results during pause when collection offloaded",
       "15e9aaf9fc49 netfs: Fix rolling_buffer_load_from_ra() to not clear mark bits"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139738"
-    ],
-    "kev": false,
-    "upstream": "4de5a8a0edddc453f1a4c93b6d9f09013a23b72e",
-    "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c"
-    ],
-    "prerequisites": [
-      "8527d81ee622 wifi: ath12k: Move arch specific tx APIs to wifi7 directory",
-      "a45d0e81b242 wifi: ath12k: Move ath12k_dp_tx and related APIs to wifi7 directory",
-      "972f34d54015 wifi: ath12k: Change the API prefixes to ath12k_wifi7 in tx/rx",
-      "3a52762b539f wifi: ath12k: Convert ath12k_dp member in ath12k_base to pointer",
-      "af66c7640cf9 wifi: ath12k: Refactor ath12k_vif structure",
-      "9e0ee04f818f wifi: ath12k: Refactor data path pdev struct",
-      "369cb192c2ec wifi: ath12k: Initialize hal_ops through hal_init",
-      "1c1d4b491d20 wifi: ath12k: Move wbm_rbm_map to hw specific hal files",
-      "2bb41934527d wifi: ath12k: Segregate the common and wifi7 specific structures",
-      "9e0b56a33384 wifi: ath12k: Rename ath12k_peer to ath12k_dp_link_peer",
-      "0cafe8cc8566 wifi: ath12k: Move ath12k_dp_link_peer list from ath12k_base to ath12k_dp",
-      "11157e0910fd wifi: ath12k: Use ath12k_dp_peer in per packet Tx & Rx paths",
-      "775fe5acc18d wifi: ath12k: Move DP device stats to ath12k_dp",
-      "35fcf4fa196c wifi: ath12k: Move DP specific link stats to DP link peer",
-      "c26f294fef2a wifi: ath12k: Move ieee80211_ops callback to the arch specific module"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-142930"
-    ],
-    "kev": false,
-    "upstream": "6c40719489c8d799798989b15bc07b0700c132f8",
-    "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c"
-    ],
-    "prerequisites": [
-      "8527d81ee622 wifi: ath12k: Move arch specific tx APIs to wifi7 directory",
-      "a45d0e81b242 wifi: ath12k: Move ath12k_dp_tx and related APIs to wifi7 directory",
-      "972f34d54015 wifi: ath12k: Change the API prefixes to ath12k_wifi7 in tx/rx",
-      "3a52762b539f wifi: ath12k: Convert ath12k_dp member in ath12k_base to pointer",
-      "af66c7640cf9 wifi: ath12k: Refactor ath12k_vif structure",
-      "9e0ee04f818f wifi: ath12k: Refactor data path pdev struct",
-      "369cb192c2ec wifi: ath12k: Initialize hal_ops through hal_init",
-      "1c1d4b491d20 wifi: ath12k: Move wbm_rbm_map to hw specific hal files",
-      "2bb41934527d wifi: ath12k: Segregate the common and wifi7 specific structures",
-      "9e0b56a33384 wifi: ath12k: Rename ath12k_peer to ath12k_dp_link_peer",
-      "0cafe8cc8566 wifi: ath12k: Move ath12k_dp_link_peer list from ath12k_base to ath12k_dp",
-      "11157e0910fd wifi: ath12k: Use ath12k_dp_peer in per packet Tx & Rx paths",
-      "775fe5acc18d wifi: ath12k: Move DP device stats to ath12k_dp",
-      "35fcf4fa196c wifi: ath12k: Move DP specific link stats to DP link peer",
-      "c26f294fef2a wifi: ath12k: Move ieee80211_ops callback to the arch specific module"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -4714,38 +4551,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-139565"
-    ],
-    "kev": false,
-    "upstream": "f1c3b87896e656c1940a1dc3e2f286e000c62da8",
-    "subject": "ice: size ring stats arrays from the final queue count",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/ethernet/intel/ice/ice_lib.c"
-    ],
-    "prerequisites": [
-      "492a044508ad ice: Add support for persistent NAPI config",
-      "1de25c6b984d ice: support FW Recovery Mode",
-      "ad61cd9c67ad ice: get rid of num_lan_msix field",
-      "87181cd6985f ice: enable_rdma devlink param",
-      "e2c6737e6e82 ice: Don't check device type when checking GNSS presence",
-      "7c1178a9df58 ice: support Rx timestamp on flex descriptor",
-      "30b78ba3d4fe ice: clear NAPI's IRQ numbers in ice_vsi_clear_napi_queues()",
-      "4063af296762 ice: use napi's irq affinity and rmap IRQ notifiers",
-      "905d1a220e8d ice: Add E830 checksum offload support",
-      "4d5a1c4e6d49 ice: do not add LLDP-specific filter if not necessary",
-      "2296345416b0 ice: receive LLDP on trusted VFs",
-      "78b2d9908b42 net: intel: rename 'hena' to 'hashcfg' for clarity",
-      "dc5e7a3513ef ice: add a separate Rx handler for flow director commands",
-      "4f98ac2d8e53 ice: move ice_vsi_update_l2tsel to ice_lib.c",
-      "fdb7f139864a ice, libie: move generic adminq descriptors to lib"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-98839"
     ],
     "kev": false,
@@ -4793,31 +4598,6 @@
       "3104138517fc mm: make vma cache SLAB_TYPESAFE_BY_RCU",
       "0c555a3c1bc9 mm,procfs: allow read-only remote mm access under CAP_PERFMON",
       "6af8cb80d3a9 mm/rmap: basic MM owner tracking for large folios (!hugetlb)"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139555"
-    ],
-    "kev": false,
-    "upstream": "98421ba5925fd95db714727f7ae82e87e571979b",
-    "subject": "soundwire: debugfs: replace writable string helper",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/soundwire/debugfs.c"
-    ],
-    "prerequisites": [
-      "836c8a2edb96 soundwire: Use str_enable_disable-like helpers",
-      "bb5cb09eedce soundwire: debugfs: add interface for BPT/BRA transfers",
-      "06f77ff9d852 soundwire: debugfs: move debug statement outside of error handling",
-      "8b63fee9f623 soundwire: debugfs: add SCP_SDCA_IntStatX and SCP_SDCA_IntMaskX registers",
-      "fdfa1960eee7 soundwire: introduce BPT section",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "995832b2cebe Replace <linux/mod_devicetable.h> by more specific <linux/device-id/*.h> (c files)"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -4916,142 +4696,6 @@
       "e4588c25c9d1 compiler-context-analysis: Remove __cond_lock() function-like helper",
       "06c4dfa3ced6 mm: change to return bool for ptep_clear_flush_young()/clear_flush_young_ptes()",
       "2d46a3974721 mm: change to return bool for pmdp_clear_flush_young()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139453"
-    ],
-    "kev": false,
-    "upstream": "f3607b6952ca9a5638eeef4f301daa7933ce24b1",
-    "subject": "ALSA: hda: Stop unsol events and jack polling before codec unbind",
-    "verdict": "needs-backport",
-    "files": [
-      "include/sound/hdaudio.h",
-      "sound/hda/common/bind.c",
-      "sound/hda/core/bus.c"
-    ],
-    "prerequisites": [
-      "845b997761a4 ALSA: hda: Remove unused snd_hdac_stream_get_spbmaxfifo",
-      "ed677858d4fe ALSA: hda: Move widget capability macros into hdaudio.h",
-      "b2660d1ebde1 ALSA: hda: Move HD-audio core stuff into sound/hda/core",
-      "05be28fe8521 ALSA: hda: Move common codec driver into sound/hda/common directory",
-      "6bf917e9aacc ALSA: hda: Introduce hda_codec_driver ops",
-      "cabaf5908e58 ALSA: hda: Drop old codec binding method",
-      "691351de3168 ALSA: hda: Drop superfluous driver->ops NULL checks",
-      "a23160c87986 ALSA: hda: Use auto cleanup macros for DSP loader locks",
-      "0a930d8732fc ALSA: hda/core: Use guard() for mutex locks",
-      "a4f2fa516e83 ALSA: hda/core: add addr_offset field for bus address translation",
-      "53af356c45b2 ALSA: hda: Use the new helper for PCM instance refcount",
-      "4e38ddd96b52 ALSA: hda/core: Add include defining struct hda_device_id",
-      "3109ede2c311 ALSA: hda: Fix struct hdac_bus documentation",
-      "eb6237f64909 ALSA: hda: Discard pm_runtime_put_autosuspend() return value"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139455"
-    ],
-    "kev": false,
-    "upstream": "b72a03ebd9586d59992ecaa6ceed11ea96835734",
-    "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/cxl/core/core.h",
-      "drivers/cxl/core/pci.c",
-      "drivers/cxl/core/port.c",
-      "drivers/cxl/core/ras_rch.c",
-      "drivers/cxl/cxl.h",
-      "drivers/cxl/mem.c",
-      "drivers/cxl/pci.c"
-    ],
-    "prerequisites": [
-      "7a01213d6c18 cxl/core/regs: Add rcd_pcie_cap initialization",
-      "c5eaec79fa43 cxl/pci: Add sysfs attribute for CXL 1.1 device link status",
-      "0f6f0d687adc cxl/pci: Delay event buffer allocation",
-      "cdd30ebb1b9f module: Convert symbol namespace to string literal",
-      "09ceba3a9345 cxl/pci: Check dport->regs.rcd_pcie_cap availability before accessing",
-      "2f84d072bdcb cxl/pci: Add CXL Type 1/2 support to cxl_dvsec_rr_decode()",
-      "f1e8bf56320a driver core: Constify API device_find_child() and adapt for various usages",
-      "6a6fef929d28 cxl/pmem: Remove is_cxl_nvdimm_bridge()",
-      "448a60e85ae2 cxl/core/regs: Refactor out functions to count regblocks of given type",
-      "188e9529a606 cxl: Remove the CXL_DECODER_MIXED mistake",
-      "d77ca6c2b525 cxl: Introduce to_{ram,pmem}_{res,perf}() helpers",
-      "8e4c411c533f cxl: Introduce 'struct cxl_dpa_partition' and 'struct cxl_range_info'",
-      "be5cbd084027 cxl: Kill enum cxl_decoder_mode",
-      "f0e6a2329bf9 cxl: Add Get Supported Features command for kernel usage",
-      "5e5ac21f629d cxl/mbox: Add GET_FEATURE mailbox command"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139454"
-    ],
-    "kev": false,
-    "upstream": "bcda00c78d075340fe30cb6c980507fac711e7d1",
-    "subject": "cxl/port: Attach endpoints to a dport under the lock that pins it",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/cxl/core/port.c"
-    ],
-    "prerequisites": [
-      "cdd30ebb1b9f module: Convert symbol namespace to string literal",
-      "be5cbd084027 cxl: Kill enum cxl_decoder_mode",
-      "36f257e3b0ba acpi/ghes, cxl/pci: Process CXL CPER Protocol Errors",
-      "eeba74747a66 cxl/core: Use guard() to replace open-coded down_read/write()",
-      "a52b6a2c1c99 cxl/pci: Support Global Persistent Flush (GPF)",
-      "87d2de042c60 cxl/core: Fix caching dport GPF DVSEC issue",
-      "99ff9060b2c9 cxl: Introduce parent_port_of() helper",
-      "74bf125abd87 cxl/port: Replace put_cxl_root() by a cleanup helper",
-      "ac0fe6a57317 cxl: make cxl_bus_type constant",
-      "b3a88225519c cxl/region: Consolidate cxl_decoder_kill_region() and cxl_region_detach()",
-      "d03fcf50ba56 cxl: Convert to ACQUIRE() for conditional rwsem locking",
-      "524b2b76f365 cxl: Move hpa_to_spa callback to a new root decoder ops structure",
-      "4fde89539a18 cxl: Add helper to detect top of CXL device topology",
-      "8330671c57c7 cxl: Add helper to delete dport",
-      "4f06d81e7c6a cxl: Defer dport allocation for switch ports"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-139452"
-    ],
-    "kev": false,
-    "upstream": "7a78c18bffc6e09016720681d791b799feb61783",
-    "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/hda/common/bind.c",
-      "sound/hda/common/codec.c"
-    ],
-    "prerequisites": [
-      "05be28fe8521 ALSA: hda: Move common codec driver into sound/hda/common directory",
-      "6bf917e9aacc ALSA: hda: Introduce hda_codec_driver ops",
-      "cabaf5908e58 ALSA: hda: Drop old codec binding method",
-      "691351de3168 ALSA: hda: Drop superfluous driver->ops NULL checks",
-      "0c8e393941d2 ALSA: hda: Return the codec init error properly at snd_hda_codec_build_controls()",
-      "0bdbce25855f ALSA: hda: Use safer strscpy() instead of strcpy()",
-      "113e9a284d43 ALSA: hda: Improve local variable data type in snd_hda_get_num_devices()",
-      "c308bb4190a8 ALSA: hda: Use min() to simplify snd_hda_get_devices()",
-      "8dad6b3dac27 ALSA: hda/common: Use cleanup macros for PM controls",
-      "62dd3851d245 ALSA: hda/common: Use guard() for mutex locks",
-      "b0550d4c2dd8 ALSA: hda/common: Use auto cleanup for temporary buffers",
-      "3cafe1631776 ALSA: hda/common: Use guard() for spinlocks",
-      "04c654624f41 ALSA: hda: Relax __free() variable declarations",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -5466,78 +5110,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-142815"
-    ],
-    "kev": false,
-    "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
-    "subject": "ksmbd: track delivery of queued TCP writes",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/connection.c",
-      "fs/smb/server/connection.h",
-      "fs/smb/server/transport_tcp.c"
-    ],
-    "prerequisites": [
-      "db5f8243067f ksmbd: add debug print for pending request during server shutdown",
-      "935b67675a9f net: make sk->sk_rcvtimeo lockless",
-      "e7de2c4521ce smb: server: make use of common smbdirect.h",
-      "5da92a251e41 ksmbd: make ksmbd thread names distinct by client IP",
-      "67478857817b ksmbd: add an error print when maximum IP connections limit is reached",
-      "0e50474fa514 net: Convert proto_ops bind() callbacks to use sockaddr_unsized",
-      "3316a8fc840d ksmbd: server: avoid busy polling in accept loop",
-      "b38f99c1217a ksmbd: add procfs interface for runtime monitoring and statistics",
-      "8f7df60fe063 ksmbd: fix non-IPv6 build",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "98bdc5fda9cc smb: server: remove unused ksmbd_transport_ops.prepare()",
-      "649c47559a37 smb: server: no longer use smbdirect_socket_set_custom_workqueue()",
-      "6fd7dd4e44d7 ksmbd: fix kernel-doc warnings from ksmbd_conn_get/put()",
-      "a08de24c2b85 ksmbd: negotiate and decode SMB2 compression",
-      "ab88cb66cb00 ksmbd: apply the pre-authentication PDU limit when decompressing"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-142814"
-    ],
-    "kev": false,
-    "upstream": "14ad1f21fbf05179116dd6ef4ab3b6556478fa50",
-    "subject": "ksmbd: retry break notifications on another connection",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/ksmbd_work.c",
-      "fs/smb/server/ksmbd_work.h",
-      "fs/smb/server/mgmt/user_session.c",
-      "fs/smb/server/mgmt/user_session.h",
-      "fs/smb/server/oplock.c",
-      "fs/smb/server/oplock.h",
-      "fs/smb/server/vfs_cache.c"
-    ],
-    "prerequisites": [
-      "69635d7f4b34 fs: WQ_PERCPU added to alloc_workqueue users",
-      "e28c5bc45640 ksmbd: increase session and share hash table bits",
-      "b38f99c1217a ksmbd: add procfs interface for runtime monitoring and statistics",
-      "0080608706b3 ksmbd: fix missing chann_lock while iterating session channel list",
-      "31b9028c77dc ksmbd: convert tree_conns_lock to rw_semaphore",
-      "8f7df60fe063 ksmbd: fix non-IPv6 build",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "40955015fae4 ksmbd: fix use-after-free in proc_show_files due to early rcu_read_unlock",
-      "904901561e61 ksmbd: fix null pointer dereference in proc_show_files()",
-      "2f15dcd0d4b5 ksmbd: release ksmbd_inode ref via ksmbd_inode_put on lookup paths",
-      "08f641e2e2e0 ksmbd: compress SMB2 READ responses",
-      "0fa8abc6ab6d ksmbd: clean up lease response flags and directory leases",
-      "079927f5fda5 ksmbd: share SMB2 lease state across opens",
-      "890825ed5c42 ksmbd: compute lease break-in-progress flag on response",
-      "7efb3f2458a8 ksmbd: chain pending lease breaks before waking waiters"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-139226"
     ],
     "kev": false,
@@ -5747,38 +5319,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-143279"
-    ],
-    "kev": false,
-    "upstream": "e6f50e602e373583423654ec000cad8b8d08f7bc",
-    "subject": "cpufreq: Hold the policy write lock when changing boost state",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/cpufreq/cpufreq.c"
-    ],
-    "prerequisites": [
-      "8d5459f1a7f0 cpufreq: use proper units for frequency",
-      "ebeeee390b6a PM: EM: Move sched domains rebuild function from schedutil to EM",
-      "f994c1cb6c43 cpufreq: Use str_enable_disable()-like helpers",
-      "1608f0230510 cpufreq: Fix re-boost issue after hotplugging a CPU",
-      "dd016f379ebc cpufreq: Introduce a more generic way to set default per-policy boost flag",
-      "0813fd2e14ca cpufreq: prevent NULL dereference in cpufreq_online()",
-      "4ba6d37ccca1 cpufreq: Use str_enable_disable() helper",
-      "dc47f23f1df6 cpufreq: Always create freq-table related sysfs file",
-      "38bcdb635ac6 cpufreq: Stop checking for duplicate available/boost freq attributes",
-      "9a23eb8b2b5d cpufreq: Export cpufreq_boost_set_sw()",
-      "691b32127812 cpufreq: Restrict enabling boost on policies with no boost frequencies",
-      "0322f3e89b4e cpufreq: Remove cpufreq_enable_boost_support()",
-      "38e480d4fcac cpufreq: Allow arch_freq_get_on_cpu to return an error",
-      "fbb4a4759b54 cpufreq: Introduce an optional cpuinfo_avg_freq sysfs entry",
-      "9a74bfdfd07f cpufreq: Use locking guard and __free() in cpufreq_update_policy()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-157687"
     ],
     "kev": false,
@@ -5802,32 +5342,6 @@
       "a5b9a226e432 arm64: dts: qcom: agatti: Flatten the USB node",
       "9f06fcd862b5 arm64: dts: qcom: Correct white-space style",
       "3fbf3b85bf86 arm64: dts: qcom: agatti: Add memory-region for audio PD"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-143233"
-    ],
-    "kev": false,
-    "upstream": "94ae1259175f566ed5a33f37b09b6f32a1b2d8af",
-    "subject": "xsk: fix list corruption in xsk_buff_add_frag()",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/xdp_sock_drv.h"
-    ],
-    "prerequisites": [
-      "51205f841a49 xsk: make xsk_buff_add_frag() really add the frag via __xdp_buff_add_frag()",
-      "5ef44b3cb43b xsk: Bring back busy polling support",
-      "23d9324a27a4 xsk: add helper to get &xdp_desc's DMA and meta pointer in one go",
-      "ca4419f15abd xsk: Add launch time hardware offload support to XDP Tx metadata",
-      "dea1526fbafb bpf: Allow bpf_xdp_shrink_data to shrink a frag from head and tail",
-      "24ab8efb9aea xsk: Move NETDEV_XDP_ACT_ZC into generic header",
-      "439ce2dddf3d xsk: validate launch-time metadata size",
-      "ddd0d6c5bfe2 xsk: move xsk_tx_metadata_request() to xdp_sock_drv.h",
-      "849b1664dbda xsk: validate metadata when processing requests"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -6003,41 +5517,6 @@
   {
     "series": "6.12",
     "cves": [
-      "CVE-2026-143655"
-    ],
-    "kev": false,
-    "upstream": "566ed98e48be75a76eea34745815a51ba36687a8",
-    "subject": "drm/amdgpu: fix TLB invalidation fence handling v4",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h",
-      "drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c"
-    ],
-    "prerequisites": [
-      "04bdba46542c drm/amdgpu: Use drm_print_memory_stats helper from fdinfo",
-      "fdee0872a29f drm/amdgpu: stop tracking visible memory stats",
-      "bc566781845b drm/amdgpu: stop syncing PRT map operations",
-      "74ef9527bd87 drm/amdgpu: track bo memory stats at runtime",
-      "6c9c97387be1 drm/amdgpu: Remove unnecessary NULL check",
-      "10e08943caed drm/amdkfd: Fix pasid value leak",
-      "b7fbcd77bb46 drm/amdgpu: rework how the cleaner shader is emitted v3",
-      "02ba7543f261 drm/amdgpu: add cleaner shader trace point",
-      "70773bef4e09 drm/amdgpu: update userqueue BOs and PDs",
-      "38c67ec9aa4b drm/amdgpu: Add input fence to sync bo map/unmap",
-      "5f2f78314c5c Revert \"drm/amdgpu: don't allow userspace to create a doorbell BO\"",
-      "fb796c308767 drm/amdgpu: add gfx eviction fence helpers",
-      "31f7efcdca4d drm/amdgpu: enable eviction fence",
-      "8639d2f5ca27 drm/amdgpu: fix call to amdgpu_eviction_fence_detach",
-      "ad6c120f6888 drm/amdgpu: fix the memleak caused by fence not released"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
       "CVE-2026-143400"
     ],
     "kev": false,
@@ -6063,39 +5542,6 @@
       "e13b6da7045f virtio-net: tweak for better TX performance in NAPI mode",
       "f02f2a1fe564 virtio_net: simplify virtnet_set_affinity()",
       "2af5adf962d4 virtio-net: Refactor napi_enable paths"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-143574"
-    ],
-    "kev": false,
-    "upstream": "5367e14e92bbb0779612d36cce7c6e95d3bc5e68",
-    "subject": "ipvs: wait grace period before reusing destinations",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/ip_vs.h",
-      "net/netfilter/ipvs/ip_vs_ctl.c"
-    ],
-    "prerequisites": [
-      "a885a6b2d37e net: convert to nla_get_*_default()",
-      "8fa7292fee5c treewide: Switch/rename to timer_delete[_sync]()",
-      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
-      "c0a23bbc98e9 ipvs: Fix estimator kthreads preferred affinity",
-      "c940be4c7c75 net: Remove KMSG_COMPONENT macro",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "74455a5b4326 ipvs: make ip_vs_svc_table and ip_vs_svc_fwm_table per netns",
-      "3de0ec2873ea ipvs: some service readers can use RCU",
-      "b24ae1a387e4 ipvs: use single svc table",
-      "40fb72209fd8 ipvs: do not keep dest_dst after dest is removed",
-      "c59bd9e62e06 ipvs: use more counters to avoid service lookups",
-      "09b71fb45946 ipvs: no_cport and dropentry counters can be per-net",
-      "b655388111cf ipvs: add resizable hash tables",
-      "840aac3d900d ipvs: use resizable hash table for services"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -8200,6 +7646,40 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2024-50282"
+    ],
+    "kev": false,
+    "upstream": "4d75b9468021c73108b4439794d69e892b1d24e3",
+    "subject": "drm/amdgpu: add missing size check in amdgpu_debugfs_gprwave_read()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c"
+    ],
+    "prerequisites": [
+      "cd3a8a596214 drm/ttm: remove ttm_bo_(un)lock_delayed_workqueue",
+      "d51ac6d0a23c drm/amdgpu: add xcc index argument to select_sh_se function v2",
+      "8fa76350587b drm/amd/amdgpu: Fix style problems in amdgpu_debugfs.c",
+      "553f973a0d7b drm/amd/amdgpu: Update debugfs for XCC support (v3)",
+      "109b4d8cfe42 drm/amdgpu: remove unnecessary (void*) conversions",
+      "9c9d501b28a0 drm/amd/amdgpu: Fix up locking etc in amdgpu_debugfs_gprwave_ioctl()",
+      "8ed49dd1d3a7 drm/amdgpu: Add RLCG interface driver implementation for gfx v9.4.3 (v3)",
+      "ad19c200b1f7 drm/amdgpu: Fix style issues in amdgpu_debugfs.c",
+      "2d6a2a28cdea drm/amdgpu: Encapsulate all device reset info",
+      "35963cf2cd25 drm/sched: Add drm_sched_wqueue_* helpers",
+      "b2662d4cc4ce drm/amdgpu: SW part of MES event log enablement",
+      "5eb8094a9b05 drm/amdgpu: Add register read/write debugfs support for AID's",
+      "9749c8684345 drm/amdgpu: Fix the warning info in mode1 reset",
+      "ea686fef5489 drm/amdgpu: fix the warning about the expression (int)size - len",
+      "98a2e3a0d155 drm/amdgpu/umsch: add support to capture fw debug log"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2024-56775"
     ],
     "kev": false,
@@ -9924,7 +9404,7 @@
       "ae220766d87c block: remove the unused mode argument to ->release"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## drivers/md/md.c\ndrivers/md/md.c:4239:15: error: implicit declaration of function \u2018mddev_suspend_and_lock\u2019 [-Wimplicit-function-declaration]\ndrivers/md/md.c:4264:9: error: implicit declaration of function \u2018mddev_unlock_and_resume\u2019 [-Wimplicit-function-declaration]"
+    "build_log": "## drivers/md/md.c\ndrivers/md/md.c:4253:15: error: implicit declaration of function \u2018mddev_suspend_and_lock\u2019 [-Wimplicit-function-declaration]\ndrivers/md/md.c:4278:9: error: implicit declaration of function \u2018mddev_unlock_and_resume\u2019 [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.1",
@@ -9992,6 +9472,70 @@
     "build_log": "",
     "priority": "low",
     "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/block/ublk_drv.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-45858"
+    ],
+    "kev": false,
+    "upstream": "1bf6974822d1dba86cf11b5f05498581cf3488a2",
+    "subject": "ext4: don't zero the entire extent if EXT4_EXT_DATA_PARTIAL_VALID1",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ext4/extents.c"
+    ],
+    "prerequisites": [
+      "66267814ba0e fs/ext4: replace ternary operator with min()/max() and min_t()",
+      "c000dfec7e88 ext4: Drop special handling of journalled data from extent shifting operations",
+      "783ae448b7a2 ext4: Fix special handling of journalled data from extent zeroing",
+      "ab8627e10469 ext4: make ext4_zeroout_es() return void",
+      "1bc33893e79a ext4: convert to ctime accessor functions",
+      "d2f7cf40ea89 ext4: make state in ext4_mb_mark_bb to be bool",
+      "b898ab233611 ext4: convert to new timestamp accessors",
+      "92573369144f ext4: treat end of range as exclusive in ext4_zero_range()",
+      "2ffd2a6ad1d3 ext4: remove unnecessary parameter \"needed\" in ext4_discard_preallocations",
+      "874eaba96d39 ext4: make ext4_map_blocks() distinguish delalloc only extent",
+      "547e64bda9c7 ext4: fix the comment of ext4_map_blocks()/ext4_ext_map_blocks()",
+      "f3baf33b9cae ext4: passing block allocation information to ext4_es_insert_extent()",
+      "c543e2429640 ext4: update delalloc data reserve spcae in ext4_es_insert_extent()",
+      "edfa71dbe841 ext4: refactor ext4_ext_rm_idx() to index 'path'",
+      "3e8a584c82cc ext4: prevent partial update of the extents path"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-45892"
+    ],
+    "kev": false,
+    "upstream": "6d882ea3b0931b43530d44149b79fcd4ffc13030",
+    "subject": "ext4: drop extent cache after doing PARTIAL_VALID1 zeroout",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ext4/extents.c"
+    ],
+    "prerequisites": [
+      "66267814ba0e fs/ext4: replace ternary operator with min()/max() and min_t()",
+      "c000dfec7e88 ext4: Drop special handling of journalled data from extent shifting operations",
+      "783ae448b7a2 ext4: Fix special handling of journalled data from extent zeroing",
+      "ab8627e10469 ext4: make ext4_zeroout_es() return void",
+      "1bc33893e79a ext4: convert to ctime accessor functions",
+      "d2f7cf40ea89 ext4: make state in ext4_mb_mark_bb to be bool",
+      "b898ab233611 ext4: convert to new timestamp accessors",
+      "92573369144f ext4: treat end of range as exclusive in ext4_zero_range()",
+      "2ffd2a6ad1d3 ext4: remove unnecessary parameter \"needed\" in ext4_discard_preallocations",
+      "874eaba96d39 ext4: make ext4_map_blocks() distinguish delalloc only extent",
+      "547e64bda9c7 ext4: fix the comment of ext4_map_blocks()/ext4_ext_map_blocks()",
+      "f3baf33b9cae ext4: passing block allocation information to ext4_es_insert_extent()",
+      "c543e2429640 ext4: update delalloc data reserve spcae in ext4_es_insert_extent()",
+      "edfa71dbe841 ext4: refactor ext4_ext_rm_idx() to index 'path'",
+      "3e8a584c82cc ext4: prevent partial update of the extents path"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
   },
   {
     "series": "6.1",
@@ -10095,6 +9639,35 @@
     "build_log": "",
     "priority": "low",
     "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/iommu/amd/amd_iommu_types.h: not compiled or included; drivers/iommu/amd/init.c: not compiled or included; drivers/iommu/amd/iommu.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-45981"
+    ],
+    "kev": false,
+    "upstream": "f65c75b0b9b5a390bc3beadcde0a6fbc3ad118f7",
+    "subject": "s390/cio: Fix device lifecycle handling in css_alloc_subchannel()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/s390/cio/css.c"
+    ],
+    "prerequisites": [
+      "ca34cda73fd4 s390/cio: evaluate devices with non-operational paths",
+      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
+      "b8fa3e90965e s390/cio: make sch->lock spinlock pointer a member",
+      "42c4c8fdbd1a s390/cio: make css_bus_type const",
+      "e3e9bda38e6d s390/virtio_ccw: use DMA handle from DMA API",
+      "aaebea959efb s390/cio: convert sprintf()/snprintf() to sysfs_emit()",
+      "d69d80484598 driver core: have match() callback in struct bus_type take a const *",
+      "cb787f4ac0c2 [tree-wide] finally take no_llseek out",
+      "ece8f29d69b4 s390/cio/css: Switch over to sysfs_emit()",
+      "c3d17464f026 s390: Remove KMSG_COMPONENT macro"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/s390/cio/css.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -10224,6 +9797,36 @@
     "build_log": "",
     "priority": "low",
     "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-43173"
+    ],
+    "kev": false,
+    "upstream": "594163ea88a03bdb412063af50fc7177ef3cbeae",
+    "subject": "net: ethernet: xscale: Check for PTP support properly",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/xscale/ixp4xx_eth.c",
+      "drivers/net/ethernet/xscale/ptp_ixp46x.c"
+    ],
+    "prerequisites": [
+      "319d77e9d059 ptp_ixp46x: convert .adjfreq to .adjfine",
+      "d74a5c154b6f net: ethernet: xscale: Convert to platform remove callback returning void",
+      "13efc44ca644 net: ixp4xx_eth: Specify min/max MTU",
+      "4f08c2570239 net: ixp4xx_eth: Support changing the MTU",
+      "73382e919f3d netdev: replace napi_reschedule with napi_schedule",
+      "d280783c3ad9 net: xscale: Drop unused PHY number",
+      "1eb2cded45b3 net: annotate writes on dev->mtu from ndo_change_mtu()",
+      "2111375b85ad net: Add struct kernel_ethtool_ts_info",
+      "d25e9e178c2a ixp4xx_eth: Remove setting of RX software timestamp",
+      "e96321fad3ad net: ethernet: Switch back to struct platform_driver::remove()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/xscale/ixp4xx_eth.c: not compiled or included; drivers/net/ethernet/xscale/ptp_ixp46x.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -12488,73 +12091,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-142933"
-    ],
-    "kev": false,
-    "upstream": "00f623647c331d31df8629af958f7582a7fc874c",
-    "subject": "wifi: mac80211: don't seed an S1G sta's last_rate",
-    "verdict": "needs-backport",
-    "files": [
-      "net/mac80211/ieee80211_i.h",
-      "net/mac80211/mlme.c",
-      "net/mac80211/rate.c",
-      "net/mac80211/s1g.c"
-    ],
-    "prerequisites": [
-      "45ebac4f059b wifi: mac80211: Parse station profile from association response",
-      "c2d052a3c41a wifi: mac80211: Process association status for affiliated links",
-      "0143ea09b63d wifi: mac80211: advertise TWT requester only with HW support",
-      "7a693ce00337 wifi: mac80211: mlme: mark assoc link in output",
-      "cb04b5ef855c wifi: mac80211: don't clear DTIM period after setting it",
-      "107395f9cf44 wifi: mac80211: Drop support for TX push path",
-      "8950b5988a9a wifi: mac80211: don't parse multi-BSSID in assoc resp",
-      "b345f0637c00 wifi: cfg80211: include puncturing bitmap in channel switch events",
-      "a1e91ef92392 wifi: mac80211: warn only once on AP probe",
-      "170cd6a66d9a wifi: mac80211: add netdev per-link debugfs data and driver hook",
-      "15f9b3ef5190 wifi: mac80211: mlme: remove pointless sta check",
-      "e820373a4fd0 wifi: mac80211: fix ieee80211_link_set_associated() type",
-      "007ae9b268ba wifi: mac80211: Serialize ieee80211_handle_wake_tx_queue()",
-      "61587f1556fe wifi: mac80211: add support for letting drivers register tc offload support",
-      "e626dad92383 wifi: mac80211: fix race in mesh sequence number assignment"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139759"
-    ],
-    "kev": false,
-    "upstream": "a48daf145fed445d41ef422573411500785415c8",
-    "subject": "wifi: mac80211: don't send encap offload frames unencrypted",
-    "verdict": "needs-backport",
-    "files": [
-      "net/mac80211/tx.c"
-    ],
-    "prerequisites": [
-      "107395f9cf44 wifi: mac80211: Drop support for TX push path",
-      "944509631920 wifi: mac80211: Drop not needed check for NULL",
-      "209d70d34a7f wifi: mac80211: update TIM for S1G specification changes",
-      "7d360f6061db wifi: mac80211: add support for restricting netdev features per vif",
-      "3ffcc659dc6f wifi: mac80211: check key taint for beacon protection",
-      "d1b9bb6520fe wifi: mac80211: allow beacon protection HW offload",
-      "d5edb9ae8d56 wifi: mac80211: mesh fast xmit support",
-      "8b0f5cb6bc7c wifi: mac80211: use mesh header cache to speed up mesh forwarding",
-      "2c9abe653bc5 wifi: ieee80211: correctly mark FTM frames non-bufferable",
-      "1d10575bced5 wifi: mac80211: refactor ieee80211_select_link_key()",
-      "d457a0e329b0 net: move gso declarations and functions to their own files",
-      "f1871abd2764 wifi: mac80211: Add getter functions for vif MLD state",
-      "8cc07265b691 wifi: mac80211: handle TDLS data frames with MLO",
-      "0499bead73d7 wifi: mac80211: tx: clarify conditions in if statement",
-      "9fa659f9f4a2 wifi: mac80211: move dynamic PS to wiphy work"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-139758"
     ],
     "kev": false,
@@ -12646,40 +12182,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139673"
-    ],
-    "kev": false,
-    "upstream": "aee05c455ad3e72df9a0591baf0b60da518800f3",
-    "subject": "drm/amdgpu/atom: bound the VBIOS date, part number, version and build getters",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdgpu/atom.c"
-    ],
-    "prerequisites": [
-      "adf64e214280 drm/amd: Avoid reading the VBIOS part number twice",
-      "24f60ddc4b55 drm/amdgpu: Fix vbios version string search",
-      "8e317a811f3d drm/amdgpu: Remove unreachable code in 'atom_skip_src_int()'",
-      "4630d5031cd8 drm/amdgpu: check PS, WS index",
-      "7bfd16d0ec37 drm/amdgpu: initialize the last_jump_jiffies in atom_exec_context",
-      "27b500b77b82 drm/amdgpu: remove dead code in atom_get_src_int",
-      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h",
-      "e5f7e4e0a445 drm/amdgpu/atom: Work around vbios NULL offset false positive",
-      "d6fa80266178 drm/amdgpu: Add vbios build number interface",
-      "b29c22b8dafd drm/amdgpu: Fix vbios build number parsing logic",
-      "e6c7ebeaba40 drm/amd: Add correct prefix for VBIOS message",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "4fd7b724a87a drm/amdgpu: Print full vbios info",
-      "27ef1795bc4e drm/amdgpu: cap ATOM command table nesting depth"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdgpu/atom.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-142947"
     ],
     "kev": false,
@@ -12735,39 +12237,6 @@
       "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
       "3f26bb732cc1 drm/virtio: fix dma_fence refcount leak on error in virtio_gpu_dma_fence_wait()",
       "b74aad23d99b drm/virtio: fix memory leak of fence event on execbuffer failure"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-142926"
-    ],
-    "kev": false,
-    "upstream": "96858e2308431ff5678e0e6fab1a06e19f3d95da",
-    "subject": "md/raid5: give the io_unit slab caches per-array names",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/md/raid5-cache.c",
-      "drivers/md/raid5-ppl.c"
-    ],
-    "prerequisites": [
-      "9487a0f6855c raid5-cache: use try_cmpxchg in r5l_wake_reclaim",
-      "ad831a16b08c md/raid5: use bdev_write_cache instead of open coding it",
-      "b0a2f17cad9d md: raid5-log: use __bio_add_page to add single page",
-      "6eea4ff8528d md: raid5: use __bio_add_page to add single page to new bio",
-      "446931543982 md: protect md_thread with rcu",
-      "7eb8ff02c1df md: Hold mddev->reconfig_mutex when trying to get mddev->sync_thread",
-      "1b172e0b11c0 md/raid5-cache: use new apis to suspend array",
-      "2b16a52549d5 md: rename __mddev_suspend/resume() back to mddev_suspend/resume()",
-      "ad8606702f26 md/raid5: remove rcu protection to access rdev from conf",
-      "396799eb5b6f md: remove mddev->queue",
-      "3486015facc0 md/md-bitmap: merge md_bitmap_endwrite() into bitmap_operations",
-      "e6a03207b925 md/raid5: use wait_on_bit() for R5_Overlap",
-      "1e79892e76a7 md/raid5-ppl: Use atomic64_inc_return() in ppl_new_iounit()",
-      "4fa91616c078 md: Replace deprecated kmap_atomic() with kmap_local_page()",
-      "08c50142a128 md/md-bitmap: factor behind write counters out from bitmap_{start/end}write()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -13046,32 +12515,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139575"
-    ],
-    "kev": false,
-    "upstream": "1c5335a6902639596a795705349da7f76027e103",
-    "subject": "RDMA/cxgb4: Do not allow userspace to write the status page",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/infiniband/hw/cxgb4/provider.c"
-    ],
-    "prerequisites": [
-      "75ab1533d79b RDMA/cxgb4: use dma_mmap_coherent() for mapping non-contiguous memory",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "5189936049e9 RDMA: Convert drivers using sizeof() to ib_respond_udata()",
-      "addf681eede5 RDMA/cxgb4: Convert to ib_respond_udata()",
-      "bad4e98893af RDMA: Update the query_device() op",
-      "fbf03a08679e RDMA: Use ib_no_udata_io() in query_device callbacks"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/infiniband/hw/cxgb4/provider.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-98839"
     ],
     "kev": false,
@@ -13158,38 +12601,6 @@
       "d114dde245f9 bpf: Change bpf_mem_cache draining process.",
       "822fb26bdb55 bpf: Add a hint to allocated objects.",
       "04fabf00b4d3 bpf: Allow reuse from waiting_for_gp_ttrace list."
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139539"
-    ],
-    "kev": false,
-    "upstream": "4c90b76e0198deb89376988daa8d96b48bea7fcf",
-    "subject": "md: Fix the null-ptr-deref of 'mddev->private' while submitting IO",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/md/md.c"
-    ],
-    "prerequisites": [
-      "2f6d261e15e8 md: factor out __md_set_array_info()",
-      "fb541ca4c365 md: remove lock_bdev / unlock_bdev",
-      "d57d9d696550 md: mark md_kick_rdev_from_array static",
-      "b5c1acf012a7 md: fold unbind_rdev_from_array into md_kick_rdev_from_array",
-      "b0907cadabca md: fix incorrect declaration about claim_rdev in md_import_device",
-      "07dbb13542cc md: Free writes_pending in md_stop",
-      "ed821cf84e7b md: use MD_RESYNC_* whenever possible",
-      "76fed01420bb md: account io_acct_set usage with active_io",
-      "9adcf9d3d5c9 md: simplify sysctl registration",
-      "4d72a9de2f00 md: make kobj_type structures constant",
-      "3c383235c51d md: use __bio_add_page to add single page",
-      "0718afd47f70 block: introduce holder ops",
-      "444aa2c58cb3 block: pass a gendisk on bdev_check_media_change",
-      "d32e2bf83791 block: pass a gendisk to ->open",
-      "ae220766d87c block: remove the unused mode argument to ->release"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -13298,74 +12709,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139514"
-    ],
-    "kev": false,
-    "upstream": "f2baf04a695de4f952513cb00ccf0338c6db2e00",
-    "subject": "dmaengine: ste_dma40: Fix memcpy channel parsing",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/dma/ste_dma40.c"
-    ],
-    "prerequisites": [
-      "5a1a3b9c19dd dmaengine: ste_dma40: Get LCPA SRAM from SRAM node",
-      "fb85a8c51784 dmaengine: ste_dma40: Add dev helper variable",
-      "42ae6f1695be dmaengine: ste_dma40: Remove platform data",
-      "e59d81e9173a dmaengine: ste_dma40: Pass dev to OF function",
-      "339f5041089a dmaengine: ste_dma40: Use managed resources",
-      "2893f6bc9d40 dmaengine: ste_dma40: Return error codes properly",
-      "ef1e1c41a11d dmaengine: ste_dma40: use correct print specfier for resource_size_t",
-      "401f022cc5a2 dmaengine: ste_dma40: fix typo in enum documentation",
-      "41be14c71bae dmaengine: ste_dma40: use proper format string for resource_size_t",
-      "71a5197e2b87 dmaengine: std_dma40: fix kernel-doc warnings and spelling",
-      "334304ac2bac dma-mapping: don't return errors from dma_set_max_seg_size",
-      "01f2bcf06d7e dmaengine: ste_dma40: Remove redundant pm_runtime_mark_last_busy() calls",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "cc4fea19daeb dmaengine: ste_dma40: turn d40_base phy_chans into a flexible array",
-      "3b97a3ec4205 dmaengine: add (dmaengine|vchan)_chan_dev() helper"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/dma/ste_dma40.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139515"
-    ],
-    "kev": false,
-    "upstream": "ffd583a734dc4bdafb9e18d9aa48b6efafd1a628",
-    "subject": "dmaengine: ste_dma40: Init hardware before registration",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/dma/ste_dma40.c"
-    ],
-    "prerequisites": [
-      "5a1a3b9c19dd dmaengine: ste_dma40: Get LCPA SRAM from SRAM node",
-      "fb85a8c51784 dmaengine: ste_dma40: Add dev helper variable",
-      "42ae6f1695be dmaengine: ste_dma40: Remove platform data",
-      "e59d81e9173a dmaengine: ste_dma40: Pass dev to OF function",
-      "339f5041089a dmaengine: ste_dma40: Use managed resources",
-      "2893f6bc9d40 dmaengine: ste_dma40: Return error codes properly",
-      "ef1e1c41a11d dmaengine: ste_dma40: use correct print specfier for resource_size_t",
-      "401f022cc5a2 dmaengine: ste_dma40: fix typo in enum documentation",
-      "41be14c71bae dmaengine: ste_dma40: use proper format string for resource_size_t",
-      "71a5197e2b87 dmaengine: std_dma40: fix kernel-doc warnings and spelling",
-      "334304ac2bac dma-mapping: don't return errors from dma_set_max_seg_size",
-      "01f2bcf06d7e dmaengine: ste_dma40: Remove redundant pm_runtime_mark_last_busy() calls",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "cc4fea19daeb dmaengine: ste_dma40: turn d40_base phy_chans into a flexible array",
-      "3b97a3ec4205 dmaengine: add (dmaengine|vchan)_chan_dev() helper"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/dma/ste_dma40.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99093"
     ],
     "kev": false,
@@ -13391,72 +12734,6 @@
       "e37d5a2d60a3 iommu/sva: invalidate stale IOTLB entries for kernel address space",
       "ad8b2e096181 treewide: include linux/pgalloc.h instead of asm/pgalloc.h",
       "368076f52ebe mm/huge_memory: add device-private THP support to PMD operations"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143441"
-    ],
-    "kev": false,
-    "upstream": "a2d1c02c59f84e982179751bced5fb2fd5bb4212",
-    "subject": "wifi: mt76: mt7915: publish wcid before MCU add commands",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/net/wireless/mediatek/mt76/mt7915/main.c"
-    ],
-    "prerequisites": [
-      "ee0863aecdec wifi: mt76: mt7915: deal with special variant of mt7916",
-      "7a9a957b2be6 wifi: mt76: mt7915: add spatial extension index support",
-      "150b91419d3d wifi: mt76: mt7915: enable use_cts_prot support",
-      "d107501ae881 wifi: mt76: move aggr_stats array in mt76_phy",
-      "c6cde7b751ee wifi: mt76: mt7915: enable WED RX stats",
-      "3dc00ecf242e wifi: mt76: mt7915: add support to configure spatial reuse parameter set",
-      "66b181b8a991 wifi: mt76: mt7915: enable .sta_set_txpwr support",
-      "6f917bba8709 wifi: mt76: mt7915: fix band_idx usage",
-      "3eb50cc90534 wifi: mt76: mt7915: rely on band_idx of mt76_phy",
-      "5ad42d19f659 wifi: mt76: mt7915: rework mt7915_mcu_set_thermal_throttling",
-      "192ad4066065 wifi: mt76: enable page_pool stats",
-      "731425f3a940 wifi: mt76: add EHT rate stats for ethtool",
-      "885f7af7e544 wifi: mt76: mt7915: remove mt7915_mcu_beacon_check_caps()",
-      "943e4fb96e6f wifi: mt76: mt7915: report tx retries/failed counts for non-WED path",
-      "161a7528e407 wifi: mt76: mt7915: rework tx packets counting when WED is active"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139453"
-    ],
-    "kev": false,
-    "upstream": "f3607b6952ca9a5638eeef4f301daa7933ce24b1",
-    "subject": "ALSA: hda: Stop unsol events and jack polling before codec unbind",
-    "verdict": "needs-backport",
-    "files": [
-      "include/sound/hdaudio.h",
-      "sound/hda/common/bind.c",
-      "sound/hda/core/bus.c"
-    ],
-    "prerequisites": [
-      "6258234129b0 ALSA/ASoC: hda: move SPIB/DRMS functionality from ext layer",
-      "efffb014478e ALSA: hda: Introduce snd_hdac_stream_wait_drsm()",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "4fe20d62842e ALSA: hda: remove redundant variable in snd_hdac_stream_start()",
-      "cbc3e98acf80 ALSA: hda: Using polling mode for loongson controller by default",
-      "942ccdd834f4 ALSA: hda: Workaround for SDnCTL register on loongson",
-      "cab8cf497d70 ALSA: hda: Add controller matching macros",
-      "2ee2c75c589a ALSA: hda: Poll SDxFIFOS after programming SDxFMT",
-      "5eb4ff884f72 ALSA: hda: Add code_loading parameter to stream setup",
-      "a7fc8b862fd5 ALSA: hda: Honor subformat when querying PCMs",
-      "d24f1a090d3f ALSA: hda: Upgrade stream-format infrastructure",
-      "dfd6ba6813dd ALSA: hda: Drop snd_hdac_calc_stream_format()",
-      "66e82d219924 ALSA: mark all struct bus_type as const",
-      "a1de26c0b74f ALSA: hda: Introduce flags to force commands via PIO instead of CORB",
-      "e8336a63de03 ALSA: hda: Add Intel BMG PCI ID and HDMI codec vid"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -13498,105 +12775,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139461"
-    ],
-    "kev": false,
-    "upstream": "5e3bc6b44c8853bcc7782eac122c5baf2d02f399",
-    "subject": "dma-direct: Restore arch_dma_alloc() for the DMA_ATTR_NO_KERNEL_MAPPING case",
-    "verdict": "needs-backport",
-    "files": [
-      "kernel/dma/direct.c"
-    ],
-    "prerequisites": [
-      "cb147bbe22d2 dma-mapping: name SG DMA flag helpers consistently",
-      "79636caad361 swiotlb: if swiotlb is full, fall back to a transient memory pool",
-      "2c8ed1b960fb dma-direct: add a CONFIG_ARCH_HAS_DMA_ALLOC symbol",
-      "63f067e33c99 dma-direct: warn when coherent allocations aren't supported",
-      "a409d9600959 dma-mapping: fix dma_addressing_limited() if dma_range_map can't cover all system RAM",
-      "4ad4c1f394b8 dma-mapping: don't store redundant offsets",
-      "7296f2301a05 swiotlb: reduce swiotlb pool lookups",
-      "ba0fb44aed47 dma-mapping: replace zone_dma_bits by zone_dma_limit",
-      "f689a3ab7b8e dma-direct: optimize page freeing when it is not addressable",
-      "8324993f6030 dma-mapping: fix missing clear bdr in check_ram_in_range_map()",
-      "a25e7962db0d PCI/P2PDMA: Refactor the p2pdma mapping helpers",
-      "ca2c2e4a78c6 dma-mapping: move the PCI P2PDMA mapping helpers to pci-p2pdma.h",
-      "9f683dfe8099 dma-direct: clean up the logic in __dma_direct_alloc_pages()",
-      "e53d29f957b3 dma-mapping: convert dma_direct_*map_page to be phys_addr_t based",
-      "f7326196a781 dma-mapping: export new dma_*map_phys() interface"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139454"
-    ],
-    "kev": false,
-    "upstream": "bcda00c78d075340fe30cb6c980507fac711e7d1",
-    "subject": "cxl/port: Attach endpoints to a dport under the lock that pins it",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/cxl/core/port.c"
-    ],
-    "prerequisites": [
-      "58eef878fcd1 cxl: Unify debug messages when calling devm_cxl_add_dport()",
-      "d5b1a27143cb cxl/acpi: Extract component registers of restricted hosts from RCRB",
-      "6c7f4f1e51c2 cxl/core/regs: Make cxl_map_{component, device}_regs() device generic",
-      "f9db85bfec0d cxl/acpi: Support CXL XOR Interleave Math (CXIMS)",
-      "0a19bfc8de93 cxl/port: Add RCD endpoint port enumeration",
-      "172738bbccdb cxl/port: Link the 'parent_dport' in portX/ and endpointX/ sysfs",
-      "cbbd05d036e9 cxl: fix spelling mistakes",
-      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
-      "2345df54249c cxl/memdev: Fix endpoint port removal",
-      "7d505f982f53 cxl/region: Add a mode attribute for regions",
-      "6e099264185d cxl/region: Add volatile region creation support",
-      "a32320b71f08 cxl/region: Add region autodiscovery",
-      "09d09e04d2fc cxl/dax: Create dax devices for CXL RAM regions",
-      "75cff725d956 driver core: bus: mark the struct bus_type for sysfs callbacks as constant",
-      "d35b495ddf92 cxl/port: Fix find_cxl_root() for RCDs and simplify it"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/cxl/core/port.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139452"
-    ],
-    "kev": false,
-    "upstream": "7a78c18bffc6e09016720681d791b799feb61783",
-    "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/hda/common/bind.c",
-      "sound/hda/common/codec.c"
-    ],
-    "prerequisites": [
-      "05be28fe8521 ALSA: hda: Move common codec driver into sound/hda/common directory",
-      "6bf917e9aacc ALSA: hda: Introduce hda_codec_driver ops",
-      "cabaf5908e58 ALSA: hda: Drop old codec binding method",
-      "691351de3168 ALSA: hda: Drop superfluous driver->ops NULL checks",
-      "0c8e393941d2 ALSA: hda: Return the codec init error properly at snd_hda_codec_build_controls()",
-      "0bdbce25855f ALSA: hda: Use safer strscpy() instead of strcpy()",
-      "113e9a284d43 ALSA: hda: Improve local variable data type in snd_hda_get_num_devices()",
-      "c308bb4190a8 ALSA: hda: Use min() to simplify snd_hda_get_devices()",
-      "8dad6b3dac27 ALSA: hda/common: Use cleanup macros for PM controls",
-      "62dd3851d245 ALSA: hda/common: Use guard() for mutex locks",
-      "b0550d4c2dd8 ALSA: hda/common: Use auto cleanup for temporary buffers",
-      "3cafe1631776 ALSA: hda/common: Use guard() for spinlocks",
-      "04c654624f41 ALSA: hda: Relax __free() variable declarations",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-138841"
     ],
     "kev": false,
@@ -13627,38 +12805,6 @@
     "build_log": "",
     "priority": "low",
     "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/mailbox/mtk-cmdq-mailbox.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-142913"
-    ],
-    "kev": false,
-    "upstream": "50f413b83b31ea8d8ee4276165ab95ed5ab0e10f",
-    "subject": "ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/core/pcm_native.c"
-    ],
-    "prerequisites": [
-      "3827597a89f8 ALSA: pcm: avoid nused-but-set-variable warning",
-      "e661c4886965 ALSA: pcm: Handle XRUN at trigger START",
-      "1c71222e5f23 mm: replace vma->vm_flags direct modifications with modifier calls",
-      "de4f5fed3f23 iov_iter: add iter_iovec() helper",
-      "e4d3202c1832 ALSA: pcm: check for user backed iterator, not specific iterator type",
-      "9f656705c5fa ALSA: pcm: rewrite snd_pcm_playback_silence()",
-      "d7f5dd9790bb ALSA: pcm: Revert \"ALSA: pcm: rewrite snd_pcm_playback_silence()\"",
-      "1e5323bd7725 Revert \"ALSA: emu10k1 - delay the PCM interrupts (add pcm_irq_delay parameter)\"",
-      "cf393babb37a ALSA: pcm: Add copy ops with iov_iter",
-      "6c0217b11066 ALSA: pcm: Drop obsoleted PCM copy_user and copy_kernel ops",
-      "1fcb71282e73 sound: Fix snd_pcm_readv()/writev() to use iov access functions",
-      "fdbe0f20445c ALSA: pcm: Replace with __packed attribute",
-      "2112aa034907 ALSA: pcm: Introduce MSBITS subformat interface",
-      "85df6b5a6658 ALSA: pcm: clarify and fix default msbits value for all formats",
-      "650224fe8d5f ALSA: pcm: Use guard() for PCM stream locks"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
   },
   {
     "series": "6.1",
@@ -13729,38 +12875,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-142910"
-    ],
-    "kev": false,
-    "upstream": "d5096bb9beacb448091c1c9541432021dd5c1fcd",
-    "subject": "ALSA: pcm: Protect delay DMA sync in forward and rewind, too",
-    "verdict": "needs-backport",
-    "files": [
-      "sound/core/pcm_native.c"
-    ],
-    "prerequisites": [
-      "3827597a89f8 ALSA: pcm: avoid nused-but-set-variable warning",
-      "e661c4886965 ALSA: pcm: Handle XRUN at trigger START",
-      "1c71222e5f23 mm: replace vma->vm_flags direct modifications with modifier calls",
-      "de4f5fed3f23 iov_iter: add iter_iovec() helper",
-      "e4d3202c1832 ALSA: pcm: check for user backed iterator, not specific iterator type",
-      "9f656705c5fa ALSA: pcm: rewrite snd_pcm_playback_silence()",
-      "d7f5dd9790bb ALSA: pcm: Revert \"ALSA: pcm: rewrite snd_pcm_playback_silence()\"",
-      "1e5323bd7725 Revert \"ALSA: emu10k1 - delay the PCM interrupts (add pcm_irq_delay parameter)\"",
-      "cf393babb37a ALSA: pcm: Add copy ops with iov_iter",
-      "6c0217b11066 ALSA: pcm: Drop obsoleted PCM copy_user and copy_kernel ops",
-      "1fcb71282e73 sound: Fix snd_pcm_readv()/writev() to use iov access functions",
-      "fdbe0f20445c ALSA: pcm: Replace with __packed attribute",
-      "2112aa034907 ALSA: pcm: Introduce MSBITS subformat interface",
-      "85df6b5a6658 ALSA: pcm: clarify and fix default msbits value for all formats",
-      "650224fe8d5f ALSA: pcm: Use guard() for PCM stream locks"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-99151"
     ],
     "kev": false,
@@ -13786,38 +12900,6 @@
       "7b1b3f5818c3 drm/amd/display: update dig enable sequence",
       "a1c9a1e27022 drm/amd/display: skip CLEAR_PAYLOAD_ID_TABLE if device mst_en is 0",
       "7727e7b60f82 drm/amd/display: Improve robustness of FIXED_VS link training at DP1 rates"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-142796"
-    ],
-    "kev": false,
-    "upstream": "088bfdc0d7947d623f4899b9011c866e4445074d",
-    "subject": "mm/slab: sample slab_state once in kmem_cache_destroy()",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/slab_common.c"
-    ],
-    "prerequisites": [
-      "946fa0dbf2d8 mm/slub: extend redzone check to extra allocated kmalloc space than requested",
-      "346907ceb9d1 mm, slab: ignore hardened usercopy parameters when disabled",
-      "2f7c1c1396b5 mm, slub: don't create kmalloc-rcl caches with CONFIG_SLUB_TINY",
-      "38931d8989b5 mm: Make ksize() a reporting-only function",
-      "bbc61844b464 mm/kasan: simplify and refine kasan_cache code",
-      "de4d6089b927 mm/slab: remove CONFIG_SLOB code from slab common code",
-      "ae65a5211d90 mm/slab: document kfree() as allowed for kmem_cache_alloc() objects",
-      "ffe4dfe0badd mm/slab_common: Replace invocation of weak PRNG",
-      "d0bf7d5759c1 mm/slab: introduce kmem_cache flag SLAB_NO_MERGE",
-      "b9dad156af1f mm/slab_common: reduce an if statement in create_cache()",
-      "d5bf48574699 mm/slab_common: use SLAB_NO_MERGE instead of negative refcount",
-      "0c474d31a637 mm/slab: simplify create_kmalloc_cache() args and make it static",
-      "963e84b0f262 mm/slab: limit kmalloc() minimum alignment to dma_get_cache_alignment()",
-      "b035f5a6d852 mm: slab: reduce the kmalloc() minimum alignment if DMA bouncing possible",
-      "3c6152940584 Randomized slab caches for kmalloc()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14024,40 +13106,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-142815"
-    ],
-    "kev": false,
-    "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
-    "subject": "ksmbd: track delivery of queued TCP writes",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/connection.c",
-      "fs/smb/server/connection.h",
-      "fs/smb/server/transport_tcp.c"
-    ],
-    "prerequisites": [
-      "368ba06881c3 ksmbd: check the validation of pdu_size in ksmbd_conn_handler_loop",
-      "1c1bcf2d3ea0 ksmbd: validate smb request protocol id",
-      "72b0cbf6b810 smb: Fix some kernel-doc comments",
-      "051d469be1b3 ksmbd: Constify struct ksmbd_transport_ops",
-      "76e98a158b20 ksmbd: fix race condition between destroy_previous_session() and smb2 operations()",
-      "ee426bfb9d09 ksmbd: add refcnt to ksmbd_conn struct",
-      "0066f623bce8 ksmbd: use __GFP_RETRY_MAYFAIL",
-      "f75f8bdd4ff4 ksmbd: use msleep instaed of schedule_timeout_interruptible()",
-      "5f3f274e2ce6 ksmbd: add netdev-up/down event debug print",
-      "db5f8243067f ksmbd: add debug print for pending request during server shutdown",
-      "83c47d9e0ce7 ksmbd: count all requests in req_running counter",
-      "43fb7bce8866 ksmbd: fix broken transfers when exceeding max simultaneous operations",
-      "21a4e47578d4 ksmbd: fix use-after-free in __smb2_lease_break_noti()",
-      "571781eb7ffe ksmbd: provide zero as a unique ID to the Mac client",
-      "a89f5fae998b ksmbd: add free_transport ops in ksmbd connection"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-142814"
     ],
     "kev": false,
@@ -14201,42 +13249,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139165"
-    ],
-    "kev": false,
-    "upstream": "a43e0718a4abed7f859a67bd7b154acf213589fa",
-    "subject": "ksmbd: avoid races between named-pipe operations",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/server/mgmt/user_session.c",
-      "fs/smb/server/mgmt/user_session.h",
-      "fs/smb/server/smb2pdu.c",
-      "fs/smb/server/transport_ipc.c",
-      "fs/smb/server/transport_ipc.h"
-    ],
-    "prerequisites": [
-      "84c5aa47925a ksmbd: fix credit count leakage",
-      "d738950f112c ksmbd: fix slab-out-of-bounds read in smb2_handle_negotiate",
-      "0512a5f89e1f ksmbd: fix multiple out-of-bounds read during context decoding",
-      "6cc2268f5647 ksmbd: fix incorrect AllocationSize set in smb2_get_info",
-      "f1a411873c85 ksmbd: fix out-of-bound read in deassemble_neg_contexts()",
-      "5005bcb42191 ksmbd: validate session id and tree id in the compound request",
-      "9448765397b6 smb: convert to ctime accessor functions",
-      "0d72b92883c6 fs: pass the request_mask to generic_fillattr",
-      "769cfc919e35 server: convert to new timestamp accessors",
-      "6a277077ac51 smb/server: convert to using new filelock helpers",
-      "a69ce85ec9af filelock: split common fields into struct file_lock_core",
-      "16f9ce818901 smb/server: adapt to breakup of struct file_lock",
-      "5614c8c487f6 ksmbd: replace generic_fillattr with vfs_getattr",
-      "fa9415d4024f ksmbd: mark SMB2_SESSION_EXPIRED to session when destroying previous session",
-      "c8efcc786146 ksmbd: add support for durable handles v1/v2"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-139134"
     ],
     "kev": false,
@@ -14267,39 +13279,6 @@
     "build_log": "",
     "priority": "low",
     "priority_reason": "no Armbian 6.1 config builds it (5 configs): net/mctp/route.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143377"
-    ],
-    "kev": false,
-    "upstream": "1cd28b5354ab77c727ed87255bf289a87178b415",
-    "subject": "bpf: Drop percpu_counter from the htab element count",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "kernel/bpf/hashtab.c"
-    ],
-    "prerequisites": [
-      "0593dd34e534 bpf: Append _recur naming to the bpf_task_storage helper proto",
-      "4279adb094a1 bpf: Add new bpf_task_storage_get proto with no deadlock detection",
-      "8a7dac37f27a bpf: Add new bpf_task_storage_delete proto with no deadlock detection",
-      "c4bcfb38a95e bpf: Implement cgroup storage available to non-cgroup-attached bpf progs",
-      "aa3496accc41 bpf: Refactor kptr_off_tab into btf_record",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "f71b2f64177a bpf: Refactor map->off_arr handling",
-      "2d577252579b bpf: Remove BPF_MAP_OFF_ARR_MAX",
-      "e5feed0f64f7 bpf: Fix copy_map_value, zero_map_value",
-      "f0c5941ff5b2 bpf: Support bpf_list_head in map values",
-      "2de2669b4e52 bpf: Rename RET_PTR_TO_ALLOC_MEM",
-      "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF",
-      "6728aea7216c bpf: Refactor btf_struct_access",
-      "32637e33003f bpf: Expand map key argument of bpf_redirect_map to u64",
-      "3af43ba4c601 bpf: Pass map file to .map_update_batch directly"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
   },
   {
     "series": "6.1",
@@ -14339,38 +13318,6 @@
     "build_log": "",
     "priority": "low",
     "priority_reason": "no Armbian 6.1 config builds it (5 configs): arch/x86/include/asm/cpufeatures.h: arch x86; arch/x86/kernel/cpu/amd.c: arch x86; arch/x86/kernel/cpu/common.c: arch x86; arch/x86/kernel/cpu/scattered.c: arch x86; arch/x86/kvm/cpuid.c: arch x86; arch/x86/kvm/reverse_cpuid.h: arch x86"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-139787"
-    ],
-    "kev": false,
-    "upstream": "b1d1f6b1ee03285690f12c2ebf23616416e6d881",
-    "subject": "nvme-tcp: fix use-after-free in nvme_tcp_free_ctrl()",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/nvme/host/tcp.c"
-    ],
-    "prerequisites": [
-      "94cc781f69f4 nvme: move OPAL setup from PCIe to core",
-      "9f27bd701d18 nvme: rename the queue quiescing helpers",
-      "285b6e9b5717 nvme: merge nvme_shutdown_ctrl into nvme_disable_ctrl",
-      "40e0b0908142 net/sock: Introduce trace_sk_data_ready()",
-      "99607843e7ed nvme-tcp: add additional info for nvme_tcp_timeout log",
-      "a3406352c54f nvme-tcp: fix opcode reporting in the timeout handler",
-      "7e87965d3807 nvme-tcp: add nvme-tcp pdu size build protection",
-      "aeacfcefa218 nvme-tcp: fence TCP socket on receive error",
-      "7769887817c3 nvme-tcp: Use sendmsg(MSG_SPLICE_PAGES) rather then sendpage",
-      "c97d3fb9e0e7 nvme-tcp: Fix comma-related oops",
-      "e40d4eb84089 nvme-tcp: allocate socket file",
-      "be8e82caa685 nvme-tcp: enable TLS handshake upcall",
-      "2837966ab2a8 nvme-tcp: control message handling for recvmsg()",
-      "e4f4aabb6f66 nvme-tcp: improve icreq/icresp logging",
-      "adf22c520b5e nvme-fabrics: parse options 'keyring' and 'tls_key'"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
   },
   {
     "series": "6.1",
@@ -14435,38 +13382,6 @@
       "a5b9a226e432 arm64: dts: qcom: agatti: Flatten the USB node",
       "9f06fcd862b5 arm64: dts: qcom: Correct white-space style",
       "3fbf3b85bf86 arm64: dts: qcom: agatti: Add memory-region for audio PD"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143046"
-    ],
-    "kev": false,
-    "upstream": "a2dabe73ea05ad3b3f8e1cc08fb2e7c2ddc5564b",
-    "subject": "smb: client: compare owner and group SIDs using their encoded lengths",
-    "verdict": "needs-backport",
-    "files": [
-      "fs/smb/client/cifsacl.c"
-    ],
-    "prerequisites": [
-      "3651487607ae smb/client: rename cifs_ntsd to smb_ntsd",
-      "7f599d8fb3e0 smb/client: rename cifs_sid to smb_sid",
-      "251b93ae7380 smb/client: rename cifs_acl to smb_acl",
-      "09bedafc1e2c smb/client: rename cifs_ace to smb_ace",
-      "25e68c37caf2 smb: client: Use min() macro",
-      "d413eabff18d fs/smb/client: implement chmod() for SMB3 POSIX Extensions",
-      "7a2158b73c36 smb/client: Prevent error pointer dereference",
-      "8b19dfb34d17 cifs: Fix getting and setting SACLs over SMB1",
-      "62e7dd0a39c2 smb: common: change the data type of num_aces to le16",
-      "aa2a739a75ab cifs: fix incorrect validation for num_aces field of smb_acl",
-      "ad9364a6835c cifs: Fix getting DACL-only xattr system.cifs_acl and system.smb3_acl",
-      "eeb827f2922e cifs: add validation check for the fields in smb_aces",
-      "b9ce79887e27 smb: client: Return a status code only as a constant in sid_to_id()",
-      "f80ac7eda1cf cifs: Add a tracepoint to log EIO errors",
-      "8a848efd482b cifs: SMB1 split: Adjust #includes"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14606,43 +13521,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-139788"
-    ],
-    "kev": false,
-    "upstream": "1f2c5183fc0902892648f0453e38c0951cef3fec",
-    "subject": "cipso: stop modifying live ip_options_rcu",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/cipso_ipv4.h",
-      "include/net/netlabel.h",
-      "net/ipv4/cipso_ipv4.c",
-      "net/netlabel/netlabel_kapi.c",
-      "security/selinux/netlabel.c",
-      "security/smack/smack_lsm.c"
-    ],
-    "prerequisites": [
-      "44faac01cd0a smack: implement get, set and remove acl hook",
-      "b10b9c342f75 lsm: make security_socket_getpeersec_stream() sockptr_t safe",
-      "4609e1f18e19 fs: port ->permission() to pass mnt_idmap",
-      "39f60c1ccee7 fs: port xattr to mnt_idmap",
-      "700b7940526d fs: port acl to mnt_idmap",
-      "7eb072be41ba cipso_ipv4: use iph_set_totlen in skbuff_setattr",
-      "502a29b04d85 smack_lsm: remove unnecessary type casting",
-      "e67b79850fcc selinux: stop passing selinux_state pointers and their offspring",
-      "f22f9aaf6c3d selinux: remove the runtime disable functionality",
-      "de93e515db30 Smack: Improve mount process memory use",
-      "85c3222dddc6 selinux: Implement mptcp_add_subflow hook",
-      "6bcdfd2cac55 security: Allow all LSMs to provide xattrs for inode_init_security hook",
-      "baed456a6a2f smack: Set the SMACK64TRANSMUTE xattr in smack_inode_init_security()",
-      "b1c0356a5857 inet: move inet->is_icsk to inet->inet_flags",
-      "f3b8788cde61 LSM: Identify modules by more than name"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-143109"
     ],
     "kev": false,
@@ -14704,60 +13582,6 @@
       "f4e5ceb6c1a6 smb: client: reduce stack usage in smb2_set_ea()",
       "09ee7a3bf866 [SMB3] send channel sequence number in SMB3 requests after reconnects",
       "b3773b19d43f SMB3: rename macro CIFS_SERVER_IS_CHAN to avoid confusion"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143186"
-    ],
-    "kev": false,
-    "upstream": "3921fb102d78a6d7aa61b8d273e097a1a8026b90",
-    "subject": "nsh: limit recursion in nsh_gso_segment()",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/gso.h",
-      "net/nsh/nsh.c"
-    ],
-    "prerequisites": [
-      "d457a0e329b0 net: move gso declarations and functions to their own files",
-      "006c8b834aed net: gso: limit recursive IP-in-IP segmentation",
-      "c4076626ba52 net: gso: support re-segmentation of TCP GSO skbs"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143574"
-    ],
-    "kev": false,
-    "upstream": "5367e14e92bbb0779612d36cce7c6e95d3bc5e68",
-    "subject": "ipvs: wait grace period before reusing destinations",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/ip_vs.h",
-      "net/netfilter/ipvs/ip_vs_ctl.c"
-    ],
-    "prerequisites": [
-      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
-      "5df7d714d8cb ipvs: add rcu protection to stats",
-      "de39afb3d811 ipvs: use common functions for stats allocation",
-      "705dd3444081 ipvs: use kthreads for stats estimation",
-      "f0be83d54217 ipvs: add est_cpulist and est_nice sysctl vars",
-      "144361c1949f ipvs: run_estimation should control the kthread tasks",
-      "ba57ee0944ff ipvs: add a 'default' case in do_ip_vs_set_ctl()",
-      "e4d0fe71f59d ipvs: avoid kfree_rcu without 2nd arg",
-      "210ffe4a74ca ipvs: Remove {Enter,Leave}Function",
-      "c7d15aaa105a ipvs: Correct spelling in comments",
-      "385a5dc9e578 netfilter: Update to register_net_sysctl_sz",
-      "635470eb0aa7 netfilter: Remove the now superfluous sentinel elements from ctl_table array",
-      "643bb5dbaef7 ipvs: add READ_ONCE barrier for ipvs->sysctl_amemthresh",
-      "2b696a2a101d ipvs: allow some sysctls in non-init user namespaces",
-      "0a9f788fdde4 ipvs: constify ctl_table arguments of utility functions"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -15067,42 +13891,6 @@
       "0ebeaab4d59e gpiolib: cdev: fully adopt guard() and scoped_guard()",
       "193b6b0902bf gpiolib: cdev: improve documentation of get/set values",
       "1cdc605c7d70 gpiolib: cdev: reduce locking in gpio_desc_to_lineinfo()"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-143702"
-    ],
-    "kev": false,
-    "upstream": "98ff9cff0b94050d0404e1c5bee717ab3423a2d4",
-    "subject": "bpf: Compare what a hook tells next to its prototype at tail calls",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/bpf.h",
-      "include/linux/btf.h",
-      "kernel/bpf/btf.c",
-      "kernel/bpf/core.c",
-      "kernel/bpf/syscall.c"
-    ],
-    "prerequisites": [
-      "4835f9ee980c bpf: Use rcu_trace_implies_rcu_gp() for program array freeing",
-      "0593dd34e534 bpf: Append _recur naming to the bpf_task_storage helper proto",
-      "4279adb094a1 bpf: Add new bpf_task_storage_get proto with no deadlock detection",
-      "8a7dac37f27a bpf: Add new bpf_task_storage_delete proto with no deadlock detection",
-      "c4bcfb38a95e bpf: Implement cgroup storage available to non-cgroup-attached bpf progs",
-      "97c4090badca bpf: Remove the obsolte u64_stats_fetch_*_irq() users.",
-      "23da464dd6b8 bpf: Allow specifying volatile type modifier for kptrs",
-      "aa3496accc41 bpf: Refactor kptr_off_tab into btf_record",
-      "db559117828d bpf: Consolidate spin_lock, timer management into btf_record",
-      "f71b2f64177a bpf: Refactor map->off_arr handling",
-      "2d577252579b bpf: Remove BPF_MAP_OFF_ARR_MAX",
-      "e5feed0f64f7 bpf: Fix copy_map_value, zero_map_value",
-      "f0c5941ff5b2 bpf: Support bpf_list_head in map values",
-      "2de2669b4e52 bpf: Rename RET_PTR_TO_ALLOC_MEM",
-      "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -15651,42 +14439,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-23276"
-    ],
-    "kev": false,
-    "upstream": "6f1a9140ecda3baba3d945b9a6155af4268aafc4",
-    "subject": "net: add xmit recursion limit to tunnel xmit functions",
-    "verdict": "needs-backport",
-    "files": [
-      "include/linux/netdevice.h",
-      "include/net/ip6_tunnel.h",
-      "include/net/ip_tunnels.h",
-      "net/core/dev.h",
-      "net/ipv4/ip_tunnel_core.c"
-    ],
-    "prerequisites": [
-      "f3fb589aeb88 net: remove unused netdev_unregistering()",
-      "02a68a47eade net: devlink: track netdev with devlink_port assigned",
-      "77df1db80da3 net: remove unused ndo_get_devlink_port",
-      "bd039b5ea2a9 net/core: Allow live renaming when an interface is up",
-      "3e52fba03a20 net: introduce a helper to move notifier block to different namespace",
-      "14d898f3c1b3 dev: Move received_rps counter next to RPS members in softnet data",
-      "d93607082e98 net: add netdev_sw_irq_coalesce_default_on()",
-      "919e43fad516 xfrm: add an interface to offload policy",
-      "f3da86dc2c8c xfrm: add support to HW update soft and hard limits",
-      "8a321cf7becc net: add IFF_NO_ADDRCONF and use it in bonding to prevent ipv6 addrconf",
-      "3d76a4d3d4e5 bpf: XDP metadata RX kfuncs",
-      "3089386db090 xfrm: extend add policy callback to set failure reason",
-      "7681a4f58fb9 xfrm: extend add state callback to set failure reason",
-      "9eefedd58ae1 net: add gso_ipv4_max_size and gro_ipv4_max_size per device",
-      "d3d854fd6a1d netdev-genl: create a simple family for netdev stuff"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-53091"
     ],
     "kev": false,
@@ -15975,41 +14727,6 @@
       "894f2a8b1673 bpf: Rename MEM_ALLOC to MEM_RINGBUF",
       "6728aea7216c bpf: Refactor btf_struct_access",
       "32637e33003f bpf: Expand map key argument of bpf_redirect_map to u64"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98853"
-    ],
-    "kev": false,
-    "upstream": "006c8b834aed8b02bd8fb9fb05e9e7ead37d1763",
-    "subject": "net: gso: limit recursive IP-in-IP segmentation",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/gso.h",
-      "net/core/gso.c",
-      "net/ipv4/af_inet.c",
-      "net/ipv6/ip6_offload.c"
-    ],
-    "prerequisites": [
-      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
-      "89300468e2b2 IPv6/GRO: generic helper to remove temporary HBH/jumbo header in driver",
-      "b1a78b9b9886 net: add support for ipv4 big tcp",
-      "fe33311c3e37 net: no longer support SOCK_REFCNT_DEBUG feature",
-      "2f2d9972affa net: annotate lockless accesses to sk->sk_err_soft",
-      "d457a0e329b0 net: move gso declarations and functions to their own files",
-      "e1d001fa5b47 net: ioctl: Use kernel memory on protocol ioctl callbacks",
-      "dc97391e6610 sock: Remove ->sendpage*() in favour of sendmsg(MSG_SPLICE_PAGES)",
-      "e6d360ff87f0 net: factor out inet{,6}_bind_sk helpers",
-      "71a9a874cd6b net: factor out __inet_listen_sk() helper",
-      "cafbe182a467 inet: move inet->hdrincl to inet->inet_flags",
-      "b09bde5c3554 inet: move inet->mc_loop to inet->inet_frags",
-      "307b4ac6dc18 inet: move inet->mc_all to inet->inet_frags",
-      "b1c0356a5857 inet: move inet->is_icsk to inet->inet_flags",
-      "f04b8d3478a3 inet: move inet->nodefrag to inet->inet_flags"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""

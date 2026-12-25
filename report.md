@@ -1,10 +1,16 @@
 # Kernel security fast-track
 
+**Events this run**
+
+- added 6.18: 12 patch(es)
+- added 6.12: 18 patch(es)
+- added 6.1: 36 patch(es)
+
 ## 6.18 (base 6.18.71, `68322516d397`)
 
-Already in tree: 152 · Other architectures (not built): 4 · cve/ backports no longer needed: 12
+Already in tree: 151 · Other architectures (not built): 4 · cve/ backports no longer needed: 12
 
-### Included (103)
+### Included (115)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -111,29 +117,32 @@ Already in tree: 152 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-139304 | `3e6d7522af2c` | claude | bpf: Check the maps that sleepable callbacks use |
 |  | CVE-2026-139310 | `070a96b2a98f` | claude | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-157452 | `ffe0f6f3e264` | claude | ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl |
+|  | CVE-2026-139455 | `b72a03ebd958` | claude | cxl/core: Hold the dport host lock across dport lookup and use |
+|  | CVE-2026-139565 | `db61b199031c` | claude | ice: extract __ice_vsi_free_stats() |
+|  | CVE-2026-139565 | `ed3cbc4430c2` | claude | ice: extract ice_vsi_new_stat_arrays() |
+|  | CVE-2026-139565 | `4425fa055c0d` | claude | ice: extract ice_vsi_get_num_qs() |
+|  | CVE-2026-139565 | `66444f06a9fe` | claude | ice: rebuild ring stats arrays instead of reallocating them in place |
+|  | CVE-2026-139565 | `f1c3b87896e6` | claude | ice: size ring stats arrays from the final queue count |
+|  | CVE-2026-142815 | `0977715850ac` | claude | smb/server: introduce struct ksmbd_transport_write |
+|  | CVE-2026-142815 | `49f6a485868e` | claude | smb/server: use MSG_EOR for async interim response |
+|  | CVE-2026-142815 | `c0632d2010ff` | claude | ksmbd: track delivery of queued TCP writes |
+|  | CVE-2026-142815 | `146c3fc6540e` | claude | ksmbd: keep retry timeout clamp bounds constant |
+|  | CVE-2026-143367 | `91068ed2d3ee` | claude | bpf, x86: Fix bpf_throw() in a prog with a private stack |
+|  | CVE-2026-142814 | `14ad1f21fbf0` | claude | ksmbd: retry break notifications on another connection |
 
-### Needs a backport (38)
+### Needs a backport (28)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
+|  | CVE-2025-71074 | `e5bf5ee26663` | mainline | functionfs: fix the open/removal races |
 |  | CVE-2026-72377 | `81e985b4c3a6` | mainline | afs: Remove setting of AS_RELEASE_ALWAYS for symlinks and mountpoints |
-|  | CVE-2026-139774 | `6a1f6cb7593a` | mainline | accel/amdxdna: Fix possible use-after-free when freeing device BO |
-|  | CVE-2026-139671 | `f2751f8754ae` | mainline | accel/amdxdna: do not warn when a sync request is rejected |
 |  | CVE-2026-139547 | `c7cd8be3d72f` | mainline | bpf: arena: Allocate the fault-in page outside the lock |
-|  | CVE-2026-139566 | `66444f06a9fe` | mainline | ice: rebuild ring stats arrays instead of reallocating them in place |
-|  | CVE-2026-139565 | `f1c3b87896e6` | mainline | ice: size ring stats arrays from the final queue count |
-|  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
-|  | CVE-2026-139434 | `3e32932d3626` | mainline | accel/amdxdna: Reject device heap BO when dev_mem_size is not set |
 |  | CVE-2026-142911 | `4025185cf953` | mainline | iomap: follow the alignment requirement for iomap_dio_hole_iter() |
-|  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
 |  | CVE-2026-146061 | `3f5836568741` | mainline | ntfs: bound the adjacent cluster in MFT bitmap extension |
 |  | CVE-2026-146155 | `8506a8031ebf` | mainline | ntfs: validate and reserve bad clusters at mount |
-|  | CVE-2026-142815 | `c0632d2010ff` | mainline | ksmbd: track delivery of queued TCP writes |
-|  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
 |  | CVE-2026-139204 | `d09c2aa3109f` | mainline | bpf: Track borrowed iterator results by default |
 |  | CVE-2026-99873 | `1233dd17f99c` | mainline | drm/amdkfd: tear down KFD processes before early fini_sw on disconnect |
-|  | CVE-2026-143367 | `91068ed2d3ee` | mainline | bpf, x86: Fix bpf_throw() in a prog with a private stack |
 |  | CVE-2026-143085 | `9ce6fca02867` | mainline | sched_ext: Fix stale pick when the donor changes during dispatch |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
 |  | CVE-2026-157687 | `689dfffc33af` | mainline | arm64: dts: qcom: agatti: Make the ADSP remote heap no-map |
@@ -149,11 +158,20 @@ Already in tree: 152 · Other architectures (not built): 4 · cve/ backports no 
 |  | CVE-2026-89584 | `14b007e17881` | mainline | block: validate user space vectors during extraction |
 |  | CVE-2026-98869 | `7ce090afbf72` | mainline | bpf: Infer zext_dst based on static register liveness analysis |
 |  | CVE-2026-98946 | `6abc8e4dcfbc` | mainline | drm/vc4: Disable the V3D interrupt across runtime suspend |
-|  | CVE-2026-23295 | `1aa82181a3c2` | mainline | accel/amdxdna: Fix dead lock for suspend and resume |
 |  | CVE-2026-64160 | `2c8f4742bb76` | mainline | netfs: Fix potential for tearing in ->remote_i_size and ->zero_point |
 |  | CVE-2026-99792 | `2ff3730998b0` | mainline | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 |  | CVE-2026-98799 | `17637e1a581a` | mainline | bpf: Skip detached progs in trampoline images that are still in use |
+
+### Needs a backport, low priority (no Armbian config builds the code) (5)
+
+| | CVE | Upstream | Source | Subject |
+|---|---|---|---|---|
+|  | CVE-2026-139774 | `6a1f6cb7593a` | mainline | accel/amdxdna: Fix possible use-after-free when freeing device BO |
+|  | CVE-2026-139671 | `f2751f8754ae` | mainline | accel/amdxdna: do not warn when a sync request is rejected |
+|  | CVE-2026-139434 | `3e32932d3626` | mainline | accel/amdxdna: Reject device heap BO when dev_mem_size is not set |
+|  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
+|  | CVE-2026-23295 | `1aa82181a3c2` | mainline | accel/amdxdna: Fix dead lock for suspend and resume |
 
 ### cve/ backport does not apply on this base (15)
 
@@ -221,9 +239,9 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.12 (base 6.12.123, `013075f5de70`)
 
-Already in tree: 139 · Other architectures (not built): 12 · cve/ backports no longer needed: 6
+Already in tree: 137 · Other architectures (not built): 12 · cve/ backports no longer needed: 6
 
-### Included (240)
+### Included (258)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -467,8 +485,26 @@ Already in tree: 139 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-139310 | `070a96b2a98f` | claude | bpf: Hold the socket in the sk_storage map iterator |
 |  | CVE-2026-98924 | `3bc4e4410830` | claude | vfs: Remove unnecessary list_for_each_entry_safe() from evict_inodes() |
 |  | CVE-2026-98924 | `7459c0218742` | claude | fs: avoid repeated scans in evict_inodes() |
+|  | CVE-2026-139452 | `f3607b6952ca` | claude | ALSA: hda: Stop unsol events and jack polling before codec unbind |
+|  | CVE-2026-139452 | `7a78c18bffc6` | claude | ALSA: hda: Disable unsol event handling at error and shutdown paths |
+|  | CVE-2026-139452 | `66530fbe5252` | claude | ALSA: hda: Stop unsol event and jack polling at hda-ext device removal, too |
+|  | CVE-2026-139454 | `bcda00c78d07` | claude | cxl/port: Attach endpoints to a dport under the lock that pins it |
+|  | CVE-2026-139455 | `b72a03ebd958` | claude | cxl/core: Hold the dport host lock across dport lookup and use |
+|  | CVE-2026-139555 | `98421ba5925f` | claude | soundwire: debugfs: replace writable string helper |
+|  | CVE-2026-139565 | `f1c3b87896e6` | claude | ice: size ring stats arrays from the final queue count |
+|  | CVE-2026-139738 | `4de5a8a0eddd` | claude | wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry |
+|  | CVE-2026-142815 | `0977715850ac` | claude | smb/server: introduce struct ksmbd_transport_write |
+|  | CVE-2026-142815 | `49f6a485868e` | claude | smb/server: use MSG_EOR for async interim response |
+|  | CVE-2026-142815 | `c0632d2010ff` | claude | ksmbd: track delivery of queued TCP writes |
+|  | CVE-2026-142815 | `146c3fc6540e` | claude | ksmbd: keep retry timeout clamp bounds constant |
+|  | CVE-2026-142930 | `6c40719489c8` | claude | wifi: ath12k: fix stale skb pointers after aligned TX payload shift |
+|  | CVE-2026-143233 | `94ae1259175f` | claude | xsk: fix list corruption in xsk_buff_add_frag() |
+|  | CVE-2026-143279 | `e6f50e602e37` | claude | cpufreq: Hold the policy write lock when changing boost state |
+|  | CVE-2026-142814 | `14ad1f21fbf0` | claude | ksmbd: retry break notifications on another connection |
+|  | CVE-2026-143574 | `5367e14e92bb` | claude | ipvs: wait grace period before reusing destinations |
+|  | CVE-2026-143655 | `566ed98e48be` | claude | drm/amdgpu: fix TLB invalidation fence handling v4 |
 
-### Needs a backport (68)
+### Needs a backport (55)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -480,46 +516,33 @@ Already in tree: 139 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2025-38311 | `120f28a6f314` | mainline | iavf: get rid of the crit lock |
 |  | CVE-2025-40146 | `b86433721f46` | mainline | blk-mq: fix potential deadlock while nr_requests grown |
 |  | CVE-2025-71315 | `02e2681ffe1a` | mainline | drm/vkms: Convert to DRM's vblank timer |
+|  | CVE-2026-43115 | `a6fc88b22bc8` | mainline | srcu: Use irq_work to start GP in tiny SRCU |
 |  | CVE-2026-43029 | `5dd8025a49c2` | mainline | mptcp: fix soft lockup in mptcp_recvmsg() |
 |  | CVE-2026-74337 | `89edbdfc5d03` | mainline | bpf: Fix NMI/tracepoint re-entry deadlock on lru locks |
 |  | CVE-2026-80899 | `c37460cd9b2f` | mainline | erofs: remove fscache backend entirely |
 |  | CVE-2026-90401 | `3fe5b7c9fb72` | mainline | md: remove REQ_NOWAIT support from raid1/10/456 |
-|  | CVE-2026-139738 | `4de5a8a0eddd` | mainline | wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry |
-|  | CVE-2026-142930 | `6c40719489c8` | mainline | wifi: ath12k: fix stale skb pointers after aligned TX payload shift |
 |  | CVE-2026-142928 | `364e520095b2` | mainline | crypto: rsassa-pkcs1 - reject undersized keys when verifying |
 |  | CVE-2026-157691 | `355323a4dc94` | mainline | KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration |
 |  | CVE-2026-142947 | `b25af6afd2f2` | mainline | cxl/core: Skip einj_inject creation when devm_add_action_or_reset() fails |
 |  | CVE-2026-138944 | `953439251b59` | mainline | media: venus: Fix iova allocation from restrict region |
 |  | CVE-2026-139566 | `66444f06a9fe` | mainline | ice: rebuild ring stats arrays instead of reallocating them in place |
-|  | CVE-2026-139565 | `f1c3b87896e6` | mainline | ice: size ring stats arrays from the final queue count |
-|  | CVE-2026-139555 | `98421ba5925f` | mainline | soundwire: debugfs: replace writable string helper |
-|  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
-|  | CVE-2026-139455 | `b72a03ebd958` | mainline | cxl/core: Hold the dport host lock across dport lookup and use |
-|  | CVE-2026-139454 | `bcda00c78d07` | mainline | cxl/port: Attach endpoints to a dport under the lock that pins it |
-|  | CVE-2026-139452 | `7a78c18bffc6` | mainline | ALSA: hda: Disable unsol event handling at error and shutdown paths |
 |  | CVE-2026-138833 | `d350956d829f` | mainline | proc/task_mmu: handle special PMDs in clear_refs and pagemap |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
 |  | CVE-2026-100007 | `5d0e57ea8e37` | mainline | ntfs: persist the dirty state after the final put_super() commits |
 |  | CVE-2026-146061 | `3f5836568741` | mainline | ntfs: bound the adjacent cluster in MFT bitmap extension |
 |  | CVE-2026-146155 | `8506a8031ebf` | mainline | ntfs: validate and reserve bad clusters at mount |
-|  | CVE-2026-142815 | `c0632d2010ff` | mainline | ksmbd: track delivery of queued TCP writes |
-|  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
 |  | CVE-2026-139226 | `228e21764b38` | mainline | Drivers: hv: Run VMBus kexec cleanup from syscore shutdown |
 |  | CVE-2026-139204 | `d09c2aa3109f` | mainline | bpf: Track borrowed iterator results by default |
 |  | CVE-2026-139192 | `d3873b45bea4` | mainline | cgroup/cpuset: Fix incorrect effective_cpus bug in update_cpumasks_hier() |
 |  | CVE-2026-99873 | `1233dd17f99c` | mainline | drm/amdkfd: tear down KFD processes before early fini_sw on disconnect |
 |  | CVE-2026-143085 | `9ce6fca02867` | mainline | sched_ext: Fix stale pick when the donor changes during dispatch |
-|  | CVE-2026-143279 | `e6f50e602e37` | mainline | cpufreq: Hold the policy write lock when changing boost state |
 |  | CVE-2026-157687 | `689dfffc33af` | mainline | arm64: dts: qcom: agatti: Make the ADSP remote heap no-map |
-|  | CVE-2026-143233 | `94ae1259175f` | mainline | xsk: fix list corruption in xsk_buff_add_frag() |
 |  | CVE-2026-143220 | `908561cc4b4d` | mainline | net/mlx5: Use only loaded devices for PTP clock operations |
 |  | CVE-2026-143109 | `32e564e222b7` | mainline | dcache: let umount find a disconnected ex-mountpoint |
 |  | CVE-2026-143038 | `fb39fbd782bc` | mainline | smb: client: retry writeback on interrupts and allocation failures |
 |  | CVE-2026-145989 | `59d223256f59` | mainline | smb: client: retry writeback after losing the connection, share or handle |
 |  | CVE-2026-145909 | `9bd8ee0c1614` | mainline | smb: client: don't replay handle reopens inside SMB2_open() |
-|  | CVE-2026-143655 | `566ed98e48be` | mainline | drm/amdgpu: fix TLB invalidation fence handling v4 |
 |  | CVE-2026-143400 | `29dfa436bc48` | mainline | virtio_net: check RX buffer length before DMA sync |
-|  | CVE-2026-143574 | `5367e14e92bb` | mainline | ipvs: wait grace period before reusing destinations |
 |  | CVE-2026-145970 | `1eaa31fa4112` | mainline | x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds |
 |  | CVE-2026-146252 | `62fd917f6d2d` | mainline | Bluetooth: hci_serdev: stop write_work before closing the port |
 |  | CVE-2026-157509 | `4fec59cdc2f3` | mainline | sched_ext: Don't allow unlocked kfuncs from ops.dump() and ops.init_cids() |
@@ -541,11 +564,12 @@ Already in tree: 139 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-99792 | `2ff3730998b0` | mainline | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 
-### Needs a backport, low priority (no Armbian config builds the code) (11)
+### Needs a backport, low priority (no Armbian config builds the code) (12)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-157384 | `389ce3e5088d` | stable-queue | drm/amdkfd: fix use-after-free in create_process() error path |
+|  | CVE-2026-93216 | `90f095b816e2` | mainline | mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg() |
 | does not build | CVE-2026-90098 | `b62793a7baee` | mainline | net: sparx5: fix sleep in atomic context in MAC table access |
 |  | CVE-2026-139550 | `d261a371e3b7` | mainline | fbnic: Rework the BMC state pulled from the capabilities message |
 |  | CVE-2026-139403 | `e1d2d60b1f50` | mainline | hisi_acc_vfio_pci: fix NULL dereference in reset_prepare on PF passthrough |
@@ -679,9 +703,9 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.1 (base 6.1.196, `bba45698ca6f`)
 
-Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no longer needed: 6
+Already in tree: 92 · Other architectures (not built): 18 · cve/ backports no longer needed: 6
 
-### Included (563)
+### Included (599)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1248,8 +1272,44 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-139355 | `55bec1c440e6` | claude | RDMA/rxe: Make rxe_loopback match rxe_send behavior |
 |  | CVE-2026-139355 | `19881618ffa4` | claude | RDMA/rxe: Hold netdev reference for transmit skbs |
 |  | CVE-2026-139402 | `a80597900b8a` | claude | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
+|  | CVE-2026-139452 | `f3607b6952ca` | claude | ALSA: hda: Stop unsol events and jack polling before codec unbind |
+|  | CVE-2026-139452 | `7a78c18bffc6` | claude | ALSA: hda: Disable unsol event handling at error and shutdown paths |
+|  | CVE-2026-139452 | `66530fbe5252` | claude | ALSA: hda: Stop unsol event and jack polling at hda-ext device removal, too |
+|  | CVE-2026-139454 | `bcda00c78d07` | claude | cxl/port: Attach endpoints to a dport under the lock that pins it |
+|  | CVE-2026-139461 | `5e3bc6b44c88` | claude | dma-direct: Restore arch_dma_alloc() for the DMA_ATTR_NO_KERNEL_MAPPING case |
+|  | CVE-2026-139514 | `f2baf04a695d` | claude | dmaengine: ste_dma40: Fix memcpy channel parsing |
+|  | CVE-2026-139515 | `ffd583a734dc` | claude | dmaengine: ste_dma40: Init hardware before registration |
+|  | CVE-2026-139539 | `4c90b76e0198` | claude | md: Fix the null-ptr-deref of 'mddev->private' while submitting IO |
+|  | CVE-2026-139575 | `1c5335a69026` | claude | RDMA/cxgb4: Do not allow userspace to write the status page |
+|  | CVE-2026-23276 | `6f1a9140ecda` | claude | net: add xmit recursion limit to tunnel xmit functions |
+|  | CVE-2026-23276 | `c38b8f5f791e` | claude | net: prevent NULL deref in ip[6]tunnel_xmit() |
+|  | CVE-2026-23276 | `77facb35227c` | claude | net: increase IP_TUNNEL_RECURSION_LIMIT to 5 |
+|  | CVE-2026-23276 | `5638504a2aa9` | claude | gtp: disable BH before calling udp_tunnel_xmit_skb() |
+|  | CVE-2026-98853 | `006c8b834aed` | claude | net: gso: limit recursive IP-in-IP segmentation |
+|  | CVE-2026-139165 | `a43e0718a4ab` | claude | ksmbd: avoid races between named-pipe operations |
+|  | CVE-2026-143186 | `3921fb102d78` | claude | nsh: limit recursion in nsh_gso_segment() |
+|  | CVE-2026-139673 | `be8869760223` | claude | drm/amdgpu: bounds check ATOM IIO table parsing |
+|  | CVE-2026-139673 | `aee05c455ad3` | claude | drm/amdgpu/atom: bound the VBIOS date, part number, version and build getters |
+|  | CVE-2026-139759 | `a48daf145fed` | claude | wifi: mac80211: don't send encap offload frames unencrypted |
+|  | CVE-2026-139788 | `1f2c5183fc09` | claude | cipso: stop modifying live ip_options_rcu |
+|  | CVE-2026-139787 | `b1d1f6b1ee03` | claude | nvme-tcp: fix use-after-free in nvme_tcp_free_ctrl() |
+|  | CVE-2026-142796 | `088bfdc0d794` | claude | mm/slab: sample slab_state once in kmem_cache_destroy() |
+|  | CVE-2026-142815 | `0977715850ac` | claude | smb/server: introduce struct ksmbd_transport_write |
+|  | CVE-2026-142815 | `49f6a485868e` | claude | smb/server: use MSG_EOR for async interim response |
+|  | CVE-2026-142815 | `c0632d2010ff` | claude | ksmbd: track delivery of queued TCP writes |
+|  | CVE-2026-142815 | `146c3fc6540e` | claude | ksmbd: keep retry timeout clamp bounds constant |
+|  | CVE-2026-142913 | `50f413b83b31` | claude | ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE |
+|  | CVE-2026-142913 | `d5096bb9beac` | claude | ALSA: pcm: Protect delay DMA sync in forward and rewind, too |
+|  | CVE-2026-142926 | `96858e230843` | claude | md/raid5: give the io_unit slab caches per-array names |
+|  | CVE-2026-142933 | `00f623647c33` | claude | wifi: mac80211: don't seed an S1G sta's last_rate |
+|  | CVE-2026-143377 | `1cd28b5354ab` | claude | bpf: Drop percpu_counter from the htab element count |
+|  | CVE-2026-143046 | `29f1005b8b4d` | claude | cifs: validate full SID length in security descriptors |
+|  | CVE-2026-143046 | `a2dabe73ea05` | claude | smb: client: compare owner and group SIDs using their encoded lengths |
+|  | CVE-2026-143441 | `a2d1c02c59f8` | claude | wifi: mt76: mt7915: publish wcid before MCU add commands |
+|  | CVE-2026-143574 | `5367e14e92bb` | claude | ipvs: wait grace period before reusing destinations |
+|  | CVE-2026-143702 | `98ff9cff0b94` | claude | bpf: Compare what a hook tells next to its prototype at tail calls |
 
-### Needs a backport (101)
+### Needs a backport (81)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1263,6 +1323,8 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2025-40146 | `b86433721f46` | mainline | blk-mq: fix potential deadlock while nr_requests grown |
 |  | CVE-2025-68178 | `5d726c4dbeed` | mainline | blk-cgroup: fix possible deadlock while configuring policy |
 | does not build | CVE-2025-71225 | `2cc583653bbe` | mainline | md: suspend array while updating raid_disks via sysfs |
+|  | CVE-2026-45858 | `1bf6974822d1` | mainline | ext4: don't zero the entire extent if EXT4_EXT_DATA_PARTIAL_VALID1 |
+|  | CVE-2026-45892 | `6d882ea3b093` | mainline | ext4: drop extent cache after doing PARTIAL_VALID1 zeroout |
 |  | CVE-2026-46054 | `82544d36b172` | mainline | selinux: fix overlayfs mmap() and mprotect() access checks |
 |  | CVE-2026-64026 | `d2bc90cf6c75` | mainline | rxrpc: Fix DATA decrypt vs splice() by copying data to buffer in recvmsg |
 |  | CVE-2026-53185 | `732fd9f0b9c1` | mainline | zram: fix use-after-free in zram_bvec_write_partial() |
@@ -1270,44 +1332,25 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-74314 | `a3a81d247651` | mainline | bpf: Cancel special fields on map value recycle |
 |  | CVE-2026-90401 | `3fe5b7c9fb72` | mainline | md: remove REQ_NOWAIT support from raid1/10/456 |
 | does not build | CVE-2026-90129 | `7e17eef04600` | mainline | virtio_balloon: quiesce balloon work before device shutdown |
-|  | CVE-2026-142933 | `00f623647c33` | mainline | wifi: mac80211: don't seed an S1G sta's last_rate |
-|  | CVE-2026-139759 | `a48daf145fed` | mainline | wifi: mac80211: don't send encap offload frames unencrypted |
 |  | CVE-2026-139758 | `c8ddbe1e8c43` | mainline | wifi: mac80211: drop encap offload frames with a tainted key |
 |  | CVE-2026-142928 | `364e520095b2` | mainline | crypto: rsassa-pkcs1 - reject undersized keys when verifying |
 |  | CVE-2026-143397 | `37dce65a0b43` | mainline | 9p: use fc->net_ns for network namespace in RDMA and socket transports |
-|  | CVE-2026-142926 | `96858e230843` | mainline | md/raid5: give the io_unit slab caches per-array names |
 |  | CVE-2026-98996 | `6857e209015f` | mainline | fs: don't silently unmount busy mounts |
 |  | CVE-2026-138944 | `953439251b59` | mainline | media: venus: Fix iova allocation from restrict region |
 |  | CVE-2026-98789 | `fbd97dd1d3ce` | mainline | bpf: Fix objects stuck in free_by_rcu_ttrace |
-|  | CVE-2026-139539 | `4c90b76e0198` | mainline | md: Fix the null-ptr-deref of 'mddev->private' while submitting IO |
 |  | CVE-2026-99369 | `bbfa823f624d` | mainline | NFSD: Destroy a recalled delegation the client does not hold |
-|  | CVE-2026-143441 | `a2d1c02c59f8` | mainline | wifi: mt76: mt7915: publish wcid before MCU add commands |
-|  | CVE-2026-139453 | `f3607b6952ca` | mainline | ALSA: hda: Stop unsol events and jack polling before codec unbind |
-|  | CVE-2026-139461 | `5e3bc6b44c88` | mainline | dma-direct: Restore arch_dma_alloc() for the DMA_ATTR_NO_KERNEL_MAPPING case |
-|  | CVE-2026-139452 | `7a78c18bffc6` | mainline | ALSA: hda: Disable unsol event handling at error and shutdown paths |
-|  | CVE-2026-142913 | `50f413b83b31` | mainline | ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE |
-|  | CVE-2026-142910 | `d5096bb9beac` | mainline | ALSA: pcm: Protect delay DMA sync in forward and rewind, too |
-|  | CVE-2026-142796 | `088bfdc0d794` | mainline | mm/slab: sample slab_state once in kmem_cache_destroy() |
 |  | CVE-2026-139311 | `bd897919e4dc` | mainline | bpf: Link the first element after its storage is published |
-|  | CVE-2026-142815 | `c0632d2010ff` | mainline | ksmbd: track delivery of queued TCP writes |
 |  | CVE-2026-142814 | `14ad1f21fbf0` | mainline | ksmbd: retry break notifications on another connection |
 |  | CVE-2026-157517 | `d09532134922` | mainline | perf: Fix perf_remove_from_context() event scheduling |
 |  | CVE-2026-142936 | `e21a6f39aa6d` | mainline | quota: initialize dquot cache before mounting rootfs |
 |  | CVE-2026-99874 | `90d91a192751` | mainline | drm/amdkfd: Validate the control stack of a restored queue |
-|  | CVE-2026-139165 | `a43e0718a4ab` | mainline | ksmbd: avoid races between named-pipe operations |
-|  | CVE-2026-143377 | `1cd28b5354ab` | mainline | bpf: Drop percpu_counter from the htab element count |
-| set adds bug 2eeeaa9c1ff0 | CVE-2026-139787 | `b1d1f6b1ee03` | mainline | nvme-tcp: fix use-after-free in nvme_tcp_free_ctrl() |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
 |  | CVE-2026-157687 | `689dfffc33af` | mainline | arm64: dts: qcom: agatti: Make the ADSP remote heap no-map |
-|  | CVE-2026-143046 | `a2dabe73ea05` | mainline | smb: client: compare owner and group SIDs using their encoded lengths |
 |  | CVE-2026-143220 | `908561cc4b4d` | mainline | net/mlx5: Use only loaded devices for PTP clock operations |
 | does not build | CVE-2026-146335 | `5c9c3f479775` | mainline | mmc: dw_mmc: drain bh_work on host removal |
 |  | CVE-2026-143208 | `5b310ae1eff7` | mainline | net/mlx5e: Fix ipsec core device access during profile changes |
-|  | CVE-2026-139788 | `1f2c5183fc09` | mainline | cipso: stop modifying live ip_options_rcu |
 |  | CVE-2026-143109 | `32e564e222b7` | mainline | dcache: let umount find a disconnected ex-mountpoint |
 |  | CVE-2026-145909 | `9bd8ee0c1614` | mainline | smb: client: don't replay handle reopens inside SMB2_open() |
-|  | CVE-2026-143186 | `3921fb102d78` | mainline | nsh: limit recursion in nsh_gso_segment() |
-|  | CVE-2026-143574 | `5367e14e92bb` | mainline | ipvs: wait grace period before reusing destinations |
 |  | CVE-2026-145970 | `1eaa31fa4112` | mainline | x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds |
 |  | CVE-2026-143784 | `5beb86f98c3d` | mainline | Bluetooth: L2CAP: return LE credits from recvmsg under the conn lock |
 | does not build | CVE-2026-157498 | `7d7c94601664` | mainline | ext4: fix discard work use-after-free on failed mount |
@@ -1316,7 +1359,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-146252 | `62fd917f6d2d` | mainline | Bluetooth: hci_serdev: stop write_work before closing the port |
 |  | CVE-2026-157441 | `0778833b9602` | mainline | ionic: limit TSO segments to the minimum Tx ring size |
 |  | CVE-2026-157410 | `a3a1dbaf7460` | mainline | gpiolib: cdev: don't sleep in the SRCU read section in read() |
-|  | CVE-2026-143702 | `98ff9cff0b94` | mainline | bpf: Compare what a hook tells next to its prototype at tail calls |
 |  | CVE-2026-157428 | `f38b29f3e677` | mainline | scsi: ufs: core: Disable exception work before removing hwmon |
 |  | CVE-2026-146085 | `858187069c79` | mainline | mm/hugetlb: charge the copy made at fork to the parent |
 |  | CVE-2026-146023 | `5584a17feee0` | mainline | ipv6: do not wait for a running gc in ip6_dst_gc() |
@@ -1332,14 +1374,12 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2025-68304 | `79a2d4678ba9` | mainline | Bluetooth: hci_core: lookup hci_conn on RX path on protocol side |
 |  | CVE-2025-22113 | `ce2f26e73783` | mainline | ext4: avoid journaling sb update on error if journal is destroying |
 |  | CVE-2025-37776 | `18b4fac5ef17` | mainline | ksmbd: fix use-after-free in smb_break_all_levII_oplock() |
-|  | CVE-2026-23276 | `6f1a9140ecda` | mainline | net: add xmit recursion limit to tunnel xmit functions |
 |  | CVE-2026-53091 | `7fb4c1967011` | mainline | net: pull headers in qdisc_pkt_len_segs_init() |
 |  | CVE-2026-98901 | `5015191096db` | mainline | ksmbd: fix lease break and ack state handling |
 |  | CVE-2026-98107 | `56c2b5831d39` | mainline | Bluetooth: L2CAP: fix out-of-bounds write in l2cap_ecred_connect |
 |  | CVE-2026-98329 | `e14bf37bb2b3` | mainline | wifi: mac80211: don't allow injecting frames wider than the chanctx |
 | does not build | CVE-2026-98271 | `a5117e1eccac` | mainline | net: skbuff: do not leave stale header offsets after pskb_carve() |
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
-|  | CVE-2026-98853 | `006c8b834aed` | mainline | net: gso: limit recursive IP-in-IP segmentation |
 |  | CVE-2026-98975 | `d84d6c1a7f1e` | mainline | xfs: stop exchanging reflink flags when exchanging mappings |
 |  | CVE-2024-58100 | `81f6d0530ba0` | mainline | bpf: check changes_pkt_data property for extension programs |
 | does not build | CVE-2026-99191 | `8070ed578b6b` | mainline | calipso: keep BIG TCP payload_len in calipso_skbuff_setattr() |
@@ -1355,26 +1395,24 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-98295 | `d236517c264e` | mainline | Bluetooth: coredump: Quiesce dump work on unregister |
 |  | CVE-2026-139188 | `c6648c9f3b51` | mainline | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
 
-### Needs a backport, low priority (no Armbian config builds the code) (35)
+### Needs a backport, low priority (no Armbian config builds the code) (33)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
 |  | CVE-2026-156723 | `a026947e08d6` | stable-queue | thunderbolt: Return -ETIMEDOUT if XDomain peer returns ERROR_NOT_READY |
+|  | CVE-2024-50282 | `4d75b9468021` | mainline | drm/amdgpu: add missing size check in amdgpu_debugfs_gprwave_read() |
 |  | CVE-2025-38311 | `120f28a6f314` | mainline | iavf: get rid of the crit lock |
 |  | CVE-2025-71315 | `02e2681ffe1a` | mainline | drm/vkms: Convert to DRM's vblank timer |
 | does not build | CVE-2025-68781 | `41ca62e3e21e` | mainline | usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal |
+|  | CVE-2026-45981 | `f65c75b0b9b5` | mainline | s390/cio: Fix device lifecycle handling in css_alloc_subchannel() |
+|  | CVE-2026-43173 | `594163ea88a0` | mainline | net: ethernet: xscale: Check for PTP support properly |
 |  | CVE-2026-68447 | `426ffae6ecc7` | mainline | drm/amdkfd: clamp v9 CRIU control stack checkpoint copy to BO size |
 | does not build | CVE-2026-93072 | `616dd89d81ad` | mainline | irqchip/renesas-irqc: Fix generic interrupt chip leak on remove |
 | does not build | CVE-2026-90098 | `b62793a7baee` | mainline | net: sparx5: fix sleep in atomic context in MAC table access |
 |  | CVE-2026-139069 | `f9b33ec40420` | mainline | media: sunxi-cir: Ensure no more interrupts can occur before free |
-|  | CVE-2026-139673 | `aee05c455ad3` | mainline | drm/amdgpu/atom: bound the VBIOS date, part number, version and build getters |
 |  | CVE-2026-142947 | `b25af6afd2f2` | mainline | cxl/core: Skip einj_inject creation when devm_add_action_or_reset() fails |
-|  | CVE-2026-139575 | `1c5335a69026` | mainline | RDMA/cxgb4: Do not allow userspace to write the status page |
 |  | CVE-2026-99495 | `5e9b339f3232` | mainline | s390/zcrypt: Fix and improve zcrypt reply message verification checks |
-|  | CVE-2026-139514 | `f2baf04a695d` | mainline | dmaengine: ste_dma40: Fix memcpy channel parsing |
-|  | CVE-2026-139515 | `ffd583a734dc` | mainline | dmaengine: ste_dma40: Init hardware before registration |
 |  | CVE-2026-99493 | `7b88e8b6d714` | mainline | s390/zcrypt: Guard domain index uses against speculative bypass |
-|  | CVE-2026-139454 | `bcda00c78d07` | mainline | cxl/port: Attach endpoints to a dport under the lock that pins it |
 |  | CVE-2026-138841 | `18e3e9798267` | mainline | mailbox: mtk-cmdq: Fix runtime PM leak in cmdq_mbox_flush() |
 |  | CVE-2026-139403 | `e1d2d60b1f50` | mainline | hisi_acc_vfio_pci: fix NULL dereference in reset_prepare on PF passthrough |
 |  | CVE-2026-99973 | `ed1d71e41c7b` | mainline | PCI: qcom-ep: Deinitialize endpoint on remove |
@@ -1395,7 +1433,7 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 | does not build | CVE-2026-74725 | `ec680ea4ba1b` | mainline | enic: fix tx_hang_reset use-after-free on device removal |
 |  | CVE-2026-89797 | `75b1e88d3425` | mainline | power: supply: ab8500_fg: fix use-after-free on remove |
 
-### cve/ backport does not apply on this base (83)
+### cve/ backport does not apply on this base (78)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1410,10 +1448,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2025-37776 | `d1c189c6cb8b` | claude | ksmbd: use rwsem instead of rwlock for lease break |
 |  | CVE-2025-37776 | `18b4fac5ef17` | claude | ksmbd: fix use-after-free in smb_break_all_levII_oplock() |
 |  | CVE-2026-31493 | `ef3b06742c8a` | claude | RDMA/efa: Fix use of completion ctx after free |
-|  | CVE-2026-23276 | `6f1a9140ecda` | claude | net: add xmit recursion limit to tunnel xmit functions |
-|  | CVE-2026-23276 | `c38b8f5f791e` | claude | net: prevent NULL deref in ip[6]tunnel_xmit() |
-|  | CVE-2026-23276 | `77facb35227c` | claude | net: increase IP_TUNNEL_RECURSION_LIMIT to 5 |
-|  | CVE-2026-23276 | `5638504a2aa9` | claude | gtp: disable BH before calling udp_tunnel_xmit_skb() |
 |  | CVE-2026-53091 | `—` | claude | net: do not use skb_mac_header() in qdisc_pkt_len_init() |
 |  | CVE-2026-53091 | `—` | claude | net: account for encap headers in qdisc pkt len |
 |  | CVE-2026-53091 | `7fb4c1967011` | claude | net: pull headers in qdisc_pkt_len_segs_init() |
@@ -1438,7 +1472,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 | does not build | CVE-2026-98271 | `a5117e1eccac` | claude | net: skbuff: do not leave stale header offsets after pskb_carve() |
 |  | CVE-2026-98802 | `8ae3f4067ba4` | claude | seg6: ensure packet data is writable before modifying SRH and IPv6 DA |
 |  | CVE-2026-98800 | `0fb5751a6e41` | claude | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
-| does not build | CVE-2026-98853 | `006c8b834aed` | claude | net: gso: limit recursive IP-in-IP segmentation |
 |  | CVE-2026-98975 | `d84d6c1a7f1e` | claude | xfs: stop exchanging reflink flags when exchanging mappings |
 |  | CVE-2024-58100 | `81f6d0530ba0` | claude | bpf: check changes_pkt_data property for extension programs |
 |  | CVE-2024-58100 | `ac6542ad9275` | claude | bpf: fix null dereference when computing changes_pkt_data of prog w/o subprogs |

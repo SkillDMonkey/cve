@@ -1,0 +1,120 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: be88697602238c3dcb47bbc2db1eef923f63e78b
+X-Fasttrack-CVE: CVE-2026-139673
+X-Fasttrack-Backport: cve/CVE-2026-139673/6.1
+From: Lijo Lazar <lijo.lazar@amd.com>
+Date: Thu, 24 Dec 2026 09:11:38 +0000
+Subject: [PATCH] drm/amdgpu: bounds check ATOM IIO table parsing
+
+commit be88697602238c3dcb47bbc2db1eef923f63e78b upstream.
+
+[ Backport:
+- The amdgpu_atom_parse() prototype keeps this series' unnamed-parameter
+  style (drivers/gpu/drm/amd/amdgpu/atom.h); only the new bios_size
+  argument is added to it.
+- The signature hunk applies to amdgpu_atom_parse() without the upstream
+  atom_print_vbios_info() context above it, which this series does not
+  have; the changed lines are the upstream ones.
+]
+
+atom_index_iio() parsed the IIO bytecode without bounds checks, allowing
+out-of-bounds reads on a malformed VBIOS. Pass the BIOS size into
+amdgpu_atom_parse() and bound the parse loops by it.
+
+Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
+Assisted-by: Claude Code
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: Asad Kamal <asad.kamal@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c |  2 +-
+ drivers/gpu/drm/amd/amdgpu/atom.c            | 25 ++++++++++++++++----
+ drivers/gpu/drm/amd/amdgpu/atom.h            |  3 ++-
+ 3 files changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c
+index 679473a48d99..bb9968bf3495 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c
+@@ -1863,7 +1863,7 @@ int amdgpu_atombios_init(struct amdgpu_device *adev)
+ 	atom_card_info->pll_read = cail_pll_read;
+ 	atom_card_info->pll_write = cail_pll_write;
+ 
+-	adev->mode_info.atom_context = amdgpu_atom_parse(atom_card_info, adev->bios);
++	adev->mode_info.atom_context = amdgpu_atom_parse(atom_card_info, adev->bios, adev->bios_size);
+ 	if (!adev->mode_info.atom_context) {
+ 		amdgpu_atombios_fini(adev);
+ 		return -ENOMEM;
+diff --git a/drivers/gpu/drm/amd/amdgpu/atom.c b/drivers/gpu/drm/amd/amdgpu/atom.c
+index d2afdb9887df..dbb98eedc09c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/atom.c
++++ b/drivers/gpu/drm/amd/amdgpu/atom.c
+@@ -1309,11 +1309,25 @@ static void atom_index_iio(struct atom_context *ctx, int base)
+ 	ctx->iio = kzalloc(2 * 256, GFP_KERNEL);
+ 	if (!ctx->iio)
+ 		return;
+-	while (CU8(base) == ATOM_IIO_START) {
+-		ctx->iio[CU8(base + 1)] = base + 2;
++	while (base + 1 < ctx->bios_size && CU8(base) == ATOM_IIO_START) {
++		uint8_t index = CU8(base + 1);
++		int start = base + 2;
+ 		base += 2;
+-		while (CU8(base) != ATOM_IIO_END)
+-			base += atom_iio_len[CU8(base)];
++		while (base < ctx->bios_size && CU8(base) != ATOM_IIO_END) {
++			uint8_t op = CU8(base);
++
++			/*
++			 * Unknown opcode: its length is unknown so the byte
++			 * stream cannot be resynced reliably.
++			 */
++			if (op >= ARRAY_SIZE(atom_iio_len))
++				return;
++			base += atom_iio_len[op];
++		}
++		if (base >= ctx->bios_size)
++			return;
++		/* Only index well-formed methods, others stay 0 */
++		ctx->iio[index] = start;
+ 		base += 3;
+ 	}
+ }
+@@ -1471,7 +1485,7 @@ static void atom_get_vbios_version(struct atom_context *ctx)
+ 	}
+ }
+ 
+-struct atom_context *amdgpu_atom_parse(struct card_info *card, void *bios)
++struct atom_context *amdgpu_atom_parse(struct card_info *card, void *bios, uint32_t bios_size)
+ {
+ 	int base;
+ 	struct atom_context *ctx =
+@@ -1487,6 +1501,7 @@ struct atom_context *amdgpu_atom_parse(struct card_info *card, void *bios)
+ 
+ 	ctx->card = card;
+ 	ctx->bios = bios;
++	ctx->bios_size = bios_size;
+ 
+ 	if (CU16(0) != ATOM_BIOS_MAGIC) {
+ 		pr_info("Invalid BIOS magic\n");
+diff --git a/drivers/gpu/drm/amd/amdgpu/atom.h b/drivers/gpu/drm/amd/amdgpu/atom.h
+index e2fa660a1d59..03017628b12a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/atom.h
++++ b/drivers/gpu/drm/amd/amdgpu/atom.h
+@@ -130,6 +130,7 @@ struct atom_context {
+ 	struct card_info *card;
+ 	struct mutex mutex;
+ 	void *bios;
++	uint32_t bios_size;
+ 	uint32_t cmd_table, data_table;
+ 	uint16_t *iio;
+ 
+@@ -157,7 +158,7 @@ struct atom_context {
+ 
+ extern int amdgpu_atom_debug;
+ 
+-struct atom_context *amdgpu_atom_parse(struct card_info *, void *);
++struct atom_context *amdgpu_atom_parse(struct card_info *, void *, uint32_t);
+ int amdgpu_atom_execute_table(struct atom_context *, int, uint32_t *);
+ int amdgpu_atom_asic_init(struct atom_context *);
+ void amdgpu_atom_destroy(struct atom_context *);

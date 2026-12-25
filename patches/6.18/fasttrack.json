@@ -2251,6 +2251,258 @@
       "unaffected": false,
       "priority": "",
       "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "b72a03ebd9586d59992ecaa6ceed11ea96835734",
+      "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139455"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0104-b72a03ebd958-cxl-core-hold-the-dport-host-lock-across-dport-looku.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139455/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "db61b199031c614d1a98e844af00e3c426fc9d5f",
+      "subject": "ice: extract __ice_vsi_free_stats()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139565"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0105-db61b199031c-ice-extract-ice-vsi-free-stats.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139565/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "ed3cbc4430c2f365281623b8c9fa81e47f4e8d31",
+      "subject": "ice: extract ice_vsi_new_stat_arrays()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139565"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0106-ed3cbc4430c2-ice-extract-ice-vsi-new-stat-arrays.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139565/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "4425fa055c0da53c893ff5989b63cd04b9c8353b",
+      "subject": "ice: extract ice_vsi_get_num_qs()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139565"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0107-4425fa055c0d-ice-extract-ice-vsi-get-num-qs.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139565/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "66444f06a9fe96ac49f5c168d06aaebbfa109c9e",
+      "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139565"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0108-66444f06a9fe-ice-rebuild-ring-stats-arrays-instead-of-reallocatin.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139565/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "f1c3b87896e656c1940a1dc3e2f286e000c62da8",
+      "subject": "ice: size ring stats arrays from the final queue count",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139565"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0109-f1c3b87896e6-ice-size-ring-stats-arrays-from-the-final-queue-coun.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139565/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "0977715850ac3e16685e6ffdbb6760a1df9d41ea",
+      "subject": "smb/server: introduce struct ksmbd_transport_write",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0110-0977715850ac-smb-server-introduce-struct-ksmbd-transport-write.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "49f6a485868eff33fcd492ec60723aef3a43b017",
+      "subject": "smb/server: use MSG_EOR for async interim response",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0111-49f6a485868e-smb-server-use-msg-eor-for-async-interim-response.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
+      "subject": "ksmbd: track delivery of queued TCP writes",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0112-c0632d2010ff-ksmbd-track-delivery-of-queued-tcp-writes.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "146c3fc6540e24eef6296395a35bf5b924182e8b",
+      "subject": "ksmbd: keep retry timeout clamp bounds constant",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0113-146c3fc6540e-ksmbd-keep-retry-timeout-clamp-bounds-constant.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "91068ed2d3ee0713d7566c7977b995f8a0936bea",
+      "subject": "bpf, x86: Fix bpf_throw() in a prog with a private stack",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143367"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0114-91068ed2d3ee-bpf-x86-fix-bpf-throw-in-a-prog-with-a-private-stack.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143367/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "14ad1f21fbf05179116dd6ef4ab3b6556478fa50",
+      "subject": "ksmbd: retry break notifications on another connection",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142814"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0115-14ad1f21fbf0-ksmbd-retry-break-notifications-on-another-connectio.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142814/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     }
   ]
 }

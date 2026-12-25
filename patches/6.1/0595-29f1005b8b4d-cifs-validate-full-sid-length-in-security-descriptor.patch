@@ -1,0 +1,337 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 29f1005b8b4d3d3d8ac116d85f864a0b83bcf394
+X-Fasttrack-CVE: CVE-2026-143046
+X-Fasttrack-Backport: cve/CVE-2026-143046/6.1
+From: Qihang <q.h.hack.winter@gmail.com>
+Date: Sun, 17 May 2026 16:25:27 +0800
+Subject: [PATCH] cifs: validate full SID length in security descriptors
+
+commit 29f1005b8b4d3d3d8ac116d85f864a0b83bcf394 upstream.
+
+[ Backport:
+- This series predates the cifs to smb renames (7f599d8fb3e0,
+  3651487607ae, 251b93ae7380, 09bedafc1e2c), so the new parse_sid()
+  and sid_from_sd() and the adapted copy_sec_desc(), parse_sec_desc()
+  and build_sec_desc() keep the cifs_sid, cifs_ntsd and cifs_acl
+  names.
+- parse_sec_desc() keeps this series' -EIO return for a NULL pntsd:
+  the upstream context there uses the smb_EIO() tracepoint added by
+  f80ac7eda1cf, which this series does not have.
+]
+
+parse_sid() only verified that the fixed SID header fit in the
+returned security descriptor, but did not verify that the full SID
+body described by num_subauth was present.
+
+A malicious server can return a truncated owner or group SID whose
+header lies within the descriptor buffer while sub_auth[] extends
+past the end of the allocation, leading to an out-of-bounds read
+when the client later parses or copies that SID.
+
+Validate the full SID body in parse_sid(), centralize owner/group SID
+lookup and bounds checking in sid_from_sd(), and use that validation
+in parse_sec_desc(), build_sec_desc(), and copy_sec_desc() before
+sub_auth[] is accessed.
+
+Signed-off-by: Qihang <q.h.hack.winter@gmail.com>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+---
+ fs/smb/client/cifsacl.c | 195 ++++++++++++++++++++++++++--------------
+ 1 file changed, 129 insertions(+), 66 deletions(-)
+
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index c41775429411..268880ae1888 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -289,6 +289,73 @@ cifs_copy_sid(struct cifs_sid *dst, const struct cifs_sid *src)
+ 	return size;
+ }
+ 
++static int parse_sid(const struct cifs_sid *psid, const char *end_of_acl)
++{
++	unsigned int sid_len;
++
++	/* SID must contain the fixed header before num_subauth is trusted. */
++	if (end_of_acl < (const char *)psid + CIFS_SID_BASE_SIZE) {
++		cifs_dbg(VFS, "ACL too small to parse SID %p\n", psid);
++		return -EINVAL;
++	}
++	if (psid->num_subauth > SID_MAX_SUB_AUTHORITIES) {
++		cifs_dbg(VFS, "SID contains too many subauthorities %u\n",
++			 psid->num_subauth);
++		return -EINVAL;
++	}
++
++	sid_len = CIFS_SID_BASE_SIZE + psid->num_subauth * sizeof(__le32);
++	if (end_of_acl < (const char *)psid + sid_len) {
++		cifs_dbg(VFS, "ACL too small to parse SID %p\n", psid);
++		return -EINVAL;
++	}
++
++#ifdef CONFIG_CIFS_DEBUG2
++	if (psid->num_subauth) {
++		int i;
++
++		cifs_dbg(FYI, "SID revision %d num_auth %d\n",
++			 psid->revision, psid->num_subauth);
++
++		for (i = 0; i < psid->num_subauth; i++) {
++			cifs_dbg(FYI, "SID sub_auth[%d]: 0x%x\n",
++				 i, le32_to_cpu(psid->sub_auth[i]));
++		}
++
++		cifs_dbg(FYI, "RID 0x%x\n",
++			 le32_to_cpu(psid->sub_auth[psid->num_subauth - 1]));
++	}
++#endif
++
++	return 0;
++}
++
++static int sid_from_sd(const struct cifs_ntsd *pntsd, __u32 secdesclen,
++		       __u32 sid_offset, struct cifs_sid **sid)
++{
++	struct cifs_sid *psid;
++	char *end_of_acl;
++
++	if (secdesclen < sizeof(struct cifs_ntsd)) {
++		cifs_dbg(VFS, "ACL too small to parse security descriptor\n");
++		return -EINVAL;
++	}
++	end_of_acl = (char *)pntsd + secdesclen;
++
++	if (sid_offset < sizeof(struct cifs_ntsd) ||
++	    sid_offset > secdesclen - CIFS_SID_BASE_SIZE) {
++		cifs_dbg(VFS, "Server returned illegal SID offset\n");
++		return -EINVAL;
++	}
++
++	psid = (struct cifs_sid *)((char *)pntsd + sid_offset);
++	if (parse_sid(psid, end_of_acl))
++		return -EINVAL;
++
++	*sid = psid;
++	return 0;
++}
++
+ static int
+ id_to_sid(unsigned int cid, uint sidtype, struct cifs_sid *ssid)
+ {
+@@ -528,14 +595,14 @@ exit_cifs_idmap(void)
+ }
+ 
+ /* copy ntsd, owner sid, and group sid from a security descriptor to another */
+-static __u32 copy_sec_desc(const struct cifs_ntsd *pntsd,
+-				struct cifs_ntsd *pnntsd,
+-				__u32 sidsoffset,
+-				struct cifs_sid *pownersid,
+-				struct cifs_sid *pgrpsid)
++static int copy_sec_desc(const struct cifs_ntsd *pntsd, struct cifs_ntsd *pnntsd,
++			 __u32 sidsoffset, __u32 secdesclen,
++			 __u32 *pnsecdesclen, struct cifs_sid *pownersid,
++			 struct cifs_sid *pgrpsid)
+ {
+ 	struct cifs_sid *owner_sid_ptr, *group_sid_ptr;
+ 	struct cifs_sid *nowner_sid_ptr, *ngroup_sid_ptr;
++	int rc;
+ 
+ 	/* copy security descriptor control portion */
+ 	pnntsd->revision = pntsd->revision;
+@@ -546,25 +613,32 @@ static __u32 copy_sec_desc(const struct cifs_ntsd *pntsd,
+ 	pnntsd->gsidoffset = cpu_to_le32(sidsoffset + sizeof(struct cifs_sid));
+ 
+ 	/* copy owner sid */
+-	if (pownersid)
++	if (pownersid) {
+ 		owner_sid_ptr = pownersid;
+-	else
+-		owner_sid_ptr = (struct cifs_sid *)((char *)pntsd +
+-				le32_to_cpu(pntsd->osidoffset));
++	} else {
++		rc = sid_from_sd(pntsd, secdesclen,
++				 le32_to_cpu(pntsd->osidoffset), &owner_sid_ptr);
++		if (rc)
++			return rc;
++	}
+ 	nowner_sid_ptr = (struct cifs_sid *)((char *)pnntsd + sidsoffset);
+ 	cifs_copy_sid(nowner_sid_ptr, owner_sid_ptr);
+ 
+ 	/* copy group sid */
+-	if (pgrpsid)
++	if (pgrpsid) {
+ 		group_sid_ptr = pgrpsid;
+-	else
+-		group_sid_ptr = (struct cifs_sid *)((char *)pntsd +
+-				le32_to_cpu(pntsd->gsidoffset));
++	} else {
++		rc = sid_from_sd(pntsd, secdesclen,
++				 le32_to_cpu(pntsd->gsidoffset), &group_sid_ptr);
++		if (rc)
++			return rc;
++	}
+ 	ngroup_sid_ptr = (struct cifs_sid *)((char *)pnntsd + sidsoffset +
+ 					sizeof(struct cifs_sid));
+ 	cifs_copy_sid(ngroup_sid_ptr, group_sid_ptr);
+ 
+-	return sidsoffset + (2 * sizeof(struct cifs_sid));
++	*pnsecdesclen = sidsoffset + (2 * sizeof(struct cifs_sid));
++	return 0;
+ }
+ 
+ 
+@@ -1249,38 +1323,6 @@ static int set_chmod_dacl(struct cifs_acl *pdacl, struct cifs_acl *pndacl,
+ 	return 0;
+ }
+ 
+-static int parse_sid(struct cifs_sid *psid, char *end_of_acl)
+-{
+-	/* BB need to add parm so we can store the SID BB */
+-
+-	/* validate that we do not go past end of ACL - sid must be at least 8
+-	   bytes long (assuming no sub-auths - e.g. the null SID */
+-	if (end_of_acl < (char *)psid + 8) {
+-		cifs_dbg(VFS, "ACL too small to parse SID %p\n", psid);
+-		return -EINVAL;
+-	}
+-
+-#ifdef CONFIG_CIFS_DEBUG2
+-	if (psid->num_subauth) {
+-		int i;
+-		cifs_dbg(FYI, "SID revision %d num_auth %d\n",
+-			 psid->revision, psid->num_subauth);
+-
+-		for (i = 0; i < psid->num_subauth; i++) {
+-			cifs_dbg(FYI, "SID sub_auth[%d]: 0x%x\n",
+-				 i, le32_to_cpu(psid->sub_auth[i]));
+-		}
+-
+-		/* BB add length check to make sure that we do not have huge
+-			num auths and therefore go off the end */
+-		cifs_dbg(FYI, "RID 0x%x\n",
+-			 le32_to_cpu(psid->sub_auth[psid->num_subauth-1]));
+-	}
+-#endif
+-
+-	return 0;
+-}
+-
+ static bool dacl_offset_valid(unsigned int acl_len, __u32 dacloffset)
+ {
+ 	if (acl_len < sizeof(struct cifs_acl))
+@@ -1302,26 +1344,28 @@ static int parse_sec_desc(struct cifs_sb_info *cifs_sb,
+ 	struct cifs_sid *owner_sid_ptr, *group_sid_ptr;
+ 	unsigned int sbflags = cifs_sb->mnt_cifs_flags;
+ 	struct cifs_acl *dacl_ptr; /* no need for SACL ptr */
+-	char *end_of_acl = ((char *)pntsd) + acl_len;
+-	__u32 dacloffset;
++	char *end_of_acl;
++	__u32 dacloffset, osidoffset, gsidoffset;
+ 
+ 	if (pntsd == NULL)
+ 		return -EIO;
++	if (acl_len < (int)sizeof(struct cifs_ntsd)) {
++		cifs_dbg(VFS, "ACL too small to parse security descriptor\n");
++		return -EINVAL;
++	}
++	end_of_acl = ((char *)pntsd) + acl_len;
+ 
+-	owner_sid_ptr = (struct cifs_sid *)((char *)pntsd +
+-				le32_to_cpu(pntsd->osidoffset));
+-	group_sid_ptr = (struct cifs_sid *)((char *)pntsd +
+-				le32_to_cpu(pntsd->gsidoffset));
++	osidoffset = le32_to_cpu(pntsd->osidoffset);
++	gsidoffset = le32_to_cpu(pntsd->gsidoffset);
+ 	dacloffset = le32_to_cpu(pntsd->dacloffset);
+ 	cifs_dbg(NOISY, "revision %d type 0x%x ooffset 0x%x goffset 0x%x sacloffset 0x%x dacloffset 0x%x\n",
+-		 pntsd->revision, pntsd->type, le32_to_cpu(pntsd->osidoffset),
+-		 le32_to_cpu(pntsd->gsidoffset),
++		 pntsd->revision, pntsd->type, osidoffset, gsidoffset,
+ 		 le32_to_cpu(pntsd->sacloffset), dacloffset);
+ 	fattr->cf_uid = cifs_sb->ctx->linux_uid;
+ 	fattr->cf_gid = cifs_sb->ctx->linux_gid;
+ 
+ /*	cifs_dump_mem("owner_sid: ", owner_sid_ptr, 64); */
+-	rc = parse_sid(owner_sid_ptr, end_of_acl);
++	rc = sid_from_sd(pntsd, acl_len, osidoffset, &owner_sid_ptr);
+ 	if (rc) {
+ 		cifs_dbg(FYI, "%s: Error %d parsing Owner SID\n", __func__, rc);
+ 		return rc;
+@@ -1335,9 +1379,9 @@ static int parse_sec_desc(struct cifs_sb_info *cifs_sb,
+ 		}
+ 	}
+ 
+-	rc = parse_sid(group_sid_ptr, end_of_acl);
++	rc = sid_from_sd(pntsd, acl_len, gsidoffset, &group_sid_ptr);
+ 	if (rc) {
+-		cifs_dbg(FYI, "%s: Error %d mapping Owner SID to gid\n",
++		cifs_dbg(FYI, "%s: Error %d parsing Group SID\n",
+ 			 __func__, rc);
+ 		return rc;
+ 	}
+@@ -1379,8 +1423,15 @@ static int build_sec_desc(struct cifs_ntsd *pntsd, struct cifs_ntsd *pnntsd,
+ 	struct cifs_sid *nowner_sid_ptr = NULL, *ngroup_sid_ptr = NULL;
+ 	struct cifs_acl *dacl_ptr = NULL;  /* no need for SACL ptr */
+ 	struct cifs_acl *ndacl_ptr = NULL; /* no need for SACL ptr */
+-	char *end_of_acl = ((char *)pntsd) + secdesclen;
++	char *end_of_acl;
+ 	u16 size = 0;
++	__u32 osidoffset, gsidoffset;
++
++	if (secdesclen < sizeof(struct cifs_ntsd)) {
++		cifs_dbg(VFS, "ACL too small to parse security descriptor\n");
++		return -EINVAL;
++	}
++	end_of_acl = ((char *)pntsd) + secdesclen;
+ 
+ 	dacloffset = le32_to_cpu(pntsd->dacloffset);
+ 	if (dacloffset) {
+@@ -1395,10 +1446,18 @@ static int build_sec_desc(struct cifs_ntsd *pntsd, struct cifs_ntsd *pnntsd,
+ 			return rc;
+ 	}
+ 
+-	owner_sid_ptr = (struct cifs_sid *)((char *)pntsd +
+-			le32_to_cpu(pntsd->osidoffset));
+-	group_sid_ptr = (struct cifs_sid *)((char *)pntsd +
+-			le32_to_cpu(pntsd->gsidoffset));
++	osidoffset = le32_to_cpu(pntsd->osidoffset);
++	gsidoffset = le32_to_cpu(pntsd->gsidoffset);
++	rc = sid_from_sd(pntsd, secdesclen, osidoffset, &owner_sid_ptr);
++	if (rc) {
++		cifs_dbg(FYI, "%s: Error %d parsing Owner SID\n", __func__, rc);
++		return rc;
++	}
++	rc = sid_from_sd(pntsd, secdesclen, gsidoffset, &group_sid_ptr);
++	if (rc) {
++		cifs_dbg(FYI, "%s: Error %d parsing Group SID\n", __func__, rc);
++		return rc;
++	}
+ 
+ 	if (pnmode && *pnmode != NO_CHANGE_64) { /* chmod */
+ 		ndacloffset = sizeof(struct cifs_ntsd);
+@@ -1416,8 +1475,10 @@ static int build_sec_desc(struct cifs_ntsd *pntsd, struct cifs_ntsd *pnntsd,
+ 
+ 		sidsoffset = ndacloffset + le16_to_cpu(ndacl_ptr->size);
+ 		/* copy the non-dacl portion of secdesc */
+-		*pnsecdesclen = copy_sec_desc(pntsd, pnntsd, sidsoffset,
+-				NULL, NULL);
++		rc = copy_sec_desc(pntsd, pnntsd, sidsoffset, secdesclen,
++				   pnsecdesclen, NULL, NULL);
++		if (rc)
++			return rc;
+ 
+ 		*aclflag |= CIFS_ACL_DACL;
+ 	} else {
+@@ -1498,8 +1559,10 @@ static int build_sec_desc(struct cifs_ntsd *pntsd, struct cifs_ntsd *pnntsd,
+ 
+ 		sidsoffset = ndacloffset + le16_to_cpu(ndacl_ptr->size);
+ 		/* copy the non-dacl portion of secdesc */
+-		*pnsecdesclen = copy_sec_desc(pntsd, pnntsd, sidsoffset,
+-				nowner_sid_ptr, ngroup_sid_ptr);
++		rc = copy_sec_desc(pntsd, pnntsd, sidsoffset, secdesclen,
++				   pnsecdesclen, nowner_sid_ptr, ngroup_sid_ptr);
++		if (rc)
++			goto chown_chgrp_exit;
+ 
+ chown_chgrp_exit:
+ 		/* errors could jump here. So make sure we return soon after this */
