@@ -52,6 +52,16 @@ jobs:
         run: |
           python3 scripts/built-files.py --work "${BUILTFILES_WORK:-$HOME/.cache/armbian-cve/built-files}" ||
             echo "::warning::some lists were not made; their series stay without low priority"
+      - uses: actions/checkout@v7
+        with:
+          repository: a13xp0p0v/kernel-hardening-checker
+          ref: b2acfd4f8fba4e91996224b29c992cf83be30904
+          path: kernel-hardening-checker
+          persist-credentials: false
+      - name: Sort the hardening checks of the full configs (armbian-config-profile)
+        run: |
+          python3 scripts/config-profile.py --checker kernel-hardening-checker \
+            --build "${BUILTFILES_WORK:-$HOME/.cache/armbian-cve/built-files}/build"
       - name: Commit the lists
         env:
           GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER || github.token }}
