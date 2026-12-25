@@ -1,17 +1,14 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: claude
+From 421ce53ecb3743ffa6f10e89491173dd46f39f91 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: 3e52417318473782012b236d0325bf7d2266a597
 X-Fasttrack-CVE: CVE-2026-64525
-X-Fasttrack-Backport: cve/CVE-2026-64525/6.1
+From: Sasha Levin <sashal@kernel.org>
+Date: Wed, 23 Dec 2026 15:51:40 +0000
+Subject: xfrm: move policy_bydst RCU sync from per-netns .exit to .pre_exit
+
 From: Usama Arif <usama.arif@linux.dev>
-Date: Sun, 29 Nov 2026 09:56:00 +0100
-Subject: [PATCH] xfrm: move policy_bydst RCU sync from per-netns .exit to
- .pre_exit
 
-commit 3e52417318473782012b236d0325bf7d2266a597 upstream.
-
-[ Backport: 6.1 has no disable_work_sync(). Move the existing work_disabled
-  seqlock and cancel_work_sync() block into xfrm_net_pre_exit() instead. ]
+[ Upstream commit 3e52417318473782012b236d0325bf7d2266a597 ]
 
 The struct pernet_operations docstring in include/net/net_namespace.h
 explicitly warns against blocking RCU primitives in .exit handlers:
@@ -48,12 +45,18 @@ __put_net counts were balanced, ruling out a refcount leak.
 Fixes: 069daad4f2ae ("xfrm: Wait for RCU readers during policy netns exit")
 Signed-off-by: Usama Arif <usama.arif@linux.dev>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ 6.1 5850bc4e1d0a ("xfrm: prevent policy_hthresh.work from racing with
+  netns teardown") on this branch uses a work_disabled flag and
+  cancel_work_sync() for disable_work_sync(), and that block moves into
+  xfrm_net_pre_exit() unchanged. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  net/xfrm/xfrm_policy.c | 14 ++++++++------
  1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index ff79670421dba5..84effd8f4810ae 100644
+index 9f28584d11952..63c98a4a14dad 100644
 --- a/net/xfrm/xfrm_policy.c
 +++ b/net/xfrm/xfrm_policy.c
 @@ -4134,12 +4134,8 @@ static int __net_init xfrm_policy_init(struct net *net)
@@ -93,3 +96,6 @@ index ff79670421dba5..84effd8f4810ae 100644
  	.exit = xfrm_net_exit,
  };
  
+-- 
+2.53.0
+

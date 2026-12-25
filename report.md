@@ -679,7 +679,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.1 (base 6.1.196, `bba45698ca6f`)
 
-Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no longer needed: 5
+Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no longer needed: 6
 
 ### Included (563)
 
@@ -816,6 +816,7 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-143557 | `2d9bcd380585` | stable-queue | mm/gup: limit pagecache folio refcount when grabbing references |
 |  | CVE-2026-146038 | `ee5c8fcd0263` | stable-queue | net: skbuff: limit folio refcount when copying skb frag references |
 |  | CVE-2026-146177 | `7cdb6670b716` | stable-queue | net: skbuff: limit folio refcount when splicing pages into skbs |
+|  | CVE-2026-64525 | `3e5241731847` | stable-queue | xfrm: move policy_bydst RCU sync from per-netns .exit to .pre_exit |
 |  | CVE-2024-27023 | `855678ed8534` | mainline | md: Fix missing release of 'active_io' for flush |
 |  | CVE-2024-41149 | `85672ca9ceea` | mainline | block: avoid to reuse `hctx` not removed from cpuhp callback list |
 |  | CVE-2026-93184 | `3359ba93d01a` | mainline | ASoC: fsl_audmix: rework runtime PM handling in probe |
@@ -1181,7 +1182,6 @@ Already in tree: 97 · Other architectures (not built): 18 · cve/ backports no 
 |  | CVE-2026-99294 | `1d47b55b36d2` | claude | netfilter: nft_fwd_netdev: use recursion counter in neigh egress path |
 |  | CVE-2026-99725 | `1f1f8e8c5176` | claude | cipso: fix optlen corruption in cipso_v4_delopt() |
 |  | CVE-2026-99381 | `531aa4239b0d` | claude | smb: client: reject short or out-of-range FIND response parameters |
-|  | CVE-2026-64525 | `3e5241731847` | claude | xfrm: move policy_bydst RCU sync from per-netns .exit to .pre_exit |
 |  | CVE-2026-99482 | `c53791d673ed` | claude | ASoC: amd: ps: fix snd_acp63_remove() teardown ordering |
 |  | CVE-2026-99571 | `2eeeaa9c1ff0` | claude | nvme-tcp: Validate the queue state under the queue lock in the address attribute |
 |  | CVE-2026-99522 | `8a8088b899e4` | claude | RDMA/irdma: avoid use-after-free in icrdma_remove |
