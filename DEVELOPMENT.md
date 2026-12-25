@@ -34,7 +34,7 @@ Apply the patches in `series.conf` order on the commit in `base`. Each [release]
 | `report.md` | Latest gather-and-verify report, per series |
 | `cve-report.md` | Latest per-incident resolution report |
 | `unpatched.json`, `cves.json`, `attempts.json` | Machine-readable state consumed by the tool |
-| `built-files/` | Sources each Armbian kernel config compiles, made by `scripts/built-files.py`; marks fixes in code no config builds as low priority |
+| `built-files/` | Sources each Armbian kernel config compiles, made by `scripts/built-files.py`; marks fixes in code no config builds as low priority; `armbian-config-profile.json` sorts the hardening failures of the full configs (`scripts/config-profile.py`) |
 
 ## Requirements
 
@@ -120,6 +120,18 @@ another source or ref (`tree` in `index.json`). For each one, `scripts/built-fil
 `./compile.sh rewrite-kernel-config` prepare the real tree and lists the sources with `make -n vmlinux modules`
 in Armbian's build container. It needs docker and about 20 GB of disk (7 GB of framework caches, the 6 GB build
 image, room for one kernel tree); `--dry-run` says what it would make, in seconds and without docker.
+
+`scripts/config-profile.py` checks each full config with
+[kernel-hardening-checker](https://github.com/a13xp0p0v/kernel-hardening-checker) (the commit is fixed in
+`built-files.yml`) and sorts every failed kernel config check: `arch` when every config of the architecture
+fails it, `family` when every config of the family does (config name without `linux-` and the branch, families
+of two or more configs), `line` when only that config does, `misaligned` otherwise. The first two are the Armbian
+profile. `built-files/armbian-config-profile.json` is for armbian/build's kernel security check, which can keep
+the profile failures of a PR collapsed and show the rest; `built-files/PROFILE.md` has the counts and the
+misaligned options, one decision each, and the configs furthest from the profile, one decision each. With
+`--build`, a line or misaligned failure is tagged `written` when its option is set in armbian/build's
+`config/kernel/<config>.config` (a maintainer's choice) and `not written` otherwise: the kernel's default or a value set by another
+option. Only changed configs are checked again.
 
 ### Patches retire themselves
 

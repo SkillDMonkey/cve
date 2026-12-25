@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Sort the security hardening failures of Armbian's kernel configs into the Armbian profile.
+
+    scripts/config-profile.py [--out built-files] --checker <kernel-hardening-checker checkout> [--build <armbian/build>]
+
+Input: the full kernel configs in ``built-files/<series>--<config>--<arch>.config.xz`` (written by
+scripts/built-files.py, the configs Armbian's framework really built). Each one is checked with
+kernel-hardening-checker (``-m json``); only the kernel config checks count. A config whose sha256 is
+the one already in the profile is not checked again.
+
+Every failed check of a config falls in one category, in this order:
+
+- ``arch``: it fails on every config of the architecture;
+- ``family``: it fails on every config of the family (the config name without ``linux-`` and the
+  branch; only families with two or more configs);
+- ``line``: only this config fails it;
+- ``misaligned``: the rest, a check that several configs fail but not their whole architecture or family.
+
+The first two are the Armbian profile: what Armbian does the same way everywhere, or in a whole family.
+``line`` is for the maintainer of that config, ``misaligned`` is one decision for Armbian per option.
+A failure whose option does not exist in that kernel ("is not found") is marked ``absent``: it is not a choice.
+With ``--build`` (the armbian/build checkout the configs were built from), a ``line`` or ``misaligned`` failure is
+tagged ``written`` when the option is set in ``config/kernel/<config>.config`` (a maintainer's choice) and ``not written``
+otherwise: the value is the kernel's default or comes from another option, which is seldom a choice.
+
+Output, written again on every run:
+
+- ``built-files/armbian-config-profile.json``: the checker commit, the armbian/build commit, per
+  architecture and per family the options of the profile, per config its failures by category, and per
+  misaligned option the configs that fail it. The kernel security check of armbian/build reads it to
+  keep the profile failures of a PR collapsed and show the rest.
+- ``built-files/PROFILE.md``: the same, to read: the counts and the misaligned options.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import lzma
+import re
+import subprocess
+import sys
+import tempfile
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PROFILE = "armbian-config-profile.json"
+TAG = {True: "written", False: "not written"}
+FAR = 10   # misaligned failures from which a config is listed among the furthest from the profile
+BRANCH = re.compile(r"-(current|edge|legacy|vendor|cloud)(-[a-z0-9]+)?$")
+
+
+def family(config: str) -> str:
+    """linux-rockchip64-current -> rockchip64, linux-k3-beagle-vendor-rt -> k3-beagle, linux-uefi-x86-cloud -> uefi-x86."""
+    name = config.removeprefix("linux-")
+    return BRANCH.sub("", name)
+
+
+def check(checker: Path, text: str) -> list[dict]:
+    """kernel-hardening-checker -m json on one full config: every check, with its type and result."""
+    with tempfile.NamedTemporaryFile("w", suffix=".config") as f:
+        f.write(text)
+        f.flush()
+        p = subprocess.run([sys.executable, "-I", "-c",
+                            "import sys; sys.path.insert(0, sys.argv[1]); sys.argv = ['kernel-hardening-checker', '-c', sys.argv[2], '-m', 'json'];"
+                            "from kernel_hardening_checker import main; main()", str(checker), f.name],
+                           capture_output=True, text=True, timeout=300)
+    if p.returncode or not p.stdout.strip().startswith("["):
+        raise RuntimeError(f"kernel-hardening-checker rc={p.returncode}: {(p.stderr or p.stdout)[-300:]}")
+    return json.loads(p.stdout)
+
+
+def written(build: Path | None, config: str) -> set[str] | None:
+    """The options set in armbian/build's config/kernel/<config>.config, "# CONFIG_X is not set" included."""
+    f = build / "config" / "kernel" / f"{config}.config" if build else None
+    if not f or not f.exists():
+        return None
+    return set(re.findall(r"^(?:# )?(CONFIG_\w+)(?:=| is not set)", f.read_text(errors="replace"), re.M))
+
+
+def classify(configs: dict[str, dict], checks: dict[str, dict], build: Path | None = None) -> dict:
+    """configs: key -> {"fail": [option], "absent": [option]}; checks: option -> {"decision", "reason"}.
+    Returns the profile and each config's failures by category."""
+    arch_of = {k: k.rsplit("--", 1)[1] for k in configs}
+    fam_of = {k: f"{family(k.split('--')[1])}/{arch_of[k]}" for k in configs}
+    by_arch, by_fam = defaultdict(list), defaultdict(list)
+    for k in configs:
+        by_arch[arch_of[k]].append(k)
+        by_fam[fam_of[k]].append(k)
+    fails = {k: set(c["fail"]) for k, c in configs.items()}
+    arch = {a: set.intersection(*(fails[k] for k in ks)) for a, ks in by_arch.items()}
+    fam = {f: set.intersection(*(fails[k] for k in ks)) - arch[f.rsplit("/", 1)[1]]
+           for f, ks in by_fam.items() if len(ks) > 1}
+    rest = {k: fails[k] - arch[arch_of[k]] - fam.get(fam_of[k], set()) for k in configs}
+    holders = defaultdict(list)
+    for k, opts in rest.items():
+        for o in opts:
+            holders[o].append(k)
+    lines, set_in = {}, {}
+    for k in sorted(configs):
+        line = sorted(o for o in rest[k] if len(holders[o]) == 1)
+        w = written(build, k.split("--")[1])
+        set_in[k] = w or set()
+        lines[k] = {"family": fam_of[k],
+                    "arch": len(fails[k] & arch[arch_of[k]]),
+                    "family_profile": len(fails[k] & fam.get(fam_of[k], set())),
+                    "line": line,
+                    "misaligned": sorted(o for o in rest[k] if len(holders[o]) > 1),
+                    "absent": sorted(configs[k]["absent"])}
+        if w is not None:
+            lines[k]["written"] = sorted(rest[k] & w)
+            # the tag on every line and misaligned failure: "written" (a maintainer set it) or "not written"
+            lines[k]["tag"] = {x: TAG[x in w] for x in sorted(rest[k])}
+    misaligned = {}
+    for o, ks in sorted(holders.items()):
+        if len(ks) > 1:
+            misaligned[o] = {"configs": sorted(ks), "families": len({fam_of[k] for k in ks}),
+                             "written": sorted(k for k in ks if o in set_in[k]),
+                             "not_written": sorted(k for k in ks if o not in set_in[k]), **checks.get(o, {})}
+    return {"arch": {a: sorted(v) for a, v in sorted(arch.items())},
+            "family": {f: sorted(v) for f, v in sorted(fam.items())},
+            "configs": lines, "misaligned": misaligned}
+
+
+def markdown(p: dict) -> str:
+    cs = p["configs"]
+    n = lambda cat: sum(len(c[cat]) if isinstance(c[cat], list) else c[cat] for c in cs.values())
+    total = n("arch") + n("family_profile") + n("line") + n("misaligned")
+    o = ["# Armbian kernel config profile", "",
+         "Written by `scripts/config-profile.py` from the full configs in this directory, checked with "
+         f"[kernel-hardening-checker](https://github.com/a13xp0p0v/kernel-hardening-checker) `{p['checker'][:12]}` "
+         f"(armbian/build `{p['armbian_build'][:12]}`). Do not edit.", "",
+         "Every failed kernel config check falls in one category:", "",
+         "| Category | Rule | Failures |", "|---|---|---|",
+         f"| Armbian, architecture | fails on every config of the architecture | {n('arch')} |",
+         f"| Armbian, family | fails on every config of the family (families with two or more configs) | {n('family_profile')} |",
+         f"| Line | only this config fails it | {n('line')} |",
+         f"| Misaligned | several configs fail it, not their whole architecture or family | {n('misaligned')} |",
+         f"| **All** | {len(cs)} configs | **{total}** |", "",
+         f"Of these, {n('absent')} are options that do not exist in that kernel (\"is not found\").", ""]
+    if all("written" in c for c in cs.values()):
+        w = sum(len(c["written"]) for c in cs.values())
+        o += [f"Of the line and misaligned failures, {w} are set in armbian/build's `config/kernel/<config>.config` "
+              f"(a maintainer's choice) and {n('line') + n('misaligned') - w} are not (the kernel's default, or set by "
+              "another option).", ""]
+    far = sorted(((len(c["misaligned"]), k) for k, c in cs.items() if len(c["misaligned"]) >= FAR), reverse=True)
+    if far:
+        o += ["## Configs furthest from the profile", "",
+              f"{len(far)} of {len(cs)} configs fail {FAR} or more misaligned checks. For these the decision can be one for the "
+              "whole config (bring it to the profile) rather than one per option. `Not set` counts the failures whose option is "
+              "not in the config file: the kernel's default, seldom a choice.", "",
+              "| Config | Misaligned | Set in its config file | Not set |", "|---|---|---|---|"]
+        def split(c, m):
+            s = len(set(c["written"]) & set(c["misaligned"]))
+            return f"{s} | {m - s} |"
+        o += [f"| `{k}` | {m} | " + (split(cs[k], m) if "written" in cs[k] else "? | ? |") for m, k in far]
+        o += [""]
+    tagged = all("tag" in c for c in cs.values())
+    if tagged:
+        o += ["Every line and misaligned failure carries a tag: **written** when its option is set in the config file, "
+              "**not written** when it is not.", ""]
+    o += ["## Misaligned options", "",
+          "One decision each: align the configs that fail it, or keep it as an Armbian choice.", ""]
+    if tagged:
+        o += ["| Option | Configs | Written | Not written | Families | Checker list | Reason |", "|---|---|---|---|---|---|---|"]
+        o += [f"| `{opt}` | {len(m['configs'])} | {len(m['written'])} | {len(m['not_written'])} | {m['families']} | "
+              f"{m.get('decision', '')} | {m.get('reason', '')} |"
+              for opt, m in sorted(p["misaligned"].items(), key=lambda x: (-len(x[1]["configs"]), x[0]))]
+    else:
+        o += ["| Option | Configs | Families | Checker list | Reason |", "|---|---|---|---|---|"]
+        o += [f"| `{opt}` | {len(m['configs'])} | {m['families']} | {m.get('decision', '')} | {m.get('reason', '')} |"
+              for opt, m in sorted(p["misaligned"].items(), key=lambda x: (-len(x[1]["configs"]), x[0]))]
+
+    def line(c):
+        return ", ".join(f"`{x}`" + (f" ({c['tag'][x]})" if "tag" in c else "") for x in c["line"]) or "0"
+
+    def mis(c):
+        n = len(c["misaligned"])
+        if "tag" not in c or not n:
+            return str(n)
+        w = sum(1 for x in c["misaligned"] if c["tag"][x] == TAG[True])
+        return f"{n} ({w} written, {n - w} not written)"
+    o += ["", "## Per config", "", "| Config | Family | Arch profile | Family profile | Line | Misaligned |", "|---|---|---|---|---|---|"]
+    o += [f"| `{k}` | {c['family']} | {c['arch']} | {c['family_profile']} | {line(c)} | {mis(c)} |" for k, c in cs.items()]
+    return "\n".join(o) + "\n"
+
+
+def update(out: Path, checker: Path, build: Path | None = None) -> dict:
+    old = {}
+    if (out / PROFILE).exists():
+        old = json.loads((out / PROFILE).read_text()).get("checked", {})
+    commit = subprocess.run(["git", "-C", str(checker), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    old_checks = json.loads((out / PROFILE).read_text()).get("checks", {}) if (out / PROFILE).exists() else {}
+    checked, checks = {}, {}
+    for f in sorted(out.glob("*--*--*.config.xz")):
+        k = f.name.removesuffix(".config.xz")
+        text = lzma.decompress(f.read_bytes()).decode("utf-8", "replace")
+        sha = hashlib.sha256(text.encode()).hexdigest()
+        prev = old.get(k, {})
+        if prev.get("sha256") == sha and prev.get("checker") == commit:
+            checked[k] = prev
+            checks.update({o: old_checks[o] for o in prev["fail"] if o in old_checks})
+            continue
+        # only the kernel config checks: cmdline and sysctl are not in a .config
+        rows = [r for r in check(checker, text) if r.get("type") == "kconfig" and not r.get("check_result_bool")]
+        checked[k] = {"sha256": sha, "checker": commit, "fail": sorted({r["option_name"] for r in rows}),
+                      "absent": sorted({r["option_name"] for r in rows if "not found" in r.get("check_result", "")})}
+        checks.update({r["option_name"]: {"decision": r.get("decision", ""), "reason": r.get("reason", "")} for r in rows})
+    index = json.loads((out / "index.json").read_text()) if (out / "index.json").exists() else {}
+    profile = {"checker": commit, "armbian_build": index.get("armbian_build", ""), **classify(checked, checks, build),
+               "checked": checked, "checks": dict(sorted(checks.items()))}
+    (out / PROFILE).write_text(json.dumps(profile, indent=1, sort_keys=True) + "\n")
+    (out / "PROFILE.md").write_text(markdown(profile))
+    return {"configs": len(checked), "misaligned": len(profile["misaligned"])}
+
+
+def main(argv=None) -> int:
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    a.add_argument("--out", type=Path, default=ROOT / "built-files")
+    a.add_argument("--checker", type=Path, required=True, help="checkout of a13xp0p0v/kernel-hardening-checker")
+    a.add_argument("--build", type=Path, help="the armbian/build checkout the configs were built from (config/kernel/)")
+    o = a.parse_args(argv)
+    print(json.dumps(update(o.out.resolve(), o.checker.resolve(), o.build.resolve() if o.build else None)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

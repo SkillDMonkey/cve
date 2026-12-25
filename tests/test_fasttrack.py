@@ -425,6 +425,81 @@ class TestBuilt(Fixture):
         self.assertIn("| 6.18 | `linux-x-current` | arm64 | stable | 2 | yes | [config](6.18--linux-x-current--arm64.config.xz) |", m)
 
 
+class TestConfigProfile(unittest.TestCase):
+    """scripts/config-profile.py: the hardening failures of the full configs, sorted into the Armbian profile."""
+
+    def test_categories_and_cache(self):
+        import importlib.util
+        import lzma
+        spec = importlib.util.spec_from_file_location("config_profile", Path(__file__).resolve().parent.parent / "scripts" / "config-profile.py")
+        cp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cp)
+        self.assertEqual([cp.family(c) for c in ("linux-rockchip64-current", "linux-k3-beagle-vendor-rt", "linux-uefi-x86-cloud",
+                                                 "linux-rk35xx-vendor-next", "linux-uefi-arm64-dt-edge")],
+                         ["rockchip64", "k3-beagle", "uefi-x86", "rk35xx", "uefi-arm64-dt"])
+        fails = {"6.18--linux-a-current--arm64": "A B C L", "7.3--linux-a-edge--arm64": "A B C M",
+                 "6.18--linux-b-current--arm64": "A C M", "6.18--linux-d-current--arm64": "A C", "6.18--linux-c-current--armhf": "A"}
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            for k in fails:
+                (out / f"{k}.config.xz").write_bytes(lzma.compress(k.encode()))
+            (out / "index.json").write_text('{"armbian_build": "abc"}')
+            calls = []
+
+            def check(checker, text):
+                calls.append(text)
+                return [{"type": "kconfig", "option_name": f"CONFIG_{o}", "check_result_bool": False,
+                         "check_result": "FAIL: is not found" if o == "L" else "FAIL: \"y\"", "decision": "kspp", "reason": "self_protection"}
+                        for o in fails[text].split()] + [{"type": "cmdline", "option_name": "x", "check_result_bool": False}]
+
+            # armbian/build: a-edge sets M in its config file, b does not (M is the kernel's default there)
+            kconf = out / "build" / "config" / "kernel"
+            kconf.mkdir(parents=True)
+            (kconf / "linux-a-edge.config").write_text("CONFIG_X=y\n# CONFIG_M is not set\n")
+            for c in ("linux-a-current", "linux-b-current", "linux-c-current", "linux-d-current"):
+                (kconf / f"{c}.config").write_text("CONFIG_X=y\n")
+            with unittest.mock.patch.object(cp, "check", check), \
+                    unittest.mock.patch.object(cp.subprocess, "run", return_value=unittest.mock.Mock(stdout="c0ffee\n")):
+                self.assertEqual(cp.update(out, out), {"configs": 5, "misaligned": 1})
+                self.assertNotIn("written", json.loads((out / cp.PROFILE).read_text())["configs"]["7.3--linux-a-edge--arm64"])
+                self.assertIn("| `CONFIG_M` | 2 | 2 | kspp | self_protection |", (out / "PROFILE.md").read_text())   # no tags
+                self.assertEqual(cp.update(out, out, out / "build"), {"configs": 5, "misaligned": 1})
+                p = json.loads((out / cp.PROFILE).read_text())
+                # A and C fail on every arm64 config: architecture; B on both configs of family a: family;
+                # L only on a-current: line (and absent); M on a-edge and b, not on a whole group: misaligned
+                self.assertEqual(p["arch"], {"arm64": ["CONFIG_A", "CONFIG_C"], "armhf": ["CONFIG_A"]})
+                self.assertEqual(p["family"], {"a/arm64": ["CONFIG_B"]})
+                a = p["configs"]["6.18--linux-a-current--arm64"]
+                self.assertEqual((a["arch"], a["family_profile"], a["line"], a["misaligned"], a["absent"]),
+                                 (2, 1, ["CONFIG_L"], [], ["CONFIG_L"]))
+                self.assertEqual(p["misaligned"], {"CONFIG_M": {"configs": ["6.18--linux-b-current--arm64", "7.3--linux-a-edge--arm64"],
+                                                                "families": 2, "written": ["7.3--linux-a-edge--arm64"],
+                                                                "not_written": ["6.18--linux-b-current--arm64"],
+                                                                "decision": "kspp", "reason": "self_protection"}})
+                self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["written"], ["CONFIG_M"])
+                self.assertEqual(p["configs"]["6.18--linux-b-current--arm64"]["written"], [])
+                # the tag on each line and misaligned failure
+                self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["tag"], {"CONFIG_M": "written"})
+                self.assertEqual(p["configs"]["6.18--linux-b-current--arm64"]["tag"], {"CONFIG_M": "not written"})
+                self.assertEqual(a["tag"], {"CONFIG_L": "not written"})
+                self.assertEqual((p["checker"], p["armbian_build"]), ("c0ffee", "abc"))
+                md = (out / "PROFILE.md").read_text()
+                for line in ("| Line | only this config fails it | 1 |", "| `CONFIG_M` | 2 | 1 | 1 | 2 | kspp | self_protection |",
+                             "| `CONFIG_L` (not written) | 0 |", "| 1 (1 written, 0 not written) |", "| 1 (0 written, 1 not written) |"):
+                    self.assertIn(line, md)
+                # an unchanged config is not checked again
+                calls.clear()
+                cp.update(out, out)
+                self.assertEqual(calls, [])
+                # b changes and no longer fails M: M is left only on a-edge, a line failure
+                fails["6.18--linux-b-current--arm64 "] = "A C"
+                (out / "6.18--linux-b-current--arm64.config.xz").write_bytes(lzma.compress(b"6.18--linux-b-current--arm64 "))
+                self.assertEqual(cp.update(out, out), {"configs": 5, "misaligned": 0})
+                self.assertEqual(len(calls), 1)
+                p = json.loads((out / cp.PROFILE).read_text())
+                self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["line"], ["CONFIG_M"])
+
+
 class TestPatchFiles(unittest.TestCase):
     def test_git_and_quilt_headers(self):
         from fasttrack import gitutil
