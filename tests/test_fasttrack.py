@@ -173,6 +173,57 @@ class TestVulns(Fixture):
         self.assertEqual(c.verdict, engine.PRESENT)
         self.assertIn("stable backport", c.reason)
 
+    def test_stable_backport_reverted(self):
+        # stable took C under its own content, then reverted it: C is not carried
+        from fasttrack import gitutil
+        own_fix = fix("baz", ("baz line 5", "baz line 5 REWORKED"), ("baz line 6", "baz line 6 OWN FIX"))
+        reworked = fix("baz", ("baz line 5", "baz line 5 REWORKED"), ("baz line 6", "baz line 6 REWORKED"))
+        sh(self.repo, "git", "checkout", "-q", "linux-6.18.y")
+        own = commit(self.repo, f"baz: fix race\n\ncommit {self.C} upstream.", **{"baz.c": own_fix})
+        self.assertEqual(gitutil.stable_backports(self.repo, own).get(self.C), own)
+        rev = commit(self.repo, f"Revert \"baz: fix race\"\n\nThis reverts commit {own}.\n\nIt does not build here.",
+                     **{"baz.c": reworked})
+        self.assertNotIn(self.C, gitutil.stable_backports(self.repo, rev))
+        # the revert is reverted: the backport is carried again
+        again = commit(self.repo, f"Revert \"Revert \"baz: fix race\"\"\n\nThis reverts commit {rev}.",
+                       **{"baz.c": own_fix})
+        self.assertEqual(gitutil.stable_backports(self.repo, again).get(self.C), own)
+        # the usual stable wording repeats the upstream reference at the start of a line:
+        # the revert is not a backport of C
+        named = commit(self.repo, f"Revert \"baz: fix race\"\n\nThis reverts commit {own} which is\n"
+                                  f"commit {self.C} upstream.\n\nIt breaks the build.", **{"baz.c": reworked})
+        self.assertNotIn(self.C, gitutil.stable_backports(self.repo, named))
+        c = {c.upstream: c for c in self.run_618().candidates}[self.C]
+        self.assertEqual(c.verdict, engine.CONFLICT)
+        # a revert written by hand abbreviates the sha
+        back = commit(self.repo, f"Revert \"Revert \"baz: fix race\"\"\n\nThis reverts commit {named[:12]} "
+                                 f"(\"Revert \"baz: fix race\"\").", **{"baz.c": own_fix})
+        self.assertEqual(gitutil.stable_backports(self.repo, back).get(self.C), own)
+        sh(self.repo, "git", "checkout", "-q", "master")
+
+    def test_stable_backport_applied_twice_one_reverted(self):
+        # stable applied C twice and reverted the second copy: the first one still carries it
+        from fasttrack import gitutil
+        sh(self.repo, "git", "checkout", "-q", "linux-6.18.y")
+        body = fix("baz", ("baz line 5", "baz line 5 REWORKED"), ("baz line 6", "baz line 6 OWN FIX"))
+        first = commit(self.repo, f"baz: fix race\n\ncommit {self.C} upstream.", **{"baz.c": body})
+        second = commit(self.repo, f"baz: fix race\n\ncommit {self.C} upstream.", **{"baz.c": body + "again\n"})
+        rev = commit(self.repo, f"Revert \"baz: fix race\"\n\nThis reverts commit {second} which is\n"
+                                f"commit {self.C} upstream.\n\nIt was applied twice.", **{"baz.c": body})
+        self.assertEqual(gitutil.stable_backports(self.repo, rev).get(self.C), first)
+        sh(self.repo, "git", "checkout", "-q", "master")
+
+    def test_stable_backport_of_an_upstream_revert(self):
+        # stable backports the upstream commit that reverts C: that commit is carried, like any backport
+        from fasttrack import gitutil
+        undo = commit(self.repo, f"Revert \"baz: fix race\"\n\nThis reverts commit {self.C}.",
+                      **{"baz.c": lines("baz")})
+        sh(self.repo, "git", "checkout", "-q", "linux-6.18.y")
+        own = commit(self.repo, f"Revert \"baz: fix race\"\n\ncommit {undo} upstream.\n\n"
+                                f"This reverts commit {self.C}.", **{"baz.c": lines("baz") + "x\n"})
+        self.assertEqual(gitutil.stable_backports(self.repo, own).get(undo), own)
+        sh(self.repo, "git", "checkout", "-q", "master")
+
     def test_other_arch(self):
         arches = ["arm", "arm64", "riscv", "x86"]
         self.assertTrue(engine.other_arch(["arch/s390/kernel/a.c", "arch/parisc/b.c"], arches))
@@ -1302,6 +1353,24 @@ class TestExpiry(Fixture):
            "+refs/heads/linux-6.18.y:refs/remotes/origin/linux-6.18.y")
         cli.main(["--config", str(self.cfg), "prune"])
         self.assertFalse(d.exists())
+
+    def test_prune_keeps_set_when_stable_reverted_its_backport(self):
+        # Stable takes its own backport of A and reverts it: the set is still needed.
+        cli.main(["--config", str(self.cfg), "cve", "CVE-2026-0001", "--adapt"])
+        d = self.out / "cve" / "CVE-2026-0001" / "6.18"
+        self.assertTrue(d.is_dir())
+        sh(self.repo, "git", "checkout", "-q", "linux-6.18.y")
+        plain = (self.repo / "foo.c").read_text()
+        own = commit(self.repo, f"foo: fix the bug\n\ncommit {self.A} upstream.",
+                     **{"foo.c": plain.replace("foo line 6\n", "foo line 6 FIXED BY STABLE\n")})
+        commit(self.repo, f"Revert \"foo: fix the bug\"\n\nThis reverts commit {own} which is\n"
+                          f"commit {self.A} upstream.\n\nIt does not build here.", **{"foo.c": plain})
+        commit(self.repo, "Linux 6.18.3", Makefile=makefile(3))
+        sh(self.repo, "git", "checkout", "-q", "master")
+        sh(self.tmp, "git", "-C", str(self.data / "linux"), "fetch", "-q", str(self.repo),
+           "+refs/heads/linux-6.18.y:refs/remotes/origin/linux-6.18.y")
+        cli.main(["--config", str(self.cfg), "prune"])
+        self.assertTrue(d.is_dir())
 
 
 class TestHints(Fixture):

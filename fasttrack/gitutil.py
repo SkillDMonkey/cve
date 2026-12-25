@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import bisect
 import functools
 import logging
 import os
@@ -220,19 +221,45 @@ class Worktree:
 
 # How stable backports name their upstream commit.
 _UPSTREAM_REF = r"^(commit ([0-9a-f]{40}) upstream|\[ Upstream commit ([0-9a-f]{40}) \])"
+# How a revert names the commit it undoes; one written by hand can abbreviate the sha.
+# Stable reverts often go on with "which is\ncommit <sha> upstream.", which reads like
+# a backport of that commit.
+_REVERTS = r"^This reverts commit ([0-9a-f]{12,40})"
 
 
 @functools.lru_cache(maxsize=None)
 def stable_backports(repo: Path, ref: str) -> dict[str, str]:
     """Upstream sha → stable commit that backports it, from the messages in ``ref``.
     Catches backports that differ from upstream, so neither apply check matches.
+    A backport that a later commit of ``ref`` reverts is not carried, and neither does
+    the revert carry the upstream commit it names; a reverted revert leaves its target.
     Scans the whole history (~20 s on linux.git); cached per ref."""
-    out = git(repo, "log", "--no-merges", "-E", f"--grep={_UPSTREAM_REF}", "--format=%x1e%H%n%B", ref)
-    found: dict[str, str] = {}
+    out = git(repo, "log", "--no-merges", "-E", f"--grep={_UPSTREAM_REF}", f"--grep={_REVERTS}",
+              "--format=%x1e%H%n%B", ref)
+    commits: list[tuple[str, list[str], list[str]]] = []      # newest first: sha, upstream refs, reverted shas
     for rec in out.split("\x1e")[1:]:
         sha, _, body = rec.partition("\n")
-        for _, a, b in re.findall(_UPSTREAM_REF, body, re.M):
-            found.setdefault(a or b, sha)
+        commits.append((sha, [a or b for _, a, b in re.findall(_UPSTREAM_REF, body, re.M)],
+                        re.findall(_REVERTS, body, re.M)))
+    refs = {sha: ups for sha, ups, _ in commits}
+    order = sorted(refs)
+
+    def full(sha: str) -> str:
+        i = bisect.bisect_left(order, sha)
+        hits = [s for s in order[i:i + 2] if s.startswith(sha)]
+        return hits[0] if len(hits) == 1 else sha
+
+    found: dict[str, str] = {}
+    reverted: set[str] = set()                                # a revert is read before its target
+    for sha, ups, targets in commits:
+        if sha in reverted:
+            continue
+        targets = [full(t) for t in targets]
+        reverted.update(targets)
+        undone = {u for t in targets for u in refs.get(t, ())}
+        for u in ups:
+            if u not in undone:
+                found.setdefault(u, sha)
     log.info("%s: %d stable backports cite an upstream commit", ref[:12], len(found))
     return found
 
