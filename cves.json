@@ -5791,11 +5791,18 @@
   "CVE-2025-68781": {
     "6.1": [
       {
-        "status": "low-priority",
+        "status": "backported",
         "upstream": "41ca62e3e21e",
         "source": "mainline",
         "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "41ca62e3e21e",
+        "source": "claude",
+        "subject": "usb: phy: fsl-usb: Fix use-after-free in delayed work during device removal",
+        "patch": "patches/6.1/0609-41ca62e3e21e-usb-phy-fsl-usb-fix-use-after-free-in-delayed-work-d.patch"
       }
     ]
   },
@@ -7769,11 +7776,18 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "66444f06a9fe",
         "source": "mainline",
         "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "66444f06a9fe",
+        "source": "claude",
+        "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
+        "patch": "patches/6.12/0259-66444f06a9fe-ice-rebuild-ring-stats-arrays-instead-of-reallocatin.patch"
       }
     ]
   },
@@ -7951,11 +7965,18 @@
   "CVE-2026-139758": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "c8ddbe1e8c43",
         "source": "mainline",
         "subject": "wifi: mac80211: drop encap offload frames with a tainted key",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "c8ddbe1e8c43",
+        "source": "claude",
+        "subject": "wifi: mac80211: drop encap offload frames with a tainted key",
+        "patch": "patches/6.1/0600-c8ddbe1e8c43-wifi-mac80211-drop-encap-offload-frames-with-a-taint.patch"
       }
     ]
   },
@@ -9150,11 +9171,18 @@
   "CVE-2026-145909": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "9bd8ee0c1614",
         "source": "mainline",
         "subject": "smb: client: don't replay handle reopens inside SMB2_open()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "9bd8ee0c1614",
+        "source": "claude",
+        "subject": "smb: client: don't replay handle reopens inside SMB2_open()",
+        "patch": "patches/6.12/0260-9bd8ee0c1614-smb-client-don-t-replay-handle-reopens-inside-smb2-o.patch"
       }
     ],
     "6.1": [
@@ -9288,31 +9316,52 @@
   "CVE-2026-146023": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5584a17feee0",
         "source": "mainline",
         "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5584a17feee0",
+        "source": "claude",
+        "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
+        "patch": "patches/6.12/0261-5584a17feee0-ipv6-do-not-wait-for-a-running-gc-in-ip6-dst-gc.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5584a17feee0",
         "source": "mainline",
         "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5584a17feee0",
+        "source": "claude",
+        "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
+        "patch": "patches/6.1/0601-5584a17feee0-ipv6-do-not-wait-for-a-running-gc-in-ip6-dst-gc.patch"
       }
     ]
   },
   "CVE-2026-146029": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "f0c21f107b22",
         "source": "mainline",
         "subject": "xfrm: fix selector matching for IPv6 atomic fragments",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "f0c21f107b22",
+        "source": "claude",
+        "subject": "xfrm: fix selector matching for IPv6 atomic fragments",
+        "patch": "patches/6.1/0602-f0c21f107b22-xfrm-fix-selector-matching-for-ipv6-atomic-fragments.patch"
       }
     ]
   },
@@ -9413,22 +9462,36 @@
   "CVE-2026-146115": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "included",
         "upstream": "d4a171f1bcd6",
         "source": "mainline",
         "subject": "xfrm: Wait for an RCU grace period before freeing device state",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "patch": "patches/6.12/0269-d4a171f1bcd6-xfrm-wait-for-an-rcu-grace-period-before-freeing-dev.patch"
+      },
+      {
+        "status": "superseded",
+        "upstream": "d4a171f1bcd6",
+        "source": "claude",
+        "subject": "xfrm: Wait for an RCU grace period before freeing device state",
+        "reason": "the mainline fix applies unchanged or is in tree"
       }
     ]
   },
   "CVE-2026-146116": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "fee0b300b693",
         "source": "mainline",
         "subject": "xfrm: Serialize device state teardown",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "fee0b300b693",
+        "source": "claude",
+        "subject": "xfrm: Serialize device state teardown",
+        "patch": "patches/6.12/0268-fee0b300b693-xfrm-serialize-device-state-teardown.patch"
       }
     ]
   },
@@ -9571,11 +9634,18 @@
   "CVE-2026-146248": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "30a4416d49b0",
         "source": "stable-queue",
         "subject": "drm/i915/gem: Count mapped pages in a folio",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "30a4416d49b0",
+        "source": "claude",
+        "subject": "drm/i915/gem: Count mapped pages in a folio",
+        "patch": "patches/6.12/0262-30a4416d49b0-drm-i915-gem-count-mapped-pages-in-a-folio.patch"
       }
     ]
   },
@@ -9651,20 +9721,34 @@
   "CVE-2026-146252": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "62fd917f6d2d",
         "source": "mainline",
         "subject": "Bluetooth: hci_serdev: stop write_work before closing the port",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "62fd917f6d2d",
+        "source": "claude",
+        "subject": "Bluetooth: hci_serdev: stop write_work before closing the port",
+        "patch": "patches/6.12/0263-62fd917f6d2d-bluetooth-hci-serdev-stop-write-work-before-closing.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "62fd917f6d2d",
         "source": "mainline",
         "subject": "Bluetooth: hci_serdev: stop write_work before closing the port",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "62fd917f6d2d",
+        "source": "claude",
+        "subject": "Bluetooth: hci_serdev: stop write_work before closing the port",
+        "patch": "patches/6.1/0603-62fd917f6d2d-bluetooth-hci-serdev-stop-write-work-before-closing.patch"
       }
     ]
   },
@@ -10027,11 +10111,18 @@
   "CVE-2026-146316": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "050604ae00f1",
         "source": "stable-queue",
         "subject": "watchdog: dw_wdt: Stop ping worker on system suspend",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "050604ae00f1",
+        "source": "claude",
+        "subject": "watchdog: dw_wdt: Stop ping worker on system suspend",
+        "patch": "patches/6.1/0604-050604ae00f1-watchdog-dw-wdt-stop-ping-worker-on-system-suspend.patch"
       }
     ]
   },
@@ -10120,11 +10211,18 @@
   "CVE-2026-146335": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5c9c3f479775",
         "source": "mainline",
         "subject": "mmc: dw_mmc: drain bh_work on host removal",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5c9c3f479775",
+        "source": "claude",
+        "subject": "mmc: dw_mmc: drain bh_work on host removal",
+        "patch": "patches/6.1/0605-5c9c3f479775-mmc-dw-mmc-drain-bh-work-on-host-removal.patch"
       }
     ]
   },
@@ -10259,20 +10357,34 @@
   "CVE-2026-146382": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "ae66bd41b86f",
         "source": "mainline",
         "subject": "power: supply: core: fix use-after-free of supplier names",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "ae66bd41b86f",
+        "source": "claude",
+        "subject": "power: supply: core: fix use-after-free of supplier names",
+        "patch": "patches/6.12/0264-ae66bd41b86f-power-supply-core-fix-use-after-free-of-supplier-nam.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "ae66bd41b86f",
         "source": "mainline",
         "subject": "power: supply: core: fix use-after-free of supplier names",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "ae66bd41b86f",
+        "source": "claude",
+        "subject": "power: supply: core: fix use-after-free of supplier names",
+        "patch": "patches/6.1/0606-ae66bd41b86f-power-supply-core-fix-use-after-free-of-supplier-nam.patch"
       }
     ]
   },
@@ -10339,20 +10451,48 @@
   "CVE-2026-156716": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4e381a1ef59e",
         "source": "stable-queue",
         "subject": "cgroup/freezer: check own tasks and descendants for the frozen state",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "16e83007cdc8",
+        "source": "claude",
+        "subject": "cgroup/freezer: Add cgroup CGRP_FROZEN flag update helper",
+        "patch": "patches/6.12/0265-16e83007cdc8-cgroup-freezer-add-cgroup-cgrp-frozen-flag-update-he.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "4e381a1ef59e",
+        "source": "claude",
+        "subject": "cgroup/freezer: check own tasks and descendants for the frozen state",
+        "patch": "patches/6.12/0266-4e381a1ef59e-cgroup-freezer-check-own-tasks-and-descendants-for-t.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4e381a1ef59e",
         "source": "stable-queue",
         "subject": "cgroup/freezer: check own tasks and descendants for the frozen state",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "16e83007cdc8",
+        "source": "claude",
+        "subject": "cgroup/freezer: Add cgroup CGRP_FROZEN flag update helper",
+        "patch": "patches/6.1/0607-16e83007cdc8-cgroup-freezer-add-cgroup-cgrp-frozen-flag-update-he.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "4e381a1ef59e",
+        "source": "claude",
+        "subject": "cgroup/freezer: check own tasks and descendants for the frozen state",
+        "patch": "patches/6.1/0608-4e381a1ef59e-cgroup-freezer-check-own-tasks-and-descendants-for-t.patch"
       }
     ]
   },
@@ -10401,11 +10541,18 @@
   "CVE-2026-156724": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "e7d2f93a4426",
         "source": "stable-queue",
         "subject": "phy: rockchip: inno-hdmi: Fix potential stale clock provider",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "e7d2f93a4426",
+        "source": "claude",
+        "subject": "phy: rockchip: inno-hdmi: Fix potential stale clock provider",
+        "patch": "patches/6.12/0267-e7d2f93a4426-phy-rockchip-inno-hdmi-fix-potential-stale-clock-pro.patch"
       }
     ],
     "6.1": [

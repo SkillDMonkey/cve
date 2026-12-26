@@ -5688,6 +5688,241 @@
       "unaffected": false,
       "priority": "",
       "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "66444f06a9fe96ac49f5c168d06aaebbfa109c9e",
+      "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139566"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0259-66444f06a9fe-ice-rebuild-ring-stats-arrays-instead-of-reallocatin.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139566/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "9bd8ee0c16146a3d0a401b39dc4cb1a84144c956",
+      "subject": "smb: client: don't replay handle reopens inside SMB2_open()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-145909"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0260-9bd8ee0c1614-smb-client-don-t-replay-handle-reopens-inside-smb2-o.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-145909/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "5584a17feee004afa77ffb0df938011d7239de87",
+      "subject": "ipv6: do not wait for a running gc in ip6_dst_gc()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-146023"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0261-5584a17feee0-ipv6-do-not-wait-for-a-running-gc-in-ip6-dst-gc.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-146023/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "30a4416d49b0e0f37e92e05dad150d3b5d079f32",
+      "subject": "drm/i915/gem: Count mapped pages in a folio",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-146248"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0262-30a4416d49b0-drm-i915-gem-count-mapped-pages-in-a-folio.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-146248/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "62fd917f6d2df1a399a453138c2b7cbd563f8f95",
+      "subject": "Bluetooth: hci_serdev: stop write_work before closing the port",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-146252"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0263-62fd917f6d2d-bluetooth-hci-serdev-stop-write-work-before-closing.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-146252/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "ae66bd41b86fd8f69950054d5de8c721550161da",
+      "subject": "power: supply: core: fix use-after-free of supplier names",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-146382"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0264-ae66bd41b86f-power-supply-core-fix-use-after-free-of-supplier-nam.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-146382/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "16e83007cdc871fc2db80489962f6e4b781f1e3c",
+      "subject": "cgroup/freezer: Add cgroup CGRP_FROZEN flag update helper",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-156716"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0265-16e83007cdc8-cgroup-freezer-add-cgroup-cgrp-frozen-flag-update-he.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-156716/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "4e381a1ef59ed36fbfcbb2061bad057a3b496d92",
+      "subject": "cgroup/freezer: check own tasks and descendants for the frozen state",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-156716"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0266-4e381a1ef59e-cgroup-freezer-check-own-tasks-and-descendants-for-t.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-156716/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "e7d2f93a4426ea6b33dbca1ce585a9876e3a7344",
+      "subject": "phy: rockchip: inno-hdmi: Fix potential stale clock provider",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-156724"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0267-e7d2f93a4426-phy-rockchip-inno-hdmi-fix-potential-stale-clock-pro.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-156724/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "fee0b300b693f5dcfdc5dd9170a4990558d16640",
+      "subject": "xfrm: Serialize device state teardown",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-146116"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0268-fee0b300b693-xfrm-serialize-device-state-teardown.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-146116/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "d4a171f1bcd67668f107ecf7ae169749c6155a29",
+      "subject": "xfrm: Wait for an RCU grace period before freeing device state",
+      "source": "mainline",
+      "cves": [
+        "CVE-2026-146115"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0269-d4a171f1bcd6-xfrm-wait-for-an-rcu-grace-period-before-freeing-dev.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "",
+      "bug_commits": [
+        "07b87f9eea0c30675084d50c82532d20168da009",
+        "8ecee44464a4926c9bef989a1490b7394785f584",
+        "d5f53edd43daf3e6e1633a49c561387f8f99e13f"
+      ],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     }
   ]
 }
