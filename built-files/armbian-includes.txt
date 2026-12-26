@@ -557,6 +557,7 @@ kmsan-checks.h
 kmsg_dump.h
 kn01.h
 kn02.h
+kobject.h
 kprobe_multi_sleepable.skel.h
 kprobes.h
 kref.h
@@ -731,6 +732,8 @@ mtd.h
 mte_common_util.h
 mte_def.h
 mtk-mmsys.h
+mtk-pinctrl.h
+mtk-pwrap.h
 mtk_eth_dbg.h
 mtk_eth_soc.h
 mtk_sip_svc.h
@@ -854,7 +857,9 @@ pidfd.h
 pinconf-generic.h
 pinconf.h
 pinctrl-acpi.h
+pinctrl-mtk-mt8901.h
 pinctrl-nexell.h
+pinctrl-paris.h
 pinctrl-s5pxx18.h
 pinctrl-sg2000.h
 pinctrl-sky1.h
@@ -890,6 +895,7 @@ pmih0108.dtsi
 pmk8550.dtsi
 poll.h
 power_supply.h
+power_wrap.h
 preempt.h
 prefetch.h
 print-tree.h
@@ -922,6 +928,7 @@ pvr_rogue_fwif.h
 pwm-sunxi-enhance.h
 pwm.h
 pwmdac.h
+pwrap_scmi.h
 pwrseq.h
 q6dsp-common.h
 qca-ar803x.h
@@ -1208,6 +1215,7 @@ spinlock_types.h
 splice.h
 srcu.h
 ssl-common.h
+sspm_ci.h
 ssv6200.h
 ssv6200_aux.h
 ssv6200_common.h
@@ -1469,6 +1477,7 @@ xen.h
 xenbus.h
 xfs_health.h
 xfs_trans_priv.h
+xhci-mtk-v2.h
 xhci-plat.h
 xhci.h
 xlnx-zynq-clk.h
