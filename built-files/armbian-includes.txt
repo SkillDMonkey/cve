@@ -1113,6 +1113,7 @@ s5pxx18_soc_mlc.h
 sar.h
 sas.h
 sc8280xp-pmics.dtsi
+sc8280xp-radxa-rcore-q8280.dtsi
 sc8280xp.dtsi
 scatterlist.h
 sch_generic.h

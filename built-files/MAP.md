@@ -7,10 +7,10 @@ armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fastt
 
 | Step | Configs | Meaning |
 |---|---|---|
-| files in `config/kernel/` | 130 | every kernel config in armbian/build |
-| used by at least one board | 107 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (434 boards) |
-| on a series this repository follows | 81 | 6.1, 6.12, 6.18, 7.3 |
-| with a list of built files | 80 | `built-files/<series>--<config>--<arch>.txt.xz` |
+| files in `config/kernel/` | 131 | every kernel config in armbian/build |
+| used by at least one board | 108 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (435 boards) |
+| on a series this repository follows | 82 | 6.1, 6.12, 6.18, 7.3 |
+| with a list of built files | 82 | `built-files/<series>--<config>--<arch>.txt.xz` |
 
 A config counts when a board builds it and its kernel is of a followed series, from the stable tree or from a
 vendor tree. The fixes reach stable-tree kernels only; the lists say what Armbian builds of a series. A series
@@ -23,7 +23,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.1 | 0 | 5 | 5 of 5 | 101 |
 | 6.12 | 7 | 4 | 11 of 11 | 77 |
 | 6.18 | 21 | 9 | 30 of 30 | 162 |
-| 7.3 | 32 | 3 | 34 of 35 | 318 |
+| 7.3 | 32 | 4 | 36 of 36 | 319 |
 
 ## The configs that count
 
@@ -89,13 +89,13 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-mvebu64-edge` | arm64 | stable | 1 | yes |
 | 7.3 | `linux-odroidu2-edge` | armhf | stable | 3 | yes |
 | 7.3 | `linux-odroidxu4-edge` | armhf | stable | 1 | yes |
-| 7.3 | `linux-qcs6490-edge` | arm64 | stable | 1 | **missing** |
+| 7.3 | `linux-qcs6490-edge` | arm64 | stable | 1 | yes |
 | 7.3 | `linux-qrb2210-current` | arm64 | stable | 1 | yes |
 | 7.3 | `linux-realtek-rtd129x-edge` | arm64 | stable | 2 | yes |
 | 7.3 | `linux-rockchip-current` | armhf | stable | 3 | yes |
 | 7.3 | `linux-rockchip64-current` | arm64 | stable | 125 | yes |
 | 7.3 | `linux-s5p6818-edge` | arm64 | stable | 3 | yes |
-| 7.3 | `linux-sc8280xp-edge` | arm64 | stable | 2 | yes |
+| 7.3 | `linux-sc8280xp-current` | arm64 | stable | 3 | yes |
 | 7.3 | `linux-sm8750-edge` | arm64 | stable | 2 | yes |
 | 7.3 | `linux-sophgo-sg200x-arm64-edge` | arm64 | stable | 1 | yes |
 | 7.3 | `linux-sophgo-sg200x-riscv64-edge` | riscv64 | stable | 1 | yes |
@@ -108,6 +108,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-uefi-riscv64-edge` | riscv64 | stable | 1 | yes |
 | 7.3 | `linux-uefi-x86-edge` | amd64 | stable | 3 | yes |
 | 7.3 | `linux-bcm2711-edge` | arm64 | raspberrypi/linux rpi-7.3.y | 1 | yes |
+| 7.3 | `linux-sc8280xp-vendor` | arm64 | radxa/kernel linux-7.3.6 | 2 | yes |
 | 7.3 | `linux-sm8450-negroni-edge` | arm64 | withsalt/linux 6732cbb2b0b1559f05513290 | 1 | yes |
 | 7.3 | `linux-sprd-ums512-edge` | arm64 | crackerjacques/linux-mainline-sprd 736addef621117635b6bd1e1 | 1 | yes |
 
@@ -130,7 +131,6 @@ No patch set exists for these series, so no list is made.
 | 6.6 | `linux-xpressreal-t3-6.6` | arm64 | XpressReal/linux v6.6.54-xpressreal-t3 | 1 |
 | 6.19 | `linux-sm8250-edge` | arm64 | stable | 3 |
 | 7.0 | `linux-qcs6490-vendor` | arm64 | radxa/kernel linux-7.0.11 | 1 |
-| 7.0 | `linux-sc8280xp-vendor` | arm64 | radxa/kernel linux-7.0.11 | 1 |
 | 7.1 | `linux-imx6-edge` | armhf | stable | 2 |
 | 7.1 | `linux-sm8550-sheng-edge` | arm64 | ianchb/sm8550-mainline sheng-7.1.8 | 1 |
 | 7.2 | `linux-filogic-edge` | arm64 | stable | 3 |
@@ -141,6 +141,7 @@ No patch set exists for these series, so no list is made.
 | 7.4 | `linux-rockchip-edge` | armhf | stable | 3 |
 | 7.4 | `linux-rockchip64-bleedingedge` | arm64 | stable | 1 |
 | 7.4 | `linux-rockchip64-edge` | arm64 | stable | 152 |
+| 7.4 | `linux-sc8280xp-edge` | arm64 | stable | 3 |
 | 7.4 | `linux-spacemit-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 2 |
 | 7.4 | `linux-spacemit-k3-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 1 |
 
