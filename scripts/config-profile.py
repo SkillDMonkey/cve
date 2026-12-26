@@ -18,10 +18,13 @@ Every failed check of a config falls in one category, in this order:
 
 The first two are the Armbian profile: what Armbian does the same way everywhere, or in a whole family.
 ``line`` is for the maintainer of that config, ``misaligned`` is one decision for Armbian per option.
-A failure whose option does not exist in that kernel ("is not found") is marked ``absent``: it is not a choice.
+A failure whose option is not in the config at all ("is not found") is also listed in ``not_in_config``. That does
+not mean the kernel lacks the option: an option it depends on can be off. When another config of the same kernel
+version has the option, set or "is not set", the kernel has it, and the failure is also listed in ``dependency_off``.
 With ``--build`` (the armbian/build checkout the configs were built from), a ``line`` or ``misaligned`` failure is
-tagged ``written`` when the option is set in ``config/kernel/<config>.config`` (a maintainer's choice) and ``not written``
-otherwise: the value is the kernel's default or comes from another option, which is seldom a choice.
+tagged ``written`` when the option is set in ``config/kernel/<config>.config`` (a maintainer's choice), ``not written``
+when it is not (the value is the kernel's default or comes from another option, which is seldom a choice), and
+``unknown`` when armbian/build has no ``config/kernel/<config>.config`` for that config.
 
 Output, written again on every run:
 
@@ -47,7 +50,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROFILE = "armbian-config-profile.json"
-TAG = {True: "written", False: "not written"}
+TAG = {True: "written", False: "not written", None: "unknown"}
+OPTION = re.compile(r"^(?:# )?(CONFIG_\w+)(?:=| is not set)", re.M)
 FAR = 10   # misaligned failures from which a config is listed among the furthest from the profile
 BRANCH = re.compile(r"-(current|edge|legacy|vendor|cloud)(-[a-z0-9]+)?$")
 
@@ -73,15 +77,18 @@ def check(checker: Path, text: str) -> list[dict]:
 
 
 def written(build: Path | None, config: str) -> set[str] | None:
-    """The options set in armbian/build's config/kernel/<config>.config, "# CONFIG_X is not set" included."""
+    """The options set in armbian/build's config/kernel/<config>.config, "# CONFIG_X is not set" included;
+    None without --build or when armbian/build has no such file."""
     f = build / "config" / "kernel" / f"{config}.config" if build else None
     if not f or not f.exists():
         return None
-    return set(re.findall(r"^(?:# )?(CONFIG_\w+)(?:=| is not set)", f.read_text(errors="replace"), re.M))
+    return set(OPTION.findall(f.read_text(errors="replace")))
 
 
-def classify(configs: dict[str, dict], checks: dict[str, dict], build: Path | None = None) -> dict:
-    """configs: key -> {"fail": [option], "absent": [option]}; checks: option -> {"decision", "reason"}.
+def classify(configs: dict[str, dict], checks: dict[str, dict], build: Path | None = None,
+             present: dict[str, set[str]] | None = None) -> dict:
+    """configs: key -> {"fail": [option], "not_in_config": [option]}; checks: option -> {"decision", "reason"};
+    present: key -> the options its full config has, set or "is not set".
     Returns the profile and each config's failures by category."""
     arch_of = {k: k.rsplit("--", 1)[1] for k in configs}
     fam_of = {k: f"{family(k.split('--')[1])}/{arch_of[k]}" for k in configs}
@@ -98,27 +105,34 @@ def classify(configs: dict[str, dict], checks: dict[str, dict], build: Path | No
     for k, opts in rest.items():
         for o in opts:
             holders[o].append(k)
+    in_version = defaultdict(set)
+    for k, opts in (present or {}).items():
+        in_version[k.split("--")[0]] |= opts
     lines, set_in = {}, {}
     for k in sorted(configs):
         line = sorted(o for o in rest[k] if len(holders[o]) == 1)
         w = written(build, k.split("--")[1])
-        set_in[k] = w or set()
+        set_in[k] = w
         lines[k] = {"family": fam_of[k],
                     "arch": len(fails[k] & arch[arch_of[k]]),
                     "family_profile": len(fails[k] & fam.get(fam_of[k], set())),
                     "line": line,
                     "misaligned": sorted(o for o in rest[k] if len(holders[o]) > 1),
-                    "absent": sorted(configs[k]["absent"])}
+                    "not_in_config": sorted(configs[k]["not_in_config"]),
+                    "dependency_off": sorted(set(configs[k]["not_in_config"]) & in_version[k.split("--")[0]])}
         if w is not None:
             lines[k]["written"] = sorted(rest[k] & w)
-            # the tag on every line and misaligned failure: "written" (a maintainer set it) or "not written"
-            lines[k]["tag"] = {x: TAG[x in w] for x in sorted(rest[k])}
+        if build:
+            # the tag on every line and misaligned failure: "written" (a maintainer set it), "not written", or
+            # "unknown" when armbian/build has no config file for it
+            lines[k]["tag"] = {x: TAG[None if w is None else x in w] for x in sorted(rest[k])}
     misaligned = {}
     for o, ks in sorted(holders.items()):
         if len(ks) > 1:
             misaligned[o] = {"configs": sorted(ks), "families": len({fam_of[k] for k in ks}),
-                             "written": sorted(k for k in ks if o in set_in[k]),
-                             "not_written": sorted(k for k in ks if o not in set_in[k]), **checks.get(o, {})}
+                             "written": sorted(k for k in ks if set_in[k] is not None and o in set_in[k]),
+                             "not_written": sorted(k for k in ks if set_in[k] is not None and o not in set_in[k]),
+                             "unknown": sorted(k for k in ks if set_in[k] is None), **checks.get(o, {})}
     return {"arch": {a: sorted(v) for a, v in sorted(arch.items())},
             "family": {f: sorted(v) for f, v in sorted(fam.items())},
             "configs": lines, "misaligned": misaligned}
@@ -139,12 +153,17 @@ def markdown(p: dict) -> str:
          f"| Line | only this config fails it | {n('line')} |",
          f"| Misaligned | several configs fail it, not their whole architecture or family | {n('misaligned')} |",
          f"| **All** | {len(cs)} configs | **{total}** |", "",
-         f"Of these, {n('absent')} are options that do not exist in that kernel (\"is not found\").", ""]
-    if all("written" in c for c in cs.values()):
-        w = sum(len(c["written"]) for c in cs.values())
-        o += [f"Of the line and misaligned failures, {w} are set in armbian/build's `config/kernel/<config>.config` "
-              f"(a maintainer's choice) and {n('line') + n('misaligned') - w} are not (the kernel's default, or set by "
-              "another option).", ""]
+         f"Of these, {n('not_in_config')} are options that are not in the config at all (\"is not found\"). For "
+         f"{n('dependency_off')} of them another config of the same kernel version has the option, so the kernel has it and an "
+         f"option it depends on is off; for the other {n('not_in_config') - n('dependency_off')}, that kernel may not have the "
+         "option, or no config of its version turns on what it depends on.", ""]
+    tagged = all("tag" in c for c in cs.values())
+    if tagged:
+        tags = [t for c in cs.values() for t in c["tag"].values()]
+        unknown = tags.count(TAG[None])
+        o += [f"Of the line and misaligned failures, {tags.count(TAG[True])} are set in armbian/build's `config/kernel/<config>.config` "
+              f"(a maintainer's choice) and {tags.count(TAG[False])} are not (the kernel's default, or set by another option)"
+              + (f"; for {unknown}, armbian/build has no config file for that config (unknown)." if unknown else "."), ""]
     far = sorted(((len(c["misaligned"]), k) for k, c in cs.items() if len(c["misaligned"]) >= FAR), reverse=True)
     if far:
         o += ["## Configs furthest from the profile", "",
@@ -157,15 +176,14 @@ def markdown(p: dict) -> str:
             return f"{s} | {m - s} |"
         o += [f"| `{k}` | {m} | " + (split(cs[k], m) if "written" in cs[k] else "? | ? |") for m, k in far]
         o += [""]
-    tagged = all("tag" in c for c in cs.values())
     if tagged:
         o += ["Every line and misaligned failure carries a tag: **written** when its option is set in the config file, "
-              "**not written** when it is not.", ""]
+              "**not written** when it is not, **unknown** when armbian/build has no config file for that config.", ""]
     o += ["## Misaligned options", "",
           "One decision each: align the configs that fail it, or keep it as an Armbian choice.", ""]
     if tagged:
-        o += ["| Option | Configs | Written | Not written | Families | Checker list | Reason |", "|---|---|---|---|---|---|---|"]
-        o += [f"| `{opt}` | {len(m['configs'])} | {len(m['written'])} | {len(m['not_written'])} | {m['families']} | "
+        o += ["| Option | Configs | Written | Not written | Unknown | Families | Checker list | Reason |", "|---|---|---|---|---|---|---|---|"]
+        o += [f"| `{opt}` | {len(m['configs'])} | {len(m['written'])} | {len(m['not_written'])} | {len(m['unknown'])} | {m['families']} | "
               f"{m.get('decision', '')} | {m.get('reason', '')} |"
               for opt, m in sorted(p["misaligned"].items(), key=lambda x: (-len(x[1]["configs"]), x[0]))]
     else:
@@ -180,8 +198,9 @@ def markdown(p: dict) -> str:
         n = len(c["misaligned"])
         if "tag" not in c or not n:
             return str(n)
-        w = sum(1 for x in c["misaligned"] if c["tag"][x] == TAG[True])
-        return f"{n} ({w} written, {n - w} not written)"
+        t = [c["tag"][x] for x in c["misaligned"]]
+        u = t.count(TAG[None])
+        return f"{n} ({t.count(TAG[True])} written, {t.count(TAG[False])} not written" + (f", {u} unknown)" if u else ")")
     o += ["", "## Per config", "", "| Config | Family | Arch profile | Family profile | Line | Misaligned |", "|---|---|---|---|---|---|"]
     o += [f"| `{k}` | {c['family']} | {c['arch']} | {c['family_profile']} | {line(c)} | {mis(c)} |" for k, c in cs.items()]
     return "\n".join(o) + "\n"
@@ -193,23 +212,24 @@ def update(out: Path, checker: Path, build: Path | None = None) -> dict:
         old = json.loads((out / PROFILE).read_text()).get("checked", {})
     commit = subprocess.run(["git", "-C", str(checker), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     old_checks = json.loads((out / PROFILE).read_text()).get("checks", {}) if (out / PROFILE).exists() else {}
-    checked, checks = {}, {}
+    checked, checks, present = {}, {}, {}
     for f in sorted(out.glob("*--*--*.config.xz")):
         k = f.name.removesuffix(".config.xz")
         text = lzma.decompress(f.read_bytes()).decode("utf-8", "replace")
+        present[k] = set(OPTION.findall(text))
         sha = hashlib.sha256(text.encode()).hexdigest()
         prev = old.get(k, {})
-        if prev.get("sha256") == sha and prev.get("checker") == commit:
+        if prev.get("sha256") == sha and prev.get("checker") == commit and "not_in_config" in prev:
             checked[k] = prev
             checks.update({o: old_checks[o] for o in prev["fail"] if o in old_checks})
             continue
         # only the kernel config checks: cmdline and sysctl are not in a .config
         rows = [r for r in check(checker, text) if r.get("type") == "kconfig" and not r.get("check_result_bool")]
         checked[k] = {"sha256": sha, "checker": commit, "fail": sorted({r["option_name"] for r in rows}),
-                      "absent": sorted({r["option_name"] for r in rows if "not found" in r.get("check_result", "")})}
+                      "not_in_config": sorted({r["option_name"] for r in rows if "not found" in r.get("check_result", "")})}
         checks.update({r["option_name"]: {"decision": r.get("decision", ""), "reason": r.get("reason", "")} for r in rows})
     index = json.loads((out / "index.json").read_text()) if (out / "index.json").exists() else {}
-    profile = {"checker": commit, "armbian_build": index.get("armbian_build", ""), **classify(checked, checks, build),
+    profile = {"checker": commit, "armbian_build": index.get("armbian_build", ""), **classify(checked, checks, build, present),
                "checked": checked, "checks": dict(sorted(checks.items()))}
     (out / PROFILE).write_text(json.dumps(profile, indent=1, sort_keys=True) + "\n")
     (out / "PROFILE.md").write_text(markdown(profile))

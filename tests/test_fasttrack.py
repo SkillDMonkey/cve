@@ -441,8 +441,10 @@ class TestConfigProfile(unittest.TestCase):
                  "6.18--linux-b-current--arm64": "A C M", "6.18--linux-d-current--arm64": "A C", "6.18--linux-c-current--armhf": "A"}
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
+            # b-current has L as "is not set": the 6.18 kernel has L, so on a-current it is left out by a dependency
+            text = {k: k + ("\n# CONFIG_L is not set\n" if k == "6.18--linux-b-current--arm64" else "") for k in fails}
             for k in fails:
-                (out / f"{k}.config.xz").write_bytes(lzma.compress(k.encode()))
+                (out / f"{k}.config.xz").write_bytes(lzma.compress(text[k].encode()))
             (out / "index.json").write_text('{"armbian_build": "abc"}')
             calls = []
 
@@ -450,7 +452,7 @@ class TestConfigProfile(unittest.TestCase):
                 calls.append(text)
                 return [{"type": "kconfig", "option_name": f"CONFIG_{o}", "check_result_bool": False,
                          "check_result": "FAIL: is not found" if o == "L" else "FAIL: \"y\"", "decision": "kspp", "reason": "self_protection"}
-                        for o in fails[text].split()] + [{"type": "cmdline", "option_name": "x", "check_result_bool": False}]
+                        for o in fails[text.splitlines()[0]].split()] + [{"type": "cmdline", "option_name": "x", "check_result_bool": False}]
 
             # armbian/build: a-edge sets M in its config file, b does not (M is the kernel's default there)
             kconf = out / "build" / "config" / "kernel"
@@ -466,15 +468,16 @@ class TestConfigProfile(unittest.TestCase):
                 self.assertEqual(cp.update(out, out, out / "build"), {"configs": 5, "misaligned": 1})
                 p = json.loads((out / cp.PROFILE).read_text())
                 # A and C fail on every arm64 config: architecture; B on both configs of family a: family;
-                # L only on a-current: line (and absent); M on a-edge and b, not on a whole group: misaligned
+                # L only on a-current: line (and not in its config, with the 6.18 kernel having it); M on a-edge and b,
+                # not on a whole group: misaligned
                 self.assertEqual(p["arch"], {"arm64": ["CONFIG_A", "CONFIG_C"], "armhf": ["CONFIG_A"]})
                 self.assertEqual(p["family"], {"a/arm64": ["CONFIG_B"]})
                 a = p["configs"]["6.18--linux-a-current--arm64"]
-                self.assertEqual((a["arch"], a["family_profile"], a["line"], a["misaligned"], a["absent"]),
-                                 (2, 1, ["CONFIG_L"], [], ["CONFIG_L"]))
+                self.assertEqual((a["arch"], a["family_profile"], a["line"], a["misaligned"], a["not_in_config"], a["dependency_off"]),
+                                 (2, 1, ["CONFIG_L"], [], ["CONFIG_L"], ["CONFIG_L"]))
                 self.assertEqual(p["misaligned"], {"CONFIG_M": {"configs": ["6.18--linux-b-current--arm64", "7.3--linux-a-edge--arm64"],
                                                                 "families": 2, "written": ["7.3--linux-a-edge--arm64"],
-                                                                "not_written": ["6.18--linux-b-current--arm64"],
+                                                                "not_written": ["6.18--linux-b-current--arm64"], "unknown": [],
                                                                 "decision": "kspp", "reason": "self_protection"}})
                 self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["written"], ["CONFIG_M"])
                 self.assertEqual(p["configs"]["6.18--linux-b-current--arm64"]["written"], [])
@@ -484,9 +487,24 @@ class TestConfigProfile(unittest.TestCase):
                 self.assertEqual(a["tag"], {"CONFIG_L": "not written"})
                 self.assertEqual((p["checker"], p["armbian_build"]), ("c0ffee", "abc"))
                 md = (out / "PROFILE.md").read_text()
-                for line in ("| Line | only this config fails it | 1 |", "| `CONFIG_M` | 2 | 1 | 1 | 2 | kspp | self_protection |",
+                for line in ("| Line | only this config fails it | 1 |", "| `CONFIG_M` | 2 | 1 | 1 | 0 | 2 | kspp | self_protection |",
+                             "For 1 of them another config of the same kernel version has the option",
                              "| `CONFIG_L` (not written) | 0 |", "| 1 (1 written, 0 not written) |", "| 1 (0 written, 1 not written) |"):
                     self.assertIn(line, md)
+                # armbian/build has no config file for b: its tags are unknown, not "not written"
+                (kconf / "linux-b-current.config").unlink()
+                cp.update(out, out, out / "build")
+                p = json.loads((out / cp.PROFILE).read_text())
+                self.assertEqual(p["configs"]["6.18--linux-b-current--arm64"]["tag"], {"CONFIG_M": "unknown"})
+                self.assertNotIn("written", p["configs"]["6.18--linux-b-current--arm64"])
+                self.assertEqual((p["misaligned"]["CONFIG_M"]["written"], p["misaligned"]["CONFIG_M"]["not_written"],
+                                  p["misaligned"]["CONFIG_M"]["unknown"]),
+                                 (["7.3--linux-a-edge--arm64"], [], ["6.18--linux-b-current--arm64"]))
+                md = (out / "PROFILE.md").read_text()
+                for line in ("| `CONFIG_M` | 2 | 1 | 0 | 1 | 2 | kspp | self_protection |", "| 1 (0 written, 0 not written, 1 unknown) |",
+                             "for 1, armbian/build has no config file for that config (unknown)."):
+                    self.assertIn(line, md)
+                (kconf / "linux-b-current.config").write_text("CONFIG_X=y\n")
                 # an unchanged config is not checked again
                 calls.clear()
                 cp.update(out, out)

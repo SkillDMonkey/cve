@@ -130,8 +130,10 @@ profile. `built-files/armbian-config-profile.json` is for armbian/build's kernel
 the profile failures of a PR collapsed and show the rest; `built-files/PROFILE.md` has the counts and the
 misaligned options, one decision each, and the configs furthest from the profile, one decision each. With
 `--build`, a line or misaligned failure is tagged `written` when its option is set in armbian/build's
-`config/kernel/<config>.config` (a maintainer's choice) and `not written` otherwise: the kernel's default or a value set by another
-option. Only changed configs are checked again.
+`config/kernel/<config>.config` (a maintainer's choice), `not written` when it is not (the kernel's default or a value set by
+another option), and `unknown` when armbian/build has no config file for that config. A failure whose option is not in the
+config at all ("is not found") is listed in `not_in_config`; that kernel can still have the option with a dependency off, and
+when another config of the same version has it, the failure is also in `dependency_off`. Only changed configs are checked again.
 
 ### Patches retire themselves
 
