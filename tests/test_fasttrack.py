@@ -441,8 +441,12 @@ class TestConfigProfile(unittest.TestCase):
                  "6.18--linux-b-current--arm64": "A C M", "6.18--linux-d-current--arm64": "A C", "6.18--linux-c-current--armhf": "A"}
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
-            # b-current has L as "is not set": the 6.18 kernel has L, so on a-current it is left out by a dependency
-            text = {k: k + ("\n# CONFIG_L is not set\n" if k == "6.18--linux-b-current--arm64" else "") for k in fails}
+            # b-current has L as "is not set": the 6.18.9 arm64 kernel has L, so on a-current it is left out by a dependency
+            head = {"6.18": "6.18.9", "7.3": "7.3.1"}
+            # a config has the options it fails, with another value; L is not in a-current at all
+            text = {k: k + f"\n# Linux/{k.rsplit('--', 1)[1]} {head[k.split('--')[0]]} Kernel Configuration\n"
+                    + "".join(f"# CONFIG_{o} is not set\n" for o in fails[k].split() if o != "L")
+                    + ("# CONFIG_L is not set\n" if k == "6.18--linux-b-current--arm64" else "") for k in fails}
             for k in fails:
                 (out / f"{k}.config.xz").write_bytes(lzma.compress(text[k].encode()))
             (out / "index.json").write_text('{"armbian_build": "abc"}')
@@ -488,7 +492,7 @@ class TestConfigProfile(unittest.TestCase):
                 self.assertEqual((p["checker"], p["armbian_build"]), ("c0ffee", "abc"))
                 md = (out / "PROFILE.md").read_text()
                 for line in ("| Line | only this config fails it | 1 |", "| `CONFIG_M` | 2 | 1 | 1 | 0 | 2 | kspp | self_protection |",
-                             "For 1 of them another config of the same kernel version has the option",
+                             "For 1 of them another config of the same kernel (version, architecture and source tree) has the option",
                              "| `CONFIG_L` (not written) | 0 |", "| 1 (1 written, 0 not written) |", "| 1 (0 written, 1 not written) |"):
                     self.assertIn(line, md)
                 # armbian/build has no config file for b: its tags are unknown, not "not written"
@@ -516,6 +520,67 @@ class TestConfigProfile(unittest.TestCase):
                 self.assertEqual(len(calls), 1)
                 p = json.loads((out / cp.PROFILE).read_text())
                 self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["line"], ["CONFIG_M"])
+
+    def test_counts_evidence_and_completeness(self):
+        """Review of armbian/cve#410: line failures count every failing config, dependency evidence comes from the same
+        kernel, an unchecked config makes its groups provisional, absence is read from the config, the plan sees a stale profile."""
+        import importlib.util
+        import lzma
+        spec = importlib.util.spec_from_file_location("config_profile", Path(__file__).resolve().parent.parent / "scripts" / "config-profile.py")
+        cp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cp)
+        f1, f2, g, h = ("6.12--linux-f-current--arm64", "6.12--linux-f-edge--arm64", "6.12--linux-g-current--arm64",
+                        "6.12--linux-h-current--arm64")
+        configs = {f1: {"fail": ["CONFIG_B"], "not_in_config": []}, f2: {"fail": ["CONFIG_B"], "not_in_config": []},
+                   g: {"fail": ["CONFIG_B", "CONFIG_K"], "not_in_config": ["CONFIG_K"]}, h: {"fail": [], "not_in_config": []}}
+        present = {f1: set(), f2: set(), g: set(), h: {"CONFIG_K"}}
+        # B is family f's, and g fails it too: misaligned, not a line failure of g
+        p = cp.classify(configs, {}, present=present, kernel={k: "6.12.9 arm64" for k in configs})
+        self.assertEqual(p["family"], {"f/arm64": ["CONFIG_B"]})
+        self.assertEqual((p["configs"][g]["line"], p["configs"][g]["misaligned"]), (["CONFIG_K"], ["CONFIG_B"]))
+        self.assertEqual(p["misaligned"]["CONFIG_B"]["configs"], [g])
+        # h has K: with the same kernel, K is off by a dependency on g; with another tree, or no version, it is not known
+        self.assertEqual(p["configs"][g]["dependency_off"], ["CONFIG_K"])
+        p = cp.classify(configs, {}, present=present, kernel={f1: None, f2: None, g: "6.12.9 arm64 t1", h: "6.12.9 arm64 t2"})
+        self.assertEqual(p["configs"][g]["dependency_off"], [])
+        self.assertEqual(cp.classify(configs, {}, present=present, kernel={k: None for k in configs})["configs"][g]["dependency_off"], [])
+        # a known config without its full config: its architecture and family are provisional; a failed dump: everything
+        p = cp.classify(configs, {}, expected=set(configs) | {"6.12--linux-f-legacy--arm64"})
+        self.assertEqual((p["unchecked"], p["provisional"]), (["6.12--linux-f-legacy--arm64"], {"arch": ["arm64"], "family": ["f/arm64"]}))
+        self.assertTrue(p["configs"][f1]["provisional"])
+        self.assertEqual(cp.classify(configs, {}, failed_dumps=["board x current"])["provisional"]["family"],
+                         ["f/arm64", "g/arm64", "h/arm64"])
+        self.assertEqual(cp.classify(configs, {})["provisional"], {"arch": [], "family": []})
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            for k in (f1, g):
+                (out / f"{k}.config.xz").write_bytes(lzma.compress(f"{k}\nCONFIG_A=y\n".encode()))
+            (out / "index.json").write_text(json.dumps({"armbian_build": "abc", "lists": {f1: {}, g: {}},
+                                                        "series": {"6.12": {"missing": [h]}}, "failed_dumps": []}))
+            self.assertEqual(cp.stale(out, "c0ffee"), 2)   # no profile yet
+
+            def check(checker, text):
+                # the checker reports S, absent from the config, without the words "is not found"
+                return [{"type": "kconfig", "option_name": "CONFIG_S", "check_result_bool": False, "check_result": "FAIL: \"y\""}]
+            with unittest.mock.patch.object(cp, "check", check), \
+                    unittest.mock.patch.object(cp.subprocess, "run", return_value=unittest.mock.Mock(stdout="c0ffee\n")):
+                cp.update(out, out)
+                p = json.loads((out / cp.PROFILE).read_text())
+                self.assertEqual(p["configs"][g]["not_in_config"], ["CONFIG_S"])
+                self.assertEqual((p["unchecked"], p["provisional"]["arch"]), ([h], ["arm64"]))
+                self.assertIn("**Provisional:** 1 known configs have no full config here (`6.12--linux-h-current--arm64`)",
+                              (out / "PROFILE.md").read_text())
+                # a cached result from before: its absence is computed again from the config
+                p["checked"][g]["not_in_config"] = []
+                (out / cp.PROFILE).write_text(json.dumps(p))
+                cp.update(out, out)
+                self.assertEqual(json.loads((out / cp.PROFILE).read_text())["checked"][g]["not_in_config"], ["CONFIG_S"])
+            # the workflow's plan: nothing to do, another checker commit, a changed config, a removed one
+            self.assertEqual((cp.stale(out, "c0ffee"), cp.stale(out, "beef")), (0, 2))
+            (out / f"{g}.config.xz").write_bytes(lzma.compress(b"changed\n"))
+            self.assertEqual(cp.stale(out, "c0ffee"), 1)
+            (out / f"{g}.config.xz").unlink()
+            self.assertEqual(cp.stale(out, "c0ffee"), 1)
 
 
 class TestPatchFiles(unittest.TestCase):

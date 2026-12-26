@@ -2,6 +2,7 @@
 """Sort the security hardening failures of Armbian's kernel configs into the Armbian profile.
 
     scripts/config-profile.py [--out built-files] --checker <kernel-hardening-checker checkout> [--build <armbian/build>]
+    scripts/config-profile.py [--out built-files] --stale --checker-ref <commit>
 
 Input: the full kernel configs in ``built-files/<series>--<config>--<arch>.config.xz`` (written by
 scripts/built-files.py, the configs Armbian's framework really built). Each one is checked with
@@ -13,14 +14,21 @@ Every failed check of a config falls in one category, in this order:
 - ``arch``: it fails on every config of the architecture;
 - ``family``: it fails on every config of the family (the config name without ``linux-`` and the
   branch; only families with two or more configs);
-- ``line``: only this config fails it;
+- ``line``: only this config fails it (counting every config that fails it, profile failures included);
 - ``misaligned``: the rest, a check that several configs fail but not their whole architecture or family.
 
 The first two are the Armbian profile: what Armbian does the same way everywhere, or in a whole family.
 ``line`` is for the maintainer of that config, ``misaligned`` is one decision for Armbian per option.
-A failure whose option is not in the config at all ("is not found") is also listed in ``not_in_config``. That does
-not mean the kernel lacks the option: an option it depends on can be off. When another config of the same kernel
-version has the option, set or "is not set", the kernel has it, and the failure is also listed in ``dependency_off``.
+A failure whose option is not in the full config at all is also listed in ``not_in_config`` (read from the config, not
+from the checker's words). That does not mean the kernel lacks the option: an option it depends on can be off. When
+another config of the same kernel (the same version in the config header, the same architecture and the same source
+tree in index.json) has the option, set or "is not set", that kernel has it, and the failure is also listed in
+``dependency_off``. Without that evidence the failure stays only in ``not_in_config``.
+
+The groups are only as complete as the full configs: a config that index.json knows but whose full config is not here
+(a failed dump, or a list made before the full configs were published) is listed in ``unchecked``, and the conclusions
+for its architecture and its family are listed in ``provisional`` (all of them while index.json has failed dumps,
+which name a board and not a config). A provisional ``arch`` or ``family`` failure may be one of a single config.
 With ``--build`` (the armbian/build checkout the configs were built from), a ``line`` or ``misaligned`` failure is
 tagged ``written`` when the option is set in ``config/kernel/<config>.config`` (a maintainer's choice), ``not written``
 when it is not (the value is the kernel's default or comes from another option, which is seldom a choice), and
@@ -33,6 +41,10 @@ Output, written again on every run:
   misaligned option the configs that fail it. The kernel security check of armbian/build reads it to
   keep the profile failures of a PR collapsed and show the rest.
 - ``built-files/PROFILE.md``: the same, to read: the counts and the misaligned options.
+
+``--stale`` checks nothing: it prints how many full configs the profile does not cover with the checker commit
+``--checker-ref`` (new, changed or removed configs, or all of them with another checker commit or no profile), for the
+workflow's plan.
 """
 
 from __future__ import annotations
@@ -52,6 +64,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROFILE = "armbian-config-profile.json"
 TAG = {True: "written", False: "not written", None: "unknown"}
 OPTION = re.compile(r"^(?:# )?(CONFIG_\w+)(?:=| is not set)", re.M)
+VERSION = re.compile(r"^# Linux/\S+ (\S+) Kernel Configuration", re.M)
 FAR = 10   # misaligned failures from which a config is listed among the furthest from the profile
 BRANCH = re.compile(r"-(current|edge|legacy|vendor|cloud)(-[a-z0-9]+)?$")
 
@@ -86,9 +99,12 @@ def written(build: Path | None, config: str) -> set[str] | None:
 
 
 def classify(configs: dict[str, dict], checks: dict[str, dict], build: Path | None = None,
-             present: dict[str, set[str]] | None = None) -> dict:
+             present: dict[str, set[str]] | None = None, kernel: dict[str, str | None] | None = None,
+             expected: set[str] | None = None, failed_dumps: list[str] | None = None) -> dict:
     """configs: key -> {"fail": [option], "not_in_config": [option]}; checks: option -> {"decision", "reason"};
-    present: key -> the options its full config has, set or "is not set".
+    present: key -> the options its full config has, set or "is not set"; kernel: key -> the kernel it was built from
+    (version, architecture, source tree), None when the config does not say; expected: every config index.json knows;
+    failed_dumps: index.json's boards whose dump failed.
     Returns the profile and each config's failures by category."""
     arch_of = {k: k.rsplit("--", 1)[1] for k in configs}
     fam_of = {k: f"{family(k.split('--')[1])}/{arch_of[k]}" for k in configs}
@@ -101,25 +117,40 @@ def classify(configs: dict[str, dict], checks: dict[str, dict], build: Path | No
     fam = {f: set.intersection(*(fails[k] for k in ks)) - arch[f.rsplit("/", 1)[1]]
            for f, ks in by_fam.items() if len(ks) > 1}
     rest = {k: fails[k] - arch[arch_of[k]] - fam.get(fam_of[k], set()) for k in configs}
+    # how many configs fail an option, profile failures included: a line failure is one no other config fails
+    failing = defaultdict(int)
+    for opts in fails.values():
+        for o in opts:
+            failing[o] += 1
     holders = defaultdict(list)
     for k, opts in rest.items():
         for o in opts:
             holders[o].append(k)
-    in_version = defaultdict(set)
+    # the options each kernel has, from the configs built from it: same version, architecture and source tree
+    in_kernel = defaultdict(set)
     for k, opts in (present or {}).items():
-        in_version[k.split("--")[0]] |= opts
+        if (kernel or {}).get(k):
+            in_kernel[kernel[k]] |= opts
+    unchecked = sorted((expected or set()) - set(configs))
+    if failed_dumps:
+        provisional = {"arch": sorted(by_arch), "family": sorted(by_fam)}
+    else:
+        provisional = {"arch": sorted({k.rsplit("--", 1)[1] for k in unchecked}),
+                       "family": sorted({f"{family(k.split('--')[1])}/{k.rsplit('--', 1)[1]}" for k in unchecked})}
     lines, set_in = {}, {}
     for k in sorted(configs):
-        line = sorted(o for o in rest[k] if len(holders[o]) == 1)
+        line = sorted(o for o in rest[k] if failing[o] == 1)
         w = written(build, k.split("--")[1])
         set_in[k] = w
+        same = in_kernel[kernel[k]] if (kernel or {}).get(k) else set()
         lines[k] = {"family": fam_of[k],
                     "arch": len(fails[k] & arch[arch_of[k]]),
                     "family_profile": len(fails[k] & fam.get(fam_of[k], set())),
                     "line": line,
-                    "misaligned": sorted(o for o in rest[k] if len(holders[o]) > 1),
+                    "misaligned": sorted(o for o in rest[k] if failing[o] > 1),
                     "not_in_config": sorted(configs[k]["not_in_config"]),
-                    "dependency_off": sorted(set(configs[k]["not_in_config"]) & in_version[k.split("--")[0]])}
+                    "dependency_off": sorted(set(configs[k]["not_in_config"]) & same),
+                    "provisional": arch_of[k] in provisional["arch"] or fam_of[k] in provisional["family"]}
         if w is not None:
             lines[k]["written"] = sorted(rest[k] & w)
         if build:
@@ -128,14 +159,15 @@ def classify(configs: dict[str, dict], checks: dict[str, dict], build: Path | No
             lines[k]["tag"] = {x: TAG[None if w is None else x in w] for x in sorted(rest[k])}
     misaligned = {}
     for o, ks in sorted(holders.items()):
-        if len(ks) > 1:
+        if failing[o] > 1:
             misaligned[o] = {"configs": sorted(ks), "families": len({fam_of[k] for k in ks}),
                              "written": sorted(k for k in ks if set_in[k] is not None and o in set_in[k]),
                              "not_written": sorted(k for k in ks if set_in[k] is not None and o not in set_in[k]),
                              "unknown": sorted(k for k in ks if set_in[k] is None), **checks.get(o, {})}
     return {"arch": {a: sorted(v) for a, v in sorted(arch.items())},
             "family": {f: sorted(v) for f, v in sorted(fam.items())},
-            "configs": lines, "misaligned": misaligned}
+            "configs": lines, "misaligned": misaligned,
+            "unchecked": unchecked, "failed_dumps": sorted(failed_dumps or []), "provisional": provisional}
 
 
 def markdown(p: dict) -> str:
@@ -153,10 +185,21 @@ def markdown(p: dict) -> str:
          f"| Line | only this config fails it | {n('line')} |",
          f"| Misaligned | several configs fail it, not their whole architecture or family | {n('misaligned')} |",
          f"| **All** | {len(cs)} configs | **{total}** |", "",
-         f"Of these, {n('not_in_config')} are options that are not in the config at all (\"is not found\"). For "
-         f"{n('dependency_off')} of them another config of the same kernel version has the option, so the kernel has it and an "
-         f"option it depends on is off; for the other {n('not_in_config') - n('dependency_off')}, that kernel may not have the "
-         "option, or no config of its version turns on what it depends on.", ""]
+         f"Of these, {n('not_in_config')} are options that are not in the config at all. For "
+         f"{n('dependency_off')} of them another config of the same kernel (version, architecture and source tree) has the "
+         f"option, so that kernel has it and an option it depends on is off; for the other "
+         f"{n('not_in_config') - n('dependency_off')}, it is not known whether that kernel has the option.", ""]
+    if p.get("unchecked") or p.get("failed_dumps"):
+        why = []
+        if p.get("unchecked"):
+            why.append(f"{len(p['unchecked'])} known configs have no full config here ("
+                       + ", ".join(f"`{k}`" for k in p["unchecked"]) + ")")
+        if p.get("failed_dumps"):
+            why.append(f"{len(p['failed_dumps'])} boards failed their dump (" + ", ".join(f"`{b}`" for b in p["failed_dumps"]) + ")")
+        pa, pf = p["provisional"]["arch"], p["provisional"]["family"]
+        o += ["**Provisional:** " + "; ".join(why) + ". The conclusions for these architectures and families are provisional: "
+              "an Armbian failure there may be one of a single config. Architectures: " + (", ".join(pa) or "none")
+              + "; families: " + (", ".join(pf) or "none") + ".", ""]
     tagged = all("tag" in c for c in cs.values())
     if tagged:
         tags = [t for c in cs.values() for t in c["tag"].values()]
@@ -206,30 +249,59 @@ def markdown(p: dict) -> str:
     return "\n".join(o) + "\n"
 
 
+def kernel_of(text: str, key: str, index: dict) -> str | None:
+    """The kernel a full config was built from: its version (config header), architecture and source tree."""
+    m = VERSION.search(text)
+    if not m:
+        return None
+    return f"{m.group(1)} {key.rsplit('--', 1)[1]} {index.get('lists', {}).get(key, {}).get('tree', '')}".strip()
+
+
+def stale(out: Path, commit: str) -> int:
+    """How many full configs the profile does not cover with the checker commit: new, changed or removed ones."""
+    files = {f.name.removesuffix(".config.xz"): f for f in sorted(out.glob("*--*--*.config.xz"))}
+    try:
+        prof = json.loads((out / PROFILE).read_text())
+    except (OSError, ValueError):
+        return len(files)
+    old = prof.get("checked", {}) if prof.get("checker") == commit else {}
+    n = sum(1 for k in old if k not in files)
+    for k, f in files.items():
+        text = lzma.decompress(f.read_bytes()).decode("utf-8", "replace")
+        if old.get(k, {}).get("sha256") != hashlib.sha256(text.encode()).hexdigest():
+            n += 1
+    return n
+
+
 def update(out: Path, checker: Path, build: Path | None = None) -> dict:
     old = {}
     if (out / PROFILE).exists():
         old = json.loads((out / PROFILE).read_text()).get("checked", {})
     commit = subprocess.run(["git", "-C", str(checker), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     old_checks = json.loads((out / PROFILE).read_text()).get("checks", {}) if (out / PROFILE).exists() else {}
-    checked, checks, present = {}, {}, {}
+    index = json.loads((out / "index.json").read_text()) if (out / "index.json").exists() else {}
+    checked, checks, present, kernel = {}, {}, {}, {}
     for f in sorted(out.glob("*--*--*.config.xz")):
         k = f.name.removesuffix(".config.xz")
         text = lzma.decompress(f.read_bytes()).decode("utf-8", "replace")
         present[k] = set(OPTION.findall(text))
+        kernel[k] = kernel_of(text, k, index)
         sha = hashlib.sha256(text.encode()).hexdigest()
         prev = old.get(k, {})
-        if prev.get("sha256") == sha and prev.get("checker") == commit and "not_in_config" in prev:
-            checked[k] = prev
-            checks.update({o: old_checks[o] for o in prev["fail"] if o in old_checks})
-            continue
-        # only the kernel config checks: cmdline and sysctl are not in a .config
-        rows = [r for r in check(checker, text) if r.get("type") == "kconfig" and not r.get("check_result_bool")]
-        checked[k] = {"sha256": sha, "checker": commit, "fail": sorted({r["option_name"] for r in rows}),
-                      "not_in_config": sorted({r["option_name"] for r in rows if "not found" in r.get("check_result", "")})}
-        checks.update({r["option_name"]: {"decision": r.get("decision", ""), "reason": r.get("reason", "")} for r in rows})
-    index = json.loads((out / "index.json").read_text()) if (out / "index.json").exists() else {}
-    profile = {"checker": commit, "armbian_build": index.get("armbian_build", ""), **classify(checked, checks, build, present),
+        if prev.get("sha256") == sha and prev.get("checker") == commit:
+            fail = prev["fail"]
+            checks.update({o: old_checks[o] for o in fail if o in old_checks})
+        else:
+            # only the kernel config checks: cmdline and sysctl are not in a .config
+            rows = [r for r in check(checker, text) if r.get("type") == "kconfig" and not r.get("check_result_bool")]
+            fail = sorted({r["option_name"] for r in rows})
+            checks.update({r["option_name"]: {"decision": r.get("decision", ""), "reason": r.get("reason", "")} for r in rows})
+        # not in the config: read from the full config itself, on a cached result too
+        checked[k] = {"sha256": sha, "checker": commit, "fail": fail,
+                      "not_in_config": sorted(o for o in fail if o not in present[k])}
+    expected = set(index.get("lists", {})) | {k for s in index.get("series", {}).values() for k in s.get("missing", [])}
+    profile = {"checker": commit, "armbian_build": index.get("armbian_build", ""),
+               **classify(checked, checks, build, present, kernel, expected, index.get("failed_dumps", [])),
                "checked": checked, "checks": dict(sorted(checks.items()))}
     (out / PROFILE).write_text(json.dumps(profile, indent=1, sort_keys=True) + "\n")
     (out / "PROFILE.md").write_text(markdown(profile))
@@ -239,9 +311,18 @@ def update(out: Path, checker: Path, build: Path | None = None) -> dict:
 def main(argv=None) -> int:
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("--out", type=Path, default=ROOT / "built-files")
-    a.add_argument("--checker", type=Path, required=True, help="checkout of a13xp0p0v/kernel-hardening-checker")
+    a.add_argument("--checker", type=Path, help="checkout of a13xp0p0v/kernel-hardening-checker")
     a.add_argument("--build", type=Path, help="the armbian/build checkout the configs were built from (config/kernel/)")
+    a.add_argument("--stale", action="store_true", help="only print how many full configs the profile does not cover")
+    a.add_argument("--checker-ref", help="with --stale: the checker commit the workflow pins")
     o = a.parse_args(argv)
+    if o.stale:
+        if not o.checker_ref:
+            a.error("--stale needs --checker-ref")
+        print(stale(o.out.resolve(), o.checker_ref))
+        return 0
+    if not o.checker:
+        a.error("--checker is required")
     print(json.dumps(update(o.out.resolve(), o.checker.resolve(), o.build.resolve() if o.build else None)))
     return 0
 
