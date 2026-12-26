@@ -18,6 +18,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # kernel-hardening-checker, for built-files/armbian-config-profile.json (scripts/config-profile.py)
+  CHECKER_REF: b2acfd4f8fba4e91996224b29c992cf83be30904
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -33,7 +37,10 @@ jobs:
           python3 scripts/built-files.py --work "$RUNNER_TEMP/built-files" --dry-run > "$RUNNER_TEMP/plan.json"
           cat "$RUNNER_TEMP/plan.json"
           n=$(python3 -c 'import json, sys; r = json.load(open(sys.argv[1])); print(len(r["remake"]) + len(r["gone"]) + r["failed_changed"] + r["map_changed"])' "$RUNNER_TEMP/plan.json")
-          echo "changes=$n" >> "$GITHUB_OUTPUT"
+          # a missing or stale profile (new configs, another checker commit) is work too
+          p=$(python3 scripts/config-profile.py --stale --checker-ref "$CHECKER_REF")
+          echo "profile: $p configs to check"
+          echo "changes=$((n + p))" >> "$GITHUB_OUTPUT"
 
   lists:
     needs: check
@@ -52,16 +59,19 @@ jobs:
         run: |
           python3 scripts/built-files.py --work "${BUILTFILES_WORK:-$HOME/.cache/armbian-cve/built-files}" ||
             echo "::warning::some lists were not made; their series stay without low priority"
+      # the profile never holds back the lists: a failed checkout or profile leaves the old profile, and the next plan runs again
       - uses: actions/checkout@v7
+        continue-on-error: true
         with:
           repository: a13xp0p0v/kernel-hardening-checker
-          ref: b2acfd4f8fba4e91996224b29c992cf83be30904
+          ref: ${{ env.CHECKER_REF }}
           path: kernel-hardening-checker
           persist-credentials: false
       - name: Sort the hardening checks of the full configs (armbian-config-profile)
         run: |
           python3 scripts/config-profile.py --checker kernel-hardening-checker \
-            --build "${BUILTFILES_WORK:-$HOME/.cache/armbian-cve/built-files}/build"
+            --build "${BUILTFILES_WORK:-$HOME/.cache/armbian-cve/built-files}/build" ||
+            echo "::warning::the hardening profile was not made; the lists are committed without it"
       - name: Commit the lists
         env:
           GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER || github.token }}
