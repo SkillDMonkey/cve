@@ -15393,6 +15393,8 @@
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 7.3 config builds it (36 configs): rust/kernel/irq/request.rs: not compiled or included"
   }
 ]
