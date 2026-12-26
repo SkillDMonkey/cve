@@ -1,5 +1,5 @@
 {
- "armbian_build": "07c1154cf9a43d35d5b57dac05d9b8b95c511c0b",
+ "armbian_build": "47a496b3a1d35774dc50847ac70d2fa947926ff9",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -7,6 +7,13 @@
    "board": "maaxboard-8ulp vendor",
    "config_sha256": "2e8f680e1c39612ad79ba5969dbec214780c3dc3a48d74deb0f5aef7e542bccc",
    "tree": "github.com/Avnet/linux-imx commit:78ce688d5a792c053827e1edd4a347807c63c06c",
+   "weekly_patches": ""
+  },
+  "6.1--linux-rk35xx-vendor--arm64": {
+   "armbian_build": "47a496b3a1d3",
+   "board": "armsom-aim7-io vendor",
+   "config_sha256": "20a09d8ca7ba944168ebb52d370ac753c2d246b5edd5f4dad1b3803c195d318b",
+   "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
    "weekly_patches": ""
   },
   "6.1--linux-rockchip-rv1106-vendor--armhf": {
@@ -512,16 +519,15 @@
  },
  "series": {
   "6.1": {
-   "complete": false,
+   "complete": true,
    "configs": [
     "linux-imx8ulp-vendor--arm64",
+    "linux-rk35xx-vendor--arm64",
     "linux-rockchip-rv1106-vendor--armhf",
     "linux-rockchip-rv1126-vendor--armhf",
     "linux-rockchip-vendor--armhf"
    ],
-   "missing": [
-    "6.1--linux-rk35xx-vendor--arm64"
-   ]
+   "missing": []
   },
   "6.12": {
    "complete": true,
