@@ -5310,6 +5310,384 @@
       "unaffected": false,
       "priority": "",
       "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "f3607b6952ca9a5638eeef4f301daa7933ce24b1",
+      "subject": "ALSA: hda: Stop unsol events and jack polling before codec unbind",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139452"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0241-f3607b6952ca-alsa-hda-stop-unsol-events-and-jack-polling-before-c.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139452/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "7a78c18bffc6e09016720681d791b799feb61783",
+      "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139452"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0242-7a78c18bffc6-alsa-hda-disable-unsol-event-handling-at-error-and-s.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139452/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "66530fbe5252eef5e5386a894804c62e10ecfdea",
+      "subject": "ALSA: hda: Stop unsol event and jack polling at hda-ext device removal, too",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139452"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0243-66530fbe5252-alsa-hda-stop-unsol-event-and-jack-polling-at-hda-ex.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139452/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "bcda00c78d075340fe30cb6c980507fac711e7d1",
+      "subject": "cxl/port: Attach endpoints to a dport under the lock that pins it",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139454"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0244-bcda00c78d07-cxl-port-attach-endpoints-to-a-dport-under-the-lock.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139454/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "b72a03ebd9586d59992ecaa6ceed11ea96835734",
+      "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139455"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0245-b72a03ebd958-cxl-core-hold-the-dport-host-lock-across-dport-looku.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139455/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "98421ba5925fd95db714727f7ae82e87e571979b",
+      "subject": "soundwire: debugfs: replace writable string helper",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139555"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0246-98421ba5925f-soundwire-debugfs-replace-writable-string-helper.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139555/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "f1c3b87896e656c1940a1dc3e2f286e000c62da8",
+      "subject": "ice: size ring stats arrays from the final queue count",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139565"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0247-f1c3b87896e6-ice-size-ring-stats-arrays-from-the-final-queue-coun.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139565/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "4de5a8a0edddc453f1a4c93b6d9f09013a23b72e",
+      "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-139738"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0248-4de5a8a0eddd-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-r.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-139738/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "0977715850ac3e16685e6ffdbb6760a1df9d41ea",
+      "subject": "smb/server: introduce struct ksmbd_transport_write",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0249-0977715850ac-smb-server-introduce-struct-ksmbd-transport-write.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "49f6a485868eff33fcd492ec60723aef3a43b017",
+      "subject": "smb/server: use MSG_EOR for async interim response",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0250-49f6a485868e-smb-server-use-msg-eor-for-async-interim-response.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "c0632d2010ffc006eed9becc8d0d10d54f294bbd",
+      "subject": "ksmbd: track delivery of queued TCP writes",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0251-c0632d2010ff-ksmbd-track-delivery-of-queued-tcp-writes.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "146c3fc6540e24eef6296395a35bf5b924182e8b",
+      "subject": "ksmbd: keep retry timeout clamp bounds constant",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142815"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0252-146c3fc6540e-ksmbd-keep-retry-timeout-clamp-bounds-constant.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142815/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "6c40719489c8d799798989b15bc07b0700c132f8",
+      "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142930"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0253-6c40719489c8-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142930/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "94ae1259175f566ed5a33f37b09b6f32a1b2d8af",
+      "subject": "xsk: fix list corruption in xsk_buff_add_frag()",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143233"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0254-94ae1259175f-xsk-fix-list-corruption-in-xsk-buff-add-frag.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143233/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "e6f50e602e373583423654ec000cad8b8d08f7bc",
+      "subject": "cpufreq: Hold the policy write lock when changing boost state",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143279"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0255-e6f50e602e37-cpufreq-hold-the-policy-write-lock-when-changing-boo.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143279/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "14ad1f21fbf05179116dd6ef4ab3b6556478fa50",
+      "subject": "ksmbd: retry break notifications on another connection",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-142814"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0256-14ad1f21fbf0-ksmbd-retry-break-notifications-on-another-connectio.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-142814/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "5367e14e92bbb0779612d36cce7c6e95d3bc5e68",
+      "subject": "ipvs: wait grace period before reusing destinations",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143574"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0257-5367e14e92bb-ipvs-wait-grace-period-before-reusing-destinations.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143574/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
+    },
+    {
+      "series": "6.12",
+      "upstream": "566ed98e48be75a76eea34745815a51ba36687a8",
+      "subject": "drm/amdgpu: fix TLB invalidation fence handling v4",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143655"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0258-566ed98e48be-drm-amdgpu-fix-tlb-invalidation-fence-handling-v4.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143655/6.12",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": ""
     }
   ]
 }

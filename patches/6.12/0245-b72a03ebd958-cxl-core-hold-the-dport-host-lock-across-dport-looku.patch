@@ -1,0 +1,276 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: b72a03ebd9586d59992ecaa6ceed11ea96835734
+X-Fasttrack-CVE: CVE-2026-139455
+X-Fasttrack-Backport: cve/CVE-2026-139455/6.12
+From: Dave Jiang <dave.jiang@intel.com>
+Date: Wed, 23 Dec 2026 13:41:22 +0000
+Subject: [PATCH] cxl/core: Hold the dport host lock across dport lookup and
+ use
+
+commit b72a03ebd9586d59992ecaa6ceed11ea96835734 upstream.
+
+[ Backport:
+- This series has no port_to_host()/dport_to_host() helpers: the
+  cxl_port_dport_host() helper is added directly in drivers/cxl/cxl.h
+  after is_cxl_root(), and callers use it directly, so the
+  drivers/cxl/core/core.h hunk of the upstream patch has no counterpart
+  here.
+- This series has not moved cxl_pci_setup_regs()/cxl_rcrb_get_comp_regs()
+  to drivers/cxl/core/pci.c, so the guard and the dport re-lookup are
+  applied in place inside cxl_rcrb_get_comp_regs()
+  (drivers/cxl/pci.c), where this series does the dport lookup: same
+  behaviour as upstream, including -EPROBE_DEFER when the dport is gone.
+- The dport output parameter of the static find_cxl_port() is kept
+  (drivers/cxl/core/port.c): the internal callers (add_port_attach_ep(),
+  devm_cxl_enumerate_ports()) still use it, and upstream dropped it only
+  after those callers were reworked by other commits. The exported
+  cxl_pci_find_port()/cxl_mem_find_port() no longer return the dport and
+  pass NULL; match_port_by_dport() already guards the store with
+  ctx->dport != NULL.
+- The rcd_pcie_cap_emit() hunk of drivers/cxl/pci.c does not exist in
+  this series (the sysfs attribute came later), so there is nothing to
+  convert there.
+- The new exports use the unquoted CXL namespace symbol of this series
+  (EXPORT_SYMBOL_NS_GPL(..., CXL)): the conversion of the symbol
+  namespace to a string literal is not in this series.
+- In cxl_mem_probe() the dport lookup moves inside the
+  scoped_guard(endpoint_parent) exactly as upstream, and
+  endpoint_parent is selected with cxl_port_dport_host() instead of
+  dereferencing dport->rch. cxl_dport_init_ras_reporting(), which this
+  series calls before the guard, is kept and moved inside the guard
+  after the lookup, because the dport is only valid while the host stays
+  bound.
+]
+
+Callers of cxl_pci_find_port() and cxl_mem_find_port() can be handed a
+'struct cxl_dport' that is already freed, and all four dereference it
+without the lock that would prevent that.
+
+A dport is kzalloc()'d into a devres group on its host device, so it dies
+when that host unbinds. The host is &port->dev for a switch port and
+port->uport_dev for the root port.
+
+Both helpers return the dport through an output parameter. The caller's
+port reference pins struct cxl_port, not the dport allocation, and the
+lookup itself is a bare xa_load() under no lock.
+
+Add cxl_port_dport_host() to name the device that pins a dport, and
+cxl_pci_find_dport() / cxl_mem_find_dport() to look one up with that
+device's lock held and asserted. Convert the four callers to use them and
+bail if the dport is gone. cxl_port_add_dport() already follows this rule.
+
+cxl_mem_probe() chose its endpoint devm host from dport->rch, which meant
+dereferencing the dport before taking any lock. Use cxl_port_dport_host():
+rch dports only ever land on the root port, so it selects the same device
+without needing the dport.
+
+With every caller converted, the dport output parameter of
+cxl_pci_find_port() and cxl_mem_find_port() is unused. Drop it.
+
+Fixes: 733b57f262b0 ("cxl/pci: Early setup RCH dport component registers from RCRB")
+Assisted-by: LLM
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Link: https://patch.msgid.link/20261001154744.1095902-3-dave.jiang@intel.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+---
+ drivers/cxl/core/port.c    | 42 ++++++++++++++++++++++++++++++++------
+ drivers/cxl/core/ras_rch.c | 12 ++++++++++-
+ drivers/cxl/cxl.h          | 22 ++++++++++++++++----
+ drivers/cxl/mem.c          | 18 +++++++++-------
+ drivers/cxl/pci.c          |  8 +++++++-
+ 5 files changed, 83 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index 712624dfbbed..80aea1267fb1 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -1737,20 +1737,50 @@ int devm_cxl_enumerate_ports(struct cxl_memdev *cxlmd)
+ }
+ EXPORT_SYMBOL_NS_GPL(devm_cxl_enumerate_ports, CXL);
+ 
+-struct cxl_port *cxl_pci_find_port(struct pci_dev *pdev,
+-				   struct cxl_dport **dport)
++struct cxl_port *cxl_pci_find_port(struct pci_dev *pdev)
+ {
+-	return find_cxl_port(pdev->dev.parent, dport);
++	return find_cxl_port(pdev->dev.parent, NULL);
+ }
+ EXPORT_SYMBOL_NS_GPL(cxl_pci_find_port, CXL);
+ 
+-struct cxl_port *cxl_mem_find_port(struct cxl_memdev *cxlmd,
+-				   struct cxl_dport **dport)
++struct cxl_port *cxl_mem_find_port(struct cxl_memdev *cxlmd)
+ {
+-	return find_cxl_port(grandparent(&cxlmd->dev), dport);
++	return find_cxl_port(grandparent(&cxlmd->dev), NULL);
+ }
+ EXPORT_SYMBOL_NS_GPL(cxl_mem_find_port, CXL);
+ 
++/**
++ * cxl_pci_find_dport - find the dport of @port that @pdev is below
++ * @pdev: PCI device below the dport
++ * @port: port to search, typically from cxl_pci_find_port()
++ *
++ * Context: Caller must hold the cxl_port_dport_host() lock of @port, and
++ *	    must not use the result after dropping it.
++ */
++struct cxl_dport *cxl_pci_find_dport(struct pci_dev *pdev,
++				     struct cxl_port *port)
++{
++	device_lock_assert(cxl_port_dport_host(port));
++	return cxl_find_dport_by_dev(port, pdev->dev.parent);
++}
++EXPORT_SYMBOL_NS_GPL(cxl_pci_find_dport, CXL);
++
++/**
++ * cxl_mem_find_dport - find the dport of @port that @cxlmd is below
++ * @cxlmd: memdev below the dport
++ * @port: port to search, typically from cxl_mem_find_port()
++ *
++ * Context: Caller must hold the cxl_port_dport_host() lock of @port, and
++ *	    must not use the result after dropping it.
++ */
++struct cxl_dport *cxl_mem_find_dport(struct cxl_memdev *cxlmd,
++				     struct cxl_port *port)
++{
++	device_lock_assert(cxl_port_dport_host(port));
++	return cxl_find_dport_by_dev(port, grandparent(&cxlmd->dev));
++}
++EXPORT_SYMBOL_NS_GPL(cxl_mem_find_dport, CXL);
++
+ static int decoder_populate_targets(struct cxl_switch_decoder *cxlsd,
+ 				    struct cxl_port *port)
+ {
+diff --git a/drivers/cxl/core/ras_rch.c b/drivers/cxl/core/ras_rch.c
+index 07f350c5bdfc..5ea05100d857 100644
+--- a/drivers/cxl/core/ras_rch.c
++++ b/drivers/cxl/core/ras_rch.c
+@@ -118,10 +118,20 @@ void cxl_handle_rdport_errors(struct cxl_dev_state *cxlds)
+ 	int severity;
+ 
+ 	struct cxl_port *port __free(put_cxl_port) =
+-		cxl_pci_find_port(pdev, &dport);
++		cxl_pci_find_port(pdev);
+ 	if (!port)
+ 		return;
+ 
++	/*
++	 * The dport may have been freed since the lookup above, so take the
++	 * lock that pins it and find it again.
++	 */
++	guard(device)(cxl_port_dport_host(port));
++
++	dport = cxl_pci_find_dport(pdev, port);
++	if (!dport)
++		return;
++
+ 	if (!cxl_rch_get_aer_info(dport->regs.dport_aer, &aer_regs))
+ 		return;
+ 
+diff --git a/drivers/cxl/cxl.h b/drivers/cxl/cxl.h
+index b5fd40814dd9..36a49b9ab520 100644
+--- a/drivers/cxl/cxl.h
++++ b/drivers/cxl/cxl.h
+@@ -753,6 +753,18 @@ static inline bool is_cxl_root(struct cxl_port *port)
+ 	return port->uport_dev == port->dev.parent;
+ }
+ 
++/*
++ * Return the owner device of the devm allocations of @port's dports. They
++ * are freed when that device unbinds, so hold device_lock() on the returned
++ * device across any lookup and use of a 'struct cxl_dport'.
++ */
++static inline struct device *cxl_port_dport_host(struct cxl_port *port)
++{
++	if (is_cxl_root(port))
++		return port->uport_dev;
++	return &port->dev;
++}
++
+ int cxl_num_decoders_committed(struct cxl_port *port);
+ bool is_cxl_port(const struct device *dev);
+ struct cxl_port *to_cxl_port(const struct device *dev);
+@@ -775,10 +787,12 @@ DEFINE_FREE(put_cxl_port, struct cxl_port *, if (!IS_ERR_OR_NULL(_T)) put_device
+ int devm_cxl_enumerate_ports(struct cxl_memdev *cxlmd);
+ void cxl_bus_rescan(void);
+ void cxl_bus_drain(void);
+-struct cxl_port *cxl_pci_find_port(struct pci_dev *pdev,
+-				   struct cxl_dport **dport);
+-struct cxl_port *cxl_mem_find_port(struct cxl_memdev *cxlmd,
+-				   struct cxl_dport **dport);
++struct cxl_dport *cxl_pci_find_dport(struct pci_dev *pdev,
++				     struct cxl_port *port);
++struct cxl_dport *cxl_mem_find_dport(struct cxl_memdev *cxlmd,
++				     struct cxl_port *port);
++struct cxl_port *cxl_pci_find_port(struct pci_dev *pdev);
++struct cxl_port *cxl_mem_find_port(struct cxl_memdev *cxlmd);
+ bool schedule_cxl_memdev_detach(struct cxl_memdev *cxlmd);
+ 
+ struct cxl_dport *devm_cxl_add_dport(struct cxl_port *port,
+diff --git a/drivers/cxl/mem.c b/drivers/cxl/mem.c
+index a9fd5cd5a0d2..2b1eeb761e5e 100644
+--- a/drivers/cxl/mem.c
++++ b/drivers/cxl/mem.c
+@@ -146,7 +146,7 @@ static int cxl_mem_probe(struct device *dev)
+ 		return rc;
+ 
+ 	struct cxl_port *parent_port __free(put_cxl_port) =
+-		cxl_mem_find_port(cxlmd, &dport);
++		cxl_mem_find_port(cxlmd);
+ 	if (!parent_port) {
+ 		dev_err(dev, "CXL port topology not found\n");
+ 		return -ENXIO;
+@@ -161,12 +161,7 @@ static int cxl_mem_probe(struct device *dev)
+ 		}
+ 	}
+ 
+-	if (dport->rch)
+-		endpoint_parent = parent_port->uport_dev;
+-	else
+-		endpoint_parent = &parent_port->dev;
+-
+-	cxl_dport_init_ras_reporting(dport, dev);
++	endpoint_parent = cxl_port_dport_host(parent_port);
+ 
+ 	scoped_guard(device, endpoint_parent) {
+ 		if (!endpoint_parent->driver) {
+@@ -175,6 +170,15 @@ static int cxl_mem_probe(struct device *dev)
+ 			return -ENXIO;
+ 		}
+ 
++		/* @dport is only valid while @endpoint_parent stays bound */
++		dport = cxl_mem_find_dport(cxlmd, parent_port);
++		if (!dport) {
++			dev_err(dev, "CXL topology dport not found\n");
++			return -ENXIO;
++		}
++
++		cxl_dport_init_ras_reporting(dport, dev);
++
+ 		rc = devm_cxl_add_endpoint(endpoint_parent, cxlmd, dport);
+ 		if (rc)
+ 			return rc;
+diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
+index c0d8e5597a96..3923e1304d1d 100644
+--- a/drivers/cxl/pci.c
++++ b/drivers/cxl/pci.c
+@@ -486,10 +486,16 @@ static int cxl_rcrb_get_comp_regs(struct pci_dev *pdev,
+ 	};
+ 
+ 	struct cxl_port *port __free(put_cxl_port) =
+-		cxl_pci_find_port(pdev, &dport);
++		cxl_pci_find_port(pdev);
+ 	if (!port)
+ 		return -EPROBE_DEFER;
+ 
++	guard(device)(cxl_port_dport_host(port));
++
++	dport = cxl_pci_find_dport(pdev, port);
++	if (!dport)
++		return -EPROBE_DEFER;
++
+ 	component_reg_phys = cxl_rcd_component_reg_phys(&pdev->dev, dport);
+ 	if (component_reg_phys == CXL_RESOURCE_NONE)
+ 		return -ENXIO;

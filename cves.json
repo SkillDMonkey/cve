@@ -2256,11 +2256,11 @@
   "CVE-2024-50282": {
     "6.1": [
       {
-        "status": "in-tree",
+        "status": "low-priority",
         "upstream": "4d75b9468021",
         "source": "mainline",
         "subject": "drm/amdgpu: add missing size check in amdgpu_debugfs_gprwave_read()",
-        "reason": "stable backport 25d7e84343e1"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
   },
@@ -5820,11 +5820,11 @@
   "CVE-2025-71074": {
     "6.18": [
       {
-        "status": "in-tree",
+        "status": "needs-backport",
         "upstream": "e5bf5ee26663",
         "source": "mainline",
         "subject": "functionfs: fix the open/removal races",
-        "reason": "stable backport 2d1bf4a7b8ed"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
   },
@@ -6710,11 +6710,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "a43e0718a4ab",
         "source": "mainline",
         "subject": "ksmbd: avoid races between named-pipe operations",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "a43e0718a4ab",
+        "source": "claude",
+        "subject": "ksmbd: avoid races between named-pipe operations",
+        "patch": "patches/6.1/0578-a43e0718a4ab-ksmbd-avoid-races-between-named-pipe-operations.patch"
       }
     ]
   },
@@ -7301,7 +7308,7 @@
   "CVE-2026-139402": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "low-priority",
         "upstream": "a80597900b8a",
         "source": "mainline",
         "subject": "hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware",
@@ -7357,7 +7364,7 @@
   "CVE-2026-139434": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "low-priority",
         "upstream": "3e32932d3626",
         "source": "mainline",
         "subject": "accel/amdxdna: Reject device heap BO when dev_mem_size is not set",
@@ -7386,91 +7393,168 @@
   "CVE-2026-139452": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "7a78c18bffc6",
         "source": "mainline",
         "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "f3607b6952ca",
+        "source": "claude",
+        "subject": "ALSA: hda: Stop unsol events and jack polling before codec unbind",
+        "patch": "patches/6.12/0241-f3607b6952ca-alsa-hda-stop-unsol-events-and-jack-polling-before-c.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "7a78c18bffc6",
+        "source": "claude",
+        "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
+        "patch": "patches/6.12/0242-7a78c18bffc6-alsa-hda-disable-unsol-event-handling-at-error-and-s.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "66530fbe5252",
+        "source": "claude",
+        "subject": "ALSA: hda: Stop unsol event and jack polling at hda-ext device removal, too",
+        "patch": "patches/6.12/0243-66530fbe5252-alsa-hda-stop-unsol-event-and-jack-polling-at-hda-ex.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "7a78c18bffc6",
         "source": "mainline",
         "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "f3607b6952ca",
+        "source": "claude",
+        "subject": "ALSA: hda: Stop unsol events and jack polling before codec unbind",
+        "patch": "patches/6.1/0564-f3607b6952ca-alsa-hda-stop-unsol-events-and-jack-polling-before-c.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "7a78c18bffc6",
+        "source": "claude",
+        "subject": "ALSA: hda: Disable unsol event handling at error and shutdown paths",
+        "patch": "patches/6.1/0565-7a78c18bffc6-alsa-hda-disable-unsol-event-handling-at-error-and-s.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "66530fbe5252",
+        "source": "claude",
+        "subject": "ALSA: hda: Stop unsol event and jack polling at hda-ext device removal, too",
+        "patch": "patches/6.1/0566-66530fbe5252-alsa-hda-stop-unsol-event-and-jack-polling-at-hda-ex.patch"
       }
     ]
   },
   "CVE-2026-139453": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "f3607b6952ca",
         "source": "mainline",
         "subject": "ALSA: hda: Stop unsol events and jack polling before codec unbind",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "f3607b6952ca",
         "source": "mainline",
         "subject": "ALSA: hda: Stop unsol events and jack polling before codec unbind",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       }
     ]
   },
   "CVE-2026-139454": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "bcda00c78d07",
         "source": "mainline",
         "subject": "cxl/port: Attach endpoints to a dport under the lock that pins it",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "bcda00c78d07",
+        "source": "claude",
+        "subject": "cxl/port: Attach endpoints to a dport under the lock that pins it",
+        "patch": "patches/6.12/0244-bcda00c78d07-cxl-port-attach-endpoints-to-a-dport-under-the-lock.patch"
       }
     ],
     "6.1": [
       {
-        "status": "low-priority",
+        "status": "backported",
         "upstream": "bcda00c78d07",
         "source": "mainline",
         "subject": "cxl/port: Attach endpoints to a dport under the lock that pins it",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "bcda00c78d07",
+        "source": "claude",
+        "subject": "cxl/port: Attach endpoints to a dport under the lock that pins it",
+        "patch": "patches/6.1/0567-bcda00c78d07-cxl-port-attach-endpoints-to-a-dport-under-the-lock.patch"
       }
     ]
   },
   "CVE-2026-139455": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "b72a03ebd958",
         "source": "mainline",
         "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "b72a03ebd958",
+        "source": "claude",
+        "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
+        "patch": "patches/6.18/0104-b72a03ebd958-cxl-core-hold-the-dport-host-lock-across-dport-looku.patch"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "b72a03ebd958",
         "source": "mainline",
         "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "b72a03ebd958",
+        "source": "claude",
+        "subject": "cxl/core: Hold the dport host lock across dport lookup and use",
+        "patch": "patches/6.12/0245-b72a03ebd958-cxl-core-hold-the-dport-host-lock-across-dport-looku.patch"
       }
     ]
   },
   "CVE-2026-139461": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5e3bc6b44c88",
         "source": "mainline",
         "subject": "dma-direct: Restore arch_dma_alloc() for the DMA_ATTR_NO_KERNEL_MAPPING case",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5e3bc6b44c88",
+        "source": "claude",
+        "subject": "dma-direct: Restore arch_dma_alloc() for the DMA_ATTR_NO_KERNEL_MAPPING case",
+        "patch": "patches/6.1/0568-5e3bc6b44c88-dma-direct-restore-arch-dma-alloc-for-the-dma-attr-n.patch"
       }
     ]
   },
@@ -7502,33 +7586,54 @@
   "CVE-2026-139514": {
     "6.1": [
       {
-        "status": "low-priority",
+        "status": "backported",
         "upstream": "f2baf04a695d",
         "source": "mainline",
         "subject": "dmaengine: ste_dma40: Fix memcpy channel parsing",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "f2baf04a695d",
+        "source": "claude",
+        "subject": "dmaengine: ste_dma40: Fix memcpy channel parsing",
+        "patch": "patches/6.1/0569-f2baf04a695d-dmaengine-ste-dma40-fix-memcpy-channel-parsing.patch"
       }
     ]
   },
   "CVE-2026-139515": {
     "6.1": [
       {
-        "status": "low-priority",
+        "status": "backported",
         "upstream": "ffd583a734dc",
         "source": "mainline",
         "subject": "dmaengine: ste_dma40: Init hardware before registration",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "ffd583a734dc",
+        "source": "claude",
+        "subject": "dmaengine: ste_dma40: Init hardware before registration",
+        "patch": "patches/6.1/0570-ffd583a734dc-dmaengine-ste-dma40-init-hardware-before-registratio.patch"
       }
     ]
   },
   "CVE-2026-139539": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4c90b76e0198",
         "source": "mainline",
         "subject": "md: Fix the null-ptr-deref of 'mddev->private' while submitting IO",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4c90b76e0198",
+        "source": "claude",
+        "subject": "md: Fix the null-ptr-deref of 'mddev->private' while submitting IO",
+        "patch": "patches/6.1/0571-4c90b76e0198-md-fix-the-null-ptr-deref-of-mddev-private-while-sub.patch"
       }
     ]
   },
@@ -7575,42 +7680,91 @@
   "CVE-2026-139555": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "98421ba5925f",
         "source": "mainline",
         "subject": "soundwire: debugfs: replace writable string helper",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "98421ba5925f",
+        "source": "claude",
+        "subject": "soundwire: debugfs: replace writable string helper",
+        "patch": "patches/6.12/0246-98421ba5925f-soundwire-debugfs-replace-writable-string-helper.patch"
       }
     ]
   },
   "CVE-2026-139565": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "f1c3b87896e6",
         "source": "mainline",
         "subject": "ice: size ring stats arrays from the final queue count",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "db61b199031c",
+        "source": "claude",
+        "subject": "ice: extract __ice_vsi_free_stats()",
+        "patch": "patches/6.18/0105-db61b199031c-ice-extract-ice-vsi-free-stats.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "ed3cbc4430c2",
+        "source": "claude",
+        "subject": "ice: extract ice_vsi_new_stat_arrays()",
+        "patch": "patches/6.18/0106-ed3cbc4430c2-ice-extract-ice-vsi-new-stat-arrays.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "4425fa055c0d",
+        "source": "claude",
+        "subject": "ice: extract ice_vsi_get_num_qs()",
+        "patch": "patches/6.18/0107-4425fa055c0d-ice-extract-ice-vsi-get-num-qs.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "66444f06a9fe",
+        "source": "claude",
+        "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
+        "patch": "patches/6.18/0108-66444f06a9fe-ice-rebuild-ring-stats-arrays-instead-of-reallocatin.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "f1c3b87896e6",
+        "source": "claude",
+        "subject": "ice: size ring stats arrays from the final queue count",
+        "patch": "patches/6.18/0109-f1c3b87896e6-ice-size-ring-stats-arrays-from-the-final-queue-coun.patch"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "f1c3b87896e6",
         "source": "mainline",
         "subject": "ice: size ring stats arrays from the final queue count",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "f1c3b87896e6",
+        "source": "claude",
+        "subject": "ice: size ring stats arrays from the final queue count",
+        "patch": "patches/6.12/0247-f1c3b87896e6-ice-size-ring-stats-arrays-from-the-final-queue-coun.patch"
       }
     ]
   },
   "CVE-2026-139566": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "66444f06a9fe",
         "source": "mainline",
         "subject": "ice: rebuild ring stats arrays instead of reallocating them in place",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       }
     ],
     "6.12": [
@@ -7626,11 +7780,18 @@
   "CVE-2026-139575": {
     "6.1": [
       {
-        "status": "low-priority",
+        "status": "backported",
         "upstream": "1c5335a69026",
         "source": "mainline",
         "subject": "RDMA/cxgb4: Do not allow userspace to write the status page",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "1c5335a69026",
+        "source": "claude",
+        "subject": "RDMA/cxgb4: Do not allow userspace to write the status page",
+        "patch": "patches/6.1/0572-1c5335a69026-rdma-cxgb4-do-not-allow-userspace-to-write-the-statu.patch"
       }
     ]
   },
@@ -7686,7 +7847,7 @@
   "CVE-2026-139671": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "low-priority",
         "upstream": "f2751f8754ae",
         "source": "mainline",
         "subject": "accel/amdxdna: do not warn when a sync request is rejected",
@@ -7697,11 +7858,25 @@
   "CVE-2026-139673": {
     "6.1": [
       {
-        "status": "low-priority",
+        "status": "backported",
         "upstream": "aee05c455ad3",
         "source": "mainline",
         "subject": "drm/amdgpu/atom: bound the VBIOS date, part number, version and build getters",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "be8869760223",
+        "source": "claude",
+        "subject": "drm/amdgpu: bounds check ATOM IIO table parsing",
+        "patch": "patches/6.1/0580-be8869760223-drm-amdgpu-bounds-check-atom-iio-table-parsing.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "aee05c455ad3",
+        "source": "claude",
+        "subject": "drm/amdgpu/atom: bound the VBIOS date, part number, version and build getters",
+        "patch": "patches/6.1/0581-aee05c455ad3-drm-amdgpu-atom-bound-the-vbios-date-part-number-ver.patch"
       }
     ]
   },
@@ -7758,11 +7933,18 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "4de5a8a0eddd",
         "source": "mainline",
         "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "4de5a8a0eddd",
+        "source": "claude",
+        "subject": "wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry",
+        "patch": "patches/6.12/0248-4de5a8a0eddd-wifi-ath12k-fix-dma-unwind-for-ext-msdu-descriptor-r.patch"
       }
     ]
   },
@@ -7780,11 +7962,18 @@
   "CVE-2026-139759": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "a48daf145fed",
         "source": "mainline",
         "subject": "wifi: mac80211: don't send encap offload frames unencrypted",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "a48daf145fed",
+        "source": "claude",
+        "subject": "wifi: mac80211: don't send encap offload frames unencrypted",
+        "patch": "patches/6.1/0582-a48daf145fed-wifi-mac80211-don-t-send-encap-offload-frames-unencr.patch"
       }
     ]
   },
@@ -7809,7 +7998,7 @@
   "CVE-2026-139774": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "low-priority",
         "upstream": "6a1f6cb7593a",
         "source": "mainline",
         "subject": "accel/amdxdna: Fix possible use-after-free when freeing device BO",
@@ -7838,11 +8027,18 @@
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "b1d1f6b1ee03",
         "source": "mainline",
         "subject": "nvme-tcp: fix use-after-free in nvme_tcp_free_ctrl()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "b1d1f6b1ee03",
+        "source": "claude",
+        "subject": "nvme-tcp: fix use-after-free in nvme_tcp_free_ctrl()",
+        "patch": "patches/6.1/0584-b1d1f6b1ee03-nvme-tcp-fix-use-after-free-in-nvme-tcp-free-ctrl.patch"
       }
     ],
     "7.3": [
@@ -7858,11 +8054,18 @@
   "CVE-2026-139788": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "1f2c5183fc09",
         "source": "mainline",
         "subject": "cipso: stop modifying live ip_options_rcu",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "1f2c5183fc09",
+        "source": "claude",
+        "subject": "cipso: stop modifying live ip_options_rcu",
+        "patch": "patches/6.1/0583-1f2c5183fc09-cipso-stop-modifying-live-ip-options-rcu.patch"
       }
     ]
   },
@@ -7898,31 +8101,52 @@
   "CVE-2026-142796": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "088bfdc0d794",
         "source": "mainline",
         "subject": "mm/slab: sample slab_state once in kmem_cache_destroy()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "088bfdc0d794",
+        "source": "claude",
+        "subject": "mm/slab: sample slab_state once in kmem_cache_destroy()",
+        "patch": "patches/6.1/0585-088bfdc0d794-mm-slab-sample-slab-state-once-in-kmem-cache-destroy.patch"
       }
     ]
   },
   "CVE-2026-142814": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "14ad1f21fbf0",
         "source": "mainline",
         "subject": "ksmbd: retry break notifications on another connection",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "14ad1f21fbf0",
+        "source": "claude",
+        "subject": "ksmbd: retry break notifications on another connection",
+        "patch": "patches/6.18/0115-14ad1f21fbf0-ksmbd-retry-break-notifications-on-another-connectio.patch"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "14ad1f21fbf0",
         "source": "mainline",
         "subject": "ksmbd: retry break notifications on another connection",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "14ad1f21fbf0",
+        "source": "claude",
+        "subject": "ksmbd: retry break notifications on another connection",
+        "patch": "patches/6.12/0256-14ad1f21fbf0-ksmbd-retry-break-notifications-on-another-connectio.patch"
       }
     ],
     "6.1": [
@@ -7938,29 +8162,113 @@
   "CVE-2026-142815": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "c0632d2010ff",
         "source": "mainline",
         "subject": "ksmbd: track delivery of queued TCP writes",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "0977715850ac",
+        "source": "claude",
+        "subject": "smb/server: introduce struct ksmbd_transport_write",
+        "patch": "patches/6.18/0110-0977715850ac-smb-server-introduce-struct-ksmbd-transport-write.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "49f6a485868e",
+        "source": "claude",
+        "subject": "smb/server: use MSG_EOR for async interim response",
+        "patch": "patches/6.18/0111-49f6a485868e-smb-server-use-msg-eor-for-async-interim-response.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "c0632d2010ff",
+        "source": "claude",
+        "subject": "ksmbd: track delivery of queued TCP writes",
+        "patch": "patches/6.18/0112-c0632d2010ff-ksmbd-track-delivery-of-queued-tcp-writes.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "146c3fc6540e",
+        "source": "claude",
+        "subject": "ksmbd: keep retry timeout clamp bounds constant",
+        "patch": "patches/6.18/0113-146c3fc6540e-ksmbd-keep-retry-timeout-clamp-bounds-constant.patch"
       }
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "c0632d2010ff",
         "source": "mainline",
         "subject": "ksmbd: track delivery of queued TCP writes",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "0977715850ac",
+        "source": "claude",
+        "subject": "smb/server: introduce struct ksmbd_transport_write",
+        "patch": "patches/6.12/0249-0977715850ac-smb-server-introduce-struct-ksmbd-transport-write.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "49f6a485868e",
+        "source": "claude",
+        "subject": "smb/server: use MSG_EOR for async interim response",
+        "patch": "patches/6.12/0250-49f6a485868e-smb-server-use-msg-eor-for-async-interim-response.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "c0632d2010ff",
+        "source": "claude",
+        "subject": "ksmbd: track delivery of queued TCP writes",
+        "patch": "patches/6.12/0251-c0632d2010ff-ksmbd-track-delivery-of-queued-tcp-writes.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "146c3fc6540e",
+        "source": "claude",
+        "subject": "ksmbd: keep retry timeout clamp bounds constant",
+        "patch": "patches/6.12/0252-146c3fc6540e-ksmbd-keep-retry-timeout-clamp-bounds-constant.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "c0632d2010ff",
         "source": "mainline",
         "subject": "ksmbd: track delivery of queued TCP writes",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "0977715850ac",
+        "source": "claude",
+        "subject": "smb/server: introduce struct ksmbd_transport_write",
+        "patch": "patches/6.1/0586-0977715850ac-smb-server-introduce-struct-ksmbd-transport-write.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "49f6a485868e",
+        "source": "claude",
+        "subject": "smb/server: use MSG_EOR for async interim response",
+        "patch": "patches/6.1/0587-49f6a485868e-smb-server-use-msg-eor-for-async-interim-response.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "c0632d2010ff",
+        "source": "claude",
+        "subject": "ksmbd: track delivery of queued TCP writes",
+        "patch": "patches/6.1/0588-c0632d2010ff-ksmbd-track-delivery-of-queued-tcp-writes.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "146c3fc6540e",
+        "source": "claude",
+        "subject": "ksmbd: keep retry timeout clamp bounds constant",
+        "patch": "patches/6.1/0589-146c3fc6540e-ksmbd-keep-retry-timeout-clamp-bounds-constant.patch"
       }
     ]
   },
@@ -7987,11 +8295,11 @@
   "CVE-2026-142910": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "d5096bb9beac",
         "source": "mainline",
         "subject": "ALSA: pcm: Protect delay DMA sync in forward and rewind, too",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       }
     ]
   },
@@ -8009,22 +8317,43 @@
   "CVE-2026-142913": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "50f413b83b31",
         "source": "mainline",
         "subject": "ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "50f413b83b31",
+        "source": "claude",
+        "subject": "ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE",
+        "patch": "patches/6.1/0590-50f413b83b31-alsa-pcm-protect-delay-dma-sync-against-concurrent-h.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "d5096bb9beac",
+        "source": "claude",
+        "subject": "ALSA: pcm: Protect delay DMA sync in forward and rewind, too",
+        "patch": "patches/6.1/0591-d5096bb9beac-alsa-pcm-protect-delay-dma-sync-in-forward-and-rewin.patch"
       }
     ]
   },
   "CVE-2026-142926": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "96858e230843",
         "source": "mainline",
         "subject": "md/raid5: give the io_unit slab caches per-array names",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "96858e230843",
+        "source": "claude",
+        "subject": "md/raid5: give the io_unit slab caches per-array names",
+        "patch": "patches/6.1/0592-96858e230843-md-raid5-give-the-io-unit-slab-caches-per-array-name.patch"
       }
     ]
   },
@@ -8067,22 +8396,36 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "6c40719489c8",
         "source": "mainline",
         "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "6c40719489c8",
+        "source": "claude",
+        "subject": "wifi: ath12k: fix stale skb pointers after aligned TX payload shift",
+        "patch": "patches/6.12/0253-6c40719489c8-wifi-ath12k-fix-stale-skb-pointers-after-aligned-tx.patch"
       }
     ]
   },
   "CVE-2026-142933": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "00f623647c33",
         "source": "mainline",
         "subject": "wifi: mac80211: don't seed an S1G sta's last_rate",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "00f623647c33",
+        "source": "claude",
+        "subject": "wifi: mac80211: don't seed an S1G sta's last_rate",
+        "patch": "patches/6.1/0593-00f623647c33-wifi-mac80211-don-t-seed-an-s1g-sta-s-last-rate.patch"
       }
     ]
   },
@@ -8149,11 +8492,25 @@
   "CVE-2026-143046": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "a2dabe73ea05",
         "source": "mainline",
         "subject": "smb: client: compare owner and group SIDs using their encoded lengths",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "29f1005b8b4d",
+        "source": "claude",
+        "subject": "cifs: validate full SID length in security descriptors",
+        "patch": "patches/6.1/0595-29f1005b8b4d-cifs-validate-full-sid-length-in-security-descriptor.patch"
+      },
+      {
+        "status": "included",
+        "upstream": "a2dabe73ea05",
+        "source": "claude",
+        "subject": "smb: client: compare owner and group SIDs using their encoded lengths",
+        "patch": "patches/6.1/0596-a2dabe73ea05-smb-client-compare-owner-and-group-sids-using-their.patch"
       }
     ]
   },
@@ -8277,11 +8634,18 @@
   "CVE-2026-143186": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "3921fb102d78",
         "source": "mainline",
         "subject": "nsh: limit recursion in nsh_gso_segment()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "3921fb102d78",
+        "source": "claude",
+        "subject": "nsh: limit recursion in nsh_gso_segment()",
+        "patch": "patches/6.1/0579-3921fb102d78-nsh-limit-recursion-in-nsh-gso-segment.patch"
       }
     ]
   },
@@ -8330,11 +8694,18 @@
   "CVE-2026-143233": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "94ae1259175f",
         "source": "mainline",
         "subject": "xsk: fix list corruption in xsk_buff_add_frag()",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "94ae1259175f",
+        "source": "claude",
+        "subject": "xsk: fix list corruption in xsk_buff_add_frag()",
+        "patch": "patches/6.12/0254-94ae1259175f-xsk-fix-list-corruption-in-xsk-buff-add-frag.patch"
       }
     ]
   },
@@ -8375,11 +8746,18 @@
   "CVE-2026-143279": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "e6f50e602e37",
         "source": "mainline",
         "subject": "cpufreq: Hold the policy write lock when changing boost state",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "e6f50e602e37",
+        "source": "claude",
+        "subject": "cpufreq: Hold the policy write lock when changing boost state",
+        "patch": "patches/6.12/0255-e6f50e602e37-cpufreq-hold-the-policy-write-lock-when-changing-boo.patch"
       }
     ]
   },
@@ -8436,11 +8814,18 @@
   "CVE-2026-143367": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "91068ed2d3ee",
         "source": "mainline",
         "subject": "bpf, x86: Fix bpf_throw() in a prog with a private stack",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "91068ed2d3ee",
+        "source": "claude",
+        "subject": "bpf, x86: Fix bpf_throw() in a prog with a private stack",
+        "patch": "patches/6.18/0114-91068ed2d3ee-bpf-x86-fix-bpf-throw-in-a-prog-with-a-private-stack.patch"
       }
     ]
   },
@@ -8465,11 +8850,18 @@
   "CVE-2026-143377": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "1cd28b5354ab",
         "source": "mainline",
         "subject": "bpf: Drop percpu_counter from the htab element count",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "1cd28b5354ab",
+        "source": "claude",
+        "subject": "bpf: Drop percpu_counter from the htab element count",
+        "patch": "patches/6.1/0594-1cd28b5354ab-bpf-drop-percpu-counter-from-the-htab-element-count.patch"
       }
     ]
   },
@@ -8523,11 +8915,18 @@
   "CVE-2026-143441": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "a2d1c02c59f8",
         "source": "mainline",
         "subject": "wifi: mt76: mt7915: publish wcid before MCU add commands",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "a2d1c02c59f8",
+        "source": "claude",
+        "subject": "wifi: mt76: mt7915: publish wcid before MCU add commands",
+        "patch": "patches/6.1/0597-a2d1c02c59f8-wifi-mt76-mt7915-publish-wcid-before-mcu-add-command.patch"
       }
     ]
   },
@@ -8596,20 +8995,34 @@
   "CVE-2026-143574": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5367e14e92bb",
         "source": "mainline",
         "subject": "ipvs: wait grace period before reusing destinations",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5367e14e92bb",
+        "source": "claude",
+        "subject": "ipvs: wait grace period before reusing destinations",
+        "patch": "patches/6.12/0257-5367e14e92bb-ipvs-wait-grace-period-before-reusing-destinations.patch"
       }
     ],
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "5367e14e92bb",
         "source": "mainline",
         "subject": "ipvs: wait grace period before reusing destinations",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "5367e14e92bb",
+        "source": "claude",
+        "subject": "ipvs: wait grace period before reusing destinations",
+        "patch": "patches/6.1/0598-5367e14e92bb-ipvs-wait-grace-period-before-reusing-destinations.patch"
       }
     ]
   },
@@ -8638,22 +9051,36 @@
   "CVE-2026-143655": {
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "566ed98e48be",
         "source": "mainline",
         "subject": "drm/amdgpu: fix TLB invalidation fence handling v4",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "566ed98e48be",
+        "source": "claude",
+        "subject": "drm/amdgpu: fix TLB invalidation fence handling v4",
+        "patch": "patches/6.12/0258-566ed98e48be-drm-amdgpu-fix-tlb-invalidation-fence-handling-v4.patch"
       }
     ]
   },
   "CVE-2026-143702": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "98ff9cff0b94",
         "source": "mainline",
         "subject": "bpf: Compare what a hook tells next to its prototype at tail calls",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
+      },
+      {
+        "status": "included",
+        "upstream": "98ff9cff0b94",
+        "source": "claude",
+        "subject": "bpf: Compare what a hook tells next to its prototype at tail calls",
+        "patch": "patches/6.1/0599-98ff9cff0b94-bpf-compare-what-a-hook-tells-next-to-its-prototype.patch"
       }
     ]
   },
@@ -12515,39 +12942,39 @@
   "CVE-2026-23276": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "6f1a9140ecda",
         "source": "mainline",
         "subject": "net: add xmit recursion limit to tunnel xmit functions",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "6f1a9140ecda",
         "source": "claude",
         "subject": "net: add xmit recursion limit to tunnel xmit functions",
-        "reason": "another patch of CVE-2026-23276/6.1 does not apply or build"
+        "patch": "patches/6.1/0573-6f1a9140ecda-net-add-xmit-recursion-limit-to-tunnel-xmit-function.patch"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "c38b8f5f791e",
         "source": "claude",
         "subject": "net: prevent NULL deref in ip[6]tunnel_xmit()",
-        "reason": "another patch of CVE-2026-23276/6.1 does not apply or build"
+        "patch": "patches/6.1/0574-c38b8f5f791e-net-prevent-null-deref-in-ip-6-tunnel-xmit.patch"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "77facb35227c",
         "source": "claude",
         "subject": "net: increase IP_TUNNEL_RECURSION_LIMIT to 5",
-        "reason": "another patch of CVE-2026-23276/6.1 does not apply or build"
+        "patch": "patches/6.1/0575-77facb35227c-net-increase-ip-tunnel-recursion-limit-to-5.patch"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "5638504a2aa9",
         "source": "claude",
         "subject": "gtp: disable BH before calling udp_tunnel_xmit_skb()",
-        "reason": "another patch of CVE-2026-23276/6.1 does not apply or build"
+        "patch": "patches/6.1/0576-5638504a2aa9-gtp-disable-bh-before-calling-udp-tunnel-xmit-skb.patch"
       }
     ]
   },
@@ -12592,7 +13019,7 @@
   "CVE-2026-23295": {
     "6.18": [
       {
-        "status": "needs-backport",
+        "status": "low-priority",
         "upstream": "1aa82181a3c2",
         "source": "mainline",
         "subject": "accel/amdxdna: Fix dead lock for suspend and resume",
@@ -13723,11 +14150,11 @@
   "CVE-2026-43115": {
     "6.12": [
       {
-        "status": "in-tree",
+        "status": "needs-backport",
         "upstream": "a6fc88b22bc8",
         "source": "mainline",
         "subject": "srcu: Use irq_work to start GP in tiny SRCU",
-        "reason": "stable backport 2127e6b79d9d"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ],
     "6.1": [
@@ -13790,11 +14217,11 @@
   "CVE-2026-43173": {
     "6.1": [
       {
-        "status": "in-tree",
+        "status": "low-priority",
         "upstream": "594163ea88a0",
         "source": "mainline",
         "subject": "net: ethernet: xscale: Check for PTP support properly",
-        "reason": "stable backport 5195b10c34b8"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
   },
@@ -14252,11 +14679,11 @@
   "CVE-2026-45858": {
     "6.1": [
       {
-        "status": "in-tree",
+        "status": "needs-backport",
         "upstream": "1bf6974822d1",
         "source": "mainline",
         "subject": "ext4: don't zero the entire extent if EXT4_EXT_DATA_PARTIAL_VALID1",
-        "reason": "stable backport ddf854e59166"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
   },
@@ -14281,11 +14708,11 @@
     ],
     "6.1": [
       {
-        "status": "in-tree",
+        "status": "needs-backport",
         "upstream": "6d882ea3b093",
         "source": "mainline",
         "subject": "ext4: drop extent cache after doing PARTIAL_VALID1 zeroout",
-        "reason": "stable backport 9e79460b3aae"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ],
     "7.3": [
@@ -14344,11 +14771,11 @@
   "CVE-2026-45981": {
     "6.1": [
       {
-        "status": "in-tree",
+        "status": "low-priority",
         "upstream": "f65c75b0b9b5",
         "source": "mainline",
         "subject": "s390/cio: Fix device lifecycle handling in css_alloc_subchannel()",
-        "reason": "stable backport fd295a75d828"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ]
   },
@@ -19055,11 +19482,11 @@
   "CVE-2026-93216": {
     "6.12": [
       {
-        "status": "in-tree",
+        "status": "low-priority",
         "upstream": "90f095b816e2",
         "source": "mainline",
         "subject": "mm/page_owner: use memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()",
-        "reason": "stable backport a4c940ab3f79"
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
       }
     ],
     "6.1": [
@@ -22840,18 +23267,18 @@
   "CVE-2026-98853": {
     "6.1": [
       {
-        "status": "needs-backport",
+        "status": "backported",
         "upstream": "006c8b834aed",
         "source": "mainline",
         "subject": "net: gso: limit recursive IP-in-IP segmentation",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+        "reason": "carried by a reviewed backport from cve/"
       },
       {
-        "status": "backport-stale",
+        "status": "included",
         "upstream": "006c8b834aed",
         "source": "claude",
         "subject": "net: gso: limit recursive IP-in-IP segmentation",
-        "reason": "applies unchanged but does not build; needs a backport or prerequisite"
+        "patch": "patches/6.1/0577-006c8b834aed-net-gso-limit-recursive-ip-in-ip-segmentation.patch"
       }
     ]
   },

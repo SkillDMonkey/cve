@@ -1,0 +1,96 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: ffd583a734dc4bdafb9e18d9aa48b6efafd1a628
+X-Fasttrack-CVE: CVE-2026-139515
+X-Fasttrack-Backport: cve/CVE-2026-139515/6.1
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 23 Dec 2026 14:41:11 +0000
+Subject: [PATCH] dmaengine: ste_dma40: Init hardware before registration
+
+commit ffd583a734dc4bdafb9e18d9aa48b6efafd1a628 upstream.
+
+[ Backport:
+- In this series dma_set_max_seg_size() returns int
+  (include/linux/dma-mapping.h:487); upstream it became void with
+  334304ac2bac ("dma-mapping: don't return errors from
+  dma_set_max_seg_size"), so the moved call keeps the error check this
+  series already has around it (d40_err() + goto destroy_cache).
+- The two calls are placed right after platform_get_irq() and before
+  request_irq(), matching the upstream position (immediately before
+  request_irq()): between request_irq() and d40_dmaengine_init() this
+  series has the lcpa_regulator block, the explicit
+  D40_DREG_GCC_ENABLE_ALL writel and the pm_runtime block that upstream
+  does not have at that point, so the code around request_irq() is left
+  untouched.
+- d40_hw_init() now runs before the explicit writel of
+  D40_DREG_GCC_ENABLE_ALL in d40_probe(): safe, because the first thing
+  d40_hw_init() does is write the init_reg table, and both tables
+  (dma_init_reg_v4a/v4b, drivers/dma/ste_dma40.c) start with
+  D40_DREG_GCC_ENABLE_ALL ("Clock every part of the DMA block from
+  start"); the later writel only rewrites the same value.
+- Upstream also drops the blank line between the request_irq() error
+  block and d40_dmaengine_init(); that area keeps its layout here, so
+  that line is not removed.
+]
+
+d40_probe() enables the interrupt handler and registers DMAengine devices
+before calling d40_hw_init(). An interrupt pending from the bootloader can
+therefore reach the handler while the hardware interrupt state is not
+initialized and channel lookup entries are empty. The handler deliberately
+does not acknowledge an interrupt for an unknown channel, so a level IRQ
+can retrigger continuously.
+
+Initialize the hardware and set the DMA segment limit before requesting
+the IRQ or registering DMAengine devices. d40_hw_init() clears pending
+logical and physical interrupt status, so request_irq() can enable the
+line normally after the hardware state is initialized.
+
+This ensures that the handler and clients only observe initialized
+hardware.
+
+Fixes: 8d318a50b3d7 ("DMAENGINE: Support for ST-Ericssons DMA40 block v3")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://lore.kernel.org/dmaengine/20260819225215.5EA2F1F000E9@smtp.kernel.org/
+Assisted-by: LLM
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260927-dma40-fixes-v7-9-89f595e8851d@kernel.org
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+---
+ drivers/dma/ste_dma40.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/dma/ste_dma40.c b/drivers/dma/ste_dma40.c
+index ce93502cb7cb..dd261acd0cb9 100644
+--- a/drivers/dma/ste_dma40.c
++++ b/drivers/dma/ste_dma40.c
+@@ -3821,6 +3821,14 @@ static int __init d40_probe(struct platform_device *pdev)
+ 		goto destroy_cache;
+ 	}
+ 
++	ret = dma_set_max_seg_size(base->dev, STEDMA40_MAX_SEG_SIZE);
++	if (ret) {
++		d40_err(&pdev->dev, "Failed to set dma max seg size\n");
++		goto destroy_cache;
++	}
++
++	d40_hw_init(base);
++
+ 	ret = request_irq(base->irq, d40_handle_interrupt, 0, D40_NAME, base);
+ 	if (ret) {
+ 		d40_err(&pdev->dev, "No IRQ defined\n");
+@@ -3860,14 +3868,6 @@ static int __init d40_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto destroy_cache;
+ 
+-	ret = dma_set_max_seg_size(base->dev, STEDMA40_MAX_SEG_SIZE);
+-	if (ret) {
+-		d40_err(&pdev->dev, "Failed to set dma max seg size\n");
+-		goto destroy_cache;
+-	}
+-
+-	d40_hw_init(base);
+-
+ 	if (np) {
+ 		ret = of_dma_controller_register(np, d40_xlate, NULL);
+ 		if (ret)

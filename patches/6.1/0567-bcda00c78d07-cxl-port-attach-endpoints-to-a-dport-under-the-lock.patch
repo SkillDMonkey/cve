@@ -1,0 +1,173 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: bcda00c78d075340fe30cb6c980507fac711e7d1
+X-Fasttrack-CVE: CVE-2026-139454
+X-Fasttrack-Backport: cve/CVE-2026-139454/6.1
+From: Dave Jiang <dave.jiang@intel.com>
+Date: Wed, 23 Dec 2026 13:17:04 +0000
+Subject: [PATCH] cxl/port: Attach endpoints to a dport under the lock that
+ pins it
+
+commit bcda00c78d075340fe30cb6c980507fac711e7d1 upstream.
+
+[ Backport:
+- add_ep() took the port device lock with device_lock()/device_unlock();
+  it now asserts it with device_lock_assert(), the equivalent of the
+  upstream guard(device), because both callers attach under the lock.
+- This series has no probe_dport(), port_to_host(), find_or_add_dport()
+  or cxl_gpf_port_setup() (drivers/cxl/core/port.c and drivers/cxl have
+  no such symbols), so the endpoint attach is inlined in the two callers
+  and the dport is looked up again with cxl_find_dport_by_dev() under
+  the port lock: a dport found there is still live, since reap_dports()
+  erases it from port->dports via cxl_dport_remove() before freeing it,
+  both under the port lock.
+- The upstream GPF setup has no counterpart here and is left out: there
+  is no cxl_gpf_port_setup() in this series.
+- In devm_cxl_enumerate_ports() the dport may be gone under the port
+  lock because a concurrent reap is tearing the port down; this series
+  cannot probe a replacement dport there, so it restarts the iteration
+  (goto retry) and the port is recreated through add_port_attach_ep(),
+  the same probe-and-retry effect as upstream.
+- In add_port_attach_ep() the endpoint is attached under the found
+  port's lock while the parent port lock is still held, mirroring
+  upstream's devm_cxl_create_port(); if the dport is gone under the
+  lock the attach fails with -ENXIO so the memdev is re-probed.
+]
+
+devm_cxl_enumerate_ports() and add_port_attach_ep() look up or create a
+dport under its port's device lock, drop the lock, then pass the dport
+to cxl_add_ep(). add_ep() reads dport->port before taking the lock, and
+cxl_gpf_port_setup() reads and writes the dport with no lock held.
+
+A concurrent cxl_detach_ep() for another memdev below the same port can
+free the dport in that window: it calls del_dports() under the port lock
+when the last endpoint leaves. The enumerating memdev then dereferences
+freed memory.
+
+Attach the endpoint and set up GPF while the port lock from the lookup
+is still held. Make add_ep() assert that lock instead of taking it.
+Under the lock, a dport found in port->dports is still live, since
+removal erases it from the xarray before freeing it.
+
+[ dj: Added kdoc update from Alison. ]
+
+Fixes: de516b40116e ("cxl/port: Record dport in endpoint references")
+Reported-by: Li Ming <ming.li@zohomail.com>
+Closes: https://lore.kernel.org/linux-cxl/0c68324c-cfc7-46b2-9344-24ae40e88923@zohomail.com/
+Assisted-by: LLM
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Link: https://patch.msgid.link/20261001154744.1095902-4-dave.jiang@intel.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+---
+ drivers/cxl/core/port.c | 64 +++++++++++++++++++++++++++++------------
+ 1 file changed, 45 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
+index fd60f3e7913e..d15402c12888 100644
+--- a/drivers/cxl/core/port.c
++++ b/drivers/cxl/core/port.c
+@@ -981,18 +981,13 @@ EXPORT_SYMBOL_NS_GPL(devm_cxl_add_dport, CXL);
+ static int add_ep(struct cxl_ep *new)
+ {
+ 	struct cxl_port *port = new->dport->port;
+-	int rc;
+ 
+-	device_lock(&port->dev);
+-	if (port->dead) {
+-		device_unlock(&port->dev);
++	device_lock_assert(&port->dev);
++	if (port->dead)
+ 		return -ENXIO;
+-	}
+-	rc = xa_insert(&port->endpoints, (unsigned long)new->ep, new,
+-		       GFP_KERNEL);
+-	device_unlock(&port->dev);
+ 
+-	return rc;
++	return xa_insert(&port->endpoints, (unsigned long)new->ep, new,
++			 GFP_KERNEL);
+ }
+ 
+ /**
+@@ -1003,6 +998,11 @@ static int add_ep(struct cxl_ep *new)
+  * Intermediate CXL ports are scanned based on the arrival of endpoints.
+  * When those endpoints depart the port can be destroyed once all
+  * endpoints that care about that port have been removed.
++ *
++ * Context: Caller must hold the device lock of @dport->port, which pins
++ *          @dport, across the lookup of @dport and this call. @dport->port
++ *          is never the CXL root port, whose dports are pinned by its
++ *          uport_dev instead.
+  */
+ static int cxl_add_ep(struct cxl_dport *dport, struct device *ep_dev)
+ {
+@@ -1286,24 +1286,36 @@ static int add_port_attach_ep(struct cxl_memdev *cxlmd,
+ 		if (!IS_ERR(port))
+ 			port = find_cxl_port_at(parent_port, dport_dev, &dport);
+ 	}
+-out:
+-	device_unlock(&parent_port->dev);
+-
+-	if (IS_ERR(port))
+-		rc = PTR_ERR(port);
+-	else {
++	if (!IS_ERR(port)) {
+ 		dev_dbg(&cxlmd->dev, "add to new port %s:%s\n",
+ 			dev_name(&port->dev), dev_name(port->uport));
+-		rc = cxl_add_ep(dport, &cxlmd->dev);
+-		if (rc == -EBUSY) {
++		/* @dport is only valid while @port's lock is held */
++		device_lock(&port->dev);
++		dport = cxl_find_dport_by_dev(port, dport_dev);
++		if (dport) {
++			rc = cxl_add_ep(dport, &cxlmd->dev);
++			if (rc == -EBUSY) {
++				/*
++				 * "can't" happen, but this error code means
++				 * something to the caller, so translate it.
++				 */
++				rc = -ENXIO;
++			}
++		} else {
+ 			/*
+-			 * "can't" happen, but this error code means
+-			 * something to the caller, so translate it.
++			 * The port is being reaped and its dports are gone,
++			 * fail so the memdev is re-probed.
+ 			 */
+ 			rc = -ENXIO;
+ 		}
++		device_unlock(&port->dev);
+ 		put_device(&port->dev);
+ 	}
++out:
++	device_unlock(&parent_port->dev);
++
++	if (IS_ERR(port))
++		rc = PTR_ERR(port);
+ 
+ 	put_device(&parent_port->dev);
+ 	return rc;
+@@ -1349,7 +1361,21 @@ int devm_cxl_enumerate_ports(struct cxl_memdev *cxlmd)
+ 			dev_dbg(&cxlmd->dev,
+ 				"found already registered port %s:%s\n",
+ 				dev_name(&port->dev), dev_name(port->uport));
++			/* @dport is only valid while @port's lock is held */
++			device_lock(&port->dev);
++			dport = cxl_find_dport_by_dev(port, dport_dev);
++			if (!dport) {
++				/*
++				 * The port is being reaped and its dports are
++				 * gone. Restart the iteration to recreate the
++				 * port through add_port_attach_ep().
++				 */
++				device_unlock(&port->dev);
++				put_device(&port->dev);
++				goto retry;
++			}
+ 			rc = cxl_add_ep(dport, &cxlmd->dev);
++			device_unlock(&port->dev);
+ 
+ 			/*
+ 			 * If the endpoint already exists in the port's list,

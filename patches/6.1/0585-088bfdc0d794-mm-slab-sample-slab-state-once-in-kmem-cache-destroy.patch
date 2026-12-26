@@ -1,0 +1,167 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 088bfdc0d7947d623f4899b9011c866e4445074d
+X-Fasttrack-CVE: CVE-2026-142796
+X-Fasttrack-Backport: cve/CVE-2026-142796/6.1
+From: Imre Kaloz <kaloz@kernel.org>
+Date: Thu, 24 Dec 2026 12:08:09 +0000
+Subject: [PATCH] mm/slab: sample slab_state once in kmem_cache_destroy()
+
+commit 088bfdc0d7947d623f4899b9011c866e4445074d upstream.
+
+[ Backport:
+- This series has no slab_late_init(): slab_state is set to FULL by
+  slab_sysfs_init() (mm/slub.c), the __initcall that holds slab_mutex
+  while it adds sysfs entries to the caches still on slab_caches; the
+  comment above the sample names it accordingly.
+- Upstream samples into a local and passes it to kmem_cache_release(),
+  because its kmem_cache_destroy() runs rcu_barrier() and releases
+  SLAB_TYPESAFE_BY_RCU caches inline. Here those caches are released
+  from slab_caches_to_rcu_destroy_workfn() after rcu_barrier(), outside
+  slab_mutex (mm/slab_common.c), so the sample is stored in the cache
+  itself: struct kmem_cache.sysfs_ready (include/linux/slub_def.h) is
+  written under slab_mutex in kmem_cache_destroy() right after
+  shutdown_cache() has unlinked the cache, and kmem_cache_release()
+  reads it on both the direct and the work path.
+- The sample in kmem_cache_destroy() is taken only when
+  SLAB_SUPPORTS_SYSFS is defined: struct kmem_cache of CONFIG_SLAB
+  and CONFIG_SLOB has no such field in this series (they have no
+  sysfs entry either: include/linux/slab_def.h, mm/slab.h), and
+  mm/slab_common.c is built for all three allocators; the #else
+  variant of kmem_cache_release() does not read the field.
+- 6.1 unlinks and releases together in kmem_cache_release()
+  (sysfs_slab_unlink() + sysfs_slab_release()), while upstream unlinks
+  in kmem_cache_destroy(); the stored sample gates both calls, which
+  is the same decision upstream takes with its local at the two sites.
+- sysfs_slab_unlink() and sysfs_slab_release() (mm/slub.c) keep their
+  slab_state >= FULL tests: with the gate they are only reached when
+  the sample says the cache has a kobject, and slab_state never drops
+  back below FULL, so their tests agree with the sample.
+- Upstream's kmem_cache_release() also frees the cache directly when
+  the state is not ready (slab_kmem_cache_release()); that branch
+  comes from 011568eb3117 ("mm/slab: Fix a kmemleak in
+  kmem_cache_destroy()"), a separate fix this series does not have,
+  and is left out: when the sample is false 6.1 does nothing, exactly
+  as it does today when slab_state is below FULL at release time.
+]
+
+kmem_cache_release() tests slab_state >= FULL after kmem_cache_destroy()
+has dropped slab_mutex and unlinked the cache, and for a
+SLAB_TYPESAFE_BY_RCU cache after rcu_barrier(). If slab_late_init() runs
+before that test it sets slab_state to FULL but skips the unlinked cache,
+which never got a sysfs entry, so sysfs_slab_release() calls kobject_put()
+on a kobject that was never initialized:
+
+  WARNING: lib/kobject.c:734 at kobject_put+0x64/0x2c0, CPU#1: kworker/u8:3/55
+  kobject: '(null)' ((____ptrval____)): is not initialized, yet kobject_put() is being called.
+  refcount_t: underflow; use-after-free.
+  kobject_put+0x64/0x2c0
+  sysfs_slab_release+0xc/0x20
+  kmem_cache_destroy+0x104/0x1e0
+  bioset_exit+0x13c/0x1e0
+  disk_release+0x54/0x140
+  put_disk+0x18/0x40
+  floppy_async_init+0xbec/0xd10
+
+slab_state >= FULL asks whether the cache has a kobject, which cache
+creation skips while slab_state <= UP. UP is the state just below FULL,
+so a false sample cannot skip a kobject_put() that was owed.
+
+Seen on sparc64 at boot, where the asynchronous floppy init tears down
+its bio slab while the late initcalls are running.
+
+Sample slab_state once, under slab_mutex which slab_late_init() holds
+when it sets FULL, and use the result for both the unlink and the
+release.
+
+The history of this problem dates back to v3.2:
+
+  Commit 69cb8e6b7c29 ("slub: free slabs without holding locks") in
+  v3.2 moved sysfs_slab_remove() outside slub_lock and introduced
+  a race condition between kmem_cache_destroy() and slab_sysfs_init().
+
+  Commit 945cf2b6199be ("mm/sl[aou]b: Extract a common function for
+  kmem_cache_destroy") in v3.7 accidentally closed the race while
+  extracting a common implementation for kmem_cache_destroy().
+
+  Commit 5413dfba88d6 ("slub: drop mutex before deleting sysfs entry")
+  in v3.8 re-opened the race by dropping slab_mutex around
+  sysfs_slab_remove() in __kmem_cache_shutdown(), to avoid a lockdep
+  splat between slab_mutex and the sysfs lock.
+
+  Commit 657dc2f97220 ("slab: remove synchronous rcu_barrier() call in
+  memcg cache release path") in v4.11 shifted from synchronous
+  rcu_barrier() to asynchronous RCU work for SLAB_TYPESAFE_BY_RCU caches.
+  That commit, again, accidentally closed the race by moving
+  sysfs_slab_release() to shutdown_cache(), but only for
+  !SLAB_TYPESAFE_BY_RCU caches because destruction of
+  SLAB_TYPESAFE_BY_RCU caches is done in an RCU work.
+
+  Commit 0495e337b703 ("mm/slab_common: Deleting kobject in
+  kmem_cache_destroy() without holding slab_mutex/cpu_hotplug_lock") in
+  v6.0 re-introduced the race for !SLAB_TYPESAFE_BY_RCU caches.
+
+Fixes: 69cb8e6b7c29 ("slub: free slabs without holding locks")
+Fixes: 5413dfba88d6 ("slub: drop mutex before deleting sysfs entry")
+Fixes: 0495e337b703 ("mm/slab_common: Deleting kobject in kmem_cache_destroy() without holding slab_mutex/cpu_hotplug_lock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Link: https://patch.msgid.link/20261014150844.8536-1-kaloz@kernel.org
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+---
+ include/linux/slub_def.h |  5 +++++
+ mm/slab_common.c         | 15 +++++++++++++--
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/slub_def.h b/include/linux/slub_def.h
+index f9c68a9dac04..531f8b680b87 100644
+--- a/include/linux/slub_def.h
++++ b/include/linux/slub_def.h
+@@ -114,6 +114,11 @@ struct kmem_cache {
+ 	unsigned int red_left_pad;	/* Left redzone padding size */
+ 	const char *name;	/* Name (only for display!) */
+ 	struct list_head list;	/* List of slab caches */
++	/*
++	 * slab_state >= FULL sampled under slab_mutex when the cache is
++	 * unlinked: true if it has a sysfs entry, i.e. an initialized kobject.
++	 */
++	bool sysfs_ready;
+ #ifdef CONFIG_SYSFS
+ 	struct kobject kobj;	/* For sysfs */
+ #endif
+diff --git a/mm/slab_common.c b/mm/slab_common.c
+index d89e0846cb16..e80a3529f87c 100644
+--- a/mm/slab_common.c
++++ b/mm/slab_common.c
+@@ -404,8 +404,10 @@ EXPORT_SYMBOL(kmem_cache_create);
+  */
+ static void kmem_cache_release(struct kmem_cache *s)
+ {
+-	sysfs_slab_unlink(s);
+-	sysfs_slab_release(s);
++	if (s->sysfs_ready) {
++		sysfs_slab_unlink(s);
++		sysfs_slab_release(s);
++	}
+ }
+ #else
+ static void kmem_cache_release(struct kmem_cache *s)
+@@ -492,6 +494,15 @@ void kmem_cache_destroy(struct kmem_cache *s)
+ 	err = shutdown_cache(s);
+ 	WARN(err, "%s %s: Slab cache still has objects when called from %pS",
+ 	     __func__, s->name, (void *)_RET_IP_);
++#ifdef SLAB_SUPPORTS_SYSFS
++	/*
++	 * slab_sysfs_init() sets slab_state to FULL under slab_mutex and adds
++	 * sysfs entries only for caches still on the list. Sample the state
++	 * here, so that a cache unlinked before that point is not handed to
++	 * sysfs_slab_release() with an uninitialized kobject.
++	 */
++	s->sysfs_ready = slab_state >= FULL;
++#endif
+ out_unlock:
+ 	mutex_unlock(&slab_mutex);
+ 	cpus_read_unlock();

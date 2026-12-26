@@ -1,0 +1,63 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: a2dabe73ea05ad3b3f8e1cc08fb2e7c2ddc5564b
+X-Fasttrack-CVE: CVE-2026-143046
+X-Fasttrack-Backport: cve/CVE-2026-143046/6.1
+From: liuyong <pkfxxxing@gmail.com>
+Date: Fri, 6 Nov 2026 18:48:36 +0800
+Subject: [PATCH] smb: client: compare owner and group SIDs using their encoded
+ lengths
+
+commit a2dabe73ea05ad3b3f8e1cc08fb2e7c2ddc5564b upstream.
+
+[ Backport:
+- The line being replaced spells the type cifs_sid in this series,
+  which predates the cifs to smb renames (7f599d8fb3e0, 3651487607ae);
+  the replacement is identical: CIFS_SID_BASE_SIZE, num_subauth and
+  __le32 have the same meaning here (fs/smb/client/cifsacl.h:67-75).
+- The upstream fix relies on sid_from_sd() having checked both input
+  SIDs; in this series that guarantee comes from the prerequisite
+  commit 29f1005b8b4d (first commit of this case): build_sec_desc()
+  validates the owner and group SIDs with sid_from_sd() before calling
+  set_chmod_dacl(), which passes them unchanged to populate_new_aces().
+]
+
+populate_new_aces() compares owner and group SIDs over sizeof(struct
+smb_sid), including storage for all 15 possible subauthorities. Received
+SIDs contain only their encoded subauthorities. The comparison can read
+past the security descriptor, as shown by the supplied KASAN report for
+a 44-byte descriptor during chmod.
+
+The input SIDs have already been checked by sid_from_sd(). Require equal
+subauthority counts, then compare only the fixed SID header and the
+encoded subauthorities with memcmp(). The count check ensures that both
+validated SIDs contain the number of bytes being compared.
+
+These issues were discovered and fixed by Qihoo 360's Tulongfeng
+multi-agent system.
+
+Fixes: 0f22053e811c ("cifs: Fix unix perm bits to cifsacl conversion for "other" bits.")
+Cc: stable@vger.kernel.org
+Signed-off-by: liuyong <pkfxxxing@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+---
+ fs/smb/client/cifsacl.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/fs/smb/client/cifsacl.c b/fs/smb/client/cifsacl.c
+index 268880ae1888..72136de0aff5 100644
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -1125,7 +1125,10 @@ static void populate_new_aces(char *nacl_base,
+ 	 * updated in the inode.
+ 	 */
+ 
+-	if (!memcmp(pownersid, pgrpsid, sizeof(struct cifs_sid))) {
++	if (pownersid->num_subauth == pgrpsid->num_subauth &&
++	    !memcmp(pownersid, pgrpsid,
++		    CIFS_SID_BASE_SIZE +
++		    pownersid->num_subauth * sizeof(__le32))) {
+ 		/*
+ 		 * Case when owner and group SIDs are the same.
+ 		 * Set the more restrictive of the two modes.

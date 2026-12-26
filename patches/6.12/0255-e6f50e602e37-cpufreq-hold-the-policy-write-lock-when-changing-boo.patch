@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: e6f50e602e373583423654ec000cad8b8d08f7bc
+X-Fasttrack-CVE: CVE-2026-143279
+X-Fasttrack-Backport: cve/CVE-2026-143279/6.12
+From: Christian Loehle <christian.loehle@arm.com>
+Date: Tue, 3 Nov 2026 18:19:03 +0000
+Subject: [PATCH] cpufreq: Hold the policy write lock when changing boost state
+
+commit e6f50e602e373583423654ec000cad8b8d08f7bc upstream.
+
+[ Backport:
+- policy_set_boost() does not exist in this series: the per-policy boost
+  state change is inlined in store_local_boost() and the global one in
+  cpufreq_boost_trigger_state(). The lockdep_assert_held_write() that the
+  upstream commit adds to policy_set_boost() has no shared helper to attach
+  to here; the invariant it documents already holds at the per-policy call
+  site, store_local_boost() is reached from store() under
+  guard(cpufreq_policy_write) (drivers/cpufreq/cpufreq.c:1030).
+- The guard(cpufreq_policy_write) that the upstream commit adds around
+  policy_set_boost() in cpufreq_online() needs no change here:
+  cpufreq_policy_online() already holds guard(cpufreq_policy_write) for its
+  whole body (drivers/cpufreq/cpufreq.c:1389), which covers the per-policy
+  boost flag mirror set during init (drivers/cpufreq/cpufreq.c:1418-1420).
+- The guard(cpufreq_policy_write) that the upstream commit adds in
+  cpufreq_boost_trigger_state() is carried over: it is taken inside the
+  for_each_active_policy() loop (drivers/cpufreq/cpufreq.c:2927) around the
+  policy->boost_enabled write and the cpufreq_driver->set_boost() call, so
+  global boost changes are serialized against concurrent per-policy ones
+  under policy->rwsem. The surrounding cpus_read_lock() and the error-path
+  rollback are unchanged; the guard is released on leaving the loop body,
+  including on the goto err_reset_state path.
+]
+
+The per-policy boost sysfs handler calls policy_set_boost() under
+policy->rwsem, but the global boost handler and cpufreq_online() do not.
+Consequently, global and per-policy boost changes can concurrently
+update policy->boost_enabled, invoke the driver callback and update the
+boost frequency QoS request. The driver callbacks also access policy
+state, e.g. CPPC updates cpuinfo.max_freq that assumes policy->rw_sem
+held.
+
+Take policy->rwsem around policy_set_boost() in both unlocked
+callers. Keep locking at the call sites because the per-policy sysfs
+handler already holds the lock.
+
+Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
+Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+Link: https://patch.msgid.link/be3739f8-e668-4711-912c-91459d77ed35@arm.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+ drivers/cpufreq/cpufreq.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 6f272096be71..0da56a79ff68 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2924,6 +2924,8 @@ static int cpufreq_boost_trigger_state(int state)
+ 
+ 	cpus_read_lock();
+ 	for_each_active_policy(policy) {
++		guard(cpufreq_policy_write)(policy);
++
+ 		policy->boost_enabled = state;
+ 		ret = cpufreq_driver->set_boost(policy, state);
+ 		if (ret) {

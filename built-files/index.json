@@ -1,5 +1,5 @@
 {
- "armbian_build": "b8300d54398a674168cf05f332cbdfeb1246ac34",
+ "armbian_build": "47a496b3a1d35774dc50847ac70d2fa947926ff9",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -10,9 +10,9 @@
    "weekly_patches": ""
   },
   "6.1--linux-rk35xx-vendor--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "47a496b3a1d3",
    "board": "armsom-aim7-io vendor",
-   "config_sha256": "2be939e6bfc76d4d5af515a7221b4e9ae532311ff1a3d4f5384e59dee91923f2",
+   "config_sha256": "20a09d8ca7ba944168ebb52d370ac753c2d246b5edd5f4dad1b3803c195d318b",
    "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
    "weekly_patches": ""
   },
@@ -387,6 +387,12 @@
    "config_sha256": "7f82c2c65ec2b17a2a54303ceb1c3204c2b2088b31a7a0eb7e96178e912cf5ac",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
+  "7.3--linux-qcs6490-edge--arm64": {
+   "armbian_build": "04e1f3d066ab",
+   "board": "radxa-dragon-q6a edge",
+   "config_sha256": "9b154d37235b706db89047c25a821bf1725788eb1adb9b5e31b024ea8a145ba5",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
   "7.3--linux-qrb2210-current--arm64": {
    "armbian_build": "c5df587e308f",
    "board": "arduino-uno-q current",
@@ -417,11 +423,18 @@
    "config_sha256": "0d22a4d34bfddd353438be0735e9fb49e6851c4ad0183d6f31bee3318489c23c",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
-  "7.3--linux-sc8280xp-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "radxa-dragon-q8b edge",
-   "config_sha256": "3c74d475312f1ace1ffd5acef52eefe6e6c0b0c7a25bac28854fa8f523f9bb25",
+  "7.3--linux-sc8280xp-current--arm64": {
+   "armbian_build": "04e1f3d066ab",
+   "board": "radxa-dragon-q8b current",
+   "config_sha256": "64beb012b29bf097d8f109b9277b466e2130249f1e9898c9480e9aec4af528c7",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
+  "7.3--linux-sc8280xp-vendor--arm64": {
+   "armbian_build": "04e1f3d066ab",
+   "board": "radxa-dragon-q8b vendor",
+   "config_sha256": "98213196697c5dea61be78b0d064c332740f534f95c2213362e0ed489b55c2f7",
+   "tree": "github.com/radxa/kernel branch:linux-7.3.6",
+   "weekly_patches": ""
   },
   "7.3--linux-sm8450-negroni-edge--arm64": {
    "armbian_build": "64bb57ec76dd",
@@ -570,7 +583,7 @@
    "missing": []
   },
   "7.3": {
-   "complete": false,
+   "complete": true,
    "configs": [
     "linux-bcm2711-edge--arm64",
     "linux-cix-p1-edge--arm64",
@@ -587,12 +600,14 @@
     "linux-mvebu64-edge--arm64",
     "linux-odroidu2-edge--armhf",
     "linux-odroidxu4-edge--armhf",
+    "linux-qcs6490-edge--arm64",
     "linux-qrb2210-current--arm64",
     "linux-realtek-rtd129x-edge--arm64",
     "linux-rockchip-current--armhf",
     "linux-rockchip64-current--arm64",
     "linux-s5p6818-edge--arm64",
-    "linux-sc8280xp-edge--arm64",
+    "linux-sc8280xp-current--arm64",
+    "linux-sc8280xp-vendor--arm64",
     "linux-sm8450-negroni-edge--arm64",
     "linux-sm8750-edge--arm64",
     "linux-sophgo-sg200x-arm64-edge--arm64",
@@ -607,9 +622,7 @@
     "linux-uefi-riscv64-edge--riscv64",
     "linux-uefi-x86-edge--amd64"
    ],
-   "missing": [
-    "7.3--linux-qcs6490-edge--arm64"
-   ]
+   "missing": []
   }
  },
  "weekly_patches": {
