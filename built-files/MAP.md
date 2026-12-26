@@ -10,7 +10,7 @@ armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fastt
 | files in `config/kernel/` | 131 | every kernel config in armbian/build |
 | used by at least one board | 108 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (435 boards) |
 | on a series this repository follows | 82 | 6.1, 6.12, 6.18, 7.3 |
-| with a list of built files | 82 | `built-files/<series>--<config>--<arch>.txt.xz` |
+| with a list of built files | 81 | `built-files/<series>--<config>--<arch>.txt.xz` |
 
 A config counts when a board builds it and its kernel is of a followed series, from the stable tree or from a
 vendor tree. The fixes reach stable-tree kernels only; the lists say what Armbian builds of a series. A series
@@ -20,7 +20,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 
 | Series | Stable configs | Vendor configs | With a list | Boards |
 |---|---|---|---|---|
-| 6.1 | 0 | 5 | 5 of 5 | 101 |
+| 6.1 | 0 | 5 | 4 of 5 | 101 |
 | 6.12 | 7 | 4 | 11 of 11 | 77 |
 | 6.18 | 21 | 9 | 30 of 30 | 162 |
 | 7.3 | 32 | 4 | 36 of 36 | 319 |
@@ -30,7 +30,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | Series | Config | Arch | Tree | Boards | List |
 |---|---|---|---|---|---|
 | 6.1 | `linux-imx8ulp-vendor` | arm64 | Avnet/linux-imx 78ce688d5a792c053827e1ed | 1 | yes |
-| 6.1 | `linux-rk35xx-vendor` | arm64 | armbian/linux-rockchip rk-6.1-rkr7.2 | 91 | yes |
+| 6.1 | `linux-rk35xx-vendor` | arm64 | armbian/linux-rockchip rk-6.1-rkr7.2 | 91 | **missing** |
 | 6.1 | `linux-rockchip-rv1106-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 2 | yes |
 | 6.1 | `linux-rockchip-rv1126-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 1 | yes |
 | 6.1 | `linux-rockchip-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 6 | yes |
