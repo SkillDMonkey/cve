@@ -1023,6 +1023,32 @@ class TestDropped(Fixture):
         rows = json.loads((self.out / "dropped.json").read_text())
         self.assertEqual([(r["patch"], r["dropped"]) for r in rows], [("0001-baz.patch", "2026-10-06T12:00:00Z")])
 
+    def test_cve_backport_of_a_dropped_fix_is_listed(self):
+        """A cve/ backport whose fix stable review dropped from the series' queue stays in the set, in a list of its own."""
+        drops = queue.dropped(self.history(), (6, 18))
+        TestRun.cve_backport(self, "CVE-2026-0003", self.C, "baz line 6 REWORKED", "baz line 6 FIXED")
+        res = engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {}, {"6.18": "6.18.2"},
+                                remote="none", cve_root=self.tmp / "cve", drops=drops)
+        c = next(x for x in res.candidates if x.backport == "CVE-2026-0003/6.18")
+        self.assertEqual(c.verdict, engine.ACCEPTED)
+        self.assertEqual(c.stable_dropped, f"2026-10-06T12:00:00Z baz-fix-race.patch (stable-queue {drops[self.C].commit[:12]})")
+        self.assertEqual([x.upstream for x in res.candidates if x.stable_dropped], [self.C])
+        self.assertIn(f"### {emit.DROPPED} (1)", emit.report([res], []))
+        e = [x for x in emit.index([res])["CVE-2026-0003"]["6.18"] if x.get("stable_dropped")]
+        self.assertEqual((e[0]["status"], e[0]["source"]), ("included", "claude"))
+        plain = engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {}, {"6.18": "6.18.2"},
+                                  remote="none", cve_root=self.tmp / "cve")
+        self.assertNotIn(emit.DROPPED, emit.report([plain], []))
+        # A person checked it: attempts.json "stable_drop_ok" takes it out of the list and keeps the reason.
+        attempts = {"CVE-2026-0003": {"6.18": {"outcome": "patched", "stable_drop_ok": {self.C[:12]: "keeps the lock order"}}}}
+        report = emit.report([res], [], attempts)
+        self.assertNotIn(emit.DROPPED, report)
+        self.assertIn(f"Checked against the stable drop (1): CVE-2026-0003 `{self.C[:12]}` — keeps the lock order", report)
+        e = [x for x in emit.index([res], attempts)["CVE-2026-0003"]["6.18"] if x.get("stable_dropped")]
+        self.assertEqual(e[0]["stable_drop_ok"], "keeps the lock order")
+        other = {"CVE-2026-0003": {"6.18": {"stable_drop_ok": {"0123456789ab": "another fix"}}}}
+        self.assertIn(f"### {emit.DROPPED} (1)", emit.report([res], [], other))
+
     def test_sync_keeps_history_without_blobs(self):
         self.history()
         src = self.tmp / "sq-src"
