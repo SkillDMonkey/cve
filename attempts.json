@@ -1066,6 +1066,16 @@
       "run": null
     }
   },
+  "CVE-2025-68178": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "fix 5d726c4dbeed uses q->blkcg_mutex, not in 6.1 (f1c006f1c685 came to 6.1.16 as 81c1188905f8 and was reverted by b5dae1cd0d83); stable carries the fix from 6.6 only",
+      "run": null
+    }
+  },
   "CVE-2025-68226": {
     "6.1": {
       "cost": null,
@@ -1205,6 +1215,24 @@
       "run": null
     }
   },
+  "CVE-2026-139204": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "reason": "d09c2aa3109f depends on the verifier reference-state invalidation rework, not in 6.12; prerequisites too large",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "unpatched",
+      "reason": "d09c2aa3109f depends on the verifier reference-state invalidation rework, not in 6.18; prerequisites too large",
+      "run": null
+    }
+  },
   "CVE-2026-139235": {
     "6.1": {
       "cost": null,
@@ -1279,6 +1307,32 @@
       "run": null
     }
   },
+  "CVE-2026-139311": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "backport publishes the local storage while its first element still has SDATA(selem)->smap NULL (here only bpf_selem_link_map sets it), so a concurrent lookup misses it; needs the upstream local-storage rework",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "reason": "backport publishes the local storage while its first element still has SDATA(selem)->smap NULL (here only bpf_selem_link_map sets it), so a concurrent lookup misses it; needs the upstream local-storage rework",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "unpatched",
+      "reason": "backport publishes the local storage while its first element still has SDATA(selem)->smap NULL (here only bpf_selem_link_map sets it), so a concurrent lookup misses it; needs the upstream local-storage rework",
+      "run": null
+    }
+  },
   "CVE-2026-139402": {
     "6.12": {
       "cost": null,
@@ -1314,6 +1368,17 @@
       "head": "6.18.67",
       "outcome": "unpatched",
       "reason": "Low priority, kept open: DRM_ACCEL_AMDXDNA (AMD Ryzen AI NPU) is not built in any Armbian 6.18 config on the stable tree (compiled-file lists of all 23 configs). People who build their own kernels can enable it.",
+      "run": null
+    }
+  },
+  "CVE-2026-139547": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "not-affected-needs-review",
+      "reason": "arena_vm_fault() in 6.18 takes the arena->lock mutex and may reclaim; the bug comes with b8467290edab (raw_res_spin_lock), not in 6.18",
+      "reviewed": "2026-12-27",
       "run": null
     }
   },
@@ -1392,12 +1457,39 @@
     }
   },
   "CVE-2026-139795": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "fix counts 2 child CQs per EQ because upstream EQs are per vPort (fa1a3b7bcd16, not in 6.1); 6.1 EQs belong to mana_context and are shared by all ports, so with 2+ ports the WARN fires and CQs go unserved",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-12-12",
       "head": "6.12.121",
       "outcome": "unpatched",
       "reason": "Low priority, kept open: MICROSOFT_MANA (Azure NIC) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "unpatched",
+      "reason": "fix counts 2 child CQs per EQ because upstream EQs are per vPort (fa1a3b7bcd16, not in 6.18); 6.18 EQs belong to mana_context and are shared by all ports, so with 2+ ports the WARN fires and CQs go unserved",
+      "run": null
+    }
+  },
+  "CVE-2026-142814": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "14ad1f21fbf0 reworks breaks over durable handles and tracked TCP writes (ksmbd_reopen_durable_fd, ksmbd_conn_write_tracked), not in 6.1; opinfo_get_list() already skips an opinfo whose connection is releasing",
+      "reviewed": "2026-12-27",
       "run": null
     }
   },
@@ -1416,6 +1508,111 @@
       "head": "6.12.121",
       "outcome": "unpatched",
       "reason": "Low priority, kept open: IBMVETH (IBM POWER virtual Ethernet, PPC_PSERIES only) is not built in any Armbian 6.12 config on the stable tree (compiled-file lists of all 7 configs). People who build their own kernels can enable it.",
+      "run": null
+    }
+  },
+  "CVE-2026-142911": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "not-affected-needs-review",
+      "reason": "no filesystem in 6.18 passes IOMAP_DIO_FSBLOCK_ALIGNED, so the fixed path is never taken",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-142947": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "fix wraps the devm_add_action_or_reset(..., remove_debugfs, ...) line added by 9185b1a3043c; cxl_debugfs_create_dport_dir() in 6.12 has no such line",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-143038": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "reason": "upstream retries -ENOMEM and interrupted I/O through the limits of cifs_io_should_replay() (274dec866f08, adeb82ac4555, bb203c9af62a), not in 6.12; without them the retry is unbounded",
+      "run": null
+    }
+  },
+  "CVE-2026-143085": {
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "not-affected-needs-review",
+      "reason": "the race needs proxy execution together with sched_ext, allowed only by c6fe97c34a1a, not in 6.18; 6.18 init/Kconfig still has SCHED_PROXY_EXEC depends on !SCHED_CLASS_EXT",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-143220": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "upstream fix is 225 lines on mlx5 lib/clock.c, clock.h and driver.h; the 6.1 backport needs much more and was not completed",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "reason": "upstream fix is 465 lines on mlx5 PTP; the 6.12 backport needs 585 lines over four files",
+      "run": null
+    }
+  },
+  "CVE-2026-143400": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "rq->do_dma in virtio_net is never set in 6.12 (virtqueue_set_dma_premapped() has no caller in drivers/net); the sync with the device length is only behind do_dma",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-143494": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "the .function suffix in parse_pred() and FILTER_PRED_FN_FUNCTION come with e6745a4da964 (v6.2), not in 6.1",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-143784": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 has b7aef561e1dc: l2cap_chan_le_send_credits() sends with the reserved ident and never calls l2cap_get_ident() or ida_free(), so the double ida_free cannot happen",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-145909": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "SMB2_open() replay (replay_again, smb2_should_replay) and cifs_reopen_file_retry are not in 6.1; 4f1fffa23769, 79520587fe42 and 69c3c023af25 are not backported",
+      "reviewed": "2026-12-27",
       "run": null
     }
   },
@@ -1448,6 +1645,88 @@
       "run": null
     }
   },
+  "CVE-2026-145970": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.1 passes no indirect-branch flag to rustc (KBUILD_RUSTFLAGS), so there are no thunk call sites to prefix",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-145989": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "reason": "59d223256f59 sits on top of the smb writeback rework (adeb82ac4555, 274dec866f08, bb203c9af62a, fb39fbd782bc), not in 6.12; the lines it removes use cifs_io_should_replay(), absent here",
+      "run": null
+    }
+  },
+  "CVE-2026-146061": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "fs/ntfs (classic) not in 6.12; removed upstream and back only with 1e9ea7e04472",
+      "reviewed": "2026-12-27",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "not-affected-needs-review",
+      "reason": "fs/ntfs (classic) not in 6.18; removed upstream and back only with 1e9ea7e04472",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-146085": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "c2deb1356d82 (hugetlb folio charged to the memcg) is not in 6.1; mem_cgroup_charge_hugetlb() does not exist",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-146155": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "fs/ntfs (classic) not in 6.12; removed upstream and back only with 1e9ea7e04472",
+      "reviewed": "2026-12-27",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "not-affected-needs-review",
+      "reason": "fs/ntfs (classic) not in 6.18; removed upstream and back only with 1e9ea7e04472",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-146244": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "reason": "fix 49bb2f84fec0 sits on the asynchronous optimizer series (06e0d3b89da1, 081f8fba975a, 1ffd6efb1b58, c8c1e4096830), not in 6.12; only meson armhf and uefi-x86-legacy build optprobes",
+      "run": null
+    }
+  },
   "CVE-2026-146287": {
     "6.18": {
       "cost": 3.985238749999999,
@@ -1459,6 +1738,17 @@
       "run": null
     }
   },
+  "CVE-2026-146372": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "dpaa2-xsk.c and AF_XDP zero-copy (48276c08cf5d, v6.2) are not in 6.1; the 6.1 RX path recycles the buffer after XDP_PASS",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
   "CVE-2026-146381": {
     "6.18": {
       "cost": 0.8865382500000002,
@@ -1467,6 +1757,28 @@
       "outcome": "not-affected-needs-review",
       "reason": "__pci_legacy_is_visible() not in 6.18; pci_write_legacy_io() already has the lockdown check (3556caa31a2b)",
       "reviewed": "2026-12-23",
+      "run": null
+    }
+  },
+  "CVE-2026-156733": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "fixes xhci_check_ep0_maxpacket() from e34900f46cd6, not in 6.1; 6.1 still uses xhci_check_maxpacket() from xhci_urb_enqueue() and xhci_endpoint_reset() returns early for ep0",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-157404": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "fix frees ctx on the lineinfo_changed_notify() error path; 6.12 has no ctx (40b7c49950bd and d4cd0902c156 not in 6.12) and returns NOTIFY_DONE with chg on the stack",
+      "reviewed": "2026-12-27",
       "run": null
     }
   },
@@ -1557,6 +1869,46 @@
       "date": "2026-12-23",
       "head": "6.18.70",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-157671": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "mlx5e_ipsec_event and the per-event work and ASO of 8c582ddfbb47 (packet offload, v6.2) are not in 6.1; 6.1 has crypto offload only",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-157687": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "agatti/qcm2290 dtsi and the adsp-rpc-remote-heap node of 3fbf3b85bf86 are not in 6.1",
+      "reviewed": "2026-12-27",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "qcm2290.dtsi in 6.12 has no adsp-rpc-remote-heap node; the other remote heap nodes are already no-map",
+      "reviewed": "2026-12-27",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "not-affected-needs-review",
+      "reason": "qcm2290.dtsi in 6.18 has no adsp-rpc-remote-heap, reusable or fastrpc node; the other remote heap nodes are already no-map",
+      "reviewed": "2026-12-27",
       "run": null
     }
   },
@@ -4789,6 +5141,14 @@
     }
   },
   "CVE-2026-99369": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "bbfa823f624d reworks the NFSD delegation lifetime on top of the admin-revocation states of 06efa66750a6 (v6.9); the author limits it to 6.14.x",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-11-24",
