@@ -9,8 +9,8 @@ armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fastt
 |---|---|---|
 | files in `config/kernel/` | 135 | every kernel config in armbian/build |
 | used by at least one board | 108 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (435 boards) |
-| on a series this repository follows | 82 | 6.1, 6.12, 6.18, 7.3 |
-| with a list of built files | 72 | `built-files/<series>--<config>--<arch>.txt.xz` |
+| on a series this repository follows | 78 | 6.1, 6.12, 6.18, 7.3 |
+| with a list of built files | 78 | `built-files/<series>--<config>--<arch>.txt.xz` |
 
 A config counts when a board builds it and its kernel is of a followed series, from the stable tree or from a
 vendor tree. The fixes reach stable-tree kernels only; the lists say what Armbian builds of a series. A series
@@ -20,10 +20,10 @@ with a missing list is not complete, and nothing in it gets low priority.
 
 | Series | Stable configs | Vendor configs | With a list | Boards |
 |---|---|---|---|---|
-| 6.1 | 0 | 5 | 4 of 5 | 101 |
+| 6.1 | 0 | 5 | 5 of 5 | 101 |
 | 6.12 | 7 | 4 | 11 of 11 | 77 |
-| 6.18 | 21 | 9 | 24 of 30 | 162 |
-| 7.3 | 32 | 4 | 33 of 36 | 319 |
+| 6.18 | 15 | 9 | 24 of 24 | 154 |
+| 7.3 | 34 | 4 | 38 of 38 | 319 |
 
 ## The configs that count
 
@@ -32,7 +32,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | Series | Config | Arch | Tree | Boards | List | Full config |
 |---|---|---|---|---|---|---|
 | 6.1 | `linux-imx8ulp-vendor` | arm64 | Avnet/linux-imx 78ce688d5a792c053827e1ed | 1 | yes |  |
-| 6.1 | `linux-rk35xx-vendor` | arm64 | armbian/linux-rockchip rk-6.1-rkr7.2 | 91 | **missing** |  |
+| 6.1 | `linux-rk35xx-vendor` | arm64 | armbian/linux-rockchip rk-6.1-rkr7.2 | 91 | yes | [config](6.1--linux-rk35xx-vendor--arm64.config.xz) |
 | 6.1 | `linux-rockchip-rv1106-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 2 | yes |  |
 | 6.1 | `linux-rockchip-rv1126-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 1 | yes |  |
 | 6.1 | `linux-rockchip-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 6 | yes |  |
@@ -61,13 +61,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.18 | `linux-sm8550-current` | arm64 | stable | 4 | yes |  |
 | 6.18 | `linux-sunxi-current` | armhf | stable | 43 | yes |  |
 | 6.18 | `linux-sunxi64-current` | arm64 | stable | 55 | yes |  |
-| 6.18 | `linux-uefi-arm64-cloud` | arm64 | stable | 1 | **missing** |  |
-| 6.18 | `linux-uefi-arm64-current` | arm64 | stable | 3 | **missing** |  |
 | 6.18 | `linux-uefi-arm64-dt-current` | arm64 | stable | 1 | yes |  |
-| 6.18 | `linux-uefi-loong64-current` | loong64 | stable | 1 | **missing** |  |
-| 6.18 | `linux-uefi-riscv64-current` | riscv64 | stable | 1 | **missing** |  |
-| 6.18 | `linux-uefi-x86-cloud` | amd64 | stable | 1 | **missing** |  |
-| 6.18 | `linux-uefi-x86-current` | amd64 | stable | 3 | **missing** |  |
 | 6.18 | `linux-agilex5-current` | arm64 | altera-fpga/linux-socfpga QPDS26.1_REL_GSRD_PR | 1 | yes |  |
 | 6.18 | `linux-bcm2711-current` | arm64 | raspberrypi/linux rpi-6.18.y | 1 | yes |  |
 | 6.18 | `linux-k3-tq-vendor` | arm64 | tq-systems/linux-tqmaxx d1f6c258293a1c6cf568c78e | 2 | yes |  |
@@ -104,11 +98,13 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-sun60iw2-edge` | arm64 | stable | 1 | yes |  |
 | 7.3 | `linux-sunxi-edge` | armhf | stable | 42 | yes |  |
 | 7.3 | `linux-sunxi64-edge` | arm64 | stable | 56 | yes |  |
+| 7.3 | `linux-uefi-arm64-cloud` | arm64 | stable | 1 | yes | [config](7.3--linux-uefi-arm64-cloud--arm64.config.xz) |
+| 7.3 | `linux-uefi-arm64-current` | arm64 | stable | 3 | yes | [config](7.3--linux-uefi-arm64-current--arm64.config.xz) |
 | 7.3 | `linux-uefi-arm64-dt-edge` | arm64 | stable | 3 | yes | [config](7.3--linux-uefi-arm64-dt-edge--arm64.config.xz) |
-| 7.3 | `linux-uefi-arm64-edge` | arm64 | stable | 3 | **missing** |  |
-| 7.3 | `linux-uefi-loong64-edge` | loong64 | stable | 1 | yes |  |
-| 7.3 | `linux-uefi-riscv64-edge` | riscv64 | stable | 1 | **missing** |  |
-| 7.3 | `linux-uefi-x86-edge` | amd64 | stable | 3 | **missing** |  |
+| 7.3 | `linux-uefi-loong64-current` | loong64 | stable | 1 | yes | [config](7.3--linux-uefi-loong64-current--loong64.config.xz) |
+| 7.3 | `linux-uefi-riscv64-current` | riscv64 | stable | 1 | yes | [config](7.3--linux-uefi-riscv64-current--riscv64.config.xz) |
+| 7.3 | `linux-uefi-x86-cloud` | amd64 | stable | 1 | yes | [config](7.3--linux-uefi-x86-cloud--amd64.config.xz) |
+| 7.3 | `linux-uefi-x86-current` | amd64 | stable | 3 | yes | [config](7.3--linux-uefi-x86-current--amd64.config.xz) |
 | 7.3 | `linux-bcm2711-edge` | arm64 | raspberrypi/linux rpi-7.3.y | 1 | yes |  |
 | 7.3 | `linux-sc8280xp-vendor` | arm64 | radxa/kernel linux-7.3.6 | 2 | yes |  |
 | 7.3 | `linux-sm8450-negroni-edge` | arm64 | withsalt/linux 6732cbb2b0b1559f05513290 | 1 | yes |  |
@@ -146,6 +142,10 @@ No patch set exists for these series, so no list is made.
 | 7.4 | `linux-sc8280xp-edge` | arm64 | stable | 3 |
 | 7.4 | `linux-spacemit-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 2 |
 | 7.4 | `linux-spacemit-k3-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 1 |
+| 7.4 | `linux-uefi-arm64-edge` | arm64 | stable | 3 |
+| 7.4 | `linux-uefi-loong64-edge` | loong64 | stable | 1 |
+| 7.4 | `linux-uefi-riscv64-edge` | riscv64 | stable | 1 |
+| 7.4 | `linux-uefi-x86-edge` | amd64 | stable | 3 |
 
 ## Config files no board uses
 

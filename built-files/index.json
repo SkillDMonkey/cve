@@ -1,5 +1,5 @@
 {
- "armbian_build": "dfb2cc442edad9d06c808b133717f9fa2d57cc89",
+ "armbian_build": "573bd30464ba3723f79655b85f6e78c96fc94863",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -7,6 +7,19 @@
    "board": "maaxboard-8ulp vendor",
    "config_sha256": "2e8f680e1c39612ad79ba5969dbec214780c3dc3a48d74deb0f5aef7e542bccc",
    "tree": "github.com/Avnet/linux-imx commit:78ce688d5a792c053827e1edd4a347807c63c06c",
+   "weekly_patches": ""
+  },
+  "6.1--linux-rk35xx-vendor--arm64": {
+   "armbian_build": "573bd30464ba",
+   "board": "armsom-aim7-io vendor",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.1.172",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "cd9eb729f0832230de7232e32e7a1271456a0ed45502c41fd41505bf9f70a994",
+   "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
    "weekly_patches": ""
   },
   "6.1--linux-rockchip-rv1106-vendor--armhf": {
@@ -449,6 +462,30 @@
    "config_sha256": "2719b8963e5fcc206ada18ee46cfdc6844970b8fdd73f1727a7920a1b2ef29bc",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
+  "7.3--linux-uefi-arm64-cloud--arm64": {
+   "armbian_build": "573bd30464ba",
+   "board": "uefi-arm64 cloud",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "37 total patches; 37 applied; 0 with problems"
+   },
+   "config_sha256": "d9ff47fef4e812760d0e3167eef9025b08d581afdcba05f8814f18a60af400d0",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
+  "7.3--linux-uefi-arm64-current--arm64": {
+   "armbian_build": "573bd30464ba",
+   "board": "hikey960 current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "38 total patches; 38 applied; 0 with problems"
+   },
+   "config_sha256": "1d40435cdda8ace23f294fab8937aae3ccd5857cb08710de629720f370f15d80",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
   "7.3--linux-uefi-arm64-dt-edge--arm64": {
    "armbian_build": "dfb2cc442eda",
    "board": "oneplus-kebab edge",
@@ -461,25 +498,66 @@
    "config_sha256": "2acf1af69d5b43e60768edbe83743994012d110d9391d0616a5a681836f596e3",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   },
-  "7.3--linux-uefi-loong64-edge--loong64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "uefi-loong64 edge",
+  "7.3--linux-uefi-loong64-current--loong64": {
+   "armbian_build": "573bd30464ba",
+   "board": "uefi-loong64 current",
+   "build": {
+    "arch": "loongarch",
+    "cross_compile": "loongarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "2 total patches; 2 applied; 0 with problems"
+   },
    "config_sha256": "acbf32ff13fade03fc81329ca71274ee94a740588167cdf445bf44bf30e4e129",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
+  "7.3--linux-uefi-riscv64-current--riscv64": {
+   "armbian_build": "573bd30464ba",
+   "board": "uefi-riscv64 current",
+   "build": {
+    "arch": "riscv",
+    "cross_compile": "riscv64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "265bb6ffce4636a071a0c74073cb1b284d23c087f7b184b01eb648c4b193d5d3",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
+  "7.3--linux-uefi-x86-cloud--amd64": {
+   "armbian_build": "573bd30464ba",
+   "board": "uefi-x86 cloud",
+   "build": {
+    "arch": "x86_64",
+    "cross_compile": "x86_64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "b896faae81b5000ec27c7b9c1081a5184ad3939479c880b8da3b09822673df51",
+   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  },
+  "7.3--linux-uefi-x86-current--amd64": {
+   "armbian_build": "573bd30464ba",
+   "board": "qemu-uboot-x86 current",
+   "build": {
+    "arch": "x86_64",
+    "cross_compile": "x86_64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "2 total patches; 2 applied; 0 with problems"
+   },
+   "config_sha256": "ac2adf0678326765ca901ec96beedbe99dfffe300b5cc5530f449d8106aa8309",
    "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
   }
  },
  "series": {
   "6.1": {
-   "complete": false,
+   "complete": true,
    "configs": [
     "linux-imx8ulp-vendor--arm64",
+    "linux-rk35xx-vendor--arm64",
     "linux-rockchip-rv1106-vendor--armhf",
     "linux-rockchip-rv1126-vendor--armhf",
     "linux-rockchip-vendor--armhf"
    ],
-   "missing": [
-    "6.1--linux-rk35xx-vendor--arm64"
-   ]
+   "missing": []
   },
   "6.12": {
    "complete": true,
@@ -499,7 +577,7 @@
    "missing": []
   },
   "6.18": {
-   "complete": false,
+   "complete": true,
    "configs": [
     "linux-agilex5-current--arm64",
     "linux-bcm2711-current--arm64",
@@ -526,17 +604,10 @@
     "linux-sunxi64-current--arm64",
     "linux-uefi-arm64-dt-current--arm64"
    ],
-   "missing": [
-    "6.18--linux-uefi-arm64-cloud--arm64",
-    "6.18--linux-uefi-arm64-current--arm64",
-    "6.18--linux-uefi-loong64-current--loong64",
-    "6.18--linux-uefi-riscv64-current--riscv64",
-    "6.18--linux-uefi-x86-cloud--amd64",
-    "6.18--linux-uefi-x86-current--amd64"
-   ]
+   "missing": []
   },
   "7.3": {
-   "complete": false,
+   "complete": true,
    "configs": [
     "linux-bcm2711-edge--arm64",
     "linux-cix-p1-edge--arm64",
@@ -569,14 +640,15 @@
     "linux-sun60iw2-edge--arm64",
     "linux-sunxi-edge--armhf",
     "linux-sunxi64-edge--arm64",
+    "linux-uefi-arm64-cloud--arm64",
+    "linux-uefi-arm64-current--arm64",
     "linux-uefi-arm64-dt-edge--arm64",
-    "linux-uefi-loong64-edge--loong64"
+    "linux-uefi-loong64-current--loong64",
+    "linux-uefi-riscv64-current--riscv64",
+    "linux-uefi-x86-cloud--amd64",
+    "linux-uefi-x86-current--amd64"
    ],
-   "missing": [
-    "7.3--linux-uefi-arm64-edge--arm64",
-    "7.3--linux-uefi-riscv64-edge--riscv64",
-    "7.3--linux-uefi-x86-edge--amd64"
-   ]
+   "missing": []
   }
  },
  "weekly_patches": {
