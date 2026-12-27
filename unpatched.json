@@ -126,7 +126,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -160,7 +160,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -252,7 +252,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -585,7 +585,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -669,7 +669,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -729,7 +729,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -871,7 +871,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): rust/kernel/irq/request.rs: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): rust/kernel/irq/request.rs: not compiled or included"
   },
   {
     "series": "6.18",
@@ -905,7 +905,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -965,7 +965,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -1809,7 +1809,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (30 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -14844,6 +14844,6 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 7.3 config builds it (36 configs): rust/kernel/irq/request.rs: not compiled or included"
+    "priority_reason": "no Armbian 7.3 config builds it (38 configs): rust/kernel/irq/request.rs: not compiled or included"
   }
 ]
