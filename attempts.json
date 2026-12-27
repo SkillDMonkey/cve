@@ -1522,6 +1522,26 @@
       "run": null
     }
   },
+  "CVE-2026-142928": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "crypto/rsassa-pkcs1.c (sig_alg backend, 1e562deacecc) is not in 6.1; rsa-pkcs1pad.c allocates key_size + digest_size with digest_size >= 1, so the leading-zero advance stays in the buffer",
+      "reviewed": "2026-12-27",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "crypto/rsassa-pkcs1.c (sig_alg backend, 1e562deacecc) is not in 6.12; rsa-pkcs1pad.c allocates key_size + digest_size with digest_size >= 1, so the leading-zero advance stays in the buffer",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
   "CVE-2026-142947": {
     "6.12": {
       "cost": null,
@@ -1544,6 +1564,15 @@
     }
   },
   "CVE-2026-143085": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "6.12 has no proxy execution: SCHED_PROXY_EXEC does not exist and rq->donor is an alias of rq->curr, so the donor cannot change during dispatch",
+      "reviewed": "2026-12-27",
+      "run": null
+    },
     "6.18": {
       "cost": null,
       "date": "2026-12-27",
@@ -1551,6 +1580,32 @@
       "outcome": "not-affected-needs-review",
       "reason": "the race needs proxy execution together with sched_ext, allowed only by c6fe97c34a1a, not in 6.18; 6.18 init/Kconfig still has SCHED_PROXY_EXEC depends on !SCHED_CLASS_EXT",
       "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
+  "CVE-2026-143109": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "the race is there (dput_to_list and ex_mountpoints since 4edbe133f851, v5.3), but 32e564e222b7 needs e9895609cb7f and 649918e04e0e, not in 6.1; the author limits it to v7.2+",
+      "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "reason": "32e564e222b7 needs e9895609cb7f (s_roots via d_sib) and 649918e04e0e (wait for a racing eviction of a secondary root), not in 6.12; the author limits it to v7.2+",
+      "run": null
+    },
+    "6.18": {
+      "cost": null,
+      "date": "2026-12-27",
+      "head": "6.18.71",
+      "outcome": "unpatched",
+      "reason": "32e564e222b7 needs e9895609cb7f (s_roots via d_sib) and 649918e04e0e (wait for a racing eviction of a secondary root), not in 6.18; the author limits it to v7.2+",
       "run": null
     }
   },
