@@ -115,6 +115,23 @@ def load(root: Path, series: str) -> Optional[Built]:
     return Built(series, files, list(entry["configs"]), arches, set(inc.read_text().split()) if inc.exists() else set())
 
 
+def mark_reviewed(results, attempts: dict) -> int:
+    """Low priority from review, for what the file rule cannot see: a fix that also touches built files while the
+    defect itself is only in code no Armbian config builds. attempts.json carries ``"priority": "low"`` and
+    ``priority_reason`` for that CVE and series; the fix stays open like any other low priority one."""
+    n = 0
+    for r in results:
+        for c in r.candidates:
+            if c.priority or c.verdict != "needs-backport" or c.backport:
+                continue
+            a = next((x for x in ((attempts.get(cve) or {}).get(r.series) or {} for cve in c.cves)
+                      if x.get("priority") == LOW), None)
+            if a:
+                c.priority, c.priority_reason = LOW, a.get("priority_reason") or "marked low priority in attempts.json"
+                n += 1
+    return n
+
+
 def mark(repo: Path, ref: str, candidates, built: Optional[Built]) -> int:
     """Low priority on the needs-backport candidates no config builds; returns how many."""
     if built is None:

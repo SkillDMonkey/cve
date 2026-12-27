@@ -272,6 +272,14 @@ class TestBuilt(Fixture):
         p = self.tmp / "unpatched.json"
         p.write_text(json.dumps(emit.unpatched([res])))
         self.assertEqual(list(incident.load_unpatched(p)), ["CVE-2026-0006", "CVE-2026-0003"])
+        # reviewed low priority: adapt.c is built, but review found the defect only in code no config builds
+        attempts = {"CVE-2026-0006": {"6.18": {"outcome": "unpatched", "priority": "low",
+                                               "priority_reason": "the defect is only in bar.c, which no config builds"}}}
+        self.assertEqual(built.mark_reviewed([res], attempts), 1)
+        self.assertEqual((v[self.E].priority, v[self.E].priority_reason),
+                         (built.LOW, "the defect is only in bar.c, which no config builds"))
+        self.assertEqual({r["upstream"]: r for r in emit.unpatched([res])}[self.E]["priority"], "low")  # still open
+        self.assertEqual(built.mark_reviewed([res], attempts), 0)                                      # once
 
     def test_no_marking_without_complete_lists(self):
         for d in (self.lists(complete=False), self.lists(failed=["board edge"]), self.tmp / "nothing"):

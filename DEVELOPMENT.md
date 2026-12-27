@@ -98,7 +98,9 @@ Each candidate gets one verdict:
 `"priority": "low"` in `unpatched.json`, with `priority_reason`, when none of its files is built: no listed
 source, no header a listed source includes, and no header Armbian's patches include. It stays open, under its own
 heading in `report.md`, and `fasttrack cve --unpatched` takes it last: people who build their own kernels can
-enable that code. A series is marked only when every config the framework builds for it has its list
+enable that code. Review can mark what the file rule cannot see, a fix that also touches built files while the
+defect is only in code no config builds: `"priority": "low"` and `priority_reason` in the `attempts.json` entry of
+that CVE and series. A series is marked only when every config the framework builds for it has its list
 (`built-files/index.json`, `complete`). The configs are all those that build a kernel of the series, from the
 stable tree or from a vendor tree: 6.1 is built only from vendor trees (Rockchip, i.MX). The fixes do not reach
 vendor kernels, but their lists say what Armbian builds of that series. `built-files/MAP.md` is the map of all
