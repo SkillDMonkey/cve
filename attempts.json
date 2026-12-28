@@ -4788,6 +4788,17 @@
       "run": null
     }
   },
+  "CVE-2026-99360": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-28",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "Stable dropped 14996e662f3b from queue-6.1 (stable-queue 0cbd07b12ed5, 2026-11-21): before 6.12 nfsd4_cld_register_net() returns the dentry and the caller stores it after pipefs_sb_lock is dropped, so setting nn->cld_net first lets a concurrent rpc_pipefs mount race with init and ends in a use-after-free. 6.1 keeps that return value, so the cve/ backport from #380 had the same problem.",
+      "reviewed": "2026-12-28",
+      "run": null
+    }
+  },
   "CVE-2026-99369": {
     "6.12": {
       "cost": null,
