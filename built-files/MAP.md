@@ -36,32 +36,32 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.1 | `linux-rockchip-rv1106-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 2 | yes |  |
 | 6.1 | `linux-rockchip-rv1126-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 1 | yes |  |
 | 6.1 | `linux-rockchip-vendor` | armhf | armbian/linux-rockchip rk-6.1-rkr7.2 | 6 | yes |  |
-| 6.12 | `linux-ls1046a-ask-current` | arm64 | stable | 1 | yes |  |
-| 6.12 | `linux-meson-current` | armhf | stable | 3 | yes |  |
-| 6.12 | `linux-sunxi-legacy` | armhf | stable | 39 | yes |  |
-| 6.12 | `linux-sunxi64-legacy` | arm64 | stable | 26 | yes |  |
-| 6.12 | `linux-uefi-arm64-legacy` | arm64 | stable | 1 | yes |  |
-| 6.12 | `linux-uefi-riscv64-legacy` | riscv64 | stable | 1 | yes |  |
-| 6.12 | `linux-uefi-x86-legacy` | amd64 | stable | 2 | yes |  |
+| 6.12 | `linux-ls1046a-ask-current` | arm64 | stable | 1 | yes | [config](6.12--linux-ls1046a-ask-current--arm64.config.xz) |
+| 6.12 | `linux-meson-current` | armhf | stable | 3 | yes | [config](6.12--linux-meson-current--armhf.config.xz) |
+| 6.12 | `linux-sunxi-legacy` | armhf | stable | 39 | yes | [config](6.12--linux-sunxi-legacy--armhf.config.xz) |
+| 6.12 | `linux-sunxi64-legacy` | arm64 | stable | 26 | yes | [config](6.12--linux-sunxi64-legacy--arm64.config.xz) |
+| 6.12 | `linux-uefi-arm64-legacy` | arm64 | stable | 1 | yes | [config](6.12--linux-uefi-arm64-legacy--arm64.config.xz) |
+| 6.12 | `linux-uefi-riscv64-legacy` | riscv64 | stable | 1 | yes | [config](6.12--linux-uefi-riscv64-legacy--riscv64.config.xz) |
+| 6.12 | `linux-uefi-x86-legacy` | amd64 | stable | 2 | yes | [config](6.12--linux-uefi-x86-legacy--amd64.config.xz) |
 | 6.12 | `linux-bcm2711-legacy` | arm64 | raspberrypi/linux rpi-6.12.y | 1 | yes |  |
 | 6.12 | `linux-k3-beagle-vendor` | arm64 | beagleboard/linux v6.12.49-ti-arm64-r56 | 2 | yes |  |
 | 6.12 | `linux-k3-beagle-vendor-rt` | arm64 | beagleboard/linux v6.12.49-ti-arm64-r56 | 2 | yes |  |
 | 6.12 | `linux-rk35xx-vendor-next` | arm64 | armbian/linux-rockchip rk-6.12-rkr1.1 | 1 | yes |  |
-| 6.18 | `linux-cix-p1-current` | arm64 | stable | 1 | yes |  |
-| 6.18 | `linux-filogic-current` | arm64 | stable | 2 | yes |  |
-| 6.18 | `linux-imx6-current` | armhf | stable | 2 | yes |  |
-| 6.18 | `linux-imx8m-current` | arm64 | stable | 5 | yes |  |
-| 6.18 | `linux-imx93-current` | arm64 | stable | 3 | yes |  |
-| 6.18 | `linux-mt7623-current` | armhf | stable | 1 | yes |  |
-| 6.18 | `linux-mvebu-current` | armhf | stable | 4 | yes |  |
-| 6.18 | `linux-mvebu64-current` | arm64 | stable | 1 | yes |  |
-| 6.18 | `linux-odroidu2-current` | armhf | stable | 3 | yes |  |
-| 6.18 | `linux-realtek-rtd129x-current` | arm64 | stable | 2 | yes |  |
-| 6.18 | `linux-sm8250-current` | arm64 | stable | 3 | yes |  |
-| 6.18 | `linux-sm8550-current` | arm64 | stable | 4 | yes |  |
-| 6.18 | `linux-sunxi-current` | armhf | stable | 43 | yes |  |
-| 6.18 | `linux-sunxi64-current` | arm64 | stable | 55 | yes |  |
-| 6.18 | `linux-uefi-arm64-dt-current` | arm64 | stable | 1 | yes |  |
+| 6.18 | `linux-cix-p1-current` | arm64 | stable | 1 | yes | [config](6.18--linux-cix-p1-current--arm64.config.xz) |
+| 6.18 | `linux-filogic-current` | arm64 | stable | 2 | yes | [config](6.18--linux-filogic-current--arm64.config.xz) |
+| 6.18 | `linux-imx6-current` | armhf | stable | 2 | yes | [config](6.18--linux-imx6-current--armhf.config.xz) |
+| 6.18 | `linux-imx8m-current` | arm64 | stable | 5 | yes | [config](6.18--linux-imx8m-current--arm64.config.xz) |
+| 6.18 | `linux-imx93-current` | arm64 | stable | 3 | yes | [config](6.18--linux-imx93-current--arm64.config.xz) |
+| 6.18 | `linux-mt7623-current` | armhf | stable | 1 | yes | [config](6.18--linux-mt7623-current--armhf.config.xz) |
+| 6.18 | `linux-mvebu-current` | armhf | stable | 4 | yes | [config](6.18--linux-mvebu-current--armhf.config.xz) |
+| 6.18 | `linux-mvebu64-current` | arm64 | stable | 1 | yes | [config](6.18--linux-mvebu64-current--arm64.config.xz) |
+| 6.18 | `linux-odroidu2-current` | armhf | stable | 3 | yes | [config](6.18--linux-odroidu2-current--armhf.config.xz) |
+| 6.18 | `linux-realtek-rtd129x-current` | arm64 | stable | 2 | yes | [config](6.18--linux-realtek-rtd129x-current--arm64.config.xz) |
+| 6.18 | `linux-sm8250-current` | arm64 | stable | 3 | yes | [config](6.18--linux-sm8250-current--arm64.config.xz) |
+| 6.18 | `linux-sm8550-current` | arm64 | stable | 4 | yes | [config](6.18--linux-sm8550-current--arm64.config.xz) |
+| 6.18 | `linux-sunxi-current` | armhf | stable | 43 | yes | [config](6.18--linux-sunxi-current--armhf.config.xz) |
+| 6.18 | `linux-sunxi64-current` | arm64 | stable | 55 | yes | [config](6.18--linux-sunxi64-current--arm64.config.xz) |
+| 6.18 | `linux-uefi-arm64-dt-current` | arm64 | stable | 1 | yes | [config](6.18--linux-uefi-arm64-dt-current--arm64.config.xz) |
 | 6.18 | `linux-agilex5-current` | arm64 | altera-fpga/linux-socfpga QPDS26.1_REL_GSRD_PR | 1 | yes |  |
 | 6.18 | `linux-bcm2711-current` | arm64 | raspberrypi/linux rpi-6.18.y | 1 | yes |  |
 | 6.18 | `linux-k3-tq-vendor` | arm64 | tq-systems/linux-tqmaxx d1f6c258293a1c6cf568c78e | 2 | yes |  |
@@ -71,33 +71,33 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.18 | `linux-spacemit-current` | riscv64 | jmontleon/kernel-ark fedora-6.18.y-riscv-k1.0 | 5 | yes |  |
 | 6.18 | `linux-spacemit-k3-current` | riscv64 | jmontleon/kernel-ark fedora-6.18.y-riscv-k3.0 | 1 | yes |  |
 | 6.18 | `linux-spacemit-k3-legacy` | riscv64 | spacemit-com/linux-6.18 k3-br-v1.0.y | 2 | yes |  |
-| 7.3 | `linux-cix-p1-edge` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-d1-edge` | riscv64 | stable | 1 | yes |  |
-| 7.3 | `linux-genio-edge` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-imx8m-edge` | arm64 | stable | 4 | yes |  |
-| 7.3 | `linux-imx93-edge` | arm64 | stable | 3 | yes |  |
-| 7.3 | `linux-k3-beagle-edge` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-k3-edge` | arm64 | stable | 11 | yes |  |
-| 7.3 | `linux-k3-tq-edge` | arm64 | stable | 2 | yes |  |
-| 7.3 | `linux-meson-s4t7-edge` | arm64 | stable | 2 | yes |  |
-| 7.3 | `linux-meson64-current` | arm64 | stable | 29 | yes |  |
-| 7.3 | `linux-mvebu-edge` | armhf | stable | 4 | yes |  |
-| 7.3 | `linux-mvebu64-edge` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-odroidu2-edge` | armhf | stable | 3 | yes |  |
-| 7.3 | `linux-odroidxu4-edge` | armhf | stable | 1 | yes |  |
-| 7.3 | `linux-qcs6490-edge` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-qrb2210-current` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-realtek-rtd129x-edge` | arm64 | stable | 2 | yes |  |
-| 7.3 | `linux-rockchip-current` | armhf | stable | 3 | yes |  |
-| 7.3 | `linux-rockchip64-current` | arm64 | stable | 126 | yes |  |
+| 7.3 | `linux-cix-p1-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-cix-p1-edge--arm64.config.xz) |
+| 7.3 | `linux-d1-edge` | riscv64 | stable | 1 | yes | [config](7.3--linux-d1-edge--riscv64.config.xz) |
+| 7.3 | `linux-genio-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-genio-edge--arm64.config.xz) |
+| 7.3 | `linux-imx8m-edge` | arm64 | stable | 4 | yes | [config](7.3--linux-imx8m-edge--arm64.config.xz) |
+| 7.3 | `linux-imx93-edge` | arm64 | stable | 3 | yes | [config](7.3--linux-imx93-edge--arm64.config.xz) |
+| 7.3 | `linux-k3-beagle-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-k3-beagle-edge--arm64.config.xz) |
+| 7.3 | `linux-k3-edge` | arm64 | stable | 11 | yes | [config](7.3--linux-k3-edge--arm64.config.xz) |
+| 7.3 | `linux-k3-tq-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-k3-tq-edge--arm64.config.xz) |
+| 7.3 | `linux-meson-s4t7-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-meson-s4t7-edge--arm64.config.xz) |
+| 7.3 | `linux-meson64-current` | arm64 | stable | 29 | yes | [config](7.3--linux-meson64-current--arm64.config.xz) |
+| 7.3 | `linux-mvebu-edge` | armhf | stable | 4 | yes | [config](7.3--linux-mvebu-edge--armhf.config.xz) |
+| 7.3 | `linux-mvebu64-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-mvebu64-edge--arm64.config.xz) |
+| 7.3 | `linux-odroidu2-edge` | armhf | stable | 3 | yes | [config](7.3--linux-odroidu2-edge--armhf.config.xz) |
+| 7.3 | `linux-odroidxu4-edge` | armhf | stable | 1 | yes | [config](7.3--linux-odroidxu4-edge--armhf.config.xz) |
+| 7.3 | `linux-qcs6490-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-qcs6490-edge--arm64.config.xz) |
+| 7.3 | `linux-qrb2210-current` | arm64 | stable | 1 | yes | [config](7.3--linux-qrb2210-current--arm64.config.xz) |
+| 7.3 | `linux-realtek-rtd129x-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-realtek-rtd129x-edge--arm64.config.xz) |
+| 7.3 | `linux-rockchip-current` | armhf | stable | 3 | yes | [config](7.3--linux-rockchip-current--armhf.config.xz) |
+| 7.3 | `linux-rockchip64-current` | arm64 | stable | 126 | yes | [config](7.3--linux-rockchip64-current--arm64.config.xz) |
 | 7.3 | `linux-s5p6818-edge` | arm64 | stable | 3 | yes | [config](7.3--linux-s5p6818-edge--arm64.config.xz) |
-| 7.3 | `linux-sc8280xp-current` | arm64 | stable | 3 | yes |  |
-| 7.3 | `linux-sm8750-edge` | arm64 | stable | 2 | yes |  |
-| 7.3 | `linux-sophgo-sg200x-arm64-edge` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-sophgo-sg200x-riscv64-edge` | riscv64 | stable | 1 | yes |  |
-| 7.3 | `linux-sun60iw2-edge` | arm64 | stable | 1 | yes |  |
-| 7.3 | `linux-sunxi-edge` | armhf | stable | 42 | yes |  |
-| 7.3 | `linux-sunxi64-edge` | arm64 | stable | 56 | yes |  |
+| 7.3 | `linux-sc8280xp-current` | arm64 | stable | 3 | yes | [config](7.3--linux-sc8280xp-current--arm64.config.xz) |
+| 7.3 | `linux-sm8750-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-sm8750-edge--arm64.config.xz) |
+| 7.3 | `linux-sophgo-sg200x-arm64-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-sophgo-sg200x-arm64-edge--arm64.config.xz) |
+| 7.3 | `linux-sophgo-sg200x-riscv64-edge` | riscv64 | stable | 1 | yes | [config](7.3--linux-sophgo-sg200x-riscv64-edge--riscv64.config.xz) |
+| 7.3 | `linux-sun60iw2-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-sun60iw2-edge--arm64.config.xz) |
+| 7.3 | `linux-sunxi-edge` | armhf | stable | 42 | yes | [config](7.3--linux-sunxi-edge--armhf.config.xz) |
+| 7.3 | `linux-sunxi64-edge` | arm64 | stable | 56 | yes | [config](7.3--linux-sunxi64-edge--arm64.config.xz) |
 | 7.3 | `linux-uefi-arm64-cloud` | arm64 | stable | 1 | yes | [config](7.3--linux-uefi-arm64-cloud--arm64.config.xz) |
 | 7.3 | `linux-uefi-arm64-current` | arm64 | stable | 3 | yes | [config](7.3--linux-uefi-arm64-current--arm64.config.xz) |
 | 7.3 | `linux-uefi-arm64-dt-edge` | arm64 | stable | 3 | yes | [config](7.3--linux-uefi-arm64-dt-edge--arm64.config.xz) |
