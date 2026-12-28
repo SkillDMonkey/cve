@@ -8,7 +8,7 @@ armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fastt
 | Step | Configs | Meaning |
 |---|---|---|
 | files in `config/kernel/` | 135 | every kernel config in armbian/build |
-| used by at least one board | 108 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (435 boards) |
+| used by at least one board | 108 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (436 boards) |
 | on a series this repository follows | 78 | 6.1, 6.12, 6.18, 7.3 |
 | with a list of built files | 78 | `built-files/<series>--<config>--<arch>.txt.xz` |
 
@@ -23,7 +23,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.1 | 0 | 5 | 5 of 5 | 101 |
 | 6.12 | 7 | 4 | 11 of 11 | 77 |
 | 6.18 | 15 | 9 | 24 of 24 | 154 |
-| 7.3 | 34 | 4 | 38 of 38 | 319 |
+| 7.3 | 34 | 4 | 38 of 38 | 320 |
 
 ## The configs that count
 
@@ -89,7 +89,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-qrb2210-current` | arm64 | stable | 1 | yes |  |
 | 7.3 | `linux-realtek-rtd129x-edge` | arm64 | stable | 2 | yes |  |
 | 7.3 | `linux-rockchip-current` | armhf | stable | 3 | yes |  |
-| 7.3 | `linux-rockchip64-current` | arm64 | stable | 125 | yes |  |
+| 7.3 | `linux-rockchip64-current` | arm64 | stable | 126 | yes |  |
 | 7.3 | `linux-s5p6818-edge` | arm64 | stable | 3 | yes | [config](7.3--linux-s5p6818-edge--arm64.config.xz) |
 | 7.3 | `linux-sc8280xp-current` | arm64 | stable | 3 | yes |  |
 | 7.3 | `linux-sm8750-edge` | arm64 | stable | 2 | yes |  |
@@ -138,7 +138,7 @@ No patch set exists for these series, so no list is made.
 | 7.4 | `linux-qrb2210-edge` | arm64 | stable | 1 |
 | 7.4 | `linux-rockchip-edge` | armhf | stable | 3 |
 | 7.4 | `linux-rockchip64-bleedingedge` | arm64 | stable | 1 |
-| 7.4 | `linux-rockchip64-edge` | arm64 | stable | 152 |
+| 7.4 | `linux-rockchip64-edge` | arm64 | stable | 153 |
 | 7.4 | `linux-sc8280xp-edge` | arm64 | stable | 3 |
 | 7.4 | `linux-spacemit-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 2 |
 | 7.4 | `linux-spacemit-k3-edge` | riscv64 | jmontleon/kernel-ark fedora-7.4.y-riscv-omni. | 1 |
