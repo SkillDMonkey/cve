@@ -2,6 +2,72 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-157839"
+    ],
+    "kev": false,
+    "upstream": "e84bb99b8176a962ac79f64540e25c23efbb72e5",
+    "subject": "tcp: fix IPv4/IPv6 type confusion on receive",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/ip_input.c",
+      "net/ipv6/ip6_input.c",
+      "net/ipv6/tcp_ipv6.c"
+    ],
+    "prerequisites": [
+      "37a183d3b7cd tcp: Convert tcp-md5 to use MD5 library instead of crypto_ahash",
+      "f58abec23da5 net: ipv4: Remove extern udp_v4_early_demux()/tcp_v4_early_demux() in .c files",
+      "449f68f8fffa net: Convert proto callbacks from sockaddr to sockaddr_unsized",
+      "be88c549e9d7 tcp: Call tcp_syn_ack_timeout() directly.",
+      "ed9b70040d7b tcp: reduce tcp sockets size by one cache line",
+      "a6eee39cc2b9 tcp: populate inet->cork.fl.u.ip6 in tcp_v6_syn_recv_sock()",
+      "255688652b8c tcp: move tcp_v6_send_check() to tcp_output.c",
+      "fcd3d039fab6 tcp: make tcp_v{4,6}_send_check() static",
+      "539a6cf0844d tcp: move inet6_csk_update_pmtu() to tcp_ipv6.c",
+      "46cb1fcdb75b tcp: move tcp_v6_early_demux() to net/ipv6/ip6_input.c",
+      "0fe27e598592 net: change sock.sk_ino and sock_i_ino() to u64",
+      "50636e5ff886 tcp: move tcp_v4_early_demux() to net/ipv4/ip_input.c",
+      "82f36517a13e tcp: avoid dst->ops->check() call in tcp_v{4,6}_do_rcv()",
+      "dc9902bbd480 tcp: use WRITE_ONCE() for tsoffset in tcp_v6_connect()",
+      "f5148298b0fe tcp: return a drop_reason from tcp_add_backlog()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157765"
+    ],
+    "kev": false,
+    "upstream": "838cc55b3c647bec9f604ab72e770d44db26bf18",
+    "subject": "KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/arm64/kvm/at.c"
+    ],
+    "prerequisites": [
+      "fabf321cba4b KVM: arm64: Handle endianness in read helper for emulated PTW",
+      "f6927b41d573 KVM: arm64: Add helper for swapping guest descriptor",
+      "92c6443222ca KVM: arm64: Propagate PTW errors up to AT emulation",
+      "bff8aa213dee KVM: arm64: Implement HW access flag management in stage-1 SW PTW",
+      "36fe022f884b KVM: arm64: Fix compilation when CONFIG_ARM64_USE_LSE_ATOMICS=n",
+      "b0fc8329ec98 KVM: arm64: Add endian casting to kvm_swap_s[12]_desc()",
+      "e88d60c0aa0a KVM: arm64: at: Use correct HA bit in TCR_EL2 when regime is EL2",
+      "d52aca163565 KVM: arm64: at: Update AF on software walk only if VM has FEAT_HAFDBS",
+      "9e27085c33cc KVM: arm64: nv: Respect stage-2 write permssion when setting stage-1 AF",
+      "6191b25d8bd9 arm64: Unconditionally enable LSE support",
+      "3599c714c08c KVM: arm64: Remove the redundant ISB in __kvm_at_s1e2()",
+      "0496acc42fb5 KVM: arm64: Fix the descriptor address in __kvm_at_swap_desc()",
+      "16dbe77a5be2 KVM: arm64: Use CAST instruction for swapping guest descriptor",
+      "d7768b4f7185 KVM: arm64: Factor out TG0/1 decoding of VTCR and TCR",
+      "8853566dfbab KVM: arm64: Fallback to a supported value for unsupported guest TGx"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2025-71074"
     ],
     "kev": false,
@@ -126,7 +192,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -160,7 +226,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -252,7 +318,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -585,7 +651,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -669,7 +735,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -729,7 +795,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -871,7 +937,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): rust/kernel/irq/request.rs: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): rust/kernel/irq/request.rs: not compiled or included"
   },
   {
     "series": "6.18",
@@ -905,7 +971,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -965,7 +1031,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -1366,6 +1432,141 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-157821"
+    ],
+    "kev": false,
+    "upstream": "3679721130657e2efd060b459e939cb070c375d3",
+    "subject": "misc: fastrpc: fix init ordering race in rpmsg probe",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/misc/fastrpc.c"
+    ],
+    "prerequisites": [
+      "1d94ce8996d7 misc: fastrpc: Add support for new DSP IOVA formatting",
+      "8314d2c28d33 misc: fastrpc: Update dma_bits for CDSP support on Kaanapali SoC",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
+      "c3306dd3bd4c misc: fastrpc: Move prints outside spinlock in fastrpc_cb_probe",
+      "23fce99d0555 misc: fastrpc: Allow fastrpc_buf_free() to accept NULL",
+      "1b59271fa645 misc: fastrpc: Move fdlist to invoke context structure",
+      "713b54b86aab misc: fastrpc: Replace hardcoded ctxid mask with GENMASK",
+      "62373b7879ad misc: fastrpc: Expand context ID mask for DSP polling mode support",
+      "96e62cc0a84d misc: fastrpc: Add polling mode support for fastRPC driver",
+      "5533bb4bc53c misc: fastrpc: Drop unhandled DSP PD exit notification",
+      "6658673030d3 misc: Unify style of of_device_id arrays",
+      "23d612cf3d3d misc: fastrpc: Reduce console noise from expected DSP info, reserved memory and session messages",
+      "9476a5c39937 misc: fastrpc: Use devm_of_reserved_mem_device_init()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-161600"
+    ],
+    "kev": false,
+    "upstream": "2d03acea61cb79ce97a2a3ea32f5f44695130b13",
+    "subject": "idpf: keep the mailbox up while tearing down vports on shutdown",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/idpf/idpf.h",
+      "drivers/net/ethernet/intel/idpf/idpf_lib.c",
+      "drivers/net/ethernet/intel/idpf/idpf_main.c",
+      "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c",
+      "drivers/net/ethernet/intel/idpf/idpf_virtchnl.h"
+    ],
+    "prerequisites": [
+      "5d9b400e6f7e idpf: remove duplicate defines in IDPF_CAP_RSS",
+      "13068e9d5726 idpf: add support for IDPF PCI programming interface",
+      "72dae6ad55df idpf: update idpf_up_complete() return type to void",
+      "502eccecce5f idpf: move queue resources to idpf_q_vec_rsrc structure",
+      "f6892116be91 idpf: move some iterator declarations inside for loops",
+      "47ee0543a450 idpf: reshuffle idpf_vport struct members to avoid holes",
+      "cfa7029a2500 idpf: add rss_data field to RSS function parameters",
+      "9ad94c235aa6 idpf: remove vport pointer from queue sets",
+      "601643400bbb idpf: generalize send virtchnl message API",
+      "822cd0923344 idpf: avoid calling get_rx_ptypes for each vport",
+      "086d030e99d2 idpf: generalize mailbox API",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157751"
+    ],
+    "kev": false,
+    "upstream": "a190340ae1fb379b6ff34d9501ead9316e8b9022",
+    "subject": "idpf: fix use-after-free in the PTP auxiliary worker",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/idpf/idpf.h",
+      "drivers/net/ethernet/intel/idpf/idpf_lib.c",
+      "drivers/net/ethernet/intel/idpf/idpf_ptp.c",
+      "drivers/net/ethernet/intel/idpf/idpf_txrx.c"
+    ],
+    "prerequisites": [
+      "5d9b400e6f7e idpf: remove duplicate defines in IDPF_CAP_RSS",
+      "d89a5c27e4f3 idpf: use desc_ring when checking completion queue DMA allocation",
+      "79bb84758f2c idpf: correct queue index in Rx allocation error messages",
+      "72dae6ad55df idpf: update idpf_up_complete() return type to void",
+      "502eccecce5f idpf: move queue resources to idpf_q_vec_rsrc structure",
+      "f6892116be91 idpf: move some iterator declarations inside for loops",
+      "47ee0543a450 idpf: reshuffle idpf_vport struct members to avoid holes",
+      "cfa7029a2500 idpf: add rss_data field to RSS function parameters",
+      "9ad94c235aa6 idpf: remove vport pointer from queue sets",
+      "601643400bbb idpf: generalize send virtchnl message API",
+      "822cd0923344 idpf: avoid calling get_rx_ptypes for each vport",
+      "086d030e99d2 idpf: generalize mailbox API",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157817"
+    ],
+    "kev": false,
+    "upstream": "19b83abcff62ebe2e32d8c1ff512ceabf7fafbe7",
+    "subject": "virtiofs: fix forget leak on submount unmount",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/fuse/inode.c"
+    ],
+    "prerequisites": [
+      "b4dbfd8653b3 Coccinelle-based conversion to use ->i_state accessors",
+      "93570c652b80 fuse: remove fc->blkbits workaround for partial writes",
+      "ab84ad597386 fuse: new work queue to periodically invalidate expired dentries",
+      "64becd224ff9 fuse: new work queue to invalidate dentries from old epochs",
+      "b4909ae8d4e9 fuse: refactor fuse_conn_put() to remove negative logic.",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "aff12041b4b2 fuse: fix inode initialization race",
+      "a8dd5f1b73bc fuse: create fuse_dev on /dev/fuse open instead of mount",
+      "e9bf38500ed9 fuse: add refcount to fuse_dev",
+      "d42eb23b2ef9 fuse: don't require /dev/fuse fd to be kept open during mount",
+      "4ae404afd92e fuse: clean up device cloning",
+      "2339f9cc9f08 fuse: support FSCONFIG_SET_FD for \"fd\" option",
+      "f14348575dec fuse: move request timeout code to a new source file",
+      "a73a7883b40e fuse: add struct fuse_chan"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-146287"
     ],
     "kev": false,
@@ -1560,6 +1761,234 @@
       "bb1a167d17eb smb: smbdirect: don't expose DMA addresses as iova of our MRs",
       "6fea946cc9b6 smb: smbdirect: don't let MR work requests miss the QP drain",
       "27f6326f295b smb: smbdirect: use the socket argument in __SMBDIRECT_CHECK_STATUS_WARN()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-161608"
+    ],
+    "kev": false,
+    "upstream": "dd909128b1cd7866516c8e1874f849d2d441a0bb",
+    "subject": "fsverity: Hold inode lock while building the Merkle tree",
+    "verdict": "needs-backport",
+    "files": [
+      "Documentation/filesystems/fsverity.rst",
+      "fs/verity/enable.c",
+      "include/linux/fsverity.h"
+    ],
+    "prerequisites": [
+      "0e6b7eae1fde fs: add FS_XFLAG_VERITY for fs-verity files",
+      "fa19d42cc791 fsverity: add tracepoints",
+      "70098d932714 fs,fsverity: clear out fsverity_info from common code",
+      "ac09a30900d8 fsverity: pass struct file to ->write_merkle_tree_block",
+      "821ddd25fbe8 fsverity: start consolidating pagecache code",
+      "f1a6cf44b344 fsverity: kick off hash readahead at data I/O submission time",
+      "47bc2ac9b63d fsverity: push out fsverity_info lookup",
+      "f77f281b6118 fsverity: use a hashtable to find the fsverity_info",
+      "5959495449ca fsverity: remove fsverity_verify_page()",
+      "693680b9add6 fsverity: fix build error by adding fsverity_readahead() stub",
+      "07d09774e2bf fsverity: generate and store zero-block hash",
+      "7a59a56fe4f3 fsverity: expose ensure_fsverity_info()",
+      "ad7be74b38d8 fsverity: pass digest size and hash of the all-zeroes block to ->write",
+      "9e74c01463f6 fsverity: hoist pagecache_read from f2fs/ext4 to fsverity",
+      "c349b233d6ab fsverity: Set S_VERITY only after rollback is no longer possible"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157734"
+    ],
+    "kev": false,
+    "upstream": "2204ee09145af1f787c4182b1fc88cdc8693e007",
+    "subject": "kernfs: RCU free a new node that was already in the idr",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/kernfs/dir.c"
+    ],
+    "prerequisites": [
+      "382b1e8f30f7 kernfs: fix memory leak of kernfs_iattrs in __kernfs_new_node",
+      "2b742094582d fs/kernfs: null-ptr deref in simple_xattrs_free()",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "5bd97f5c5f24 kernfs: adapt to rhashtable-based simple_xattrs with lazy allocation",
+      "507d8ce13f5b kernfs: Don't set_nlink for directories being removed",
+      "eea5d2bb34ba kernfs: Send IN_DELETE_SELF and IN_IGNORED",
+      "16de94a1b090 kernfs: Add missing documentation for kernfs_put_active's drop_supers argument",
+      "1fe989e1c42a kernfs: use namespace id instead of pointer for hashing and comparison",
+      "076e5cef28e2 simple_xattr: change interface to pass struct simple_xattrs **",
+      "1e7cd8a53b72 simpe_xattr: use per-sb cache",
+      "6cccc49b027c kernfs: link kn to its parent before the LSM init hook",
+      "d996995a0ffb kernfs: simplify kernfs_name_hash()",
+      "0ef1e65c9f63 kernfs: Use VFS lookup context in d_revalidate()",
+      "4c291d7d3dbd kernfs: Avoid namespace dereference in d_revalidate()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157732"
+    ],
+    "kev": false,
+    "upstream": "3bbf289036b5960070e4d82d0a2685291df14e8a",
+    "subject": "fs/ntfs3: fix double ni_unlock() in ntfs_readdir()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs3/dir.c"
+    ],
+    "prerequisites": [
+      "989e29450efa fs/ntfs3: improve readahead for bitmap initialization and large directory scans",
+      "dffc7f2f177b fs/ntfs3: allow readdir() to finish after directory mutations without rewinddir()",
+      "6aaa1d6337b5 ntfs3: add setlease file operation",
+      "f3b47720c2b1 ntfs3: remove legacy ntfs driver support",
+      "d62cf685d12e fs/ntfs3: hold ni_lock across readdir metadata walk",
+      "55106e501052 fs/ntfs3: widen inode/record number storage to u64",
+      "b6f7fab62645 fs/ntfs3: cosmetic fixes and improvements",
+      "71a25f259384 ntfs3: fix boundary check in ntfs_dir_count()",
+      "be310476e886 fs/ntfs3: Add basic support for alternative data streams",
+      "eff11b5a1eac fs/ntfs3: Fix OOB write if ret == buf_len in ntfs_utf16_to_nls()",
+      "fb058ccff579 fs/ntfs3: take ni_lock() once in ntfs_readdir()",
+      "7a5aa6c45072 ntfs3: release ni_lock before dir_emit in ntfs_readdir to fix deadlocks",
+      "4feafef66a0f ntfs3: add directory index tracepoints"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157779"
+    ],
+    "kev": false,
+    "upstream": "502c6cf900368d7bc394fc35706d4857c159d482",
+    "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
+    ],
+    "prerequisites": [
+      "ff7644faf352 drm/amdkfd: Fix Unchecked Return Values",
+      "65cce2a172ff amdkfd: destroy kfd secondary contexts through fd close",
+      "26fc46d7942d amdkfd: process svm ioctl only on the primary kfd process",
+      "1707d5760c71 amdkfd: process USERPTR allocation only on the primary kfd process",
+      "4eb38fc0f1da amdkfd: find kfd_process by filep->private_data in kfd_mmap",
+      "e3491fa3f3c9 amdkfd: process debug trap ioctl only on a primary context",
+      "cc6b66d661fd amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS",
+      "c51bb53d5c68 drm/amdkfd: Add metadata ring buffer for compute",
+      "08b1eb621cc3 drm/amdgpu: Ignored various return code",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
+      "189f164e573e Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses",
+      "19d4149b22f5 drm/amdkfd: Fix NULL pointer check order in kfd_ioctl_create_process",
+      "6888eb31578b drm/amdkfd: remove obsolete codes for kfd_mmap"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157777"
+    ],
+    "kev": false,
+    "upstream": "e8a4c8ce53b52a870b92f100adc1bdb20a4e8982",
+    "subject": "drm/amdkfd: reject KFD fd inherited across execve",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
+    ],
+    "prerequisites": [
+      "ff7644faf352 drm/amdkfd: Fix Unchecked Return Values",
+      "65cce2a172ff amdkfd: destroy kfd secondary contexts through fd close",
+      "26fc46d7942d amdkfd: process svm ioctl only on the primary kfd process",
+      "1707d5760c71 amdkfd: process USERPTR allocation only on the primary kfd process",
+      "4eb38fc0f1da amdkfd: find kfd_process by filep->private_data in kfd_mmap",
+      "e3491fa3f3c9 amdkfd: process debug trap ioctl only on a primary context",
+      "cc6b66d661fd amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS",
+      "c51bb53d5c68 drm/amdkfd: Add metadata ring buffer for compute",
+      "08b1eb621cc3 drm/amdgpu: Ignored various return code",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
+      "189f164e573e Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses",
+      "19d4149b22f5 drm/amdkfd: Fix NULL pointer check order in kfd_ioctl_create_process",
+      "6888eb31578b drm/amdkfd: remove obsolete codes for kfd_mmap"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157707"
+    ],
+    "kev": false,
+    "upstream": "484e57d2728ce26614e362891e2567e84245eab3",
+    "subject": "tcp: fix divide by zero in tcp_rcvbuf_grow()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/tcp_input.c"
+    ],
+    "prerequisites": [
+      "0ae1ac7335ca tcp: remove one ktime_get() from recvmsg() fast path",
+      "3ce5dd8161ec tcp: Remove timeout arg from reqsk_queue_hash_req().",
+      "416dd649f3aa tcp: add net.ipv4.tcp_comp_sack_rtt_percent",
+      "ecfea98b7d0d tcp: add net.ipv4.tcp_rcvbuf_low_rtt",
+      "670ade3bfae6 tcp: move tcp_rate_skb_delivered() to tcp_input.c",
+      "b814bdcecd79 tcp: move tcp_rate_gen to tcp_input.c",
+      "773a70021313 tcp: mark tcp_process_tlp_ack() as unlikely",
+      "629a68865abb tcp: move tcp_rack_update_reo_wnd() to tcp_input.c",
+      "d5fb143dbe8d tcp: move tcp_rack_advance() to tcp_input.c",
+      "1247fb19cafe tcp: accecn: detect loss ACK w/ AccECN option and add TCP_ACCECN_OPTION_PERSIST",
+      "7c1db78ff75f tcp: move tcp_rbtree_insert() to tcp_output.c",
+      "309dd9942155 tcp: split tcp_check_space() in two parts",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "fca59a2dd0b8 tcp: reduce calls to tcp_schedule_loss_probe()",
+      "1d88db16156e tcp: move tcp_do_parse_auth_options() to net/ipv4/tcp.c"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-157704"
+    ],
+    "kev": false,
+    "upstream": "ddb375d2ea5fd9f4bc5ebc998a4b1372354bc8e6",
+    "subject": "drm/xe/guc: Restore TDR timeout when resubmitting jobs after GT reset",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/xe/xe_guc_submit.c"
+    ],
+    "prerequisites": [
+      "08c98f3f2bd7 Revert \"drm/xe/vf: Rebase exec queue parallel commands during migration recovery\"",
+      "6c640592e84c Revert \"drm/xe/vf: Post migration, repopulate ring area for pending request\"",
+      "7e1fe102c851 drm/xe/guc: Track pending-enable source in submission state",
+      "f6375fb3aa94 drm/xe: Track LR jobs in DRM scheduler pending list",
+      "807c42dd8028 drm/xe: Don't change LRC ring head on job resubmission",
+      "f1029b9dde25 drm/xe/vf: Don't allow GT reset to be queued during VF post migration recovery",
+      "a4dae94aad6a drm/xe/vf: Wakeup in GuC backend on VF post migration recovery",
+      "7c4b7e34c83b drm/xe/vf: Abort VF post migration recovery on failure",
+      "c25c1010df88 drm/xe/vf: Replay GuC submission state on pause / unpause",
+      "3c1fa4aa60b1 drm/xe: Move queue init before LRC creation",
+      "1521fad9ad87 drm/xe/vf: Add debug prints for GuC replaying state during VF recovery",
+      "9b42321a02c5 drm/xe/guc: Check GuC running state before deregistering exec queue",
+      "dd5d11b65712 drm/xe: Fix spelling and typos across Xe driver files",
+      "3947e482b5eb drm/xe/guc: Use scope-based cleanup",
+      "00937fe1921a drm/xe/vf: Start re-emission from first unsignaled job during VF migration"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -1809,7 +2238,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (24 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -1973,6 +2402,31 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-157806"
+    ],
+    "kev": false,
+    "upstream": "d4f750317ec2bee784c3ee64f598883b737ba622",
+    "subject": "i2c: muxes: pca954x: free parent IRQ before dismantling IRQ domain",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/i2c/muxes/i2c-mux-pca954x.c"
+    ],
+    "prerequisites": [
+      "6b88dac0ae19 irqdomain: i2c: Switch to irq_find_mapping()",
+      "3fd83ff1d923 i2c: Switch to irq_domain_create_linear()",
+      "6b07ea713486 i2c: mux: pca954x: Use dev_fwnode()",
+      "690de2902dca i2c: muxes: pca954x: Use reset controller only",
+      "94c296776403 i2c: muxes: pca954x: Reset if (de)select fails",
+      "6a0dddc53f6f i2c: muxes: pca954x: Fix broken reset-gpio usage",
+      "2d61e7cf4d33 i2c: Use named initializers for arrays of i2c_device_data",
+      "95b79af127de i2c: muxes: pca954x: fix cleanup ordering in pca954x_cleanup()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-157384"
     ],
     "kev": false,
@@ -2030,6 +2484,189 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-161611"
+    ],
+    "kev": false,
+    "upstream": "3b82a2c423180456a2b0c18510d00a63caebdc75",
+    "subject": "Drivers: hv: vmbus: copy dynamic IDs before dropping the lock",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/hv/vmbus_drv.c",
+      "include/linux/hyperv.h"
+    ],
+    "prerequisites": [
+      "e70140ba0d2b Get rid of 'remove_new' relic from platform driver struct",
+      "67b5e1042d90 drivers: hv: Convert open-coded timeouts to secs_to_jiffies()",
+      "9696d9ae0165 hyperv: Move hv_connection_id to hyperv-tlfs.h",
+      "ef5a3c92a81a hyperv: Switch from hyperv-tlfs.h to hyperv/hvhdk.h",
+      "113386ca981c Drivers: hv: vmbus: Wait for boot-time offers during boot and resume",
+      "fcf5203e289c Drivers: hv: vmbus: Log on missing offers if any",
+      "5e4304ff8cd9 drivers/hv: introduce vmbus_channel_set_cpu()",
+      "db912b8954c2 hyperv: Change hv_root_partition into a function",
+      "fe1426269552 hyperv: Remove unused union and structs",
+      "ec18d5c41e01 drivers: hv: fix up const issue with vmbus_chan_bin_attrs",
+      "1dc5df133b98 Drivers: hv: vmbus: Get the IRQ number from DeviceTree",
+      "18a34bb5221e Drivers: hv: vmbus: Introduce hv_get_vmbus_root_device()",
+      "e89f91222ab3 Drivers: hv: vmbus: Add comments about races with \"channels\" sysfs dir",
+      "b0871aa0f8df Drivers: hv: Fix the check for HYPERVISOR_CALLBACK_VECTOR",
+      "2d0ddbb65cef Drivers: hv: Simplify data structures for VMBus channel close message"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## drivers/hv/vmbus_drv.c\ndrivers/hv/vmbus_drv.c:734:13: error: too few arguments to function \u2018hv_vmbus_dynid_match\u2019; expected 3, have 2"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157820"
+    ],
+    "kev": false,
+    "upstream": "28b1f55cba430c0a73e57bcff71cf1dabd511332",
+    "subject": "misc: fastrpc: fix context leak and hang on signal-interrupted invoke",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/misc/fastrpc.c"
+    ],
+    "prerequisites": [
+      "e70140ba0d2b Get rid of 'remove_new' relic from platform driver struct",
+      "cdd30ebb1b9f module: Convert symbol namespace to string literal",
+      "37d56e0fb08e misc: fastrpc: Add support for multiple PD from one process",
+      "ff5e0c847042 misc: fastrpc: Rename tgid and pid to client_id",
+      "fc788c4068e0 misc: fastrpc: Add meaningful labels for exit paths",
+      "73cca2a7467b misc: fastrpc: Use of_reserved_mem_region_to_resource() for \"memory-region\"",
+      "d81c041ed5e4 misc: fastrpc: Remove kernel-side domain checks from capability ioctl",
+      "fb4679f62895 misc: fastrpc: Cleanup the domain names",
+      "698de37f78c7 misc: fastrpc: add support for gdsp remoteproc",
+      "1d94ce8996d7 misc: fastrpc: Add support for new DSP IOVA formatting",
+      "8314d2c28d33 misc: fastrpc: Update dma_bits for CDSP support on Kaanapali SoC",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
+      "ab99eaafb0c4 misc: fastrpc: Fix initial memory allocation for Audio PD memory pool"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157733"
+    ],
+    "kev": false,
+    "upstream": "fd2bb2e50a0684df2df39ae0c151d60383c415b1",
+    "subject": "kernfs: don't take a failed id allocation for a wrap",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/kernfs/dir.c"
+    ],
+    "prerequisites": [
+      "5be1fa8abd7b Pass parent directory inode and expected name to ->d_revalidate()",
+      "9aab10a0249e kernfs: Don't re-lock kernfs_root::kernfs_rwsem in kernfs_fop_readdir().",
+      "633488947ef6 kernfs: Use RCU to access kernfs_node::parent.",
+      "741c10b096bc kernfs: Use RCU to access kernfs_node::name.",
+      "88d5baf69082 Change inode_operations.mkdir to return struct dentry *",
+      "cec59c440a05 kernfs: switch global kernfs_idr_lock to per-fs lock",
+      "93b27a845ec1 kernfs: switch global kernfs_rename_lock to per-fs lock",
+      "382b1e8f30f7 kernfs: fix memory leak of kernfs_iattrs in __kernfs_new_node",
+      "2b742094582d fs/kernfs: null-ptr deref in simple_xattrs_free()",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "5bd97f5c5f24 kernfs: adapt to rhashtable-based simple_xattrs with lazy allocation",
+      "507d8ce13f5b kernfs: Don't set_nlink for directories being removed",
+      "eea5d2bb34ba kernfs: Send IN_DELETE_SELF and IN_IGNORED",
+      "16de94a1b090 kernfs: Add missing documentation for kernfs_put_active's drop_supers argument"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157728"
+    ],
+    "kev": false,
+    "upstream": "db29e94eb11396e6981f442777241dc66f65bfe2",
+    "subject": "tracing: Fix double free of event probe data on registration failure",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/trace/trace_events.c"
+    ],
+    "prerequisites": [
+      "cad1d5bd2cb9 tracing: Have event_enable_write() just return error on error",
+      "c949dfb97443 tracing: Simplify event_enable_func() goto out_free logic",
+      "4b8d63e5b61d tracing: Simplify event_enable_func() goto_reg logic",
+      "59980d9b0b2d tracing: Switch trace_events.c code over to use guard()",
+      "4c86bc531e60 tracing: Add :mod: command to enabled module events",
+      "b355247df104 tracing: Cache \":mod:\" events for modules not loaded yet",
+      "a925df6f5036 tracing: Fix #if CONFIG_MODULES to #ifdef CONFIG_MODULES",
+      "22412b72cafd tracing: Rename update_cache() to update_mod_cache()",
+      "f95ee542947d tracing: Fix allocation of printing set_event file content",
+      "8f21943e101a tracing: Fix output of set_event for some cached module events",
+      "2fa6a01345b5 tracing: Fix memory leak when reading set_event file",
+      "5f3719f697c3 tracing: Update modules to persistent instances when loaded",
+      "1577683a925f tracing: Just use this_cpu_read() to access ignore_pid",
+      "6956ea9fdcf7 tracing: Add a helper function to handle the dereference arg in verifier",
+      "07c3f391bcb2 tracing: Remove EVENT_FILE_FL_SOFT_MODE flag"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157716"
+    ],
+    "kev": false,
+    "upstream": "7c7f57e5376f3dd412582a16bd5354a57092b54c",
+    "subject": "tun: clamp zero-copy copylen to remaining payload length",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/tun.c"
+    ],
+    "prerequisites": [
+      "b63c755cb65d appletalk: Remove deadcode",
+      "5a9c5e5d8a1b tun: Refactor CONFIG_TUN_VNET_CROSS_LE",
+      "07e8b3bae2f8 tun: Keep hdr_len in tun_get_user()",
+      "60df67b94804 tun: Decouple vnet from tun_struct",
+      "2506251e81d1 tun: Decouple vnet handling",
+      "1d41e2fa93f7 tun: Extract the vnet handling code",
+      "c2315ebb0588 net: tun: Enable XDP metadata support",
+      "0ca23a4d64ce net: tun: Enable transfer of XDP metadata to skb",
+      "df43d8bf1031 net: replace dev_addr_sem with netdev instance lock",
+      "8033d2aef517 Revert \"net: replace dev_addr_sem with netdev instance lock\"",
+      "8fa7292fee5c treewide: Switch/rename to timer_delete[_sync]()",
+      "ae9fcd5a0f8a net: core: Convert dev_set_mac_address_user() to use struct sockaddr_storage",
+      "41cb08555c41 treewide, timers: Rename from_timer() to timer_container_of()",
+      "4d313f2bd222 tun: remove unnecessary tun_xdp_hdr structure",
+      "288f30435132 tun: enable gso over UDP tunnel support."
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157715"
+    ],
+    "kev": false,
+    "upstream": "c4d02c5edb1218ccb97c886b0ba2034689c677dc",
+    "subject": "net: bgmac: fix RX frame length check",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/broadcom/bgmac.c"
+    ],
+    "prerequisites": [
+      "fda960354eac net: broadcom: use ethtool string helpers",
+      "d23b4af5df39 net: phy: fixed_phy: remove irq argument from fixed_phy_register",
+      "77dac783f113 net: bgmac: rate limit RX error messages"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/broadcom/bgmac.c: not compiled or included"
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-157651"
     ],
     "kev": false,
@@ -2050,6 +2687,138 @@
       "abed42f9cd80 net/mlx5e: Conditionally create async ICOSQ",
       "cc199cd1b912 net/mlx5e: Reduce branches in napi poll",
       "425d0e2df5c2 net/mlx5e: Let kTLS RX get async ICOSQ param in napi poll"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157797"
+    ],
+    "kev": false,
+    "upstream": "a153469511b7cfba829ba6bd3e3b20e1a2b02cf4",
+    "subject": "mptcp: do not fallback while old data is in flight",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/options.c",
+      "net/mptcp/protocol.c",
+      "net/mptcp/protocol.h"
+    ],
+    "prerequisites": [
+      "81df4fa94ee8 tcp: add a fast path in tcp_delack_timer()",
+      "5add80bfdc46 mptcp: implement mptcp_pm_connection_closed",
+      "8008e77e0741 mptcp: move mptcp_pm_remove_addrs into pm_userspace",
+      "88d097316371 mptcp: drop free_list for deleting entries",
+      "f835bdae7167 net: remove init_dummy_netdev()",
+      "7aeab89b090f mptcp: pm: make three pm wrappers static",
+      "67dcf6592544 mptcp: pm: drop skb parameter of get_addr",
+      "d47b80758f4c mptcp: pm: add id parameter for get_addr",
+      "8556f4aecc9a mptcp: pm: reuse sending nlmsg code in get_addr",
+      "2c8971c04f74 mptcp: pm: drop skb parameter of set_flags",
+      "c7f25f7987c0 mptcp: pm: add local parameter for set_flags",
+      "bc68b0efa1bf mptcp: move the whole rx path under msk socket lock protection",
+      "6639498ed85f mptcp: cleanup mem accounting",
+      "51fe9cb9213e mptcp: dismiss __mptcp_rmem()",
+      "e0ca4057e0ec mptcp: micro-optimize __mptcp_move_skb()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-161613"
+    ],
+    "kev": false,
+    "upstream": "1624c4127d3a9e846cd1fbf5afcfc48b90453461",
+    "subject": "s390/zcrypt: Put the opened zcdn device in zcrypt_release()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/s390/crypto/zcrypt_api.c"
+    ],
+    "prerequisites": [
+      "f91bb85d399e s390/zcrypt: Avoid alloc and copy of ep11 targets if kernelspace cprb",
+      "9bdb5f7e8369 s390/zcrypt: Introduce cprb mempool for cca misc functions",
+      "366367a7253a s390/zcrypt: Introduce cprb mempool for ep11 misc functions",
+      "a01e748101d3 s390/zcrypt: Rework zcrypt function zcrypt_device_status_mask_ext",
+      "8a56977051f2 s390/drivers: Explicitly include <linux/export.h>",
+      "507cff242a98 s390/zcrypt: Rework zcrypt request and reply trace event definition",
+      "8e0b986c59c6 s390: Remove compat support",
+      "8babcc2b6a75 s390/ap: Rename mutex ap_perms_mutex to ap_attr_mutex",
+      "c3d17464f026 s390: Remove KMSG_COMPONENT macro",
+      "71f9bc6f7c25 s390/ap/zcrypt: Revisit module param permissions",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "189f164e573e Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses",
+      "0e72b785b60e s390/zcrypt: Explicitly use a card variable in _zcrypt_send_cprb",
+      "a2b94afeb516 s390/zcrypt: Replace get_zeroed_page() with kzalloc()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/s390/crypto/zcrypt_api.c: not compiled or included"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157699"
+    ],
+    "kev": false,
+    "upstream": "603d50c9660e3a1ea29c97183c4ea48e1582ac73",
+    "subject": "i2c: imx: unmap the DMA buffer when a transfer is terminated",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/i2c/busses/i2c-imx.c"
+    ],
+    "prerequisites": [
+      "32a0a94aa09e i2c: Switch back to struct platform_driver::remove()",
+      "6692694aca86 i2c: imx: do not poll for bus busy in single master mode",
+      "5f5c2d4579ca i2c: imx: prevent rescheduling in non dma mode",
+      "311499ee56bf i2c: imx: add support for S32G2/S32G3 SoCs",
+      "768776dd4efc i2c: imx: fix missing stop condition in single-master mode",
+      "cf30675e4d06 i2c: imx: fix divide by zero warning",
+      "358025ac091e i2c: imx: make controller available until system suspend_noirq() and from resume_noirq()",
+      "576eba03c994 i2c: imx: switch different pinctrl state in different system power status",
+      "d9a13c08f88d i2c: imx: support DMA defer probing",
+      "f1061c1442c1 i2c: Switch to use hrtimer_setup()",
+      "f4a5f8815231 i2c: imx: add some dev_err_probe calls",
+      "614b1c3cbfb0 i2c: use inclusive callbacks in struct i2c_algorithm",
+      "a5d0b9e32745 i2c: imx: fix emulated smbus block read",
+      "07e0e8ea6400 i2c: imx: use guard to take spinlock",
+      "ae11e08c3d0c i2c: Remove redundant pm_runtime_mark_last_busy() calls"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157799"
+    ],
+    "kev": false,
+    "upstream": "7655122a008a496b160de6d422919bfc0dfe5295",
+    "subject": "mptcp: drop non-MP_JOIN cookie ACKs on PM listeners",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/subflow.c"
+    ],
+    "prerequisites": [
+      "46a3282b87b1 mptcp: use \"middlebox interference\" RST when no DSS",
+      "7d28f4fc868c mptcp: remove the redundant assignment of 'new_ctx->tcp_sock' in subflow_ulp_clone()",
+      "c3349a22c200 mptcp: consolidate subflow cleanup",
+      "60cbf3158513 mptcp: pass right struct to subflow_hmac_valid",
+      "4ce7fb8de556 mptcp: add MPJoinRejected MIB counter",
+      "c65c2e3bae69 mptcp: track fallbacks accurately via mibs",
+      "829fec0244b4 mptcp: remove pr_fallback()",
+      "0e50474fa514 net: Convert proto_ops bind() callbacks to use sockaddr_unsized",
+      "85cb0757d7e1 net: Convert proto_ops connect() callbacks to use sockaddr_unsized",
+      "bd92dd8e03d9 mptcp: factor-out cgroup data inherit helper",
+      "68c7c3867145 mptcp: fix memcg accounting for passive sockets",
+      "85f22b8e1e9d mptcp: cleanup fallback data fin reception",
+      "5c4dcc52c68a mptcp: consolidate rcv space init",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "fcd3d039fab6 tcp: make tcp_v{4,6}_send_check() static"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -5475,6 +6244,140 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-157821"
+    ],
+    "kev": false,
+    "upstream": "3679721130657e2efd060b459e939cb070c375d3",
+    "subject": "misc: fastrpc: fix init ordering race in rpmsg probe",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/misc/fastrpc.c"
+    ],
+    "prerequisites": [
+      "e70140ba0d2b Get rid of 'remove_new' relic from platform driver struct",
+      "cdd30ebb1b9f module: Convert symbol namespace to string literal",
+      "37d56e0fb08e misc: fastrpc: Add support for multiple PD from one process",
+      "ff5e0c847042 misc: fastrpc: Rename tgid and pid to client_id",
+      "fc788c4068e0 misc: fastrpc: Add meaningful labels for exit paths",
+      "73cca2a7467b misc: fastrpc: Use of_reserved_mem_region_to_resource() for \"memory-region\"",
+      "d81c041ed5e4 misc: fastrpc: Remove kernel-side domain checks from capability ioctl",
+      "fb4679f62895 misc: fastrpc: Cleanup the domain names",
+      "698de37f78c7 misc: fastrpc: add support for gdsp remoteproc",
+      "1d94ce8996d7 misc: fastrpc: Add support for new DSP IOVA formatting",
+      "8314d2c28d33 misc: fastrpc: Update dma_bits for CDSP support on Kaanapali SoC",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
+      "ab99eaafb0c4 misc: fastrpc: Fix initial memory allocation for Audio PD memory pool"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-161600"
+    ],
+    "kev": false,
+    "upstream": "2d03acea61cb79ce97a2a3ea32f5f44695130b13",
+    "subject": "idpf: keep the mailbox up while tearing down vports on shutdown",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/idpf/idpf.h",
+      "drivers/net/ethernet/intel/idpf/idpf_lib.c",
+      "drivers/net/ethernet/intel/idpf/idpf_main.c",
+      "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c",
+      "drivers/net/ethernet/intel/idpf/idpf_virtchnl.h"
+    ],
+    "prerequisites": [
+      "cdd30ebb1b9f module: Convert symbol namespace to string literal",
+      "d0ea9ebac3e7 idpf: add more info during virtchnl transaction timeout/salt mismatch",
+      "deab38f8f011 idpf: use napi's irq affinity",
+      "c058c5f8b6e4 idpf: remove unreachable code from setting mailbox",
+      "9525a12d6b0b idpf: change the method for mailbox workqueue allocation",
+      "8d5e12c5921c idpf: add initial PTP support",
+      "c5d0607f424e idpf: move virtchnl structures to the header file",
+      "5cb8805d2366 idpf: negotiate PTP capabilities and get PTP clock",
+      "5a27503d3862 idpf: add mailbox access to read PTP clock time",
+      "d5dba8f7206d idpf: add PTP clock configuration",
+      "4901e83a94ef idpf: add Tx timestamp capabilities negotiation",
+      "1a49cf814fe1 idpf: add Tx timestamp flows",
+      "494565a74502 idpf: add support for Rx timestamping",
+      "bfc5cc8b5aec idpf: use reserved RDMA vectors from control plane",
+      "f4312e6bfa2a idpf: implement core RDMA auxiliary dev create, init, and destroy"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/intel/idpf/idpf.h: not compiled or included; drivers/net/ethernet/intel/idpf/idpf_lib.c: not compiled or included; drivers/net/ethernet/intel/idpf/idpf_main.c: not compiled or included; drivers/net/ethernet/intel/idpf/idpf_virtchnl.c: not compiled or included; drivers/net/ethernet/intel/idpf/idpf_virtchnl.h: not compiled or included"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157817"
+    ],
+    "kev": false,
+    "upstream": "19b83abcff62ebe2e32d8c1ff512ceabf7fafbe7",
+    "subject": "virtiofs: fix forget leak on submount unmount",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/fuse/inode.c"
+    ],
+    "prerequisites": [
+      "2b3933b1e0a0 fuse: enable dynamic configuration of fuse max pages limit (FUSE_MAX_MAX_PAGES)",
+      "24fe962c86f5 fuse: {io-uring} Handle SQEs - register commands",
+      "382133653061 fuse: {io-uring} Make hash-list req unique finding functions non-static",
+      "3393ff964e0f fuse: block request allocation until io-uring init is complete",
+      "0f6439f61a6e fuse: add kernel-enforced timeout option for requests",
+      "9b17cb59a7db fuse: add default_request_timeout and max_request_timeout sysctls",
+      "27992ef80770 fuse: Increase FUSE_NAME_MAX to PATH_MAX",
+      "0486b1832dc3 fuse: change 'unsigned' to 'unsigned int'",
+      "2396356a945b fuse: add more control over cache invalidation behaviour",
+      "4bd9f3fd87e2 fuse: no need for special dentry_operations for root dentry",
+      "05fb0e666495 new helper: set_default_d_op()",
+      "befd9a71d859 fuse: fix runtime warning on truncate_folio_batch_exceptionals()",
+      "542ede096e48 fuse: keep inode->i_blkbits constant",
+      "795699465022 fuse: reflect cached blocksize if blocksize was changed",
+      "bd24d2108e9c fuse: fix fuseblk i_blkbits for iomap partial writes"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157766"
+    ],
+    "kev": false,
+    "upstream": "f888858a9b6a1409ee56ee2fc5c9aaa7023f7755",
+    "subject": "KVM: arm64: nv: Fix AT emulation for TCR2_EL1",
+    "verdict": "needs-backport",
+    "files": [
+      "arch/arm64/kvm/at.c"
+    ],
+    "prerequisites": [
+      "a5c870d0939b KVM: arm64: Drop useless struct s2_mmu in __kvm_at_s1e2()",
+      "23e7a34c8397 KVM: arm64: Add AT fast-path support for S1PIE",
+      "4967b87a9ff7 KVM: arm64: Split S1 permission evaluation into direct and hierarchical parts",
+      "5e21b2978722 KVM: arm64: Disable hierarchical permissions when S1PIE is enabled",
+      "364c081029a6 KVM: arm64: Implement AT S1PIE support",
+      "0fcb4eea5345 KVM: arm64: Hide TCR2_EL1 from userspace when disabled for guests",
+      "a68cddbe47ef KVM: arm64: Hide S1PIE registers from userspace when disabled for guests",
+      "846c993df982 KVM: arm64: Add POE save/restore for AT emulation fast-path",
+      "8a9b304d7e22 KVM: arm64: Disable hierarchical permissions when POE is enabled",
+      "7cd5c2796cb0 KVM: arm64: Make PAN conditions part of the S1 walk context",
+      "e39ce7033c70 KVM: arm64: Handle stage-1 permission overlays",
+      "1c6801d565ec KVM: arm64: Handle WXN attribute",
+      "6fc3a49f2385 KVM: arm64: Fix S1/S2 combination when FWB==1 and S2 has Device memory type",
+      "7052e808c446 arm64/sysreg: Get rid of the TCR2_EL1x SysregFields",
+      "83d78bbfd2a4 arm64/sysreg: Rename POE_RXW to POE_RWX"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-157404"
     ],
     "kev": false,
@@ -5543,6 +6446,40 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-161608"
+    ],
+    "kev": false,
+    "upstream": "dd909128b1cd7866516c8e1874f849d2d441a0bb",
+    "subject": "fsverity: Hold inode lock while building the Merkle tree",
+    "verdict": "needs-backport",
+    "files": [
+      "Documentation/filesystems/fsverity.rst",
+      "fs/verity/enable.c",
+      "include/linux/fsverity.h"
+    ],
+    "prerequisites": [
+      "1e726223be5b Documentation: filesystems: update filename extensions",
+      "212df80e0106 Documentation: add a usecase for FS_IOC_READ_VERITY_METADATA",
+      "b309bf7c3e35 fsverity: Explicitly include <linux/export.h>",
+      "998646b3c112 fsverity: Switch from crypto_shash to SHA-2 library",
+      "2a7349add18e fsverity: add support for info in fs-specific part of inode",
+      "818c659ac164 fs: remove inode::i_verity_info",
+      "8a3d00dde63a fsverity: check IS_VERITY() in fsverity_cleanup_inode()",
+      "4bd70b53bd7d fsverity: Remove inode parameter from fsverity_hash_block()",
+      "0e6b7eae1fde fs: add FS_XFLAG_VERITY for fs-verity files",
+      "fa19d42cc791 fsverity: add tracepoints",
+      "70098d932714 fs,fsverity: clear out fsverity_info from common code",
+      "ac09a30900d8 fsverity: pass struct file to ->write_merkle_tree_block",
+      "821ddd25fbe8 fsverity: start consolidating pagecache code",
+      "f1a6cf44b344 fsverity: kick off hash readahead at data I/O submission time",
+      "47bc2ac9b63d fsverity: push out fsverity_info lookup"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-146244"
     ],
     "kev": false,
@@ -5571,6 +6508,407 @@
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-161616"
+    ],
+    "kev": false,
+    "upstream": "60d7b31ffca306d1f6b43daf09d83728a1553cff",
+    "subject": "kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/kprobes.c"
+    ],
+    "prerequisites": [
+      "ce7f27dcd7e7 kprobes: Cleanup the config comment",
+      "da93dd931baa kprobes: Cleanup collect_one_slot() and __disable_kprobe()",
+      "3fbff9888929 kprobes: Use struct_size() in __get_insn_slot()",
+      "a35fb2bcaead kprobes: Use guard for rcu_read_lock",
+      "bef8e6afaa51 kprobes: Remove remaining gotos",
+      "1751f872cc97 treewide: const qualify ctl_tables where applicable",
+      "7e74a7c00aef kprobes: Use RCU in all users of __module_text_address().",
+      "e1876fb015c3 kprobes: Add missing kerneldoc for __get_insn_slot",
+      "f76d1c41b609 kprobes: retry blocked optprobe in do_free_cleaned_kprobes",
+      "73c12f209462 kprobes: Use dedicated kthread for kprobe optimizer",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument",
+      "5bfa9f1a9dcb kprobes: Fix permanent hang when flushing the kprobe optimizer",
+      "0d4cbc5e83ba kprobes: use DEFINE_DEBUGFS_ATTRIBUTE for the enabled knob"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157740"
+    ],
+    "kev": false,
+    "upstream": "8bf94d7d39792299d68fe6ef82ccb005202fbea8",
+    "subject": "intel: Copy the exact length of XSk packets to skbs",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/i40e/i40e_xsk.c",
+      "drivers/net/ethernet/intel/igb/igb_xsk.c",
+      "drivers/net/ethernet/intel/igc/igc_main.c",
+      "drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c"
+    ],
+    "prerequisites": [
+      "ade6fded7957 igc: remove autoneg parameter from igc_mac_info",
+      "51205f841a49 xsk: make xsk_buff_add_frag() really add the frag via __xdp_buff_add_frag()",
+      "121c3c6bc661 igc: Remove unused igc_read/write_pci_cfg wrappers",
+      "c75889081366 igc: Remove unused igc_read/write_pcie_cap_reg",
+      "80f6ccf9f116 igb: Introduce XSK data structures and helpers",
+      "2c6196013f84 igb: Add AF_XDP zero-copy Rx support",
+      "f8e284a02afc igb: Add AF_XDP zero-copy Tx support",
+      "8b6237e1f4d4 igc: Fix passing 0 to ERR_PTR in igc_xdp_run_prog()",
+      "1a63399c13fe igc: Link IRQs to NAPI instances",
+      "b65969856d4f igc: Link queues to NAPI instances",
+      "9144e6f404da i40e: use generic unrolled_count() macro",
+      "e26ad10db84b igc: Switch to use hrtimer_setup()",
+      "f9b53bb13923 igc: Refactor empty frame insertion for launch time support",
+      "d7c3a7ff7502 igc: Add launch time support to XDP ZC",
+      "e6116fc60557 net: skb: free up one bit in tx_flags"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157795"
+    ],
+    "kev": false,
+    "upstream": "2bf5f1f400fa7dfd44ec1a0a6a966ce7c070960b",
+    "subject": "mptcp: don't resend data acked without MPTCP opts",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/options.c",
+      "net/mptcp/protocol.c",
+      "net/mptcp/protocol.h",
+      "net/mptcp/subflow.c"
+    ],
+    "prerequisites": [
+      "81df4fa94ee8 tcp: add a fast path in tcp_delack_timer()",
+      "5add80bfdc46 mptcp: implement mptcp_pm_connection_closed",
+      "46a3282b87b1 mptcp: use \"middlebox interference\" RST when no DSS",
+      "7d28f4fc868c mptcp: remove the redundant assignment of 'new_ctx->tcp_sock' in subflow_ulp_clone()",
+      "8008e77e0741 mptcp: move mptcp_pm_remove_addrs into pm_userspace",
+      "88d097316371 mptcp: drop free_list for deleting entries",
+      "f835bdae7167 net: remove init_dummy_netdev()",
+      "7aeab89b090f mptcp: pm: make three pm wrappers static",
+      "67dcf6592544 mptcp: pm: drop skb parameter of get_addr",
+      "d47b80758f4c mptcp: pm: add id parameter for get_addr",
+      "8556f4aecc9a mptcp: pm: reuse sending nlmsg code in get_addr",
+      "2c8971c04f74 mptcp: pm: drop skb parameter of set_flags",
+      "c7f25f7987c0 mptcp: pm: add local parameter for set_flags",
+      "c3349a22c200 mptcp: consolidate subflow cleanup",
+      "bc68b0efa1bf mptcp: move the whole rx path under msk socket lock protection"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157796"
+    ],
+    "kev": false,
+    "upstream": "95c616c962fb8c342eff12a4be56ae7ec4eb61c1",
+    "subject": "mptcp: stop resending data to a peer that fell back",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/mib.h",
+      "net/mptcp/options.c",
+      "net/mptcp/protocol.c",
+      "net/mptcp/protocol.h"
+    ],
+    "prerequisites": [
+      "81df4fa94ee8 tcp: add a fast path in tcp_delack_timer()",
+      "5add80bfdc46 mptcp: implement mptcp_pm_connection_closed",
+      "8008e77e0741 mptcp: move mptcp_pm_remove_addrs into pm_userspace",
+      "88d097316371 mptcp: drop free_list for deleting entries",
+      "f835bdae7167 net: remove init_dummy_netdev()",
+      "7aeab89b090f mptcp: pm: make three pm wrappers static",
+      "67dcf6592544 mptcp: pm: drop skb parameter of get_addr",
+      "d47b80758f4c mptcp: pm: add id parameter for get_addr",
+      "8556f4aecc9a mptcp: pm: reuse sending nlmsg code in get_addr",
+      "2c8971c04f74 mptcp: pm: drop skb parameter of set_flags",
+      "c7f25f7987c0 mptcp: pm: add local parameter for set_flags",
+      "bc68b0efa1bf mptcp: move the whole rx path under msk socket lock protection",
+      "6639498ed85f mptcp: cleanup mem accounting",
+      "51fe9cb9213e mptcp: dismiss __mptcp_rmem()",
+      "e0ca4057e0ec mptcp: micro-optimize __mptcp_move_skb()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157734"
+    ],
+    "kev": false,
+    "upstream": "2204ee09145af1f787c4182b1fc88cdc8693e007",
+    "subject": "kernfs: RCU free a new node that was already in the idr",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/kernfs/dir.c"
+    ],
+    "prerequisites": [
+      "5be1fa8abd7b Pass parent directory inode and expected name to ->d_revalidate()",
+      "9aab10a0249e kernfs: Don't re-lock kernfs_root::kernfs_rwsem in kernfs_fop_readdir().",
+      "633488947ef6 kernfs: Use RCU to access kernfs_node::parent.",
+      "741c10b096bc kernfs: Use RCU to access kernfs_node::name.",
+      "88d5baf69082 Change inode_operations.mkdir to return struct dentry *",
+      "cec59c440a05 kernfs: switch global kernfs_idr_lock to per-fs lock",
+      "93b27a845ec1 kernfs: switch global kernfs_rename_lock to per-fs lock",
+      "382b1e8f30f7 kernfs: fix memory leak of kernfs_iattrs in __kernfs_new_node",
+      "2b742094582d fs/kernfs: null-ptr deref in simple_xattrs_free()",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "5bd97f5c5f24 kernfs: adapt to rhashtable-based simple_xattrs with lazy allocation",
+      "507d8ce13f5b kernfs: Don't set_nlink for directories being removed",
+      "eea5d2bb34ba kernfs: Send IN_DELETE_SELF and IN_IGNORED",
+      "16de94a1b090 kernfs: Add missing documentation for kernfs_put_active's drop_supers argument"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157732"
+    ],
+    "kev": false,
+    "upstream": "3bbf289036b5960070e4d82d0a2685291df14e8a",
+    "subject": "fs/ntfs3: fix double ni_unlock() in ntfs_readdir()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs3/dir.c"
+    ],
+    "prerequisites": [
+      "8df35e16a92c fs/ntfs3: fix symlinks cannot be handled correctly",
+      "a846cd0d0a05 fs/ntfs3: Reformat code and update terminology",
+      "989e29450efa fs/ntfs3: improve readahead for bitmap initialization and large directory scans",
+      "dffc7f2f177b fs/ntfs3: allow readdir() to finish after directory mutations without rewinddir()",
+      "6aaa1d6337b5 ntfs3: add setlease file operation",
+      "f3b47720c2b1 ntfs3: remove legacy ntfs driver support",
+      "d62cf685d12e fs/ntfs3: hold ni_lock across readdir metadata walk",
+      "55106e501052 fs/ntfs3: widen inode/record number storage to u64",
+      "b6f7fab62645 fs/ntfs3: cosmetic fixes and improvements",
+      "71a25f259384 ntfs3: fix boundary check in ntfs_dir_count()",
+      "be310476e886 fs/ntfs3: Add basic support for alternative data streams",
+      "eff11b5a1eac fs/ntfs3: Fix OOB write if ret == buf_len in ntfs_utf16_to_nls()",
+      "fb058ccff579 fs/ntfs3: take ni_lock() once in ntfs_readdir()",
+      "7a5aa6c45072 ntfs3: release ni_lock before dir_emit in ntfs_readdir to fix deadlocks",
+      "4feafef66a0f ntfs3: add directory index tracepoints"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157779"
+    ],
+    "kev": false,
+    "upstream": "502c6cf900368d7bc394fc35706d4857c159d482",
+    "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
+    ],
+    "prerequisites": [
+      "98c0b0efcc11 drm/amdkfd: Accounting pdd vram_usage for svm",
+      "8544374c0f82 drm/amdkfd: Have kfd driver use same PASID values from graphic driver",
+      "cf6d949a409e drm/amdkfd: Add support for more per-process flag",
+      "eed6a6b22640 drm/amdkfd: Change svm_range_get_info return type",
+      "6531fd55f321 drm/amd: Do not include <linux/export.h> when unused",
+      "6156c101e5f0 drm/amdkfd: Replace kzalloc + copy_from_user with memdup_user",
+      "ff7644faf352 drm/amdkfd: Fix Unchecked Return Values",
+      "65cce2a172ff amdkfd: destroy kfd secondary contexts through fd close",
+      "26fc46d7942d amdkfd: process svm ioctl only on the primary kfd process",
+      "1707d5760c71 amdkfd: process USERPTR allocation only on the primary kfd process",
+      "4eb38fc0f1da amdkfd: find kfd_process by filep->private_data in kfd_mmap",
+      "e3491fa3f3c9 amdkfd: process debug trap ioctl only on a primary context",
+      "cc6b66d661fd amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS",
+      "c51bb53d5c68 drm/amdkfd: Add metadata ring buffer for compute",
+      "08b1eb621cc3 drm/amdgpu: Ignored various return code"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157777"
+    ],
+    "kev": false,
+    "upstream": "e8a4c8ce53b52a870b92f100adc1bdb20a4e8982",
+    "subject": "drm/amdkfd: reject KFD fd inherited across execve",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
+    ],
+    "prerequisites": [
+      "98c0b0efcc11 drm/amdkfd: Accounting pdd vram_usage for svm",
+      "8544374c0f82 drm/amdkfd: Have kfd driver use same PASID values from graphic driver",
+      "cf6d949a409e drm/amdkfd: Add support for more per-process flag",
+      "eed6a6b22640 drm/amdkfd: Change svm_range_get_info return type",
+      "6531fd55f321 drm/amd: Do not include <linux/export.h> when unused",
+      "6156c101e5f0 drm/amdkfd: Replace kzalloc + copy_from_user with memdup_user",
+      "ff7644faf352 drm/amdkfd: Fix Unchecked Return Values",
+      "65cce2a172ff amdkfd: destroy kfd secondary contexts through fd close",
+      "26fc46d7942d amdkfd: process svm ioctl only on the primary kfd process",
+      "1707d5760c71 amdkfd: process USERPTR allocation only on the primary kfd process",
+      "4eb38fc0f1da amdkfd: find kfd_process by filep->private_data in kfd_mmap",
+      "e3491fa3f3c9 amdkfd: process debug trap ioctl only on a primary context",
+      "cc6b66d661fd amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS",
+      "c51bb53d5c68 drm/amdkfd: Add metadata ring buffer for compute",
+      "08b1eb621cc3 drm/amdgpu: Ignored various return code"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157782"
+    ],
+    "kev": false,
+    "upstream": "5b788a0410e599a54d4b0a85bbb88be68a072fa6",
+    "subject": "drm/amd/display: Bound the DMCUB tracebuffer debugfs by its window",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c"
+    ],
+    "prerequisites": [
+      "e9fda5102120 drm/amd/display: Removed unused assignments and variables",
+      "5a498172c8d0 drm/amd/display: Make DMCUB tracebuffer debugfs chronological",
+      "1b0cbcf88854 drm/amd/display: Fix uninitialized variables in amdgpu_dm_debugfs",
+      "b64f2f3e870d drm/amd/display: Fix NULL pointer dereference in dmub_tracebuffer_show",
+      "9a45ad15a1e2 drm/amd/display: Adjust dm to use supported interfaces for setting multiple crc windows",
+      "7594874227e1 drm/amd/display: add CEC notifier to amdgpu driver",
+      "2efe08a1a98b drm/amd/display: Add missing SPDX license identifier",
+      "640cd296f587 drm/amd/display: Add Replay residency in debugfs",
+      "e3ea56e995a4 drm/amd/display: Don't try to enable/disable HPD when unavailable",
+      "e29172987309 drm/amd: Convert DRM_*() to drm_*()",
+      "d5db4f88e0db drm/amd/display: Add IPS residency info to debugfs",
+      "bb4099c7d900 drm/amd/display: Fix IGT link training failure on Replay panel",
+      "e121ccca8a4a drm/amd/display: Fix IGT ILR link training failure on Replay panel",
+      "1a77ecec8b35 drm/amd/display: Add CRC 32-bit mode support for DCN3.6+",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c: not compiled or included"
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157711"
+    ],
+    "kev": false,
+    "upstream": "8495ec1e29dd8588ba17a74bc37b1b683b1005f3",
+    "subject": "bnxt_en: Restart queues without unused AGG rings",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/broadcom/bnxt/bnxt.c"
+    ],
+    "prerequisites": [
+      "419365227496 bnxt: Add support for persistent NAPI config",
+      "9e2ffec543b0 eth: Fix typo 'accelaration'. 'exprienced' and 'rewritting'",
+      "61bf0009a765 dim: pass dim_sample to net_dim() by reference",
+      "6c0828d00f07 bnxt_en: replace PTP spinlock with seqlock",
+      "fcf42409c6e1 bnxt_en: use irq_update_affinity_hint()",
+      "53371c5c218f bnxt_en: Add support for RoCE sriov configuration",
+      "24d694aec139 bnxt_en: Allocate backing store memory for FW trace logs",
+      "84fcd9449fd7 bnxt_en: Manage the FW trace context memory",
+      "de999362ad33 bnxt_en: Do not free FW log context memory",
+      "23a18b91b609 bnxt_en: Add functions to copy host context memory",
+      "bf1782d70ddd bnxt_en: refactor bnxt_alloc_rx_rings() to call bnxt_alloc_rx_agg_bmap()",
+      "fab4b4d2c903 bnxt_en: Fix potential crash when dumping FW log coredump",
+      "b1b66ae094cd bnxt_en: Use FW defined resource limits for RoCE",
+      "fac5472fc845 bnxt_en: Do not allow ethtool -m on an untrusted VF",
+      "b45a850585ca bnxt_en: Skip MAC loopback selftest if it is unsupported by FW"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157707"
+    ],
+    "kev": false,
+    "upstream": "484e57d2728ce26614e362891e2567e84245eab3",
+    "subject": "tcp: fix divide by zero in tcp_rcvbuf_grow()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/tcp_input.c"
+    ],
+    "prerequisites": [
+      "dbd5e2e79ed8 net: tcp: Add noinline_for_tracing annotation for tcp_drop_reason()",
+      "ea98b61bddf4 tcp: add drop_reason support to tcp_disordered_ack()",
+      "124c4c32e9f3 tcp: add TCP_RFC7323_PAWS_ACK drop reason",
+      "d16b34479064 tcp: add LINUX_MIB_PAWS_OLD_ACK SNMP counter",
+      "d876ec8d3ed3 tcp: do not export tcp_parse_mss_option() and tcp_mtup_init()",
+      "be258f654a6e tcp: rename inet_csk_{delete|reset}_keepalive_timer()",
+      "0fed463777b8 tcp: remove tcp_reset_xmit_timer() @max_when argument",
+      "7baa030155e8 tcp: add a @pace_delay parameter to tcp_reset_xmit_timer()",
+      "48b69b4c7e5d tcp: use tcp_reset_xmit_timer()",
+      "54a378f43425 tcp: add the ability to control max RTO",
+      "8e677a466145 trace: tcp: Add tracepoint for tcp_cwnd_reduction()",
+      "fd93eaffb3f9 bpf: Prevent unsafe access to the sock fields in the BPF timestamping callback",
+      "3ba075278c11 tcp: be less liberal in TSEcr received while in SYN_RECV state",
+      "e34100c2ecbb tcp: add a drop_reason pointer to tcp_check_req()",
+      "da610e18313b tcp: create FLAG_TS_PROGRESS"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-157704"
+    ],
+    "kev": false,
+    "upstream": "ddb375d2ea5fd9f4bc5ebc998a4b1372354bc8e6",
+    "subject": "drm/xe/guc: Restore TDR timeout when resubmitting jobs after GT reset",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/xe/xe_guc_submit.c"
+    ],
+    "prerequisites": [
+      "d28af0b6b958 drm/xe/guc_submit: add missing locking in wedged_fini",
+      "861108666cc0 drm/xe: fix UAF around queue destruction",
+      "8ec5a4e5ce97 drm/xe: Resume TDR after GT reset",
+      "f040327238b1 drm/xe/guc_submit: fix xa_store() error checking",
+      "8bfc496327ce drm/xe/guc: Extract GuC error capture lists",
+      "ecb633646391 drm/xe/guc: Plumb GuC-capture into dev coredump",
+      "ea2f6a77d0c4 drm/xe: Don't free job in TDR",
+      "31a5dce0a37c drm/xe/guc: Update handling of xe_force_wake_get return",
+      "c8b0acd6d874 drm/xe: Don't restart parallel queues multiple times on GT reset",
+      "059c2a79b0b2 drm/xe: Take ref to job's fence in arm",
+      "35d25a4a0012 drm/xe: Don't short circuit TDR on jobs not started",
+      "83db047d9425 drm/xe: Stop accumulating LRC timestamp on job_free",
+      "94b585401b06 drm/xe/guc: Drop redundant logs about invalid G2H length",
+      "6b5f15445c8d drm/xe/guc: Don't read data from G2H prior to length check",
+      "44e21ea6dcd5 drm/xe/guc: Don't treat GuC generic CAT error as protocol error"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/xe/xe_guc_submit.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5992,6 +7330,96 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-157716"
+    ],
+    "kev": false,
+    "upstream": "7c7f57e5376f3dd412582a16bd5354a57092b54c",
+    "subject": "tun: clamp zero-copy copylen to remaining payload length",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/tun.c"
+    ],
+    "prerequisites": [
+      "598d2982b111 net: tun: bump the link speed from 10Mbps to 10Gbps",
+      "399e0827642f driver/net/tun: Added features for USO.",
+      "66c0e13ad236 drivers: net: turn on XDP features",
+      "438b406055cd tun: flag the device as supporting FMODE_NOWAIT",
+      "de4f5fed3f23 iov_iter: add iter_iovec() helper",
+      "ce7c7fef1473 net: tun: change tun_alloc_skb() to allow bigger paged allocations",
+      "6231e47b6fad tun: avoid high-order page allocation for packet header",
+      "b2f8323364ab tun: add __exit annotations to module exit func tun_cleanup()",
+      "3f3ebe536208 net/tun: use reciprocal_scale",
+      "45a96c407eb1 tun: Implement ethtool's get_channels() callback",
+      "4d2bb0bfe874 xdp: rely on skb pointer reference in do_xdp_generic and netif_receive_generic_xdp",
+      "46f480ec1458 net: tuntap: Leverage core stats allocator",
+      "4166204d7ec2 net: tap: Remove generic .ndo_get_stats64",
+      "490a79faf95e net: introduce include/net/rps.h",
+      "7ab4f16f9e24 net: extend ubuf_info callback to ops structure"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157715"
+    ],
+    "kev": false,
+    "upstream": "c4d02c5edb1218ccb97c886b0ba2034689c677dc",
+    "subject": "net: bgmac: fix RX frame length check",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/broadcom/bgmac.c"
+    ],
+    "prerequisites": [
+      "d6499f0b7c7c net: bgmac: Return PTR_ERR() for fixed_phy_register()",
+      "39535d7ff6c1 net: fill in MODULE_DESCRIPTION()s for Broadcom bgmac",
+      "fda960354eac net: broadcom: use ethtool string helpers",
+      "d23b4af5df39 net: phy: fixed_phy: remove irq argument from fixed_phy_register",
+      "77dac783f113 net: bgmac: rate limit RX error messages"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/net/ethernet/broadcom/bgmac.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157714"
+    ],
+    "kev": false,
+    "upstream": "8781069abd894082f13ec5e17aafd776347b52f2",
+    "subject": "net/sched: protect indev name lookup with RCU",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/pkt_cls.h",
+      "net/core/dev.c",
+      "net/sched/cls_flower.c"
+    ],
+    "prerequisites": [
+      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
+      "02a68a47eade net: devlink: track netdev with devlink_port assigned",
+      "bd039b5ea2a9 net/core: Allow live renaming when an interface is up",
+      "3e52fba03a20 net: introduce a helper to move notifier block to different namespace",
+      "6af645a5b2da net: net_{enable|disable}_timestamp() optimizations",
+      "1462160c7455 net: adopt try_cmpxchg() in napi_schedule_prep() and napi_complete_done()",
+      "4ffa1d1c6842 net: adopt try_cmpxchg() in napi_{enable|disable}()",
+      "fd896e38e5df net: fix napi_disable() logic error",
+      "d93607082e98 net: add netdev_sw_irq_coalesce_default_on()",
+      "9f3101dca3a7 net/sched: avoid indirect classify functions on retpoline kernels",
+      "9054b41c4e1b net: Fix documentation for unregister_netdevice_notifier_net",
+      "9d03ebc71a02 bpf: Rename bpf_{prog,map}_is_dev_bound to is_offloaded",
+      "2b3486bc2d23 bpf: Introduce device-bound XDP programs",
+      "3176eb82681e net: avoid irqsave in skb_defer_free_flush",
+      "9eefedd58ae1 net: add gso_ipv4_max_size and gro_ipv4_max_size per device"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-156733"
     ],
     "kev": false,
@@ -6017,6 +7445,137 @@
       "d5e234ff08a4 xhci: Add ZHAOXIN xHCI host U1/U2 feature support",
       "fb2ce17874cf usb: host: xhci: Do not re-initialize the XHCI HC if being removed",
       "1e4c574225cc USB: Remove remnants of Wireless USB and UWB"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157797"
+    ],
+    "kev": false,
+    "upstream": "a153469511b7cfba829ba6bd3e3b20e1a2b02cf4",
+    "subject": "mptcp: do not fallback while old data is in flight",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/options.c",
+      "net/mptcp/protocol.c",
+      "net/mptcp/protocol.h"
+    ],
+    "prerequisites": [
+      "a5ef058dc4d9 net: introduce and use custom sockopt socket flag",
+      "00df24f19179 mptcp: use msk instead of mptcp_sk",
+      "80638684e840 mptcp: get sk from msk directly",
+      "1e777f39b4d7 mptcp: add MSG_FASTOPEN sendmsg flag support",
+      "fe33d3862677 mptcp: track accurately the incoming MPC suboption type",
+      "b3ea6b272d79 mptcp: consolidate initial ack seq generation",
+      "dfc8d0603033 mptcp: implement delayed seq generation for passive fastopen",
+      "36b122baf6a8 mptcp: add subflow_v(4,6)_send_synack()",
+      "f8c9dfbd875b mptcp: add pm listener events",
+      "109cdeb8dfa3 mptcp: use msk_owned_by_me helper",
+      "a963853fd465 mptcp: use net instead of sock_net",
+      "3c976f4c9923 mptcp: use local variable ssk in write_options",
+      "294de9090938 mptcp: rename 'sk' to 'ssk' in mptcp_token_new_connect()",
+      "c558246ee73e mptcp: add statistics for mptcp socket in use",
+      "fe33311c3e37 net: no longer support SOCK_REFCNT_DEBUG feature"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161611"
+    ],
+    "kev": false,
+    "upstream": "3b82a2c423180456a2b0c18510d00a63caebdc75",
+    "subject": "Drivers: hv: vmbus: copy dynamic IDs before dropping the lock",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/hv/vmbus_drv.c",
+      "include/linux/hyperv.h"
+    ],
+    "prerequisites": [
+      "e5dfd093eca0 clocksource/drivers/hyper-v: Include asm/hyperv-tlfs.h not asm/mshyperv.h",
+      "6c0eb5ba3500 ACPI: make remove callback of ACPI driver void",
+      "fce444fa37be hv: fix comment typo in vmbus_channel/low_latency",
+      "8536290f0011 Drivers: hv: Enable vmbus driver for nested root partition",
+      "96ec2939620c Drivers: hv: Make remove callback of hyperv driver void returned",
+      "8afdae83e318 drivers: hv: move device_to_hv_device to use container_of_const()",
+      "2a81ada32f0e driver core: make struct bus_type.uevent() take a const *",
+      "75cff725d956 driver core: bus: mark the struct bus_type for sysfs callbacks as constant",
+      "812b0597fb40 x86/hyperv: Change vTOM handling to use standard coco mechanisms",
+      "525f23fe58b5 hv: simplify sysctl registration",
+      "9c8434238041 Drivers: hv: vmbus: Convert acpi_device to more generic platform_device",
+      "f83705a51275 Driver: VMBus: Add Devicetree support",
+      "6ad0f2f91ad1 Drivers: hv: vmbus: Remove unused extern declaration vmbus_ontimer()",
+      "8387ce06d70b x86/hyperv: Set Virtual Trust Level in VMBus init message",
+      "bb9b0e46b84c hv: hyperv.h: Replace one-element array with flexible-array member"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## drivers/hv/vmbus_drv.c\ndrivers/hv/vmbus_drv.c:741:13: error: too few arguments to function \u2018hv_vmbus_dynid_match\u2019; expected 3, have 2"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157699"
+    ],
+    "kev": false,
+    "upstream": "603d50c9660e3a1ea29c97183c4ea48e1582ac73",
+    "subject": "i2c: imx: unmap the DMA buffer when a transfer is terminated",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/i2c/busses/i2c-imx.c"
+    ],
+    "prerequisites": [
+      "8502bee55842 i2c: imx: use devm_platform_get_and_ioremap_resource()",
+      "7da13023655d i2c: imx: Simplify using devm_clk_get_enabled()",
+      "e190a0c389e6 i2c: Convert to platform remove callback returning void",
+      "f5d5bc5fda5c i2c: imx: Clean up a call to request_irq()",
+      "59738ab26644 I2C: Explicitly include correct DT includes",
+      "c8930ed07395 i2c: Make return value check more accurate and explicit for devm_pinctrl_get()",
+      "db63eacdf61d i2c: imx: Make SDA actually optional for bus recovering",
+      "c0fcc4d9fc07 i2c: imx: move to generic GPIO recovery",
+      "2d30c638f984 i2c: imx: Switch to RUNTIME_PM_OPS()",
+      "c9e8f5a553d0 i2c: imx: Convert comma to semicolon",
+      "32a0a94aa09e i2c: Switch back to struct platform_driver::remove()",
+      "6692694aca86 i2c: imx: do not poll for bus busy in single master mode",
+      "5f5c2d4579ca i2c: imx: prevent rescheduling in non dma mode",
+      "311499ee56bf i2c: imx: add support for S32G2/S32G3 SoCs",
+      "768776dd4efc i2c: imx: fix missing stop condition in single-master mode"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157799"
+    ],
+    "kev": false,
+    "upstream": "7655122a008a496b160de6d422919bfc0dfe5295",
+    "subject": "mptcp: drop non-MP_JOIN cookie ACKs on PM listeners",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/subflow.c"
+    ],
+    "prerequisites": [
+      "d1e96cc4fbe0 mptcp: fix tracking issue in mptcp_subflow_create_socket()",
+      "b3ea6b272d79 mptcp: consolidate initial ack seq generation",
+      "dfc8d0603033 mptcp: implement delayed seq generation for passive fastopen",
+      "36b122baf6a8 mptcp: add subflow_v(4,6)_send_synack()",
+      "40e0b0908142 net/sock: Introduce trace_sk_data_ready()",
+      "7a486c443c89 mptcp: drop unneeded argument",
+      "e3d9387f0026 security, lsm: Introduce security_mptcp_add_subflow()",
+      "6f06b4d4d1cc mptcp: add subflow unique id",
+      "b8dc6d6ce931 mptcp: fix rcv buffer auto-tuning",
+      "bd5af65465c1 mptcp: Do not include crypto/algapi.h",
+      "f1f26512a9bf mptcp: use plain bool instead of custom binary enum",
+      "5684ab1a0eff mptcp: give rcvlowat some love",
+      "a1ab24e5fc4a mptcp: consolidate sockopt synchronization",
+      "8005184fd1ca mptcp: refactor sndbuf auto-tuning",
+      "e57a34478586 ipv6: drop feature RTAX_FEATURE_ALLFRAG"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -12383,6 +13942,39 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-157698"
+    ],
+    "kev": false,
+    "upstream": "18e03721933c3193d7ac450976ca0e5e560b224f",
+    "subject": "netfilter: disable br_netfilter in user namespaces",
+    "verdict": "needs-backport",
+    "files": [
+      "Documentation/networking/bridge.rst",
+      "net/bridge/br_netfilter_hooks.c"
+    ],
+    "prerequisites": [
+      "aee2770d199a docs: networking: Fix bridge documentation URL",
+      "46abd17302ba bridge: use skb_ip_totlen in br netfilter",
+      "385a5dc9e578 netfilter: Update to register_net_sysctl_sz",
+      "cf8b7c1a5be7 netfilter: bridge: convert br_netfilter to NF_DROP_REASON",
+      "ee6f05dcd672 br_netfilter: use single forward hook for ip and arp",
+      "e8a4195d843f docs: bridge: update doc format to rst",
+      "bcc1f84e4d34 docs: bridge: Add kAPI/uAPI fields",
+      "567d2608209f docs: bridge: add STP doc",
+      "041a6ac4bf79 docs: bridge: add VLAN doc",
+      "75ceac88efb8 docs: bridge: add multicast doc",
+      "3c37f17d6ca9 docs: bridge: add switchdev doc",
+      "1b1a4c7e82ae docs: bridge: add netfilter doc",
+      "d2afc2cd7f1f docs: bridge: add other features",
+      "27103dddc2da Documentation: update mailing list addresses",
+      "ec20b2830093 ipv4: Set scope explicitly in ip_route_output()."
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-138841"
     ],
     "kev": false,
@@ -13198,6 +14790,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-157822"
+    ],
+    "kev": false,
+    "upstream": "56abe5c17b4d7e3bdc83b9671549f407a7113ceb",
+    "subject": "Bluetooth: hci_conn: Refuse new connections once HCI_UP is cleared",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/hci_conn.c"
+    ],
+    "prerequisites": [
+      "d11ab690c300 Bluetooth: hci_conn: use HCI dst_type values also for BIS",
+      "37224a290853 Bluetooth: Use kzalloc instead of kmalloc/memset",
+      "3958e87783e7 Bluetooth: Use kzalloc instead of kmalloc/memset",
+      "5cd39700de9b Bluetooth: Make sure LE create conn cancel is sent when timeout",
+      "0fe8c8d07134 Bluetooth: Split bt_iso_qos into dedicated structures",
+      "9e3c2ea67a4c Bluetooth: hci_conn: remove extra line in hci_le_big_create_sync",
+      "06149746e720 Bluetooth: hci_conn: Add support for linking multiple hcon",
+      "c09b80be6ffc Bluetooth: hci_conn: Fix not waiting for HCI_EVT_LE_CIS_ESTABLISHED",
+      "ca1fd42e7dbf Bluetooth: Fix potential double free caused by hci_conn_unlink",
+      "2910431ab0e5 Bluetooth: Refcnt drop must be placed last in hci_conn_unlink",
+      "a2ac591cb4d8 Bluetooth: Fix UAF in hci_conn_hash_flush again",
+      "a2904d282553 Bluetooth: Unlink CISes when LE disconnects in hci_conn_del",
+      "31c5f9164949 Bluetooth: ISO: consider right CIS when removing CIG at cleanup",
+      "e6a7a46b8636 Bluetooth: ISO: Fix CIG auto-allocation to select configurable CIG",
+      "14f0dceca60b Bluetooth: ISO: Rework sync_interval to be sync_factor"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-143784"
     ],
     "kev": false,
@@ -13418,6 +15042,74 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-157820"
+    ],
+    "kev": false,
+    "upstream": "28b1f55cba430c0a73e57bcff71cf1dabd511332",
+    "subject": "misc: fastrpc: fix context leak and hang on signal-interrupted invoke",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/misc/fastrpc.c"
+    ],
+    "prerequisites": [
+      "265751a513ad fastrpc: Assert held reservation lock for dma-buf mmapping",
+      "1959ab9edccd misc: fastrpc: Rename audio protection domain to root",
+      "1ce91d45ba77 misc: fastrpc: Add reserved mem support",
+      "6f18c7e84534 misc: fastrpc: Add fastrpc_remote_heap_alloc",
+      "334f1a1cbe03 misc: fastrpc: Use fastrpc_map_put in fastrpc_map_create on fail",
+      "0871561055e6 misc: fastrpc: Add support for audiopd",
+      "76e8e4ace1ed misc: fastrpc: Safekeep mmaps on interrupted invoke",
+      "532ad70c6d44 misc: fastrpc: Add mmap request assigning for static PD pool",
+      "5023adc364df misc: fastrpc: fix error code in fastrpc_req_mmap()",
+      "aaca766c77fc misc: fastrpc: Pass bitfield into qcom_scm_assign_mem",
+      "3bf90eca76c9 firmware: qcom_scm: Move qcom_scm.h to include/linux/firmware/qcom/",
+      "968a26a07f75 firmware: qcom_scm: Use fixed width src vm bitmap",
+      "a6e766dea0a2 misc: fastrpc: Pass proper scm arguments for secure map request",
+      "3c7d0079a183 misc: fastrpc: Reassign memory ownership only for remote heap",
+      "d9c58aeb4081 misc: Explicitly include correct DT includes"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/misc/fastrpc.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157821"
+    ],
+    "kev": false,
+    "upstream": "3679721130657e2efd060b459e939cb070c375d3",
+    "subject": "misc: fastrpc: fix init ordering race in rpmsg probe",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/misc/fastrpc.c"
+    ],
+    "prerequisites": [
+      "265751a513ad fastrpc: Assert held reservation lock for dma-buf mmapping",
+      "1959ab9edccd misc: fastrpc: Rename audio protection domain to root",
+      "1ce91d45ba77 misc: fastrpc: Add reserved mem support",
+      "6f18c7e84534 misc: fastrpc: Add fastrpc_remote_heap_alloc",
+      "334f1a1cbe03 misc: fastrpc: Use fastrpc_map_put in fastrpc_map_create on fail",
+      "0871561055e6 misc: fastrpc: Add support for audiopd",
+      "76e8e4ace1ed misc: fastrpc: Safekeep mmaps on interrupted invoke",
+      "532ad70c6d44 misc: fastrpc: Add mmap request assigning for static PD pool",
+      "5023adc364df misc: fastrpc: fix error code in fastrpc_req_mmap()",
+      "aaca766c77fc misc: fastrpc: Pass bitfield into qcom_scm_assign_mem",
+      "3bf90eca76c9 firmware: qcom_scm: Move qcom_scm.h to include/linux/firmware/qcom/",
+      "968a26a07f75 firmware: qcom_scm: Use fixed width src vm bitmap",
+      "a6e766dea0a2 misc: fastrpc: Pass proper scm arguments for secure map request",
+      "3c7d0079a183 misc: fastrpc: Reassign memory ownership only for remote heap",
+      "d9c58aeb4081 misc: Explicitly include correct DT includes"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/misc/fastrpc.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-157428"
     ],
     "kev": false,
@@ -13539,6 +15231,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-157817"
+    ],
+    "kev": false,
+    "upstream": "19b83abcff62ebe2e32d8c1ff512ceabf7fafbe7",
+    "subject": "virtiofs: fix forget leak on submount unmount",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/fuse/inode.c"
+    ],
+    "prerequisites": [
+      "facd61053cff fuse: fixes after adapting to new posix acl api",
+      "8ed7cb3f279f fuse: optional supplementary group in create requests",
+      "ceb2d5e92f49 fuse: convert to ctime accessor functions",
+      "e78662e818f9 fuse: add a new fuse init flag to relax restrictions in no cache mode",
+      "d3045530bdd2 fuse: implement statx",
+      "972f4c46d0a1 fuse: cache btime",
+      "3c0d5df2d03d fuse: convert to new timestamp accessors",
+      "41d1ddd2717c exportfs: define FILEID_INO64_GEN* file handle types",
+      "c55e0a55b165 fuse: Rename DIRECT_IO_RELAX to DIRECT_IO_ALLOW_MMAP",
+      "7dc4e97a4f9a fuse: introduce FUSE_PASSTHROUGH capability",
+      "44350256ab94 fuse: implement ioctls to manage backing files",
+      "253e52437119 fuse: use FUSE_ROOT_ID in fuse_get_root_inode()",
+      "5a4d888e9f9b fuse: __kuid_val/__kgid_val helpers in fuse_fill_attr_from_inode()",
+      "e022f6a1c711 fuse: add support for explicit export disabling",
+      "9e7f5296f475 fuse: Use the high bit of request ID for indicating resend requests"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-146267"
     ],
     "kev": false,
@@ -13643,6 +15367,40 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-161608"
+    ],
+    "kev": false,
+    "upstream": "dd909128b1cd7866516c8e1874f849d2d441a0bb",
+    "subject": "fsverity: Hold inode lock while building the Merkle tree",
+    "verdict": "needs-backport",
+    "files": [
+      "Documentation/filesystems/fsverity.rst",
+      "fs/verity/enable.c",
+      "include/linux/fsverity.h"
+    ],
+    "prerequisites": [
+      "a6528a960b78 fsverity: optimize fsverity_file_open() on non-verity files",
+      "01d90c07a592 fsverity: optimize fsverity_prepare_setattr() on non-verity files",
+      "9642946c6c85 fsverity: optimize fsverity_cleanup_inode() on non-verity files",
+      "72ea15f0ddd2 fsverity: pass pos and size to ->write_merkle_tree_block",
+      "86f66569baca fsverity: remove debug messages and CONFIG_FS_VERITY_DEBUG",
+      "55eed69cc8fd fsverity: use EFBIG for file too large to enable verity",
+      "f45555bf23cf fsverity: replace fsverity_hash_page() with fsverity_hash_block()",
+      "5306892a50bf fsverity: support verification with tree block size < PAGE_SIZE",
+      "56124d6c87fd fsverity: support enabling with tree block size < PAGE_SIZE",
+      "db85d14dc5c5 ext4: allow verity with fs block size < PAGE_SIZE",
+      "245edf445c34 fsverity.rst: update git repo URL for fsverity-utils",
+      "5d0f0e57ed90 fsverity: support verifying data from large folios",
+      "8eb8af4b3df5 fsverity: use WARN_ON_ONCE instead of WARN_ON",
+      "39049b69ec9f fsverity: explicitly check for buffer overflow in build_merkle_tree()",
+      "04839139213c fsverity: reject FS_IOC_ENABLE_VERITY on mode 3 fds"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-146317"
     ],
     "kev": false,
@@ -13698,6 +15456,469 @@
       "ce7f27dcd7e7 kprobes: Cleanup the config comment",
       "da93dd931baa kprobes: Cleanup collect_one_slot() and __disable_kprobe()",
       "3fbff9888929 kprobes: Use struct_size() in __get_insn_slot()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161616"
+    ],
+    "kev": false,
+    "upstream": "60d7b31ffca306d1f6b43daf09d83728a1553cff",
+    "subject": "kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/kprobes.c"
+    ],
+    "prerequisites": [
+      "cb16330d1274 fprobe: Pass return address to the handlers",
+      "e1164787f22b kprobes: Remove unnecessary \u2018NULL\u2019 values from correct_ret_addr",
+      "ed9492dfef87 kernel: kprobes: Remove unnecessary \u20180\u2019 values",
+      "8865aea0471c kernel: kprobes: Use struct_size()",
+      "4bbd93455659 kprobes: kretprobe scalability improvement",
+      "9efd24ec5599 kprobes: Remove unnecessary initial values of variables",
+      "f884cd38625c kprobes: Remove the now superfluous sentinel elements from ctl_table array",
+      "12af2b83d0b1 mm: introduce execmem_alloc() and execmem_free()",
+      "7582b7be16d0 kprobes: remove dependency on CONFIG_MODULES",
+      "1a7d0890dd4a kprobe/ftrace: bail out if ftrace was killed",
+      "4b377b4868ef kprobe/ftrace: fix build error due to bad function definition",
+      "78eb4ea25cd5 sysctl: treewide: constify the ctl_table argument of proc_handlers",
+      "ce7f27dcd7e7 kprobes: Cleanup the config comment",
+      "da93dd931baa kprobes: Cleanup collect_one_slot() and __disable_kprobe()",
+      "3fbff9888929 kprobes: Use struct_size() in __get_insn_slot()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157740"
+    ],
+    "kev": false,
+    "upstream": "8bf94d7d39792299d68fe6ef82ccb005202fbea8",
+    "subject": "intel: Copy the exact length of XSk packets to skbs",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/intel/i40e/i40e_xsk.c",
+      "drivers/net/ethernet/intel/igb/igb_xsk.c",
+      "drivers/net/ethernet/intel/igc/igc_main.c",
+      "drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c"
+    ],
+    "prerequisites": [
+      "068c38ad88cc net: Remove the obsolte u64_stats_fetch_*_irq() users (drivers).",
+      "c3c14ecfe04a igc: Remove redundant pci_enable_pcie_error_reporting()",
+      "66c0e13ad236 drivers: net: turn on XDP features",
+      "522d15ea831f net/sched: taprio: only pass gate mask per TXQ for igc, stmmac, tsnep, am65_cpsw",
+      "2f530df76c8c net/sched: taprio: give higher priority to higher TCs in software dequeue mode",
+      "92a0dcb8427d igc: offload queue max SDU from tc-taprio",
+      "6cc1b2fd736d igc: Clean up and optimize watchdog task",
+      "1530522f101f igc: Remove unnecessary aer.h include",
+      "73b7123de0cf igc: Add igc_xdp_buff wrapper for xdp_buff in driver",
+      "8416814fffa9 igc: Add XDP hints kfuncs for RX hash",
+      "d677266755c6 igc: Add XDP hints kfuncs for RX timestamp",
+      "2d800bc500fb net/sched: taprio: replace tc_taprio_qopt_offload :: enable with a \"cmd\" enum",
+      "ce58c7cc8b99 igc: Check if hardware TX timestamping is enabled earlier",
+      "afa141583d82 igc: Retrieve TX timestamp during interrupt handling",
+      "b028813ac973 i40e, xsk: fix comment typo"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157795"
+    ],
+    "kev": false,
+    "upstream": "2bf5f1f400fa7dfd44ec1a0a6a966ce7c070960b",
+    "subject": "mptcp: don't resend data acked without MPTCP opts",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/options.c",
+      "net/mptcp/protocol.c",
+      "net/mptcp/protocol.h",
+      "net/mptcp/subflow.c"
+    ],
+    "prerequisites": [
+      "a5ef058dc4d9 net: introduce and use custom sockopt socket flag",
+      "d1e96cc4fbe0 mptcp: fix tracking issue in mptcp_subflow_create_socket()",
+      "00df24f19179 mptcp: use msk instead of mptcp_sk",
+      "80638684e840 mptcp: get sk from msk directly",
+      "1e777f39b4d7 mptcp: add MSG_FASTOPEN sendmsg flag support",
+      "fe33d3862677 mptcp: track accurately the incoming MPC suboption type",
+      "b3ea6b272d79 mptcp: consolidate initial ack seq generation",
+      "dfc8d0603033 mptcp: implement delayed seq generation for passive fastopen",
+      "36b122baf6a8 mptcp: add subflow_v(4,6)_send_synack()",
+      "f8c9dfbd875b mptcp: add pm listener events",
+      "109cdeb8dfa3 mptcp: use msk_owned_by_me helper",
+      "a963853fd465 mptcp: use net instead of sock_net",
+      "3c976f4c9923 mptcp: use local variable ssk in write_options",
+      "294de9090938 mptcp: rename 'sk' to 'ssk' in mptcp_token_new_connect()",
+      "c558246ee73e mptcp: add statistics for mptcp socket in use"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157798"
+    ],
+    "kev": false,
+    "upstream": "7ec9d7df2f8c3a027e4f2733007f796b31eec7ee",
+    "subject": "mptcp: start close timeout on initial sf shutdown",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/protocol.c"
+    ],
+    "prerequisites": [
+      "a5ef058dc4d9 net: introduce and use custom sockopt socket flag",
+      "00df24f19179 mptcp: use msk instead of mptcp_sk",
+      "80638684e840 mptcp: get sk from msk directly",
+      "1e777f39b4d7 mptcp: add MSG_FASTOPEN sendmsg flag support",
+      "b3ea6b272d79 mptcp: consolidate initial ack seq generation",
+      "dfc8d0603033 mptcp: implement delayed seq generation for passive fastopen",
+      "36b122baf6a8 mptcp: add subflow_v(4,6)_send_synack()",
+      "f8c9dfbd875b mptcp: add pm listener events",
+      "109cdeb8dfa3 mptcp: use msk_owned_by_me helper",
+      "a963853fd465 mptcp: use net instead of sock_net",
+      "c558246ee73e mptcp: add statistics for mptcp socket in use",
+      "fe33311c3e37 net: no longer support SOCK_REFCNT_DEBUG feature",
+      "403a40f2304d mptcp: preserve const qualifier in mptcp_sk()",
+      "a2702a076e73 mptcp: move fastopen subflow check inside mptcp_sendmsg_fastopen()",
+      "ddb1a072f858 mptcp: move first subflow allocation at mpc access time"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## net/mptcp/protocol.c\nnet/mptcp/protocol.c:2588:49: error: \u2018struct mptcp_subflow_context\u2019 has no member named \u2018closing\u2019"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157796"
+    ],
+    "kev": false,
+    "upstream": "95c616c962fb8c342eff12a4be56ae7ec4eb61c1",
+    "subject": "mptcp: stop resending data to a peer that fell back",
+    "verdict": "needs-backport",
+    "files": [
+      "net/mptcp/mib.h",
+      "net/mptcp/options.c",
+      "net/mptcp/protocol.c",
+      "net/mptcp/protocol.h"
+    ],
+    "prerequisites": [
+      "a5ef058dc4d9 net: introduce and use custom sockopt socket flag",
+      "00df24f19179 mptcp: use msk instead of mptcp_sk",
+      "80638684e840 mptcp: get sk from msk directly",
+      "1e777f39b4d7 mptcp: add MSG_FASTOPEN sendmsg flag support",
+      "fe33d3862677 mptcp: track accurately the incoming MPC suboption type",
+      "b3ea6b272d79 mptcp: consolidate initial ack seq generation",
+      "dfc8d0603033 mptcp: implement delayed seq generation for passive fastopen",
+      "36b122baf6a8 mptcp: add subflow_v(4,6)_send_synack()",
+      "f8c9dfbd875b mptcp: add pm listener events",
+      "109cdeb8dfa3 mptcp: use msk_owned_by_me helper",
+      "a963853fd465 mptcp: use net instead of sock_net",
+      "3c976f4c9923 mptcp: use local variable ssk in write_options",
+      "294de9090938 mptcp: rename 'sk' to 'ssk' in mptcp_token_new_connect()",
+      "c558246ee73e mptcp: add statistics for mptcp socket in use",
+      "fe33311c3e37 net: no longer support SOCK_REFCNT_DEBUG feature"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157738"
+    ],
+    "kev": false,
+    "upstream": "c104c8e6afc39691823f37d5f4ab3fd6fa5a7b9b",
+    "subject": "tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/inet_hashtables.c"
+    ],
+    "prerequisites": [
+      "8032bf1233a7 treewide: use get_random_u32_below() instead of deprecated function",
+      "2a61776366bd net: document inet[6]_lookup_reuseport sk_state requirements",
+      "6c886db2e78c net: remove duplicate sk_lookup helpers",
+      "74bdfab4fd7c net: remove duplicate INDIRECT_CALLABLE_DECLARE of udp[6]_ehashfn",
+      "207184853dbd tcp/dccp: change source port selection at connect() time",
+      "56f3e3f01f81 tcp: Rearrange tests in inet_bind2_bucket_(addr_match|match_addr_any)().",
+      "06a8c04f8994 tcp: Save v4 address as v4-mapped-v6 in inet_bind2_bucket.v6_rcv_saddr.",
+      "5a22bba13d01 tcp: Save address type in inet_bind2_bucket.",
+      "4dd710885430 tcp: Rename tb in inet_bind2_bucket_(init|create)().",
+      "822fb91fc724 tcp: Link bhash2 to bhash.",
+      "8002d44fe84d tcp: Check hlist_empty(&tb->bhash2) instead of hlist_empty(&tb->owners).",
+      "b2cb9f9ef240 tcp: Unlink sk from bhash.",
+      "770041d337a8 tcp: Link sk and twsk to tb2->owners using skc_bind_node.",
+      "8191792c18c5 tcp: Remove dead code and fields for bhash2.",
+      "6e0735723ab4 inet: move inet_ehash_secret and udp_ehash_secret into net_hotdata"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157733"
+    ],
+    "kev": false,
+    "upstream": "fd2bb2e50a0684df2df39ae0c151d60383c415b1",
+    "subject": "kernfs: don't take a failed id allocation for a wrap",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/kernfs/dir.c"
+    ],
+    "prerequisites": [
+      "92b57842f430 kernfs: dont take i_lock on revalidate",
+      "c54bd91e9eab fs: port ->mkdir() to pass mnt_idmap",
+      "e18275ae55e0 fs: port ->rename() to pass mnt_idmap",
+      "95b2a0347846 kernfs: remove an unused if statement in kernfs_path_from_node_locked()",
+      "9caf69614225 kernfs: Introduce separate rwsem to protect inode attributes.",
+      "c9f2dfb7b59e kernfs: Use a per-fs rwsem to protect per-fs list of kernfs_super_info.",
+      "06fb4736139f kernfs: change kernfs_rename_lock into a read-write lock.",
+      "364595a6851b fs: consolidate duplicate dt_type helpers",
+      "2daf18a7884d tmpfs,xattr: enable limited user extended attributes",
+      "0559f63057f9 kernfs: fix missing kernfs_iattr_rwsem locking",
+      "792e04768efb kernfs: Convert kernfs_walk_ns() from strlcpy() to strscpy()",
+      "5b56bf5cdb8b kernfs: Convert kernfs_name_locked() from strlcpy() to strscpy()",
+      "c312828c37a7 kernfs: convert kernfs_idr_lock to an irq safe raw spinlock",
+      "e3977e0609a0 Revert \"kernfs: convert kernfs_idr_lock to an irq safe raw spinlock\"",
+      "4207b556e62f kernfs: RCU protect kernfs_nodes and avoid kernfs_idr_lock in kernfs_find_and_get_node_by_id()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157732"
+    ],
+    "kev": false,
+    "upstream": "3bbf289036b5960070e4d82d0a2685291df14e8a",
+    "subject": "fs/ntfs3: fix double ni_unlock() in ntfs_readdir()",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/ntfs3/dir.c"
+    ],
+    "prerequisites": [
+      "9144b4382061 fs/ntfs3: Fix sparse problems",
+      "d6ca2d253900 fs/ntfs3: Add and fix comments",
+      "4fd6c08a16d7 fs/ntfs3: Use i_size_read and i_size_write",
+      "1f5fa4b3b85c fs/ntfs3: Add ioctl operation for directories (FITRIM)",
+      "9b872cc50daa ntfs3: add legacy ntfs file operations",
+      "1ff2e956608c fs/ntfs3: Redesign legacy ntfs support",
+      "55ad333de0f8 fs/ntfs3: Unify inode corruption marking with _ntfs_bad_inode()",
+      "8df35e16a92c fs/ntfs3: fix symlinks cannot be handled correctly",
+      "a846cd0d0a05 fs/ntfs3: Reformat code and update terminology",
+      "989e29450efa fs/ntfs3: improve readahead for bitmap initialization and large directory scans",
+      "dffc7f2f177b fs/ntfs3: allow readdir() to finish after directory mutations without rewinddir()",
+      "dcd9d6a47199 fs/ntfs3: fsync files by syncing parent inodes",
+      "6aaa1d6337b5 ntfs3: add setlease file operation",
+      "ca2a04e84af7 ntfs: ->d_compare() must not block",
+      "f3b47720c2b1 ntfs3: remove legacy ntfs driver support"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157728"
+    ],
+    "kev": false,
+    "upstream": "db29e94eb11396e6981f442777241dc66f65bfe2",
+    "subject": "tracing: Fix double free of event probe data on registration failure",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/trace/trace_events.c"
+    ],
+    "prerequisites": [
+      "a01fdc897fa5 tracing: Add trace_trigger kernel command line option",
+      "98629dadcd02 tracing: remove unnecessary trace_trigger ifdef",
+      "e6745a4da964 tracing: Add a way to filter function addresses to function names",
+      "c4846480831e tracing: Add enabling of events to boot instances",
+      "7568a21e52f6 tracing: Remove unnecessary NULL assignment",
+      "4b512860bdbd tracing: Rename stacktrace field to common_stacktrace",
+      "c7dce4c5d9f6 tracing: Replace all non-returning strlcpy with strscpy",
+      "ee41106a12c7 tracing: Require all trace events to have a TRACE_SYSTEM",
+      "27152bceea1d eventfs: Move tracing/events to eventfs",
+      "6fdac58c560e tracing: Remove unused trace_event_file dir field",
+      "c8414dab164a eventfs: Fix the NULL pointer dereference bug in eventfs_remove_rec()",
+      "a1f157c7a3bb tracing: Expand all ring buffers individually",
+      "5790b1fb3d67 eventfs: Remove eventfs_file and just use eventfs_inode",
+      "2819f23ac12c eventfs: Use eventfs_remove_events_dir()",
+      "5ddd8baa4857 tracing: Make system_callback() function static"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157779"
+    ],
+    "kev": false,
+    "upstream": "502c6cf900368d7bc394fc35706d4857c159d482",
+    "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
+    ],
+    "prerequisites": [
+      "a0fba3e07880 drm/amdkfd: Fix error handling in criu_checkpoint",
+      "1c71222e5f23 mm: replace vma->vm_flags direct modifications with modifier calls",
+      "677033b5c903 drm/amdkfd: Prevent user space using both svm and kfd api to register same user buffer",
+      "fd234e758116 drm/amdkfd: Implement DMA buf fd export from KFD",
+      "1aaba11da9aa driver core: class: remove module * from class_create()",
+      "8dc1db3172ae drm/amdkfd: Introduce kfd_node struct (v5)",
+      "3c8bdb51be0e drm/amdkfd: Add PM4 target XCC",
+      "fe1f05df5919 drm/amdkfd: Rework kfd_locked handling",
+      "228ce176434b drm/amdgpu: Handle VRAM dependencies on GFXIP9.4.3",
+      "2fa9ff25de08 drm/amdgpu: KFD graphics interop support compute partition",
+      "315e29eca57f drm/amdkfd: Move local_mem_info to kfd_node",
+      "1c77527a69d5 drm/amdkfd: Fix memory reporting on GFX 9.4.3",
+      "4f98cf2baf9f drm/amdkfd: add debug and runtime enable interface",
+      "0ab2d7532b05 drm/amdkfd: prepare per-process debug enable and disable",
+      "218895820e6f drm/amdkfd: add per process hw trap enable and disable functions"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157777"
+    ],
+    "kev": false,
+    "upstream": "e8a4c8ce53b52a870b92f100adc1bdb20a4e8982",
+    "subject": "drm/amdkfd: reject KFD fd inherited across execve",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
+    ],
+    "prerequisites": [
+      "a0fba3e07880 drm/amdkfd: Fix error handling in criu_checkpoint",
+      "1c71222e5f23 mm: replace vma->vm_flags direct modifications with modifier calls",
+      "677033b5c903 drm/amdkfd: Prevent user space using both svm and kfd api to register same user buffer",
+      "fd234e758116 drm/amdkfd: Implement DMA buf fd export from KFD",
+      "1aaba11da9aa driver core: class: remove module * from class_create()",
+      "8dc1db3172ae drm/amdkfd: Introduce kfd_node struct (v5)",
+      "3c8bdb51be0e drm/amdkfd: Add PM4 target XCC",
+      "fe1f05df5919 drm/amdkfd: Rework kfd_locked handling",
+      "228ce176434b drm/amdgpu: Handle VRAM dependencies on GFXIP9.4.3",
+      "2fa9ff25de08 drm/amdgpu: KFD graphics interop support compute partition",
+      "315e29eca57f drm/amdkfd: Move local_mem_info to kfd_node",
+      "1c77527a69d5 drm/amdkfd: Fix memory reporting on GFX 9.4.3",
+      "4f98cf2baf9f drm/amdkfd: add debug and runtime enable interface",
+      "0ab2d7532b05 drm/amdkfd: prepare per-process debug enable and disable",
+      "218895820e6f drm/amdkfd: add per process hw trap enable and disable functions"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157782"
+    ],
+    "kev": false,
+    "upstream": "5b788a0410e599a54d4b0a85bbb88be68a072fa6",
+    "subject": "drm/amd/display: Bound the DMCUB tracebuffer debugfs by its window",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c"
+    ],
+    "prerequisites": [
+      "b66fca42c4e5 drm/amd/display: Add UHBR135 and UHBR20 into debugfs",
+      "c0459bddd195 drm/amd/display: Implement secure display on DCN21",
+      "62fa035b5605 drm/amd/display: Drop struct crc_region and reuse struct rect",
+      "7a259c6df901 drm/amd/display: Create debugfs to tell if connector is DPIA link",
+      "1b11ff764aef drm/amd/display: Implement multiple secure display",
+      "94dfeaa46925 drm/amd/display: move dp phy related logic to link_dp_phy",
+      "f0127cb11299 drm/amdgpu/display/mst: adjust the naming of mst_port and port of aconnector",
+      "6ca7415f11af drm/amd/display: merge dc_link_dp into dc_link",
+      "642f1b405255 drm/amd/display: fix read errors pertaining to dp_lttpr_status_show()",
+      "54618888d1ea drm/amd/display: break down dc_link.c",
+      "7ae1dbe6547c drm/amd/display: merge dc_link.h into dc.h and dc_types.h",
+      "1e88eb1b2c25 drm/amd/display: Drop CONFIG_DRM_AMD_DC_HDCP",
+      "22f1482aff4a drm/amd/display: add sysfs entry to read PSR residency from firmware",
+      "98ce7d32e215 drm/amd/display: convert link.h functions to function pointer style",
+      "200c7c813231 drm/amd: Drop debugfs access to the DPCD"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157713"
+    ],
+    "kev": false,
+    "upstream": "11c49aab69561fecbf7640c5e0bd6c5d74f5fa84",
+    "subject": "vlan: Inherit rx_uses_md_dst in the MACsec offload ops",
+    "verdict": "needs-backport",
+    "files": [
+      "net/8021q/vlan_dev.c"
+    ],
+    "prerequisites": [
+      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
+      "abff3e5e2935 vlan: Add MACsec offload operations for VLAN interface",
+      "65c9fde15a65 net: vlan: convert to ndo_hwtstamp_get() / ndo_hwtstamp_set()",
+      "b8768dc40777 net: ethtool: Refactor identical get_ts_info implementations.",
+      "9a3c93af5491 vlan: use netdev_lockdep_set_classes()",
+      "7ae9d3423f1d net: vlan: constify the struct device_type usage",
+      "e353ea9ce471 rtnetlink: prepare nla_put_iflink() to run under RCU",
+      "1eb2cded45b3 net: annotate writes on dev->mtu from ndo_change_mtu()",
+      "2111375b85ad net: Add struct kernel_ethtool_ts_info",
+      "00d066a4d4ed netdev_features: convert NETIF_F_LLTX to dev->lltx",
+      "782dbbf589cd netdev_features: convert NETIF_F_FCOE_MTU to dev->fcoe_mtu",
+      "a61fec1c87be netdev_features: remove NETIF_F_ALL_FCOE",
+      "e44ef3f66c54 netpoll: remove ndo_netpoll_setup() second argument",
+      "ffb7ed19ac0a net: hold netdev instance lock during ioctl operations",
+      "8ef890df4031 net: move misc netdev_lock flavors to a separate header"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-157707"
+    ],
+    "kev": false,
+    "upstream": "484e57d2728ce26614e362891e2567e84245eab3",
+    "subject": "tcp: fix divide by zero in tcp_rcvbuf_grow()",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv4/tcp_input.c"
+    ],
+    "prerequisites": [
+      "b0e01253a764 tcp: refine tcp_prune_ofo_queue() logic",
+      "d9282e48c608 tcp: Add listening address to SYN flood message",
+      "bf36267e3ad3 tcp: annotate data-race around queue->synflood_warned",
+      "8032bf1233a7 treewide: use get_random_u32_below() instead of deprecated function",
+      "e8a533cbeb79 treewide: use get_random_u32_inclusive() when possible",
+      "c90b6b1005ec tcp: Fix build break when CONFIG_IPV6=n",
+      "ee05d90d0ac7 tcp: Refine SYN handling for PAWS.",
+      "304b1875ba02 tcp: fix comment typo",
+      "dfa2f0483360 tcp: get rid of sysctl_tcp_adv_win_scale",
+      "b44693495af8 tcp: add TCP_OLD_SEQUENCE drop reason",
+      "b20515368932 tcp: Update stale comment for MD5 in tcp_parse_options().",
+      "a81722ddd7e4 tcp: set TCP_LINGER2 locklessly",
+      "6e97ba552b8d tcp: set TCP_DEFER_ACCEPT locklessly",
+      "e2142825c120 net: tcp: send zero-window ACK when no memory",
+      "800a666141de net: tcp: allow zero-window ACK update the window"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14119,7 +16340,7 @@
       "025a785ff083 net: skbuff: drop the word head from skb cache"
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
-    "build_log": "## net/core/skbuff.c\nnet/core/skbuff.c:6297:9: error: implicit declaration of function \u2018skb_unset_transport_header\u2019; did you mean \u2018skb_set_transport_header\u2019? [-Wimplicit-function-declaration]"
+    "build_log": "## net/core/skbuff.c\nnet/core/skbuff.c:6307:9: error: implicit declaration of function \u2018skb_unset_transport_header\u2019; did you mean \u2018skb_set_transport_header\u2019? [-Wimplicit-function-declaration]"
   },
   {
     "series": "6.1",
