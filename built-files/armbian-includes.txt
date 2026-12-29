@@ -521,11 +521,16 @@ ip.h
 ip6_checksum.h
 ip6_fib.h
 ip_tunnels.h
+ipa_data.h
+ipa_endpoint.h
+ipa_mem.h
+ipa_version.h
 ipc.h
 ipv6.h
 iris_ctrls.h
 iris_firmware.h
 iris_instance.h
+iris_platform_sm8450.h
 irq-msi-lib.h
 irq.h
 irq_work.h
@@ -737,7 +742,6 @@ mtk-pinctrl.h
 mtk-pwrap.h
 mtk_eth_dbg.h
 mtk_eth_soc.h
-mtk_sip_svc.h
 mtk_wed_regs.h
 musb_dma.h
 mutex.h
@@ -797,6 +801,7 @@ once.h
 opendla.h
 opendla_initial.h
 opendla_small.h
+oplus_battmgr.h
 ops.h
 orc_types.h
 outercache.h
@@ -846,6 +851,7 @@ pcs-xpcs.h
 pcs.h
 pd.h
 pdm.h
+pdr.h
 percpu.h
 perf_event.h
 pfn.h
@@ -893,6 +899,7 @@ pm_qos.h
 pm_runtime.h
 pm_wakeirq.h
 pm_wakeup.h
+pmic_glink.h
 pmih0108.dtsi
 pmk8550.dtsi
 poll.h
@@ -952,6 +959,9 @@ qcom,scm.h
 qcom,sm8750-gpucc.h
 qcom,spmi-haptics.h
 qcom-camss-config.h
+qcom-pbs.h
+qcom_battmgr.h
+qcom_battmgr_charge_limit.h
 qcom_haptics.h
 qcom_hv_haptics.h
 qcom_qseecom.h
@@ -1215,6 +1225,7 @@ spidev.h
 spinlock.h
 spinlock_types.h
 splice.h
+spmi.h
 srcu.h
 ssl-common.h
 sspm_ci.h
@@ -1330,8 +1341,10 @@ sunxi_engine.h
 sunxi_sid.h
 suspend.h
 swab.h
+synaptics_common.h
 synaptics_dsx.h
 synaptics_dsx_core.h
+synaptics_tcm_oncell.h
 sys_soc.h
 syscall.h
 syscalls.h
@@ -1369,6 +1382,7 @@ tlbdebug.h
 tlbflush.h
 tlv.h
 tm16xx.h
+touchpanel_common.h
 touchscreen.h
 tpm.h
 tpu_platform.h

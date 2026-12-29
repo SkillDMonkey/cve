@@ -7,9 +7,9 @@ armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fastt
 
 | Step | Configs | Meaning |
 |---|---|---|
-| files in `config/kernel/` | 138 | every kernel config in armbian/build |
-| used by at least one board | 110 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (436 boards) |
-| on a series this repository follows | 75 | 6.1, 6.12, 6.18, 7.3 |
+| files in `config/kernel/` | 139 | every kernel config in armbian/build |
+| used by at least one board | 111 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (436 boards) |
+| on a series this repository follows | 76 | 6.1, 6.12, 6.18, 7.3 |
 | with a list of built files | 75 | `built-files/<series>--<config>--<arch>.txt.xz` |
 
 A config counts when a board builds it and its kernel is of a followed series, from the stable tree or from a
@@ -22,8 +22,8 @@ with a missing list is not complete, and nothing in it gets low priority.
 |---|---|---|---|---|
 | 6.1 | 0 | 5 | 5 of 5 | 101 |
 | 6.12 | 7 | 3 | 10 of 10 | 80 |
-| 6.18 | 12 | 9 | 21 of 21 | 54 |
-| 7.3 | 35 | 4 | 39 of 39 | 322 |
+| 6.18 | 12 | 9 | 20 of 21 | 54 |
+| 7.3 | 37 | 3 | 40 of 40 | 326 |
 
 ## The configs that count
 
@@ -47,7 +47,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.12 | `linux-k3-beagle-vendor-rt` | arm64 | beagleboard/linux v6.12.49-ti-arm64-r56 | 2 | yes | [config](6.12--linux-k3-beagle-vendor-rt--arm64.config.xz) |
 | 6.12 | `linux-rk35xx-vendor-next` | arm64 | armbian/linux-rockchip rk-6.12-rkr1.1 | 5 | yes | [config](6.12--linux-rk35xx-vendor-next--arm64.config.xz) |
 | 6.18 | `linux-cix-p1-current` | arm64 | stable | 1 | yes | [config](6.18--linux-cix-p1-current--arm64.config.xz) |
-| 6.18 | `linux-filogic-current` | arm64 | stable | 2 | yes | [config](6.18--linux-filogic-current--arm64.config.xz) |
+| 6.18 | `linux-filogic-oldlts` | arm64 | stable | 2 | **missing** |  |
 | 6.18 | `linux-imx6-oldlts` | armhf | stable | 2 | yes | [config](6.18--linux-imx6-oldlts--armhf.config.xz) |
 | 6.18 | `linux-imx8m-current` | arm64 | stable | 5 | yes | [config](6.18--linux-imx8m-current--arm64.config.xz) |
 | 6.18 | `linux-imx93-current` | arm64 | stable | 3 | yes | [config](6.18--linux-imx93-current--arm64.config.xz) |
@@ -69,6 +69,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.18 | `linux-spacemit-k3-legacy` | riscv64 | spacemit-com/linux-6.18 k3-br-v1.0.y | 2 | yes |  |
 | 7.3 | `linux-cix-p1-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-cix-p1-edge--arm64.config.xz) |
 | 7.3 | `linux-d1-edge` | riscv64 | stable | 1 | yes | [config](7.3--linux-d1-edge--riscv64.config.xz) |
+| 7.3 | `linux-filogic-current` | arm64 | stable | 4 | yes | [config](7.3--linux-filogic-current--arm64.config.xz) |
 | 7.3 | `linux-genio-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-genio-edge--arm64.config.xz) |
 | 7.3 | `linux-imx6-current` | armhf | stable | 2 | yes | [config](7.3--linux-imx6-current--armhf.config.xz) |
 | 7.3 | `linux-imx8m-edge` | arm64 | stable | 4 | yes | [config](7.3--linux-imx8m-edge--arm64.config.xz) |
@@ -76,7 +77,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-k3-beagle-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-k3-beagle-edge--arm64.config.xz) |
 | 7.3 | `linux-k3-edge` | arm64 | stable | 11 | yes | [config](7.3--linux-k3-edge--arm64.config.xz) |
 | 7.3 | `linux-k3-tq-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-k3-tq-edge--arm64.config.xz) |
-| 7.3 | `linux-meson-s4t7-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-meson-s4t7-edge--arm64.config.xz) |
+| 7.3 | `linux-meson-s4t7-current` | arm64 | stable | 2 | yes | [config](7.3--linux-meson-s4t7-current--arm64.config.xz) |
 | 7.3 | `linux-meson64-current` | arm64 | stable | 29 | yes | [config](7.3--linux-meson64-current--arm64.config.xz) |
 | 7.3 | `linux-mvebu-edge` | armhf | stable | 4 | yes | [config](7.3--linux-mvebu-edge--armhf.config.xz) |
 | 7.3 | `linux-mvebu64-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-mvebu64-edge--arm64.config.xz) |
@@ -89,6 +90,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-rockchip64-current` | arm64 | stable | 126 | yes | [config](7.3--linux-rockchip64-current--arm64.config.xz) |
 | 7.3 | `linux-s5p6818-current` | arm64 | stable | 3 | yes | [config](7.3--linux-s5p6818-current--arm64.config.xz) |
 | 7.3 | `linux-sc8280xp-current` | arm64 | stable | 3 | yes | [config](7.3--linux-sc8280xp-current--arm64.config.xz) |
+| 7.3 | `linux-sm8450-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-sm8450-edge--arm64.config.xz) |
 | 7.3 | `linux-sm8750-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-sm8750-edge--arm64.config.xz) |
 | 7.3 | `linux-sophgo-sg200x-arm64-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-sophgo-sg200x-arm64-edge--arm64.config.xz) |
 | 7.3 | `linux-sophgo-sg200x-riscv64-edge` | riscv64 | stable | 1 | yes | [config](7.3--linux-sophgo-sg200x-riscv64-edge--riscv64.config.xz) |
@@ -104,7 +106,6 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-uefi-x86-current` | amd64 | stable | 3 | yes | [config](7.3--linux-uefi-x86-current--amd64.config.xz) |
 | 7.3 | `linux-bcm2711-current` | arm64 | raspberrypi/linux rpi-7.3.y | 1 | yes | [config](7.3--linux-bcm2711-current--arm64.config.xz) |
 | 7.3 | `linux-sc8280xp-vendor` | arm64 | radxa/kernel linux-7.3.6 | 2 | yes |  |
-| 7.3 | `linux-sm8450-negroni-edge` | arm64 | withsalt/linux 6732cbb2b0b1559f05513290 | 1 | yes | [config](7.3--linux-sm8450-negroni-edge--arm64.config.xz) |
 | 7.3 | `linux-sprd-ums512-edge` | arm64 | crackerjacques/linux-mainline-sprd 736addef621117635b6bd1e1 | 1 | yes | [config](7.3--linux-sprd-ums512-edge--arm64.config.xz) |
 
 ## Configs on series this repository does not follow
@@ -114,7 +115,6 @@ No patch set exists for these series, so no list is made.
 | Series | Config | Arch | Tree | Boards |
 |---|---|---|---|---|
 | 5.10 | `linux-nuvoton-ma35d1-vendor` | arm64 | OpenNuvoton/MA35D1_linux-5.10.y master | 1 |
-| 5.15 | `linux-meson-s4t7-legacy` | arm64 | khadas/linux khadas-vims-5.15.y | 2 |
 | 5.15 | `linux-meson-s7-vendor` | arm64 | jethome-iot/linux-kernel linux-s7-5.15 | 1 |
 | 5.15 | `linux-sun55iw3-syterkit-legacy` | arm64 | AvaotaSBC/linux linux-5.15 | 1 |
 | 6.6 | `linux-mvebu-legacy` | armhf | stable | 1 |
@@ -127,11 +127,12 @@ No patch set exists for these series, so no list is made.
 | 6.19 | `linux-sm8250-edge` | arm64 | stable | 3 |
 | 7.0 | `linux-qcs6490-vendor` | arm64 | radxa/kernel linux-7.0.11 | 1 |
 | 7.1 | `linux-sm8550-sheng-edge` | arm64 | ianchb/sm8550-mainline sheng-7.1.8 | 1 |
-| 7.2 | `linux-filogic-edge` | arm64 | stable | 3 |
 | 7.2 | `linux-mt7623-edge` | armhf | stable | 1 |
 | 7.2 | `linux-sm8550-edge` | arm64 | stable | 3 |
 | 7.4 | `linux-bcm2711-edge` | arm64 | raspberrypi/linux rpi-7.4.y | 1 |
+| 7.4 | `linux-filogic-edge` | arm64 | stable | 4 |
 | 7.4 | `linux-imx6-edge` | armhf | stable | 2 |
+| 7.4 | `linux-meson-s4t7-edge` | arm64 | stable | 2 |
 | 7.4 | `linux-meson64-edge` | arm64 | stable | 30 |
 | 7.4 | `linux-qrb2210-edge` | arm64 | stable | 1 |
 | 7.4 | `linux-realtek-rtd129x-edge` | arm64 | stable | 2 |

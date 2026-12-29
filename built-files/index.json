@@ -1,5 +1,5 @@
 {
- "armbian_build": "2c0dc6855e8f81971c19f479fcf48b0e013013d2",
+ "armbian_build": "3ebc37412eb151534723b1fbf76c863e6c7d0e2b",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -226,18 +226,6 @@
     "patching": "210 total patches; 210 applied; 57 with problems; 57 needs_rebase"
    },
    "config_sha256": "5d6a0e80aab0c896406a4d9899852c4ddfeba77c8125eb5f4ecb28d4b40c76dc",
-   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
-  },
-  "6.18--linux-filogic-current--arm64": {
-   "armbian_build": "01a7fb41f249",
-   "board": "bananapir3mini current",
-   "build": {
-    "arch": "arm64",
-    "cross_compile": "aarch64-linux-gnu-",
-    "kernel": "6.18.71",
-    "patching": "158 total patches; 158 applied; 60 with problems; 60 needs_rebase"
-   },
-   "config_sha256": "0c2d2aa9e156e2dfc6f330f988b1bbf3b8039ddadbb5cb07dccaf02f6d1dc4fa",
    "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-imx6-oldlts--armhf": {
@@ -476,6 +464,18 @@
    "config_sha256": "ceb5d3fe077b06123a247df7cd28e6e3fd3e4164f2fac92f38f9ba150d2bee52",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
+  "7.3--linux-filogic-current--arm64": {
+   "armbian_build": "3ebc37412eb1",
+   "board": "bananapir3mini current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "58 total patches; 58 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "1f60f2f10a63d1231dbd7de3df08dc0a603a69d56f1c23a3789cc6afe0ded49e",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
   "7.3--linux-genio-edge--arm64": {
    "armbian_build": "f16a7ef72c64",
    "board": "radxa-nio-12l edge",
@@ -560,9 +560,9 @@
    "config_sha256": "e57786f064a2d9c2a5ffcf34ff2bdb37b3aad7cfe98e2a8d7cea6aa25ea2286f",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-meson-s4t7-edge--arm64": {
-   "armbian_build": "01a7fb41f249",
-   "board": "khadas-vim1s edge",
+  "7.3--linux-meson-s4t7-current--arm64": {
+   "armbian_build": "3ebc37412eb1",
+   "board": "khadas-vim1s current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
@@ -723,18 +723,17 @@
    "tree": "github.com/radxa/kernel branch:linux-7.3.6",
    "weekly_patches": ""
   },
-  "7.3--linux-sm8450-negroni-edge--arm64": {
-   "armbian_build": "01a7fb41f249",
+  "7.3--linux-sm8450-edge--arm64": {
+   "armbian_build": "3ebc37412eb1",
    "board": "oneplus-negroni edge",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
-    "kernel": "7.3.0",
-    "patching": "2 total patches; 2 applied; 0 with problems"
+    "kernel": "7.3.11",
+    "patching": "62 total patches; 62 applied; 4 with problems; 4 needs_rebase"
    },
-   "config_sha256": "4ccbe94265af236c4ad32177d4cf93f8eb8123b7bc5defe3b96e5449380fb5a4",
-   "tree": "github.com/withsalt/linux commit:6732cbb2b0b1559f0551329047a30bcca4d27883",
-   "weekly_patches": ""
+   "config_sha256": "d1b22fe5912f3a981bfd1f8865b355b3241ba11166144408f98c2247aca21094",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sm8750-edge--arm64": {
    "armbian_build": "01a7fb41f249",
@@ -935,12 +934,11 @@
    "missing": []
   },
   "6.18": {
-   "complete": true,
+   "complete": false,
    "configs": [
     "linux-agilex5-current--arm64",
     "linux-bcm2711-oldlts--arm64",
     "linux-cix-p1-current--arm64",
-    "linux-filogic-current--arm64",
     "linux-imx6-oldlts--armhf",
     "linux-imx8m-current--arm64",
     "linux-imx93-current--arm64",
@@ -959,7 +957,9 @@
     "linux-spacemit-k3-legacy--riscv64",
     "linux-uefi-arm64-dt-current--arm64"
    ],
-   "missing": []
+   "missing": [
+    "6.18--linux-filogic-oldlts--arm64"
+   ]
   },
   "7.3": {
    "complete": true,
@@ -967,6 +967,7 @@
     "linux-bcm2711-current--arm64",
     "linux-cix-p1-edge--arm64",
     "linux-d1-edge--riscv64",
+    "linux-filogic-current--arm64",
     "linux-genio-edge--arm64",
     "linux-imx6-current--armhf",
     "linux-imx8m-edge--arm64",
@@ -974,7 +975,7 @@
     "linux-k3-beagle-edge--arm64",
     "linux-k3-edge--arm64",
     "linux-k3-tq-edge--arm64",
-    "linux-meson-s4t7-edge--arm64",
+    "linux-meson-s4t7-current--arm64",
     "linux-meson64-current--arm64",
     "linux-mvebu-edge--armhf",
     "linux-mvebu64-edge--arm64",
@@ -988,7 +989,7 @@
     "linux-s5p6818-current--arm64",
     "linux-sc8280xp-current--arm64",
     "linux-sc8280xp-vendor--arm64",
-    "linux-sm8450-negroni-edge--arm64",
+    "linux-sm8450-edge--arm64",
     "linux-sm8750-edge--arm64",
     "linux-sophgo-sg200x-arm64-edge--arm64",
     "linux-sophgo-sg200x-riscv64-edge--riscv64",
