@@ -23966,7 +23966,7 @@
     ],
     "6.12": [
       {
-        "status": "needs-backport",
+        "status": "low-priority",
         "upstream": "6abc8e4dcfbc",
         "source": "mainline",
         "subject": "drm/vc4: Disable the V3D interrupt across runtime suspend",

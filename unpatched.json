@@ -2002,7 +2002,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/gpu/drm/amd/amdkfd/kfd_process.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/amdkfd/kfd_process.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -2082,7 +2082,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -2142,7 +2142,7 @@
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## drivers/gpu/drm/xe/xe_pci.c\ndrivers/gpu/drm/xe/xe_pci.c:500:17: error: implicit declaration of function \u2018xe_gt_mmio_init\u2019; did you mean \u2018xe_mmio_init\u2019? [-Wimplicit-function-declaration]",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/gpu/drm/xe/xe_pci.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/xe/xe_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -2238,7 +2238,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/gpu/drm/amd/display/dc/core/dc.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/display/dc/core/dc.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -2763,7 +2763,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/microsoft/mana/gdma_main.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/microsoft/mana/gdma_main.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -2910,7 +2910,9 @@
       "189f164e573e Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/v3d/v3d_submit.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -3642,7 +3644,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): mm/page_owner.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): mm/page_owner.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -3943,7 +3945,7 @@
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:249:10: error: \u2018const struct net_device_ops\u2019 has no member named \u2018ndo_set_rx_mode_async\u2019; did you mean \u2018ndo_set_rx_mode\u2019?\ndrivers/net/ethernet/microchip/sparx5/sparx5_netdev.c:249:35: error: initialization of \u2018netdev_features_t (*)(struct sk_buff *, struct net_device *, netdev_features_t)\u2019 {aka \u2018long long unsigned int (*)(struct sk_buff *, struct net_device *, long long unsigned int)\u2019} from incompatible pointer type \u2018int (*)(struct net_device *, struct netdev_hw_addr_list *, struct netdev_hw_addr_list *)\u2019 [-Wincompatible-pointer-types]",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/microchip/sparx5/sparx5_netdev.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4140,7 +4142,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/bluetooth/btintel_pcie.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/bluetooth/btintel_pcie.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4206,7 +4208,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/meta/fbnic/fbnic_pci.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/meta/fbnic/fbnic_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4531,7 +4533,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/meta/fbnic/fbnic.h: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_fw.c: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_fw.h: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_rpc.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/meta/fbnic/fbnic.h: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_fw.c: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_fw.h: not compiled or included; drivers/net/ethernet/meta/fbnic/fbnic_rpc.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4658,7 +4660,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4692,7 +4694,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4719,7 +4721,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/spi/spi-pci1xxxx.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/spi/spi-pci1xxxx.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4910,7 +4912,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4938,7 +4940,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4969,7 +4971,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included; drivers/net/ethernet/ibm/ibmveth.h: not compiled or included"
   },
   {
     "series": "6.12",
@@ -4999,7 +5001,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/ibm/ibmveth.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5208,7 +5210,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (11 configs): drivers/net/ethernet/microsoft/mana/gdma_main.c: not compiled or included; drivers/net/ethernet/microsoft/mana/hw_channel.c: not compiled or included; drivers/net/ethernet/microsoft/mana/mana_en.c: not compiled or included; drivers/net/ethernet/microsoft/mana/mana_ethtool.c: not compiled or included; include/net/mana/gdma.h: not compiled or included; include/net/mana/mana.h: not compiled or included"
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/net/ethernet/microsoft/mana/gdma_main.c: not compiled or included; drivers/net/ethernet/microsoft/mana/hw_channel.c: not compiled or included; drivers/net/ethernet/microsoft/mana/mana_en.c: not compiled or included; drivers/net/ethernet/microsoft/mana/mana_ethtool.c: not compiled or included; include/net/mana/gdma.h: not compiled or included; include/net/mana/mana.h: not compiled or included"
   },
   {
     "series": "6.12",
@@ -5765,7 +5767,9 @@
       "19e2815babd4 drm/vc4: Use devm_request_irq() for automatic cleanup"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/vc4/vc4_irq.c: not compiled or included; drivers/gpu/drm/vc4/vc4_v3d.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -14844,6 +14848,6 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 7.3 config builds it (38 configs): rust/kernel/irq/request.rs: not compiled or included"
+    "priority_reason": "no Armbian 7.3 config builds it (39 configs): rust/kernel/irq/request.rs: not compiled or included"
   }
 ]

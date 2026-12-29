@@ -509,7 +509,7 @@ Already in tree: 137 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-146116 | `fee0b300b693` | claude | xfrm: Serialize device state teardown |
 |  | CVE-2026-146115 | `d4a171f1bcd6` | mainline | xfrm: Wait for an RCU grace period before freeing device state |
 
-### Needs a backport (45)
+### Needs a backport (44)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -553,13 +553,12 @@ Already in tree: 137 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-68382 | `9b7e60184f4b` | mainline | drm/xe/guc: Hold device ref until queue teardown completes |
 |  | CVE-2026-98288 | `15989abd74f1` | mainline | net: stmmac: fix TSO header length truncation |
 |  | CVE-2026-98803 | `88095728511e` | mainline | net: stmmac: fix rx Scatter-Gather support |
-|  | CVE-2026-98946 | `6abc8e4dcfbc` | mainline | drm/vc4: Disable the V3D interrupt across runtime suspend |
 |  | CVE-2026-64160 | `2c8f4742bb76` | mainline | netfs: Fix potential for tearing in ->remote_i_size and ->zero_point |
 |  | CVE-2026-98125 | `01261a6fa48b` | mainline | smb/client: fix stale page cache in insert/collapse range |
 |  | CVE-2026-99792 | `2ff3730998b0` | mainline | smb/server: prevent file publication after tree disconnect |
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 
-### Needs a backport, low priority (no Armbian config builds the code) (12)
+### Needs a backport, low priority (no Armbian config builds the code) (13)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -575,6 +574,7 @@ Already in tree: 137 · Other architectures (not built): 12 · cve/ backports no
 |  | CVE-2026-139237 | `fd052c6823b3` | mainline | ibmveth: release the pool kobjects when probe fails |
 |  | CVE-2026-139235 | `9486c89a8e15` | mainline | ibmveth: check headers in the RX large send and checksum helpers |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
+|  | CVE-2026-98946 | `6abc8e4dcfbc` | mainline | drm/vc4: Disable the V3D interrupt across runtime suspend |
 
 ### cve/ backport does not apply on this base (27)
 
