@@ -822,6 +822,7 @@ pci-aspm.h
 pci-ecam.h
 pci-epc.h
 pci-epf.h
+pci-rtd139x.h
 pci-sky1-acpi.h
 pci-sky1-cix.h
 pci-sky1-debugfs.h
@@ -1262,6 +1263,7 @@ store.h
 string.h
 string_helpers.h
 stringify.h
+sun20i-d1-ccu.h
 sun4i-a10-ccu.h
 sun4i-a10.h
 sun4i-dma.h

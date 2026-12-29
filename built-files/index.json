@@ -1,5 +1,5 @@
 {
- "armbian_build": "01a7fb41f249644d3da0c140ab7a475f943ee8f9",
+ "armbian_build": "2c0dc6855e8f81971c19f479fcf48b0e013013d2",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -376,18 +376,6 @@
    "config_sha256": "6ebcbc7f139286c5d928bb043e5d2eff90c8e072f483d2369978e560f5c02df2",
    "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
-  "6.18--linux-realtek-rtd129x-current--arm64": {
-   "armbian_build": "01a7fb41f249",
-   "board": "bananapim4 current",
-   "build": {
-    "arch": "arm64",
-    "cross_compile": "aarch64-linux-gnu-",
-    "kernel": "6.18.71",
-    "patching": "177 total patches; 177 applied; 50 with problems; 50 needs_rebase"
-   },
-   "config_sha256": "fa39c4c43ee12f32e88b9076e2906793b936844881f96e1c1cda844407d43ec1",
-   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
-  },
   "6.18--linux-sm8250-current--arm64": {
    "armbian_build": "01a7fb41f249",
    "board": "dg-svr-865-tiny current",
@@ -438,30 +426,6 @@
    "config_sha256": "8427e7e1ad2e9108ab7825dba32734d564c741ba9695fc879209c339c4681793",
    "tree": "github.com/spacemit-com/linux-6.18 branch:k3-br-v1.0.y",
    "weekly_patches": ""
-  },
-  "6.18--linux-sunxi-current--armhf": {
-   "armbian_build": "f16a7ef72c64",
-   "board": "bananapi current",
-   "build": {
-    "arch": "arm",
-    "cross_compile": "arm-linux-gnueabihf-",
-    "kernel": "6.18.71",
-    "patching": "775 total patches; 775 applied; 69 with problems; 68 needs_rebase; 1 not_mbox"
-   },
-   "config_sha256": "f9c9637db83881efadea165bfc33bcba889ec37e00e06a5dc215417cb33e6b5f",
-   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
-  },
-  "6.18--linux-sunxi64-current--arm64": {
-   "armbian_build": "01a7fb41f249",
-   "board": "anbernic-rg40xxv-ddr3 current",
-   "build": {
-    "arch": "arm64",
-    "cross_compile": "aarch64-linux-gnu-",
-    "kernel": "6.18.71",
-    "patching": "776 total patches; 776 applied; 69 with problems; 68 needs_rebase; 1 not_mbox"
-   },
-   "config_sha256": "e5014f0b42e8496be1d6060fc06623a25b9e28611c69d40d782cc9cf5658632c",
-   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-uefi-arm64-dt-current--arm64": {
    "armbian_build": "f16a7ef72c64",
@@ -692,14 +656,14 @@
    "config_sha256": "e60ab83efde0df6575f8cdfb01aec057a36295b3459ef484c8c8595738a148f9",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-realtek-rtd129x-edge--arm64": {
-   "armbian_build": "01a7fb41f249",
-   "board": "bananapim4 edge",
+  "7.3--linux-realtek-rtd129x-current--arm64": {
+   "armbian_build": "2c0dc6855e8f",
+   "board": "bananapim4 current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "63 total patches; 63 applied; 1 with problems; 1 needs_rebase"
+    "patching": "65 total patches; 65 applied; 1 with problems; 1 needs_rebase"
    },
    "config_sha256": "45bf6f333e80a0e0111ade82a489370a3c32fa4886b3447a2585af742c69bf5d",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
@@ -728,9 +692,9 @@
    "config_sha256": "8ee53a6cf0b16c46fa50bb2f9e07c6a33790d6f9c5e1138c7dd5a16c2e29c629",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-s5p6818-edge--arm64": {
-   "armbian_build": "01a7fb41f249",
-   "board": "nanopct3plus edge",
+  "7.3--linux-s5p6818-current--arm64": {
+   "armbian_build": "2c0dc6855e8f",
+   "board": "nanopct3plus current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
@@ -822,37 +786,37 @@
    "weekly_patches": ""
   },
   "7.3--linux-sun60iw2-edge--arm64": {
-   "armbian_build": "01a7fb41f249",
+   "armbian_build": "2c0dc6855e8f",
    "board": "radxa-cubie-a7a edge",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "240 total patches; 240 applied; 21 with problems; 19 needs_rebase; 4 not_mbox"
+    "patching": "243 total patches; 243 applied; 22 with problems; 20 needs_rebase; 4 not_mbox"
    },
-   "config_sha256": "5162a9c86bf14e37ab718493c212d2ffeb276fcded051ff73a0c0b3a2e4ea22a",
+   "config_sha256": "74215b4a32f67c8ed4bde30c66cc061a0b57b87a5377023f72e89280691f9f58",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-sunxi-edge--armhf": {
-   "armbian_build": "f16a7ef72c64",
-   "board": "bananapi edge",
+  "7.3--linux-sunxi-current--armhf": {
+   "armbian_build": "2c0dc6855e8f",
+   "board": "bananapi current",
    "build": {
     "arch": "arm",
     "cross_compile": "arm-linux-gnueabihf-",
     "kernel": "7.3.11",
-    "patching": "819 total patches; 819 applied; 20 with problems; 20 needs_rebase"
+    "patching": "822 total patches; 822 applied; 20 with problems; 20 needs_rebase"
    },
    "config_sha256": "179e8bd59cb63560ef6531423766cb999332e65178a5b708a843d5c925d1329b",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-sunxi64-edge--arm64": {
-   "armbian_build": "01a7fb41f249",
-   "board": "anbernic-rg40xxv-ddr3 edge",
+  "7.3--linux-sunxi64-current--arm64": {
+   "armbian_build": "2c0dc6855e8f",
+   "board": "anbernic-rg40xxv-ddr3 current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "820 total patches; 820 applied; 20 with problems; 20 needs_rebase"
+    "patching": "822 total patches; 822 applied; 20 with problems; 20 needs_rebase"
    },
    "config_sha256": "2a8fbd03199e47a5bd1880a75cf7f0576e2be7566053672c13d39919a2e26bad",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
@@ -988,14 +952,11 @@
     "linux-mvebu-current--armhf",
     "linux-mvebu64-current--arm64",
     "linux-odroidu2-current--armhf",
-    "linux-realtek-rtd129x-current--arm64",
     "linux-sm8250-current--arm64",
     "linux-sm8550-current--arm64",
     "linux-spacemit-current--riscv64",
     "linux-spacemit-k3-current--riscv64",
     "linux-spacemit-k3-legacy--riscv64",
-    "linux-sunxi-current--armhf",
-    "linux-sunxi64-current--arm64",
     "linux-uefi-arm64-dt-current--arm64"
    ],
    "missing": []
@@ -1021,10 +982,10 @@
     "linux-odroidxu4-edge--armhf",
     "linux-qcs6490-edge--arm64",
     "linux-qrb2210-current--arm64",
-    "linux-realtek-rtd129x-edge--arm64",
+    "linux-realtek-rtd129x-current--arm64",
     "linux-rockchip-current--armhf",
     "linux-rockchip64-current--arm64",
-    "linux-s5p6818-edge--arm64",
+    "linux-s5p6818-current--arm64",
     "linux-sc8280xp-current--arm64",
     "linux-sc8280xp-vendor--arm64",
     "linux-sm8450-negroni-edge--arm64",
@@ -1033,8 +994,8 @@
     "linux-sophgo-sg200x-riscv64-edge--riscv64",
     "linux-sprd-ums512-edge--arm64",
     "linux-sun60iw2-edge--arm64",
-    "linux-sunxi-edge--armhf",
-    "linux-sunxi64-edge--arm64",
+    "linux-sunxi-current--armhf",
+    "linux-sunxi64-current--arm64",
     "linux-uefi-arm64-cloud--arm64",
     "linux-uefi-arm64-current--arm64",
     "linux-uefi-arm64-dt-edge--arm64",
