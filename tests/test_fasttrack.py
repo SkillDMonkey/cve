@@ -359,6 +359,13 @@ class TestBuilt(Fixture):
             self.assertEqual(lzma.decompress((out / "6.18--linux-v-vendor--arm64.config.xz").read_bytes()), b"CONFIG_V=Y\n")
             self.assertEqual(lv["build"], {"kernel": "6.18.9", "arch": "arm64", "cross_compile": "aarch64-linux-gnu-",
                                            "patching": "3 applied; 0 with problems"})
+            # a list made before the full configs were published has no .config.xz: it is made again
+            (out / "6.18--linux-a-current--arm64.config.xz").unlink()
+            self.assertEqual(bf.update(work, out, dry_run=True)["remake"], ["6.18--linux-a-current--arm64"])
+            made.clear()
+            bf.update(work, out, make_lists=make)
+            self.assertEqual(made, ["linux-a-current"])
+            self.assertTrue((out / "6.18--linux-a-current--arm64.config.xz").exists())
             del targets[("6.18", "linux-v-vendor", "arm64")]
             bf.update(work, out, make_lists=make)
             self.assertFalse((out / "6.18--linux-v-vendor--arm64.config.xz").exists())   # gone with its list
