@@ -190,9 +190,7 @@
       "57aa3917a3b3 accel/amdxdna: Reduce log noise during process termination"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -224,9 +222,7 @@
       "07efce5a6611 accel/amdxdna: Fix command hang on suspended hardware context"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -316,9 +312,7 @@
       "c83ad8ea6b0a accel/amdxdna: Fix order of canceled mailbox messages"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -649,9 +643,7 @@
       "c8d2530791cb accel/amdxdna: Fix deadlock on debug BO command timeout"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -733,9 +725,7 @@
       "6b13cb8f48a4 accel/amdxdna: Fix runtime suspend deadlock when there is pending job"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -793,9 +783,7 @@
       "66ff5c0eee02 accel/amdxdna: fix open_ref leak and stale client pointer on dma map failure"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -935,9 +923,7 @@
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): rust/kernel/irq/request.rs: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -969,9 +955,7 @@
       "66ff5c0eee02 accel/amdxdna: fix open_ref leak and stale client pointer on dma map failure"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -1029,9 +1013,7 @@
       "6a5f427bee12 vfio/pci: Remove the core dependency on driver data"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -1300,6 +1282,82 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-161623"
+    ],
+    "kev": false,
+    "upstream": "23d96de472f735858a7dd227c77aebff21ea09f5",
+    "subject": "net: stmmac: re-apply taprio offload in __stmmac_open() and stmmac_resume()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac.h",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_est.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_est.h",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c"
+    ],
+    "prerequisites": [
+      "12a7b7bc1427 net: stmmac: dwc-qos-eth: move MDIO bus locking into stmmac_mdio",
+      "0bc832a54d27 net: stmmac: place .mac_finish() method more appropriately",
+      "e82c64be9b45 net: stmmac: avoid PHY speed change when configuring MTU",
+      "07d91ec99a8a net: stmmac: rearrange tc_init()",
+      "4a4094ba7ad2 net: stmmac: rename stmmac_phy_setup() to include phylink",
+      "19064a58bd3c net: stmmac: remove unused PCS loopback support",
+      "70589b05a03e net: stmmac: remove RGMII \"pcs\" mode",
+      "c7b0d7874de0 net: stmmac: move reverse-\"pcs\" mode setup to stmmac_check_pcs_mode()",
+      "412d5f32cb36 net: stmmac: simplify stmmac_check_pcs_mode()",
+      "5d1e7621f869 net: stmmac: hw->ps becomes hw->reverse_sgmii_enable",
+      "5c61db08d9ae net: stmmac: do not require snps,ps-speed for SGMII",
+      "045d7e5727c4 net: stmmac: only call stmmac_pcs_ctrl_ane() for integrated SGMII PCS",
+      "237e54caeaef net: stmmac: provide PCS initialisation hook",
+      "2c81f3357136 net: stmmac: convert to phylink PCS support",
+      "6911308d7d11 net: stmmac: convert to phylink-managed Wake-on-Lan"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-161622"
+    ],
+    "kev": false,
+    "upstream": "1eebde8ecede18e351ccf438f17b53d3b62a75a9",
+    "subject": "Bluetooth: hci_core: Convert hci_conn flags to a bitmap",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/bluetooth/hci_core.h",
+      "net/bluetooth/hci_conn.c",
+      "net/bluetooth/hci_event.c",
+      "net/bluetooth/hci_sync.c",
+      "net/bluetooth/iso.c",
+      "net/bluetooth/l2cap_core.c",
+      "net/bluetooth/mgmt.c",
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [
+      "85cb0757d7e1 net: Convert proto_ops connect() callbacks to use sockaddr_unsized",
+      "c530569adc19 Bluetooth: hci_core: Introduce HCI_CONN_FLAG_PAST",
+      "d3413703d5f8 Bluetooth: ISO: Add support to bind to trigger PAST",
+      "f817db10dc80 Bluetooth: ISO: Attempt to resolve broadcast address",
+      "a3b76bf4c4c9 Bluetooth: MGMT: Allow use of Set Device Flags without Add Device",
+      "56f765ce73b4 Bluetooth: iso: fix socket matching ambiguity between BIS and CIS",
+      "a106e50be74b Bluetooth: HCI: Add support for LL Extended Feature Set",
+      "7f6dfeb943bf Bluetooth: SMP: Use new AES library API",
+      "fe05e3c0593f Bluetooth: hci_sync: Add LE Channel Sounding HCI Command/event structures",
+      "132c0779d4a2 Bluetooth: L2CAP: Add support for setting BT_PHY",
+      "0e2a6af81042 Bluetooth: Fix using PHYs bitfields as PHY value",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument",
+      "aca377208e7f Bluetooth: hci_sync: fix leaks when hci_cmd_sync_queue_once fails"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-139795"
     ],
     "kev": false,
@@ -1425,6 +1483,33 @@
       "b164760d7a64 sched_ext: Replace open-coded event lists with SCX_EVENTS_LIST",
       "5df6a4506d06 sched_ext: Parenthesize local SCX_EVENT defines to fix checkpatch error",
       "26e5a408b7a7 sched_ext: Prefix file-local ext.c helpers exposed by the sub.c split"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-161700"
+    ],
+    "kev": false,
+    "upstream": "e6474ead54b8acecb8b0462dde2d77f46d2b7dc1",
+    "subject": "ptp: vmclock: keep the device state until the last file is closed",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/ptp/ptp_vmclock.c"
+    ],
+    "prerequisites": [
+      "3b1526ddb254 ptp: vmclock: support device notifications",
+      "ddc867d0b5db ptp: ptp_vmclock: Add device tree support",
+      "ac1e7404924c ptp: ptp_vmclock: remove dependency on CONFIG_ACPI",
+      "562f59fe3291 ptp: ptp_vmclock: return TAI not UTC",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "50de63d924de ptp: ptp_vmclock: Convert to ktime_get_snapshot_id()",
+      "a6d799608e6a ptp: Switch to ktime_get_snapshot_id() for pre/post timestamps",
+      "bc484a509673 ptp: vmclock: Use hw_cycles from snapshot for precise TSC pairing",
+      "4dd10fbbeb9c treewide: Convert devm_kmalloc() family to the devm_kmalloc_obj() family"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -1736,6 +1821,43 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-161733"
+    ],
+    "kev": false,
+    "upstream": "869dfd99deef4de3a5cc8627d8b26734c0b91c1c",
+    "subject": "smb: smbdirect: don't let the connection setup overwrite a teardown status",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/smbdirect/accept.c",
+      "fs/smb/smbdirect/connect.c",
+      "fs/smb/smbdirect/connection.c",
+      "fs/smb/smbdirect/internal.h",
+      "fs/smb/smbdirect/listen.c",
+      "fs/smb/smbdirect/socket.c"
+    ],
+    "prerequisites": [
+      "1249c01aa421 smb: smbdirect: move fs/smb/common/smbdirect/ to fs/smb/smbdirect/",
+      "5234094c0150 smb: smbdirect: make use of DEFAULT_SYMBOL_NAMESPACE and EXPORT_SYMBOL_GPL",
+      "e768103cfbac smb: smbdirect: introduce and use include/linux/smbdirect.h",
+      "c207f1d78504 smbdirect: Fix error cleanup in smbdirect_map_sges_from_iter()",
+      "eebd08d91ddb RDMA: Change capability fields in ib_device_attr from int to u32",
+      "fe2c0cacbcff smb: smbdirect: free completion queues with ib_free_cq()",
+      "383a9480f5f4 smb: smbdirect: destroy QP before mem pools on accept failure",
+      "76fa42c004eb smb: smbdirect: avoid recursive listen.lock during cleanup",
+      "db82fbe4bb68 smb: smbdirect: release pending child sockets outside the handler lock",
+      "4ca76b89917a smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED in smbdirect_socket_destroy_sync()",
+      "328c7e307e84 smb: smbdirect: release failed pending sockets of a listener",
+      "5c171c90c446 smb: smbdirect: don't hand out already failed sockets in smbdirect_socket_accept()",
+      "e8592dec2e93 smb: smbdirect: don't WARN on an unexpected receive opcode",
+      "9b1e32cdc7ac smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put()",
+      "ca5599276023 smb: smbdirect: don't post sends on a torn-down connection"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-146264"
     ],
     "kev": false,
@@ -1891,9 +2013,7 @@
       "6888eb31578b drm/amdkfd: remove obsolete codes for kfd_mmap"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -1925,9 +2045,7 @@
       "6888eb31578b drm/amdkfd: remove obsolete codes for kfd_mmap"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -2236,9 +2354,7 @@
       "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
+    "build_log": ""
   },
   {
     "series": "6.18",
@@ -2513,38 +2629,6 @@
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## drivers/hv/vmbus_drv.c\ndrivers/hv/vmbus_drv.c:734:13: error: too few arguments to function \u2018hv_vmbus_dynid_match\u2019; expected 3, have 2"
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-157820"
-    ],
-    "kev": false,
-    "upstream": "28b1f55cba430c0a73e57bcff71cf1dabd511332",
-    "subject": "misc: fastrpc: fix context leak and hang on signal-interrupted invoke",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/misc/fastrpc.c"
-    ],
-    "prerequisites": [
-      "e70140ba0d2b Get rid of 'remove_new' relic from platform driver struct",
-      "cdd30ebb1b9f module: Convert symbol namespace to string literal",
-      "37d56e0fb08e misc: fastrpc: Add support for multiple PD from one process",
-      "ff5e0c847042 misc: fastrpc: Rename tgid and pid to client_id",
-      "fc788c4068e0 misc: fastrpc: Add meaningful labels for exit paths",
-      "73cca2a7467b misc: fastrpc: Use of_reserved_mem_region_to_resource() for \"memory-region\"",
-      "d81c041ed5e4 misc: fastrpc: Remove kernel-side domain checks from capability ioctl",
-      "fb4679f62895 misc: fastrpc: Cleanup the domain names",
-      "698de37f78c7 misc: fastrpc: add support for gdsp remoteproc",
-      "1d94ce8996d7 misc: fastrpc: Add support for new DSP IOVA formatting",
-      "8314d2c28d33 misc: fastrpc: Update dma_bits for CDSP support on Kaanapali SoC",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "ab99eaafb0c4 misc: fastrpc: Fix initial memory allocation for Audio PD memory pool"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
   },
   {
     "series": "6.12",
@@ -5307,6 +5391,38 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-161743"
+    ],
+    "kev": false,
+    "upstream": "06e0d3b89da12f24ed5ed434acc8e2cb504f5e4f",
+    "subject": "kprobes: Make optprobe optimizer multi-generational and asynchronous",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/kprobes.c"
+    ],
+    "prerequisites": [
+      "ce7f27dcd7e7 kprobes: Cleanup the config comment",
+      "da93dd931baa kprobes: Cleanup collect_one_slot() and __disable_kprobe()",
+      "3fbff9888929 kprobes: Use struct_size() in __get_insn_slot()",
+      "a35fb2bcaead kprobes: Use guard for rcu_read_lock",
+      "bef8e6afaa51 kprobes: Remove remaining gotos",
+      "1751f872cc97 treewide: const qualify ctl_tables where applicable",
+      "7e74a7c00aef kprobes: Use RCU in all users of __module_text_address().",
+      "e1876fb015c3 kprobes: Add missing kerneldoc for __get_insn_slot",
+      "f76d1c41b609 kprobes: retry blocked optprobe in do_free_cleaned_kprobes",
+      "73c12f209462 kprobes: Use dedicated kthread for kprobe optimizer",
+      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
+      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
+      "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument",
+      "5bfa9f1a9dcb kprobes: Fix permanent hang when flushing the kprobe optimizer",
+      "0d4cbc5e83ba kprobes: use DEFINE_DEBUGFS_ATTRIBUTE for the enabled knob"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-145952"
     ],
     "kev": false,
@@ -5945,6 +6061,82 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-161623"
+    ],
+    "kev": false,
+    "upstream": "23d96de472f735858a7dd227c77aebff21ea09f5",
+    "subject": "net: stmmac: re-apply taprio offload in __stmmac_open() and stmmac_resume()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac.h",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_est.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_est.h",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c"
+    ],
+    "prerequisites": [
+      "2c6ad81de163 net: stmmac: Introduce separate files for FPE implementation",
+      "af478ca82204 net: stmmac: Introduce stmmac_fpe_supported()",
+      "c9cd9a5a834c net: stmmac: Refactor FPE functions to generic version",
+      "77be7d737305 net: stmmac: xgmac: Enable FPE for tc-mqprio/tc-taprio",
+      "80dc1ff787a9 net: stmmac: Don't modify the global ptp ops directly",
+      "13e908800c0d net: stmmac: Use per-hw ptp clock ops",
+      "0bfd0afc746c net: stmmac: Only update the auto-discovered PTP clock features",
+      "8e7620726beb net: stmmac: Introduce dwmac1000 ptp_clock_info and operations",
+      "85cebb7279e8 net: stmmac: Don't include dwmac4 definitions in stmmac_ptp",
+      "c8fab05d021d net: stmmac: Extend CSR calc support",
+      "cb09f61a9ab8 net: stmmac: Fix clock rate variables size",
+      "46afe345ff18 net: stmmac: Relocate extern declarations in common.h and hwif.h",
+      "9bc5c9515b48 net: stmmac: Drop redundant dwxgmac_tc_ops variable",
+      "d13cefbb108e net: stmmac: use PCS supported_interfaces",
+      "1991819debaa net: stmmac: move tx_lpi_timer tracking to phylib"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-161622"
+    ],
+    "kev": false,
+    "upstream": "1eebde8ecede18e351ccf438f17b53d3b62a75a9",
+    "subject": "Bluetooth: hci_core: Convert hci_conn flags to a bitmap",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/bluetooth/hci_core.h",
+      "net/bluetooth/hci_conn.c",
+      "net/bluetooth/hci_event.c",
+      "net/bluetooth/hci_sync.c",
+      "net/bluetooth/iso.c",
+      "net/bluetooth/l2cap_core.c",
+      "net/bluetooth/mgmt.c",
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [
+      "79321b06a03e Bluetooth: ISO: Fix matching parent socket for BIS slave",
+      "827af4787e74 Bluetooth: MGMT: Add initial implementation of MGMT_OP_HCI_CMD_SYNC",
+      "eefdb1941fce bluetooth: mgmt: convert timeouts to secs_to_jiffies()",
+      "0e6dfac5f2c4 Bluetooth: iso: Allow BIG re-sync",
+      "e209e5ccc5ac Bluetooth: MGMT: Mark LL Privacy as stable",
+      "b05ce8896091 Bluetooth: hci: Remove deadcode",
+      "f07d478090b0 Bluetooth: Get rid of cmd_timeout and use the reset callback",
+      "60bfe8a7dc42 Bluetooth: MGMT: Remove unused mgmt_*_discovery_complete",
+      "e3e627e6b218 Bluetooth: MGMT: convert timeouts to secs_to_jiffies()",
+      "3f0a819e8c4f Bluetooth: SMP: convert timeouts to secs_to_jiffies()",
+      "c9d84da18d1e Bluetooth: L2CAP: convert timeouts to secs_to_jiffies()",
+      "e8c00f5433d0 Bluetooth: HCI: Add definition of hci_rp_remote_name_req_cancel",
+      "134f4b39df7b Bluetooth: add support for skb TX SND/COMPLETION timestamping",
+      "d415ba288259 Bluetooth: ISO: add TX timestamping",
+      "11770f41b8a7 Bluetooth: L2CAP: add TX timestamping"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-139795"
     ],
     "kev": false,
@@ -6147,6 +6339,45 @@
   {
     "series": "6.12",
     "cves": [
+      "CVE-2026-161687"
+    ],
+    "kev": false,
+    "upstream": "f8ea398448ce4adf32493649ab6665ab1f858d10",
+    "subject": "smb: client: let umount -f stop waiting for reconnects on hard mounts",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/cifsfs.c",
+      "fs/smb/client/cifsglob.h",
+      "fs/smb/client/cifsproto.h",
+      "fs/smb/client/cifssmb.c",
+      "fs/smb/client/connect.c",
+      "fs/smb/client/file.c",
+      "fs/smb/client/misc.c",
+      "fs/smb/client/smb2pdu.c"
+    ],
+    "prerequisites": [
+      "6c9903c330ab cifs: Remove pre-historic unused CIFSSMBCopy",
+      "b2fe4a8fa0f6 smb: client: get rid of @nlsc param in cifs_tree_connect()",
+      "e1481075981d smb: client: allow reconnect when sending ioctl",
+      "a769bee5f9fb smb: use macros instead of constants for leasekey size and default cifsattrs value",
+      "4acb665cf4f3 netfs: Work around recursion by abandoning retry if nothing read",
+      "e2d46f2ec332 netfs: Change the read result collector to only use one work item",
+      "b8ea3b1ff544 smb: enable reuse of deferred file handles for write operations",
+      "f17224c2a7bd cifs: Remove unused is_server_using_iface()",
+      "b8ed9da102be cifs: support reconnect with alternate password for SMB1",
+      "0e8ae9b953bc smb: client: parse av pair type 4 in CHALLENGE_MESSAGE",
+      "ad46faff1afc smb: client: fix DFS mount against old servers with NTLMSSP",
+      "489d1523105e smb: client: parse DNS domain name from domain= option",
+      "4b1b4c8be9de smb: client: provide dns_resolve_{unc,name} helpers",
+      "bfc115503015 smb: client: fix return value of parse_dfs_referrals()",
+      "48aa99523e88 smb: client: don't retry DFS targets on server shutdown"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
       "CVE-2026-143400"
     ],
     "kev": false,
@@ -6269,6 +6500,40 @@
       "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
       "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
       "ab99eaafb0c4 misc: fastrpc: Fix initial memory allocation for Audio PD memory pool"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-161713"
+    ],
+    "kev": false,
+    "upstream": "44926897b6c21a5fc2ab034bf0b72d358309655c",
+    "subject": "mm/vma: drop mm asynchronously in vma_start_read()",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/fork.c",
+      "mm/internal.h",
+      "mm/mmap_lock.c"
+    ],
+    "prerequisites": [
+      "350afa8a1101 x86/split_lock: Move Split and Bus lock code to a dedicated file",
+      "7e019dcc470f sched: Improve cache locality of RSEQ concurrency IDs for intermittent workloads",
+      "f2f484085ef1 mm: move mm flags to mm_types.h",
+      "69f032c92cf8 signal: Provide ignored_posix_timers list",
+      "b9a256352f3b mm: remove PageKsm()",
+      "5708d96da20b mm: avoid zeroing user movable page twice with init_on_alloc=1",
+      "2e45474ab14f execmem: add support for cache of large ROX pages",
+      "0f9b685626da alloc_tag: populate memory for module tags as needed",
+      "713da0b33b3e mm: renovate page_address_in_vma()",
+      "68158bfa3dbd mm: mass constification of folio/page pointers",
+      "5f6170a469cd mm: pagewalk: add the ability to install PTEs",
+      "1c8d48497525 mm: move ``get_order_from_str()`` to internal.h",
+      "9b5c87d47949 mm: mmap_lock: check trace_mmap_lock_$type_enabled() instead of regcount",
+      "c51a4f11e6d8 mm: use clear_user_(high)page() for arch with special user folio handling",
+      "51f8bd6db591 get_task_exe_file: check PF_KTHREAD locklessly"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -7262,6 +7527,26 @@
     "build_log": ""
   },
   {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-146252"
+    ],
+    "kev": false,
+    "upstream": "62fd917f6d2df1a399a453138c2b7cbd563f8f95",
+    "subject": "Bluetooth: hci_serdev: stop write_work before closing the port",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/bluetooth/hci_serdev.c"
+    ],
+    "prerequisites": [
+      "6851a0c228fc Bluetooth: hci_dev: replace 'quirks' integer by 'quirk_flags' bitmap",
+      "45e28b01e4d0 Bluetooth: hci_qca: Don't use the serdev port after a failed reopen",
+      "ee43bade37c4 Bluetooth: hci_serdev: serialize flush with transmit work"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
     "series": "6.1",
     "cves": [
       "CVE-2026-157449"
@@ -7413,6 +7698,38 @@
       "2b3486bc2d23 bpf: Introduce device-bound XDP programs",
       "3176eb82681e net: avoid irqsave in skb_defer_free_flush",
       "9eefedd58ae1 net: add gso_ipv4_max_size and gro_ipv4_max_size per device"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161745"
+    ],
+    "kev": false,
+    "upstream": "322fe17ee64e65bab4788a68f40879fe700a54ba",
+    "subject": "ipv6: rpl: unclone the skb before modifying the packet",
+    "verdict": "needs-backport",
+    "files": [
+      "net/ipv6/exthdrs.c"
+    ],
+    "prerequisites": [
+      "fa0583c20243 seg6: Cleanup duplicates of skb_dst_drop calls",
+      "ac9d8a66e41d ipv6: rpl: Remove pskb(_may)?_pull() in ipv6_rpl_srh_rcv().",
+      "6facbca52da2 ipv6: rpl: Remove redundant multicast tests in ipv6_rpl_srh_rcv().",
+      "0d2e27b85850 ipv6: exthdrs: Replace pskb_pull() with skb_pull() in ipv6_srh_rcv().",
+      "b83d50f43165 ipv6: exthdrs: Reload hdr only when needed in ipv6_srh_rcv().",
+      "6db5dd2bf481 ipv6: exthdrs: Remove redundant skb_headlen() check in ip6_parse_tlv().",
+      "c5ec13e38af5 ipv6: rpl: Remove redundant skb_dst_drop().",
+      "794529c44800 ipv6: exthdrs: Replace opencoded swap() implementation",
+      "f655c78d6225 net: exthdrs: ioam6: send trace event",
+      "2f0ff05a4430 ipv6/addrconf: annotate data-races around devconf fields (II)",
+      "80bfab79b835 net: adopt skb_network_offset() and similar helpers",
+      "fcac05daa7ef net: ipv6: exthdrs: get rid of ipv6_skb_net()",
+      "483cec55c1cc net: use sock_kmemdup for ip_options",
+      "1caf27297215 ipv6: adopt dst_dev() helper",
+      "93d1cff35adc ipv6: adopt skb_dst_dev() and skb_dst_dev_net[_rcu]() helpers"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -13775,6 +14092,38 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-161743"
+    ],
+    "kev": false,
+    "upstream": "06e0d3b89da12f24ed5ed434acc8e2cb504f5e4f",
+    "subject": "kprobes: Make optprobe optimizer multi-generational and asynchronous",
+    "verdict": "needs-backport",
+    "files": [
+      "kernel/kprobes.c"
+    ],
+    "prerequisites": [
+      "cb16330d1274 fprobe: Pass return address to the handlers",
+      "e1164787f22b kprobes: Remove unnecessary \u2018NULL\u2019 values from correct_ret_addr",
+      "ed9492dfef87 kernel: kprobes: Remove unnecessary \u20180\u2019 values",
+      "8865aea0471c kernel: kprobes: Use struct_size()",
+      "4bbd93455659 kprobes: kretprobe scalability improvement",
+      "9efd24ec5599 kprobes: Remove unnecessary initial values of variables",
+      "f884cd38625c kprobes: Remove the now superfluous sentinel elements from ctl_table array",
+      "12af2b83d0b1 mm: introduce execmem_alloc() and execmem_free()",
+      "7582b7be16d0 kprobes: remove dependency on CONFIG_MODULES",
+      "1a7d0890dd4a kprobe/ftrace: bail out if ftrace was killed",
+      "4b377b4868ef kprobe/ftrace: fix build error due to bad function definition",
+      "78eb4ea25cd5 sysctl: treewide: constify the ctl_table argument of proc_handlers",
+      "ce7f27dcd7e7 kprobes: Cleanup the config comment",
+      "da93dd931baa kprobes: Cleanup collect_one_slot() and __disable_kprobe()",
+      "3fbff9888929 kprobes: Use struct_size() in __get_insn_slot()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-99369"
     ],
     "kev": false,
@@ -14522,6 +14871,82 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-161623"
+    ],
+    "kev": false,
+    "upstream": "23d96de472f735858a7dd227c77aebff21ea09f5",
+    "subject": "net: stmmac: re-apply taprio offload in __stmmac_open() and stmmac_resume()",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/net/ethernet/stmicro/stmmac/stmmac.h",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_est.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_est.h",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c"
+    ],
+    "prerequisites": [
+      "e1f4ecab1933 net: remove explicit phylink_generic_validate() references",
+      "2d96099f50f0 ptp: stmac: convert .adjfreq to .adjfine",
+      "f72cd76b05ea net: stmmac: use sysfs_streq() instead of strncmp()",
+      "469d258d9e11 Revert \"net: stmmac: use sysfs_streq() instead of strncmp()\"",
+      "6d534ee057b6 net: stmmac: Add check for taprio basetime configuration",
+      "66c0e13ad236 drivers: net: turn on XDP features",
+      "522d15ea831f net/sched: taprio: only pass gate mask per TXQ for igc, stmmac, tsnep, am65_cpsw",
+      "c758fedf0802 net: stmmac: add missing NETDEV_XDP_ACT_XSK_ZEROCOPY bit to xdp_features",
+      "ff0011cf5601 net: stmmac: Make stmmac_dvr_remove() return void",
+      "e3f9c3e34840 net: stmmac: add Rx HWTS metadata to XDP receive pkt",
+      "9570df353309 net: stmmac: add Rx HWTS metadata to XDP ZC receive pkt",
+      "6b2c6e4a938f net: stmmac: propagate feature flags to vlan",
+      "4e1951666248 stmmac: fix changing mac address",
+      "ffb3322181d9 net: stmmac: fix call trace when stmmac_xdp_xmit() is invoked",
+      "2d800bc500fb net/sched: taprio: replace tc_taprio_qopt_offload :: enable with a \"cmd\" enum"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161622"
+    ],
+    "kev": false,
+    "upstream": "1eebde8ecede18e351ccf438f17b53d3b62a75a9",
+    "subject": "Bluetooth: hci_core: Convert hci_conn flags to a bitmap",
+    "verdict": "needs-backport",
+    "files": [
+      "include/net/bluetooth/hci_core.h",
+      "net/bluetooth/hci_conn.c",
+      "net/bluetooth/hci_event.c",
+      "net/bluetooth/hci_sync.c",
+      "net/bluetooth/iso.c",
+      "net/bluetooth/l2cap_core.c",
+      "net/bluetooth/mgmt.c",
+      "net/bluetooth/smp.c"
+    ],
+    "prerequisites": [
+      "8032bf1233a7 treewide: use get_random_u32_below() instead of deprecated function",
+      "e8a533cbeb79 treewide: use get_random_u32_inclusive() when possible",
+      "c9209b269afd Bluetooth: btusb: Introduce generic USB reset",
+      "e411443c3255 Bluetooth: hci_sync: Fix not setting static address",
+      "d11ab690c300 Bluetooth: hci_conn: use HCI dst_type values also for BIS",
+      "37224a290853 Bluetooth: Use kzalloc instead of kmalloc/memset",
+      "462fcd53924c Bluetooth: Add CONFIG_BT_LE_L2CAP_ECRED",
+      "3958e87783e7 Bluetooth: Use kzalloc instead of kmalloc/memset",
+      "ad38e55e1c89 Bluetooth: hci_event: Ignore reserved bits in LE Extended Adv Report",
+      "7aca0ac4792e Bluetooth: Wait for HCI_OP_WRITE_AUTH_PAYLOAD_TO to complete",
+      "5cd39700de9b Bluetooth: Make sure LE create conn cancel is sent when timeout",
+      "294d749b5df5 Bluetooth: btintel: Iterate only bluetooth device ACPI entries",
+      "d4b20f0b8491 Bluetooth: hci_core: Make hci_conn_hash_add append to the list",
+      "ae051b044ebf Bluetooth: hci_sync: Fix smatch warning",
+      "f5d13029a41d Bluetooth: hci_sync: Don't wait peer's reply when powering off"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-139795"
     ],
     "kev": false,
@@ -14615,6 +15040,39 @@
       "d17125fb0923 net/mlx5: Implement PTM cross timestamping support",
       "0452a2d8b8b9 mlx5_en: use read sequence for gettimex64",
       "e3ad54f5bdb9 net/mlx5: Add helper functions for PTP callbacks"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161666"
+    ],
+    "kev": false,
+    "upstream": "45e28b01e4d06282d03f08888f09722709d4b552",
+    "subject": "Bluetooth: hci_qca: Don't use the serdev port after a failed reopen",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/bluetooth/hci_qca.c",
+      "drivers/bluetooth/hci_serdev.c"
+    ],
+    "prerequisites": [
+      "e9b3e5b8c657 Bluetooth: hci_qca: only assign wakeup with serial port support",
+      "fec2972a3155 Bluetooth: qca: Fix sparse warnings",
+      "6ce95a304c81 Bluetooth: hci_qca: Add qcom devcoredump sysfs support",
+      "06d3fdfcdf5c Bluetooth: hci_qca: Add qcom devcoredump support",
+      "e15f44fb9cb2 bluetooth: Explicitly include correct DT includes",
+      "475fc6e2de6f tty: serdev: convert to u8 and size_t",
+      "ca6d2adf8ded Bluetooth: qca: Support HFP offload for QCA2066",
+      "fed99212acae treewide, serdev: change receive_buf() return type to size_t",
+      "6abf9dd26bb1 Bluetooth: qca: Fix triggering coredump implementation",
+      "7ddb9de6af0f Bluetooth: qca: fix NULL-deref on non-serdev setup",
+      "973dd9c4db47 Bluetooth: Use sizeof(*pointer) instead of sizeof(type)",
+      "9a15ce685706 Bluetooth: qca: use the power sequencer for QCA6390",
+      "fb5e4713fc18 Bluetooth: qca: don't disable power management for QCA6390",
+      "b80f4e3b8cb8 Bluetooth: hci_qca: schedule a devm action for disabling the clock",
+      "b8093157714f Bluetooth: hci_qca: unduplicate calls to hci_uart_register_device()"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14757,6 +15215,45 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-161687"
+    ],
+    "kev": false,
+    "upstream": "f8ea398448ce4adf32493649ab6665ab1f858d10",
+    "subject": "smb: client: let umount -f stop waiting for reconnects on hard mounts",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/smb/client/cifsfs.c",
+      "fs/smb/client/cifsglob.h",
+      "fs/smb/client/cifsproto.h",
+      "fs/smb/client/cifssmb.c",
+      "fs/smb/client/connect.c",
+      "fs/smb/client/file.c",
+      "fs/smb/client/misc.c",
+      "fs/smb/client/smb2pdu.c"
+    ],
+    "prerequisites": [
+      "b535cc796a4b smb3: missing null check in SMB2_change_notify",
+      "91f4480c41f5 cifs: fix status checks in cifs_tree_connect",
+      "c774e6779f38 cifs: fix lease break oops in xfstest generic/098",
+      "dc765027ed29 cifs: print nosharesock value while dumping mount options",
+      "fc1bd51d110e smb: client: fix warning in cifs_match_super()",
+      "f0b6a834a8f0 smb: client: fix warning in generic_ip_connect()",
+      "49024ec8795e smb: client: fix parsing of source mount option",
+      "3ae872de4107 smb: client: fix shared DFS root mounts with different prefixes",
+      "ff7d80a9f271 cifs: fix session state transition to avoid use-after-free issue",
+      "bc2390f2c884 cifs: update the ctime on a partial page write",
+      "ed5f17f66ef3 fs: Pass argument to fcntl_setlease as int",
+      "f1f047bd7ce0 smb: client: Fix -Wstringop-overflow issues",
+      "c071b34f62dd cifs: is_network_name_deleted should return a bool",
+      "9448765397b6 smb: convert to ctime accessor functions",
+      "a43f95fdd394 cifs: fix charset issue in reconnection"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-145970"
     ],
     "kev": false,
@@ -14815,6 +15312,59 @@
       "31c5f9164949 Bluetooth: ISO: consider right CIS when removing CIG at cleanup",
       "e6a7a46b8636 Bluetooth: ISO: Fix CIG auto-allocation to select configurable CIG",
       "14f0dceca60b Bluetooth: ISO: Rework sync_interval to be sync_factor"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161659"
+    ],
+    "kev": false,
+    "upstream": "1ea7a0946b9ea0a962640fc314bdef268e7c2791",
+    "subject": "Bluetooth: hci_sync: Disable connection works before draining",
+    "verdict": "needs-backport",
+    "files": [
+      "net/bluetooth/hci_sync.c"
+    ],
+    "prerequisites": [
+      "e411443c3255 Bluetooth: hci_sync: Fix not setting static address",
+      "ae051b044ebf Bluetooth: hci_sync: Fix smatch warning",
+      "f5d13029a41d Bluetooth: hci_sync: Don't wait peer's reply when powering off",
+      "9f5ae8fcae12 Bluetooth: hci_sync: Remove duplicate statement",
+      "288c90224eec Bluetooth: Enable all supported LE PHY by default",
+      "c09b80be6ffc Bluetooth: hci_conn: Fix not waiting for HCI_EVT_LE_CIS_ESTABLISHED",
+      "6945795bc81a Bluetooth: fix use-bdaddr-property quirk",
+      "7f74563e6140 Bluetooth: ISO: do not emit new LE Create CIS if previous is pending",
+      "6a42e9bfd17f Bluetooth: ISO: Support multiple BIGs",
+      "c33362a528d9 Bluetooth: hci_sync: Enable events for BIS capable devices",
+      "04a51d616929 Bluetooth: hci_sync: Fix not handling ISO_LINK in hci_abort_conn_sync",
+      "f777d8827817 Bluetooth: ISO: Notify user space about failed bis connections",
+      "2889bdd0a9a1 Bluetooth: hci_sync: delete CIS in BT_OPEN/CONNECT/BOUND when aborting",
+      "094e3639623e Bluetooth: hci_sync: Fix handling of HCI_OP_CREATE_CONN_CANCEL",
+      "f88670161eb2 Bluetooth: hci_core: Make hci_is_le_conn_scanning public"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161665"
+    ],
+    "kev": false,
+    "upstream": "ee43bade37c4578b52a76cf0cdb199d3c0019506",
+    "subject": "Bluetooth: hci_serdev: serialize flush with transmit work",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/bluetooth/hci_serdev.c"
+    ],
+    "prerequisites": [
+      "475fc6e2de6f tty: serdev: convert to u8 and size_t",
+      "fed99212acae treewide, serdev: change receive_buf() return type to size_t",
+      "6851a0c228fc Bluetooth: hci_dev: replace 'quirks' integer by 'quirk_flags' bitmap",
+      "45e28b01e4d0 Bluetooth: hci_qca: Don't use the serdev port after a failed reopen"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -14919,6 +15469,38 @@
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## fs/ext4/mballoc.c\nfs/ext4/mballoc.c:3615:9: error: implicit declaration of function \u2018disable_work_sync\u2019; did you mean \u2018disable_irq_nosync\u2019? [-Wimplicit-function-declaration]"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161698"
+    ],
+    "kev": false,
+    "upstream": "018e3bf95e6360b7d528d3094b5302fb4e2fbed0",
+    "subject": "usb: gadget: u_ether: Fix NULL pointer deref in debug logging",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/usb/gadget/function/u_ether.c"
+    ],
+    "prerequisites": [
+      "321b59870f85 usb: gadget: u_ether: Do not make UDC parent of the net device",
+      "bb07bd68fa09 Revert \"usb: gadget: u_ether: Do not make UDC parent of the net device\"",
+      "938fc6453176 usb: gadget: u_ether: Convert prints to device prints",
+      "19ac99072e67 usb: gadget: u_ether: Don't warn in gether_setup_name_default()",
+      "0a1af6dfa077 usb: gadget: f_ecm: Add suspend/resume and remote wakeup support",
+      "98102ae1549e usb: gadget: use working speed to calcaulate network bitrate and qlen",
+      "f49449fbc21e usb: gadget: u_ether: Replace netif_stop_queue with netif_device_detach",
+      "76c945730cdf usb: gadget: u_ether: Re-attach netif device to mirror detachment",
+      "3e383260dfd4 usb: gadget: constify the struct device_type usage",
+      "c58ab9249df7 usb: gadget: u_ether: replace deprecated strncpy with strscpy",
+      "1cb9ba5e61e8 usb: gadget: add missing MODULE_DESCRIPTION() macros",
+      "24bf27b92b1c Revert \"usb: gadget: u_ether: Re-attach netif device to mirror detachment\"",
+      "c50814a288dc Revert \"usb: gadget: u_ether: Replace netif_stop_queue with netif_device_detach\"",
+      "17c2c87c3786 usb: gadget: u_ether: Set is_suspend flag if remote wakeup fails",
+      "e065c6a7e46c usb: gadget: u_ether: add gether_opts for config caching"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
   },
   {
     "series": "6.1",
@@ -15106,6 +15688,29 @@
     "build_log": "",
     "priority": "low",
     "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/misc/fastrpc.c: not compiled or included"
+  },
+  {
+    "series": "6.1",
+    "cves": [
+      "CVE-2026-161667"
+    ],
+    "kev": false,
+    "upstream": "b3aebfc62ab0efef6c57034ab635dec8b7b30663",
+    "subject": "memstick: rtsx_usb_ms: disable poll_card work on removal",
+    "verdict": "needs-backport",
+    "files": [
+      "drivers/memstick/host/rtsx_usb_ms.c"
+    ],
+    "prerequisites": [
+      "f16d1b8c9b98 memstick: rtsx_usb_ms: Convert to platform remove callback returning void",
+      "5f60d5f6bbc1 move asm/unaligned.h to linux/unaligned.h",
+      "e70140ba0d2b Get rid of 'remove_new' relic from platform driver struct",
+      "d2e6fb2c31a0 misc: rtsx: usb card reader: add OCP support"
+    ],
+    "reason": "applies unchanged but does not build; needs a backport or prerequisite",
+    "build_log": "## drivers/memstick/host/rtsx_usb_ms.c\ndrivers/memstick/host/rtsx_usb_ms.c:820:9: error: implicit declaration of function \u2018disable_delayed_work_sync\u2019; did you mean \u2018cancel_delayed_work_sync\u2019? [-Wimplicit-function-declaration]",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/memstick/host/rtsx_usb_ms.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -17069,6 +17674,6 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 7.3 config builds it (39 configs): rust/kernel/irq/request.rs: not compiled or included"
+    "priority_reason": "no Armbian 7.3 config builds it (40 configs): rust/kernel/irq/request.rs: not compiled or included"
   }
 ]
