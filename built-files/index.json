@@ -1,5 +1,5 @@
 {
- "armbian_build": "3ebc37412eb151534723b1fbf76c863e6c7d0e2b",
+ "armbian_build": "636c981a04621136e1459f631055a4cefc99cdf4",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -226,6 +226,18 @@
     "patching": "210 total patches; 210 applied; 57 with problems; 57 needs_rebase"
    },
    "config_sha256": "5d6a0e80aab0c896406a4d9899852c4ddfeba77c8125eb5f4ecb28d4b40c76dc",
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
+  },
+  "6.18--linux-filogic-oldlts--arm64": {
+   "armbian_build": "636c981a0462",
+   "board": "bananapir3mini oldlts",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "158 total patches; 158 applied; 60 with problems; 60 needs_rebase"
+   },
+   "config_sha256": "0c2d2aa9e156e2dfc6f330f988b1bbf3b8039ddadbb5cb07dccaf02f6d1dc4fa",
    "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-imx6-oldlts--armhf": {
@@ -934,11 +946,12 @@
    "missing": []
   },
   "6.18": {
-   "complete": false,
+   "complete": true,
    "configs": [
     "linux-agilex5-current--arm64",
     "linux-bcm2711-oldlts--arm64",
     "linux-cix-p1-current--arm64",
+    "linux-filogic-oldlts--arm64",
     "linux-imx6-oldlts--armhf",
     "linux-imx8m-current--arm64",
     "linux-imx93-current--arm64",
@@ -957,9 +970,7 @@
     "linux-spacemit-k3-legacy--riscv64",
     "linux-uefi-arm64-dt-current--arm64"
    ],
-   "missing": [
-    "6.18--linux-filogic-oldlts--arm64"
-   ]
+   "missing": []
   },
   "7.3": {
    "complete": true,
