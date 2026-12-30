@@ -1,5 +1,5 @@
 {
- "armbian_build": "7a8e2b92fbd8b56de74d1486965e55eed6867cc8",
+ "armbian_build": "5df4dfb900a267ee651c7ba551d2c40cd57c01ea",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -340,18 +340,6 @@
    "config_sha256": "084b8facedb30d33cbec966162235a96859fcf2ef8b233792284c98ddd1ce036",
    "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
-  "6.18--linux-mvebu-current--armhf": {
-   "armbian_build": "f16a7ef72c64",
-   "board": "clearfogbase current",
-   "build": {
-    "arch": "arm",
-    "cross_compile": "arm-linux-gnueabihf-",
-    "kernel": "6.18.71",
-    "patching": "129 total patches; 129 applied; 49 with problems; 49 needs_rebase"
-   },
-   "config_sha256": "d60d134be8a0de2e1fa220ef3e8501018aa244d69ee44c7aad9cbfc7124a669d",
-   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
-  },
   "6.18--linux-mvebu64-current--arm64": {
    "armbian_build": "f16a7ef72c64",
    "board": "espressobin current",
@@ -594,18 +582,6 @@
     "patching": "98 total patches; 98 applied; 1 with problems; 1 needs_rebase"
    },
    "config_sha256": "29e0b63736f7d0e513fb22f32a1a206ef7bbe89c6d7c0b596214602eeeefbad0",
-   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
-  },
-  "7.3--linux-mvebu-edge--armhf": {
-   "armbian_build": "f16a7ef72c64",
-   "board": "clearfogbase edge",
-   "build": {
-    "arch": "arm",
-    "cross_compile": "arm-linux-gnueabihf-",
-    "kernel": "7.3.11",
-    "patching": "18 total patches; 18 applied; 1 with problems; 1 needs_rebase"
-   },
-   "config_sha256": "3657fd59a0c89ab6f51cac7c3b51e91ac397eb524ef551ea2c3a8178558540c6",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-mvebu64-edge--arm64": {
@@ -946,7 +922,7 @@
    "missing": []
   },
   "6.18": {
-   "complete": true,
+   "complete": false,
    "configs": [
     "linux-agilex5-current--arm64",
     "linux-bcm2711-oldlts--arm64",
@@ -960,7 +936,6 @@
     "linux-k3-vendor-edge--arm64",
     "linux-k3-vendor-rt--arm64",
     "linux-mt7623-current--armhf",
-    "linux-mvebu-current--armhf",
     "linux-mvebu64-current--arm64",
     "linux-odroidu2-current--armhf",
     "linux-sm8250-current--arm64",
@@ -970,10 +945,12 @@
     "linux-spacemit-k3-legacy--riscv64",
     "linux-uefi-arm64-dt-current--arm64"
    ],
-   "missing": []
+   "missing": [
+    "6.18--linux-mvebu-current--armhf"
+   ]
   },
   "7.3": {
-   "complete": true,
+   "complete": false,
    "configs": [
     "linux-bcm2711-current--arm64",
     "linux-cix-p1-edge--arm64",
@@ -988,7 +965,6 @@
     "linux-k3-tq-edge--arm64",
     "linux-meson-s4t7-current--arm64",
     "linux-meson64-current--arm64",
-    "linux-mvebu-edge--armhf",
     "linux-mvebu64-edge--arm64",
     "linux-odroidu2-edge--armhf",
     "linux-odroidxu4-edge--armhf",
@@ -1016,7 +992,9 @@
     "linux-uefi-x86-cloud--amd64",
     "linux-uefi-x86-current--amd64"
    ],
-   "missing": []
+   "missing": [
+    "7.3--linux-mvebu-edge--armhf"
+   ]
   }
  },
  "weekly_patches": {
