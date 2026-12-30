@@ -124,6 +124,8 @@ cedrus-enc.h
 cedrus.h
 cedrus_dec.h
 cedrus_enc.h
+cedrus_enc_rc.h
+cedrus_enc_rc_num.h
 cedrus_hw.h
 cedrus_regs.h
 cfg80211.h
