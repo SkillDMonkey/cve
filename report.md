@@ -2,7 +2,7 @@
 
 **Events this run**
 
-- added 6.1: 2 patch(es)
+- retired 7.3: 1 patch(es) (landed upstream or superseded)
 
 ## 6.18 (base 6.18.71, `68322516d397`)
 
@@ -179,7 +179,7 @@ Already in tree: 152 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 |  | CVE-2026-98799 | `17637e1a581a` | mainline | bpf: Skip detached progs in trampoline images that are still in use |
 
-### Needs a backport, low priority (no Armbian config builds the code) (7)
+### Needs a backport, low priority (no Armbian config builds the code) (6)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -187,7 +187,6 @@ Already in tree: 152 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-139671 | `f2751f8754ae` | mainline | accel/amdxdna: do not warn when a sync request is rejected |
 |  | CVE-2026-139434 | `3e32932d3626` | mainline | accel/amdxdna: Reject device heap BO when dev_mem_size is not set |
 |  | CVE-2026-139402 | `a80597900b8a` | mainline | hisi_acc_vfio_pci: reject live migration on 64KB page with QM_HW_V3 hardware |
-|  | CVE-2026-157779 | `502c6cf90036` | mainline | drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc |
 |  | CVE-2026-157777 | `e8a4c8ce53b5` | mainline | drm/amdkfd: reject KFD fd inherited across execve |
 |  | CVE-2026-23295 | `1aa82181a3c2` | mainline | accel/amdxdna: Fix dead lock for suspend and resume |
 
@@ -218,7 +217,7 @@ Already in tree: 152 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-139606 | `939bb6270ee3` | mainline | bpf: Leave out the hidden exit edge of a subprogram without an exit |
 |  | CVE-2026-139251 | `9b5ce4345bf4` | mainline | sched_ext: Use irq_work for deferred actions with proxy execution |
 
-### Not affected (reviewed) (30)
+### Not affected (reviewed) (32)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -238,7 +237,9 @@ Already in tree: 152 · Other architectures (not built): 6 · cve/ backports no 
 |  | CVE-2026-72200 | `ec4f061f2219` | mainline | ntfs: detect mapping-pairs LCN accumulator overflow — fs/ntfs (classic) not in 6.18; removed in 6.9 |
 |  | CVE-2026-74342 | `6cccc49b027c` | mainline | kernfs: link kn to its parent before the LSM init hook — needs the per-sb xattr cache 12e9e3cd03b5, not in 6.18 |
 |  | CVE-2026-72198 | `097cdfd0a55d` | mainline | ntfs: reject non-resident records for resident-only attributes — fs/ntfs (classic) not in 6.18; removed in 6.9 |
+|  | CVE-2026-68086 | `044925f9b565` | mainline | mm: fs: remove filemap_nr_thps*() functions and their users — fix already in 6.18.39 as 1c2672781b1b |
 |  | CVE-2026-68086 | `2dfe9f5c91d0` | mainline | mm/khugepaged: write all dirty file folios when collapsing — fix already in 6.18.39 as 1c2672781b1b |
+|  | CVE-2026-98938 | `98c63ce4d760` | mainline | rust: irq: make Registration compatible with lifetime-bound drivers — fix already in 6.18.y as 8f317daa50fe |
 |  | CVE-2026-89862 | `0fb52cc63246` | mainline | scsi: qla2xxx: Fix BSG job leak on validate flash image error path — qla28xx_validate_flash_image() (d74181ca110e) not in 6.18 |
 |  | CVE-2026-89611 | `a83e82b0ec3a` | mainline | ntfs: validate non-resident attribute offsets — fs/ntfs (classic) not in 6.18; removed in 6.9 |
 |  | CVE-2026-89610 | `fea9e4488f38` | mainline | ntfs: verify run length exceeding volume boundary — fs/ntfs (classic) not in 6.18; removed in 6.9 |
@@ -257,7 +258,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 ## 6.12 (base 6.12.124, `09a2004a9152`)
 
-Already in tree: 137 · Other architectures (not built): 23 · cve/ backports no longer needed: 8
+Already in tree: 137 · Other architectures (not built): 24 · cve/ backports no longer needed: 8
 
 ### Included (362)
 
@@ -701,7 +702,7 @@ Already in tree: 137 · Other architectures (not built): 23 · cve/ backports no
 |  | CVE-2026-98800 | `0fb5751a6e41` | mainline | bpf: Wait for an RCU tasks grace period before freeing trampoline progs |
 |  | CVE-2026-146252 | `62fd917f6d2d` | mainline | Bluetooth: hci_serdev: stop write_work before closing the port |
 
-### Needs a backport, low priority (no Armbian config builds the code) (20)
+### Needs a backport, low priority (no Armbian config builds the code) (19)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -720,7 +721,6 @@ Already in tree: 137 · Other architectures (not built): 23 · cve/ backports no
 |  | CVE-2026-139235 | `9486c89a8e15` | mainline | ibmveth: check headers in the RX large send and checksum helpers |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
 |  | CVE-2026-161600 | `2d03acea61cb` | mainline | idpf: keep the mailbox up while tearing down vports on shutdown |
-|  | CVE-2026-157779 | `502c6cf90036` | mainline | drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc |
 |  | CVE-2026-157777 | `e8a4c8ce53b5` | mainline | drm/amdkfd: reject KFD fd inherited across execve |
 |  | CVE-2026-157782 | `5b788a0410e5` | mainline | drm/amd/display: Bound the DMCUB tracebuffer debugfs by its window |
 |  | CVE-2026-157704 | `ddb375d2ea5f` | mainline | drm/xe/guc: Restore TDR timeout when resubmitting jobs after GT reset |
@@ -768,7 +768,7 @@ Already in tree: 137 · Other architectures (not built): 23 · cve/ backports no
 |  | CVE-2026-139606 | `939bb6270ee3` | mainline | bpf: Leave out the hidden exit edge of a subprogram without an exit |
 |  | CVE-2026-139270 | `db27a748a399` | mainline | cgroup/cpuset: Properly disabling partition when partition state switching fails |
 
-### Not affected (reviewed) (65)
+### Not affected (reviewed) (66)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -811,6 +811,7 @@ Already in tree: 137 · Other architectures (not built): 23 · cve/ backports no
 |  | CVE-2026-74342 | `6cccc49b027c` | mainline | kernfs: link kn to its parent before the LSM init hook — Bug commit 1e7cd8a53b72 (simple_xattr per-sb cache) is not in 6.12. |
 |  | CVE-2026-74324 | `c7369a00860a` | mainline | wifi: mt76: mt7925: validate skb length in testmode query — mt7925 testmode (0a41b6751e4f) not in 6.12 |
 |  | CVE-2026-72198 | `097cdfd0a55d` | mainline | ntfs: reject non-resident records for resident-only attributes — classic fs/ntfs not in 6.12; removed in 6.9 |
+|  | CVE-2026-68086 | `044925f9b565` | mainline | mm: fs: remove filemap_nr_thps*() functions and their users — fix already in 6.12.y as 9108ee3d5f70 |
 |  | CVE-2026-98897 | `27a9bc968d4a` | mainline | ksmbd: don't hold ci->m_lock while waiting for a lease break ack — fixed in 6.12.111 by stable 5de0527f7824 |
 | does not build | CVE-2026-72365 | `ba6a9f6533c7` | mainline | netfs: Fix writethrough to use collection offload — 6.12 always queues write collection; no such flag |
 |  | CVE-2026-68086 | `2dfe9f5c91d0` | mainline | mm/khugepaged: write all dirty file folios when collapsing — fix already in 6.12.y as 9108ee3d5f70 |
@@ -1561,6 +1562,7 @@ Already in tree: 92 · Other architectures (not built): 27 · cve/ backports no 
 |  | CVE-2026-53185 | `732fd9f0b9c1` | mainline | zram: fix use-after-free in zram_bvec_write_partial() |
 |  | CVE-2026-74337 | `89edbdfc5d03` | mainline | bpf: Fix NMI/tracepoint re-entry deadlock on lru locks |
 |  | CVE-2026-74314 | `a3a81d247651` | mainline | bpf: Cancel special fields on map value recycle |
+|  | CVE-2026-68086 | `044925f9b565` | mainline | mm: fs: remove filemap_nr_thps*() functions and their users |
 |  | CVE-2026-90401 | `3fe5b7c9fb72` | mainline | md: remove REQ_NOWAIT support from raid1/10/456 |
 | does not build | CVE-2026-90129 | `7e17eef04600` | mainline | virtio_balloon: quiesce balloon work before device shutdown |
 |  | CVE-2026-142928 | `364e520095b2` | mainline | crypto: rsassa-pkcs1 - reject undersized keys when verifying |
@@ -1577,7 +1579,6 @@ Already in tree: 92 · Other architectures (not built): 27 · cve/ backports no 
 |  | CVE-2026-142936 | `e21a6f39aa6d` | mainline | quota: initialize dquot cache before mounting rootfs |
 |  | CVE-2026-99874 | `90d91a192751` | mainline | drm/amdkfd: Validate the control stack of a restored queue |
 |  | CVE-2026-161623 | `23d96de472f7` | mainline | net: stmmac: re-apply taprio offload in __stmmac_open() and stmmac_resume() |
-|  | CVE-2026-161622 | `1eebde8ecede` | mainline | Bluetooth: hci_core: Convert hci_conn flags to a bitmap |
 |  | CVE-2026-139795 | `684603842b78` | mainline | net: mana: Add support to process throttled EQEs |
 |  | CVE-2026-157687 | `689dfffc33af` | mainline | arm64: dts: qcom: agatti: Make the ADSP remote heap no-map |
 |  | CVE-2026-143220 | `908561cc4b4d` | mainline | net/mlx5: Use only loaded devices for PTP clock operations |
@@ -1642,7 +1643,7 @@ Already in tree: 92 · Other architectures (not built): 27 · cve/ backports no 
 |  | CVE-2026-98295 | `d236517c264e` | mainline | Bluetooth: coredump: Quiesce dump work on unregister |
 |  | CVE-2026-139188 | `c6648c9f3b51` | mainline | net: harden qdisc_pkt_len_segs_init() against malicious GSO packets |
 
-### Needs a backport, low priority (no Armbian config builds the code) (38)
+### Needs a backport, low priority (no Armbian config builds the code) (37)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1676,7 +1677,6 @@ Already in tree: 92 · Other architectures (not built): 27 · cve/ backports no 
 |  | CVE-2026-157821 | `367972113065` | mainline | misc: fastrpc: fix init ordering race in rpmsg probe |
 | does not build | CVE-2026-161667 | `b3aebfc62ab0` | mainline | memstick: rtsx_usb_ms: disable poll_card work on removal |
 |  | CVE-2026-146317 | `62d7bde5363b` | mainline | watchdog: aspeed: bound the pretimeout before scaling it |
-|  | CVE-2026-157779 | `502c6cf90036` | mainline | drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc |
 |  | CVE-2026-157777 | `e8a4c8ce53b5` | mainline | drm/amdkfd: reject KFD fd inherited across execve |
 |  | CVE-2026-157782 | `5b788a0410e5` | mainline | drm/amd/display: Bound the DMCUB tracebuffer debugfs by its window |
 |  | CVE-2026-31493 | `ef3b06742c8a` | mainline | RDMA/efa: Fix use of completion ctx after free |
@@ -1960,13 +1960,7 @@ Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made bac
 
 Already in tree: 155
 
-### Included (1)
-
-| | CVE | Upstream | Source | Subject |
-|---|---|---|---|---|
-|  | CVE-2026-98941 | `40554d1221e3` | mainline | ext4: don't enable large folios on encrypted inodes |
-
-### Not affected (reviewed) (7)
+### Not affected (reviewed) (5)
 
 | | CVE | Upstream | Source | Subject |
 |---|---|---|---|---|
@@ -1975,5 +1969,3 @@ Already in tree: 155
 |  | CVE-2026-52945 | `cfdb22762f90` | mainline | Revert "wireguard: device: enable threaded NAPI" — reverts a stable-only backport; mainline keeps threaded NAPI |
 |  | CVE-2026-52945 | `42bc3f45425b` | mainline | Revert "wireguard: device: enable threaded NAPI" — reverts a stable-only backport; mainline keeps threaded NAPI |
 |  | CVE-2026-52945 | `e94b369ff82f` | mainline | Revert "wireguard: device: enable threaded NAPI" — reverts a stable-only backport; mainline keeps threaded NAPI |
-|  | CVE-2026-68086 | `2dfe9f5c91d0` | mainline | mm/khugepaged: write all dirty file folios when collapsing — 044925f9b565 removed the nr_thps code |
-|  | CVE-2026-98938 | `9a7931e847f3` | mainline | rust: irq: pass RegistrationInner as cookie to request_irq — 98c63ce4d760 removed RegistrationInner |

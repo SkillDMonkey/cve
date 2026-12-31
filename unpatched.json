@@ -192,7 +192,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -226,7 +226,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -318,7 +318,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -498,6 +498,42 @@
   {
     "series": "6.18",
     "cves": [
+      "CVE-2026-68086"
+    ],
+    "kev": false,
+    "upstream": "044925f9b56501f893bbfb7f4acfdbe0f5fba0d1",
+    "subject": "mm: fs: remove filemap_nr_thps*() functions and their users",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/open.c",
+      "include/linux/pagemap.h",
+      "mm/filemap.c",
+      "mm/huge_memory.c",
+      "mm/khugepaged.c"
+    ],
+    "prerequisites": [
+      "7f3779a3ac3e mm/filemap: Add NUMA mempolicy support to filemap_alloc_folio()",
+      "16a542e22339 mm/filemap: Extend __filemap_get_folio() to support NUMA memory policies",
+      "a21134b5d6cb mm: don't opencode filemap_fdatawrite_range in filemap_invalidate_inode",
+      "7fabcb7fbabb mm,btrfs: add a filemap_flush_nr helper",
+      "735965144806 mm: remove __filemap_fdatawrite",
+      "1bcb413d0cd8 mm: remove filemap_fdatawrite_wbc",
+      "45cbce5b8877 mm: remove __filemap_fdatawrite_range",
+      "c28d67b33cbf mm: rename filemap_fdatawrite_range_kick to filemap_flush_range",
+      "f8d98072feee filemap: add helper to look up dirty folios in a range",
+      "97f9d2d282c9 open: use super write guard in do_ftruncate()",
+      "6976ed2dd0d5 filelock: add struct delegated_inode",
+      "85bbffcad730 vfs: clean up argument list for vfs_create()",
+      "c826229c6a82 vfs: make vfs_create break delegations on parent directory",
+      "e41c1f42919b fs: touch predicts in do_dentry_open()",
+      "9f1edf1aedac mm: readahead: make thp readahead conditional to mmap_miss logic"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
       "CVE-2026-72377"
     ],
     "kev": false,
@@ -531,6 +567,40 @@
       "mm/khugepaged.c"
     ],
     "prerequisites": [],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.18",
+    "cves": [
+      "CVE-2026-98938"
+    ],
+    "kev": false,
+    "upstream": "98c63ce4d7606b2362d8702f159b07f77f75547e",
+    "subject": "rust: irq: make Registration compatible with lifetime-bound drivers",
+    "verdict": "needs-backport",
+    "files": [
+      "rust/kernel/irq/request.rs",
+      "rust/kernel/pci/irq.rs",
+      "rust/kernel/platform.rs"
+    ],
+    "prerequisites": [
+      "e6901808a3b2 rust: pci: move IRQ infrastructure to separate file",
+      "0242623384c7 rust: driver: let probe() return impl PinInit<Self, Error>",
+      "c7f6d5380f6e rust: pci: refer to legacy as INTx interrupts",
+      "6bbaa93912bf rust: device: narrow the generic of drvdata_obtain()",
+      "1f7b01661f5f rust: pci: get rid of redundant Result in IRQ methods",
+      "b892ed360de8 rust: platform: get rid of redundant Result in IRQ methods",
+      "d8407396f128 rust: pci: use \"kernel vertical\" style for imports",
+      "e4addc7cc2df rust: Add trait to convert a device reference to a bus device reference",
+      "1114c87e4964 rust: platform: replace `kernel::c_str!` with C-Strings",
+      "644672e93a1a rust: irq: replace `kernel::c_str!` with C-Strings",
+      "da74aee2ad0d rust: platform: use \"kernel vertical\" style for imports",
+      "585e8a26abfd rust: platform: fix remove_callback invariant comment",
+      "0af1a9e4629a rust: driver: introduce a DriverLayout trait",
+      "c1d4519e1c36 rust: driver: add DEVICE_DRIVER_OFFSET to the DriverLayout trait",
+      "2ad0f490c224 rust: driver: add DriverData type to the DriverLayout trait"
+    ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
   },
@@ -651,7 +721,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -735,7 +805,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -795,7 +865,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -937,7 +1007,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): rust/kernel/irq/request.rs: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): rust/kernel/irq/request.rs: not compiled or included"
   },
   {
     "series": "6.18",
@@ -971,7 +1041,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -1031,7 +1101,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -2004,40 +2074,6 @@
   {
     "series": "6.18",
     "cves": [
-      "CVE-2026-157779"
-    ],
-    "kev": false,
-    "upstream": "502c6cf900368d7bc394fc35706d4857c159d482",
-    "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
-    ],
-    "prerequisites": [
-      "ff7644faf352 drm/amdkfd: Fix Unchecked Return Values",
-      "65cce2a172ff amdkfd: destroy kfd secondary contexts through fd close",
-      "26fc46d7942d amdkfd: process svm ioctl only on the primary kfd process",
-      "1707d5760c71 amdkfd: process USERPTR allocation only on the primary kfd process",
-      "4eb38fc0f1da amdkfd: find kfd_process by filep->private_data in kfd_mmap",
-      "e3491fa3f3c9 amdkfd: process debug trap ioctl only on a primary context",
-      "cc6b66d661fd amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS",
-      "c51bb53d5c68 drm/amdkfd: Add metadata ring buffer for compute",
-      "08b1eb621cc3 drm/amdgpu: Ignored various return code",
-      "69050f8d6d07 treewide: Replace kmalloc with kmalloc_obj for non-scalar types",
-      "bf4afc53b77a Convert 'alloc_obj' family to use the new default GFP_KERNEL argument",
-      "32a92f8c8932 Convert more 'alloc_obj' cases to default GFP_KERNEL arguments",
-      "189f164e573e Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses",
-      "19d4149b22f5 drm/amdkfd: Fix NULL pointer check order in kfd_ioctl_create_process",
-      "6888eb31578b drm/amdkfd: remove obsolete codes for kfd_mmap"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
-  },
-  {
-    "series": "6.18",
-    "cves": [
       "CVE-2026-157777"
     ],
     "kev": false,
@@ -2067,7 +2103,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -2378,7 +2414,7 @@
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": "",
     "priority": "low",
-    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
+    "priority_reason": "no Armbian 6.18 config builds it (20 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -4300,6 +4336,42 @@
       "dacc18029ef6 ntfs: fix uninitialized variable in ntfs_map_runlist_nolock",
       "de08874bae7d ntfs: match ntfs_resident_attr_min_value_length with $AttrDef",
       "c37d9e68b676 ntfs: fix variable dereferenced before check ni in ntfs_attr_open()"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.12",
+    "cves": [
+      "CVE-2026-68086"
+    ],
+    "kev": false,
+    "upstream": "044925f9b56501f893bbfb7f4acfdbe0f5fba0d1",
+    "subject": "mm: fs: remove filemap_nr_thps*() functions and their users",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/open.c",
+      "include/linux/pagemap.h",
+      "mm/filemap.c",
+      "mm/huge_memory.c",
+      "mm/khugepaged.c"
+    ],
+    "prerequisites": [
+      "9d926f10b7ff filemap: filemap_read() should check that the offset is positive or zero",
+      "cab0515211f4 move close_range(2) into fs/file.c, fold __close_range() into it",
+      "048181992cad fdget_raw() users: switch to CLASS(fd_raw)",
+      "8152f8201088 fdget(), more trivial conversions",
+      "65c8941e7dca convert cachestat(2)",
+      "d2d243df445a mm: shmem: fix khugepaged activation policy for shmem",
+      "f2f484085ef1 mm: move mm flags to mm_types.h",
+      "bd6ad65ddcbb mm: filemap: filemap_fault_recheck_pte_none() use pte_offset_map_ro_nolock()",
+      "c85507857bb8 mm: khugepaged: __collapse_huge_page_swapin() use pte_offset_map_ro_nolock()",
+      "6dfd0d2cb369 mm: khugepaged: collapse_pte_mapped_thp() use pte_offset_map_rw_nolock()",
+      "ebcfc63d6bca mm: abstract THP allocation",
+      "1ced09e0331f mm: allocate THP on hugezeropage wp-fault",
+      "6359c39c9de6 mm: remove unused hugepage for vma_alloc_folio()",
+      "5708d96da20b mm: avoid zeroing user movable page twice with init_on_alloc=1",
+      "9884efd795cc mm: huge_memory: move file_thp_enabled() into huge_memory.c"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
@@ -6998,40 +7070,6 @@
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
-  },
-  {
-    "series": "6.12",
-    "cves": [
-      "CVE-2026-157779"
-    ],
-    "kev": false,
-    "upstream": "502c6cf900368d7bc394fc35706d4857c159d482",
-    "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
-    ],
-    "prerequisites": [
-      "98c0b0efcc11 drm/amdkfd: Accounting pdd vram_usage for svm",
-      "8544374c0f82 drm/amdkfd: Have kfd driver use same PASID values from graphic driver",
-      "cf6d949a409e drm/amdkfd: Add support for more per-process flag",
-      "eed6a6b22640 drm/amdkfd: Change svm_range_get_info return type",
-      "6531fd55f321 drm/amd: Do not include <linux/export.h> when unused",
-      "6156c101e5f0 drm/amdkfd: Replace kzalloc + copy_from_user with memdup_user",
-      "ff7644faf352 drm/amdkfd: Fix Unchecked Return Values",
-      "65cce2a172ff amdkfd: destroy kfd secondary contexts through fd close",
-      "26fc46d7942d amdkfd: process svm ioctl only on the primary kfd process",
-      "1707d5760c71 amdkfd: process USERPTR allocation only on the primary kfd process",
-      "4eb38fc0f1da amdkfd: find kfd_process by filep->private_data in kfd_mmap",
-      "e3491fa3f3c9 amdkfd: process debug trap ioctl only on a primary context",
-      "cc6b66d661fd amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS",
-      "c51bb53d5c68 drm/amdkfd: Add metadata ring buffer for compute",
-      "08b1eb621cc3 drm/amdgpu: Ignored various return code"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.12 config builds it (10 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
   },
   {
     "series": "6.12",
@@ -12823,6 +12861,42 @@
   {
     "series": "6.1",
     "cves": [
+      "CVE-2026-68086"
+    ],
+    "kev": false,
+    "upstream": "044925f9b56501f893bbfb7f4acfdbe0f5fba0d1",
+    "subject": "mm: fs: remove filemap_nr_thps*() functions and their users",
+    "verdict": "needs-backport",
+    "files": [
+      "fs/open.c",
+      "include/linux/pagemap.h",
+      "mm/filemap.c",
+      "mm/huge_memory.c",
+      "mm/khugepaged.c"
+    ],
+    "prerequisites": [
+      "3350607dc563 security: Create file_truncate hook from path_truncate hook",
+      "ece62684dcfb hugetlbfs: convert hugetlb_delete_from_page_cache() to use folios",
+      "9fb6beea79c6 filemap: find_get_entries() now updates start offset",
+      "9ee2c0862716 mm/huge_memory: convert split_huge_pages_in_file() to use a folio",
+      "c5255b421fd0 mm: remove FGP_HEAD",
+      "0f0892356fa1 mm: allow multiple error returns in try_grab_page()",
+      "b0284cd29a95 mm: Do not enable PG_arch_2 for all 64-bit architectures",
+      "ef6458b1b6ca mm: Add PG_arch_3 page flag",
+      "57e9cc50f4dd mm: vmscan: split khugepaged stats from direct reclaim stats",
+      "cb67f4282bf9 mm,thp,rmap: simplify compound page mapcount handling",
+      "9bd3155ed83b mm,thp,rmap: lock_compound_mapcounts() on THP mapcounts",
+      "be5ef2d9b006 mm,thp,rmap: subpages_mapcount of PTE-mapped subpages",
+      "96d82deb743a mm,thp,rmap: clean up the end of __split_huge_pmd_locked()",
+      "c27f479ef542 mm/huge_memory: try avoiding write faults when changing PMD protection",
+      "6a56ccbcf6c6 mm/autonuma: use can_change_(pte|pmd)_writable() to replace savedwrite"
+    ],
+    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
+    "build_log": ""
+  },
+  {
+    "series": "6.1",
+    "cves": [
       "CVE-2026-63816"
     ],
     "kev": false,
@@ -14932,45 +15006,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-161622"
-    ],
-    "kev": false,
-    "upstream": "1eebde8ecede18e351ccf438f17b53d3b62a75a9",
-    "subject": "Bluetooth: hci_core: Convert hci_conn flags to a bitmap",
-    "verdict": "needs-backport",
-    "files": [
-      "include/net/bluetooth/hci_core.h",
-      "net/bluetooth/hci_conn.c",
-      "net/bluetooth/hci_event.c",
-      "net/bluetooth/hci_sync.c",
-      "net/bluetooth/iso.c",
-      "net/bluetooth/l2cap_core.c",
-      "net/bluetooth/mgmt.c",
-      "net/bluetooth/smp.c"
-    ],
-    "prerequisites": [
-      "8032bf1233a7 treewide: use get_random_u32_below() instead of deprecated function",
-      "e8a533cbeb79 treewide: use get_random_u32_inclusive() when possible",
-      "c9209b269afd Bluetooth: btusb: Introduce generic USB reset",
-      "e411443c3255 Bluetooth: hci_sync: Fix not setting static address",
-      "d11ab690c300 Bluetooth: hci_conn: use HCI dst_type values also for BIS",
-      "37224a290853 Bluetooth: Use kzalloc instead of kmalloc/memset",
-      "462fcd53924c Bluetooth: Add CONFIG_BT_LE_L2CAP_ECRED",
-      "3958e87783e7 Bluetooth: Use kzalloc instead of kmalloc/memset",
-      "ad38e55e1c89 Bluetooth: hci_event: Ignore reserved bits in LE Extended Adv Report",
-      "7aca0ac4792e Bluetooth: Wait for HCI_OP_WRITE_AUTH_PAYLOAD_TO to complete",
-      "5cd39700de9b Bluetooth: Make sure LE create conn cancel is sent when timeout",
-      "294d749b5df5 Bluetooth: btintel: Iterate only bluetooth device ACPI entries",
-      "d4b20f0b8491 Bluetooth: hci_core: Make hci_conn_hash_add append to the list",
-      "ae051b044ebf Bluetooth: hci_sync: Fix smatch warning",
-      "f5d13029a41d Bluetooth: hci_sync: Don't wait peer's reply when powering off"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-139795"
     ],
     "kev": false,
@@ -16357,40 +16392,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-157779"
-    ],
-    "kev": false,
-    "upstream": "502c6cf900368d7bc394fc35706d4857c159d482",
-    "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
-    "verdict": "needs-backport",
-    "files": [
-      "drivers/gpu/drm/amd/amdkfd/kfd_chardev.c"
-    ],
-    "prerequisites": [
-      "a0fba3e07880 drm/amdkfd: Fix error handling in criu_checkpoint",
-      "1c71222e5f23 mm: replace vma->vm_flags direct modifications with modifier calls",
-      "677033b5c903 drm/amdkfd: Prevent user space using both svm and kfd api to register same user buffer",
-      "fd234e758116 drm/amdkfd: Implement DMA buf fd export from KFD",
-      "1aaba11da9aa driver core: class: remove module * from class_create()",
-      "8dc1db3172ae drm/amdkfd: Introduce kfd_node struct (v5)",
-      "3c8bdb51be0e drm/amdkfd: Add PM4 target XCC",
-      "fe1f05df5919 drm/amdkfd: Rework kfd_locked handling",
-      "228ce176434b drm/amdgpu: Handle VRAM dependencies on GFXIP9.4.3",
-      "2fa9ff25de08 drm/amdgpu: KFD graphics interop support compute partition",
-      "315e29eca57f drm/amdkfd: Move local_mem_info to kfd_node",
-      "1c77527a69d5 drm/amdkfd: Fix memory reporting on GFX 9.4.3",
-      "4f98cf2baf9f drm/amdkfd: add debug and runtime enable interface",
-      "0ab2d7532b05 drm/amdkfd: prepare per-process debug enable and disable",
-      "218895820e6f drm/amdkfd: add per process hw trap enable and disable functions"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.1 config builds it (5 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-157777"
     ],
     "kev": false,
@@ -17604,39 +17605,5 @@
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
     "build_log": ""
-  },
-  {
-    "series": "7.3",
-    "cves": [
-      "CVE-2026-68086"
-    ],
-    "kev": false,
-    "upstream": "2dfe9f5c91d0963058f8a5e46e1c2a908382cc46",
-    "subject": "mm/khugepaged: write all dirty file folios when collapsing",
-    "verdict": "needs-backport",
-    "files": [
-      "mm/khugepaged.c"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "7.3",
-    "cves": [
-      "CVE-2026-98938"
-    ],
-    "kev": false,
-    "upstream": "9a7931e847f338a687e96cde9f37e0cff83ddd84",
-    "subject": "rust: irq: pass RegistrationInner as cookie to request_irq",
-    "verdict": "needs-backport",
-    "files": [
-      "rust/kernel/irq/request.rs"
-    ],
-    "prerequisites": [],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 7.3 config builds it (40 configs): rust/kernel/irq/request.rs: not compiled or included"
   }
 ]

@@ -1183,9 +1183,7 @@
     "7.3": {
       "head": "5e357b17c0c27529e0b1b9f1cf9abac3050b4d6f",
       "version": "7.3.11",
-      "accepted": [
-        "40554d1221e3d2ff2e0d192b74a05d89eb3620e7"
-      ],
+      "accepted": [],
       "kev": []
     }
   }

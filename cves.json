@@ -13618,35 +13618,6 @@
       }
     ]
   },
-  "CVE-2026-157779": {
-    "6.18": [
-      {
-        "status": "low-priority",
-        "upstream": "502c6cf90036",
-        "source": "mainline",
-        "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.12": [
-      {
-        "status": "low-priority",
-        "upstream": "502c6cf90036",
-        "source": "mainline",
-        "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.1": [
-      {
-        "status": "low-priority",
-        "upstream": "502c6cf90036",
-        "source": "mainline",
-        "subject": "drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ]
-  },
   "CVE-2026-157781": {
     "6.12": [
       {
@@ -14957,15 +14928,6 @@
       }
     ],
     "6.12": [
-      {
-        "status": "needs-backport",
-        "upstream": "1eebde8ecede",
-        "source": "mainline",
-        "subject": "Bluetooth: hci_core: Convert hci_conn flags to a bitmap",
-        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
-      }
-    ],
-    "6.1": [
       {
         "status": "needs-backport",
         "upstream": "1eebde8ecede",
@@ -19508,6 +19470,13 @@
     "6.18": [
       {
         "status": "not-affected",
+        "upstream": "044925f9b565",
+        "source": "mainline",
+        "subject": "mm: fs: remove filemap_nr_thps*() functions and their users",
+        "reason": "fix already in 6.18.39 as 1c2672781b1b"
+      },
+      {
+        "status": "not-affected",
         "upstream": "2dfe9f5c91d0",
         "source": "mainline",
         "subject": "mm/khugepaged: write all dirty file folios when collapsing",
@@ -19517,6 +19486,13 @@
     "6.12": [
       {
         "status": "not-affected",
+        "upstream": "044925f9b565",
+        "source": "mainline",
+        "subject": "mm: fs: remove filemap_nr_thps*() functions and their users",
+        "reason": "fix already in 6.12.y as 9108ee3d5f70"
+      },
+      {
+        "status": "not-affected",
         "upstream": "2dfe9f5c91d0",
         "source": "mainline",
         "subject": "mm/khugepaged: write all dirty file folios when collapsing",
@@ -19524,6 +19500,13 @@
       }
     ],
     "6.1": [
+      {
+        "status": "needs-backport",
+        "upstream": "044925f9b565",
+        "source": "mainline",
+        "subject": "mm: fs: remove filemap_nr_thps*() functions and their users",
+        "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      },
       {
         "status": "backported",
         "upstream": "2dfe9f5c91d0",
@@ -19537,15 +19520,6 @@
         "source": "claude",
         "subject": "mm/khugepaged: write all dirty file folios when collapsing",
         "patch": "patches/6.1/0516-2dfe9f5c91d0-mm-khugepaged-write-all-dirty-file-folios-when-colla.patch"
-      }
-    ],
-    "7.3": [
-      {
-        "status": "not-affected",
-        "upstream": "2dfe9f5c91d0",
-        "source": "mainline",
-        "subject": "mm/khugepaged: write all dirty file folios when collapsing",
-        "reason": "044925f9b565 removed the nr_thps code"
       }
     ]
   },
@@ -26673,19 +26647,17 @@
     "6.18": [
       {
         "status": "not-affected",
-        "upstream": "9a7931e847f3",
+        "upstream": "98c63ce4d760",
         "source": "mainline",
-        "subject": "rust: irq: pass RegistrationInner as cookie to request_irq",
+        "subject": "rust: irq: make Registration compatible with lifetime-bound drivers",
         "reason": "fix already in 6.18.y as 8f317daa50fe"
-      }
-    ],
-    "7.3": [
+      },
       {
         "status": "not-affected",
         "upstream": "9a7931e847f3",
         "source": "mainline",
         "subject": "rust: irq: pass RegistrationInner as cookie to request_irq",
-        "reason": "98c63ce4d760 removed RegistrationInner"
+        "reason": "fix already in 6.18.y as 8f317daa50fe"
       }
     ]
   },
@@ -26724,17 +26696,6 @@
         "source": "mainline",
         "subject": "x86/mm: Drop unnecessary PMD page copy when freeing",
         "reason": "fix commit is in the stable history"
-      }
-    ]
-  },
-  "CVE-2026-98941": {
-    "7.3": [
-      {
-        "status": "included",
-        "upstream": "40554d1221e3",
-        "source": "mainline",
-        "subject": "ext4: don't enable large folios on encrypted inodes",
-        "patch": "patches/7.3/0001-40554d1221e3-ext4-don-t-enable-large-folios-on-encrypted-inodes.patch"
       }
     ]
   },
@@ -27960,6 +27921,17 @@
         "source": "mainline",
         "subject": "drm/amdkfd: Validate the control stack of a restored queue",
         "reason": "does not apply unchanged; needs a manual backport or prerequisite"
+      }
+    ]
+  },
+  "CVE-2026-99877": {
+    "6.12": [
+      {
+        "status": "other-arch",
+        "upstream": "71080e781c6a",
+        "source": "stable-queue",
+        "subject": "LoongArch: Only send SIGTRAP signal for ptrace single-step in do_watch()",
+        "reason": "touches only architectures we do not build"
       }
     ]
   },
