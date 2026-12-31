@@ -1,5 +1,5 @@
 {
- "armbian_build": "5df4dfb900a267ee651c7ba551d2c40cd57c01ea",
+ "armbian_build": "77c6b5db09a0a75ea2a9d89c9754f43b661b8033",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -427,18 +427,6 @@
    "tree": "github.com/spacemit-com/linux-6.18 branch:k3-br-v1.0.y",
    "weekly_patches": ""
   },
-  "6.18--linux-uefi-arm64-dt-current--arm64": {
-   "armbian_build": "f16a7ef72c64",
-   "board": "uefi-arm64-dt current",
-   "build": {
-    "arch": "arm64",
-    "cross_compile": "aarch64-linux-gnu-",
-    "kernel": "6.18.71",
-    "patching": "117 total patches; 117 applied; 49 with problems; 49 needs_rebase"
-   },
-   "config_sha256": "8881ca6df8bbfde2c1956a322e63dfa839fcb870ae8c61febeab157d64734474",
-   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
-  },
   "7.3--linux-bcm2711-current--arm64": {
    "armbian_build": "01a7fb41f249",
    "board": "rpi4b current",
@@ -464,9 +452,9 @@
    "config_sha256": "68c3821f4649165fc3c6a5baf6965f6c3e347080d5f2a36a35ab1a4a846da9b6",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-d1-edge--riscv64": {
-   "armbian_build": "f16a7ef72c64",
-   "board": "mangopi-mq edge",
+  "7.3--linux-d1-current--riscv64": {
+   "armbian_build": "77c6b5db09a0",
+   "board": "mangopi-mq current",
    "build": {
     "arch": "riscv",
     "cross_compile": "riscv64-linux-gnu-",
@@ -856,9 +844,9 @@
    "config_sha256": "1d40435cdda8ace23f294fab8937aae3ccd5857cb08710de629720f370f15d80",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-uefi-arm64-dt-edge--arm64": {
-   "armbian_build": "f16a7ef72c64",
-   "board": "oneplus-kebab edge",
+  "7.3--linux-uefi-arm64-dt-current--arm64": {
+   "armbian_build": "77c6b5db09a0",
+   "board": "oneplus-kebab current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
@@ -967,8 +955,7 @@
     "linux-sm8550-current--arm64",
     "linux-spacemit-current--riscv64",
     "linux-spacemit-k3-current--riscv64",
-    "linux-spacemit-k3-legacy--riscv64",
-    "linux-uefi-arm64-dt-current--arm64"
+    "linux-spacemit-k3-legacy--riscv64"
    ],
    "missing": []
   },
@@ -977,7 +964,7 @@
    "configs": [
     "linux-bcm2711-current--arm64",
     "linux-cix-p1-edge--arm64",
-    "linux-d1-edge--riscv64",
+    "linux-d1-current--riscv64",
     "linux-filogic-current--arm64",
     "linux-genio-edge--arm64",
     "linux-imx6-current--armhf",
@@ -1010,7 +997,7 @@
     "linux-sunxi64-current--arm64",
     "linux-uefi-arm64-cloud--arm64",
     "linux-uefi-arm64-current--arm64",
-    "linux-uefi-arm64-dt-edge--arm64",
+    "linux-uefi-arm64-dt-current--arm64",
     "linux-uefi-loong64-current--loong64",
     "linux-uefi-riscv64-current--riscv64",
     "linux-uefi-x86-cloud--amd64",
