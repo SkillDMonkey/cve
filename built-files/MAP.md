@@ -10,7 +10,7 @@ armbian/build, <https://github.armbian.com/image-info.json>, `series:` in `fastt
 | files in `config/kernel/` | 139 | every kernel config in armbian/build |
 | used by at least one board | 111 | `LINUXCONFIG` of a board/branch entry in `image-info.json` (436 boards) |
 | on a series this repository follows | 76 | 6.1, 6.12, 6.18, 7.3 |
-| with a list of built files | 74 | `built-files/<series>--<config>--<arch>.txt.xz` |
+| with a list of built files | 76 | `built-files/<series>--<config>--<arch>.txt.xz` |
 
 A config counts when a board builds it and its kernel is of a followed series, from the stable tree or from a
 vendor tree. The fixes reach stable-tree kernels only; the lists say what Armbian builds of a series. A series
@@ -22,8 +22,8 @@ with a missing list is not complete, and nothing in it gets low priority.
 |---|---|---|---|---|
 | 6.1 | 0 | 5 | 5 of 5 | 101 |
 | 6.12 | 7 | 3 | 10 of 10 | 80 |
-| 6.18 | 12 | 9 | 20 of 21 | 54 |
-| 7.3 | 37 | 3 | 39 of 40 | 326 |
+| 6.18 | 12 | 9 | 21 of 21 | 51 |
+| 7.3 | 37 | 3 | 40 of 40 | 326 |
 
 ## The configs that count
 
@@ -52,7 +52,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.18 | `linux-imx8m-current` | arm64 | stable | 5 | yes | [config](6.18--linux-imx8m-current--arm64.config.xz) |
 | 6.18 | `linux-imx93-current` | arm64 | stable | 3 | yes | [config](6.18--linux-imx93-current--arm64.config.xz) |
 | 6.18 | `linux-mt7623-current` | armhf | stable | 1 | yes | [config](6.18--linux-mt7623-current--armhf.config.xz) |
-| 6.18 | `linux-mvebu-current` | armhf | stable | 4 | **missing** |  |
+| 6.18 | `linux-mvebu-legacy` | armhf | stable | 1 | yes | [config](6.18--linux-mvebu-legacy--armhf.config.xz) |
 | 6.18 | `linux-mvebu64-current` | arm64 | stable | 1 | yes | [config](6.18--linux-mvebu64-current--arm64.config.xz) |
 | 6.18 | `linux-odroidu2-current` | armhf | stable | 3 | yes | [config](6.18--linux-odroidu2-current--armhf.config.xz) |
 | 6.18 | `linux-sm8250-current` | arm64 | stable | 3 | yes | [config](6.18--linux-sm8250-current--arm64.config.xz) |
@@ -79,7 +79,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-k3-tq-edge` | arm64 | stable | 2 | yes | [config](7.3--linux-k3-tq-edge--arm64.config.xz) |
 | 7.3 | `linux-meson-s4t7-current` | arm64 | stable | 2 | yes | [config](7.3--linux-meson-s4t7-current--arm64.config.xz) |
 | 7.3 | `linux-meson64-current` | arm64 | stable | 29 | yes | [config](7.3--linux-meson64-current--arm64.config.xz) |
-| 7.3 | `linux-mvebu-edge` | armhf | stable | 4 | **missing** |  |
+| 7.3 | `linux-mvebu-current` | armhf | stable | 4 | yes | [config](7.3--linux-mvebu-current--armhf.config.xz) |
 | 7.3 | `linux-mvebu64-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-mvebu64-edge--arm64.config.xz) |
 | 7.3 | `linux-odroidu2-edge` | armhf | stable | 3 | yes | [config](7.3--linux-odroidu2-edge--armhf.config.xz) |
 | 7.3 | `linux-odroidxu4-edge` | armhf | stable | 1 | yes | [config](7.3--linux-odroidxu4-edge--armhf.config.xz) |
@@ -117,7 +117,6 @@ No patch set exists for these series, so no list is made.
 | 5.10 | `linux-nuvoton-ma35d1-vendor` | arm64 | OpenNuvoton/MA35D1_linux-5.10.y master | 1 |
 | 5.15 | `linux-meson-s7-vendor` | arm64 | jethome-iot/linux-kernel linux-s7-5.15 | 1 |
 | 5.15 | `linux-sun55iw3-syterkit-legacy` | arm64 | AvaotaSBC/linux linux-5.15 | 1 |
-| 6.6 | `linux-mvebu-legacy` | armhf | stable | 1 |
 | 6.6 | `linux-odroidxu4-current` | armhf | hardkernel/linux odroid-6.6.y | 1 |
 | 6.6 | `linux-phytium-embedded-vendor` | arm64 | armbian/phytium-linux-kernel linux-6.6 | 1 |
 | 6.6 | `linux-spacemit-legacy` | riscv64 | jmontleon/linux-bianbu linux-6.6.y | 5 |
@@ -134,6 +133,7 @@ No patch set exists for these series, so no list is made.
 | 7.4 | `linux-imx6-edge` | armhf | stable | 2 |
 | 7.4 | `linux-meson-s4t7-edge` | arm64 | stable | 2 |
 | 7.4 | `linux-meson64-edge` | arm64 | stable | 30 |
+| 7.4 | `linux-mvebu-edge` | armhf | stable | 4 |
 | 7.4 | `linux-qrb2210-edge` | arm64 | stable | 1 |
 | 7.4 | `linux-realtek-rtd129x-edge` | arm64 | stable | 2 |
 | 7.4 | `linux-rockchip-edge` | armhf | stable | 3 |
