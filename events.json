@@ -1,8 +1,3 @@
 [
-  "new-stable 6.12: 6.12.123 \u2192 6.12.124",
-  "added 6.12: 117 patch(es)",
-  "retired 6.12: 28 patch(es) (landed upstream or superseded)",
-  "new-stable 6.1: 6.1.196 \u2192 6.1.197",
-  "added 6.1: 160 patch(es)",
-  "retired 6.1: 28 patch(es) (landed upstream or superseded)"
+  "added 6.1: 2 patch(es)"
 ]

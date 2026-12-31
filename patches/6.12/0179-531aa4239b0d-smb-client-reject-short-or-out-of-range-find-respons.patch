@@ -1,17 +1,14 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: claude
+From a3ebcda1c9b5fcc8350986c782b9c34c948f6c9b Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: 531aa4239b0d80d7146b102b98f7aa7da989ccdd
 X-Fasttrack-CVE: CVE-2026-99381
-X-Fasttrack-Backport: cve/CVE-2026-99381/6.12
+From: Sasha Levin <sashal@kernel.org>
+Date: Mon, 28 Dec 2026 18:22:56 +0000
+Subject: smb: client: reject short or out-of-range FIND response parameters
+
 From: Diego Oliva <diego@bynar.io>
-Date: Tue, 24 Nov 2026 16:14:55 +0100
-Subject: [PATCH] smb: client: reject short or out-of-range FIND response
- parameters
 
-commit 531aa4239b0d80d7146b102b98f7aa7da989ccdd upstream.
-
-[ Backport: return -EINVAL instead of smb_EIO2(); 6.12 has no smb_EIO2(), as upstream notes. ]
-[ Backport: drop trace.h hunk; 6.12 has no smb_eio_traces. ]
+[ Upstream commit 531aa4239b0d80d7146b102b98f7aa7da989ccdd ]
 
 CIFSFindFirst() and CIFSFindNext() read the SearchHandle, SearchCount,
 EndofSearch and LastNameOffset of a TRANS2_FIND_FIRST2 or
@@ -58,35 +55,48 @@ Assisted-by: Bynario AI
 Signed-off-by: Diego Oliva <diego@bynar.io>
 Reviewed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ - 83bfbd0bb902 ("cifs: Remove the RFC1002 header from smb_hdr") is not
+    backported because it reworks SMB1 buffers in 19 files and changes
+    bytes_returned, so the bound is min(bytes_returned, smbCalcSize() -
+    4), as in 6.18.y.
+  - f80ac7eda1cf ("cifs: Add a tracepoint to log EIO errors") is not
+    backported because it adds the smb_EIO2() tracepoint infrastructure
+    across 27 files, so -EINVAL is returned and the trace.h hunk is
+    dropped. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifssmb.c | 30 ++++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+ fs/smb/client/cifssmb.c | 36 ++++++++++++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
 diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index d70c424742e7..ec5c90e1a2e9 100644
+index e4ffc45088355..ffb986c2aa7e2 100644
 --- a/fs/smb/client/cifssmb.c
 +++ b/fs/smb/client/cifssmb.c
-@@ -4024,9 +4024,9 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -4026,9 +4026,10 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
  	      struct cifs_search_info *psrch_inf, bool msearch)
  {
  /* level 257 SMB_ */
 +	unsigned int parm_off, parm_count, data_off, data_count;
++	unsigned int rsp_len;
  	TRANSACTION2_FFIRST_REQ *pSMB = NULL;
  	TRANSACTION2_FFIRST_RSP *pSMBr = NULL;
 -	unsigned int data_off, data_count;
  	struct nls_table *nls_codepage;
  	T2_FFIRST_RSP_PARMS *parms;
  	unsigned int lnoff;
-@@ -4147,6 +4147,16 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -4149,6 +4150,18 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
  		return rc;
  	}
  
++	rsp_len = min_t(unsigned int, bytes_returned,
++			smbCalcSize(&pSMBr->hdr) - offsetof(struct smb_hdr, Protocol));
 +	parm_off = le16_to_cpu(pSMBr->t2.ParameterOffset);
 +	parm_count = le16_to_cpu(pSMBr->t2.ParameterCount);
 +	if (parm_count < sizeof(*parms) ||
-+	    parm_off + parm_count > (unsigned int)bytes_returned) {
-+		cifs_dbg(FYI, "%s: bad parameter area offset %u count %u for response of %d\n",
-+			 __func__, parm_off, parm_count, bytes_returned);
++	    parm_off + parm_count > rsp_len) {
++		cifs_dbg(FYI, "%s: bad parameter area offset %u count %u for response of %u\n",
++			 __func__, parm_off, parm_count, rsp_len);
 +		cifs_buf_release(pSMB);
 +		return -EINVAL;
 +	}
@@ -94,7 +104,7 @@ index d70c424742e7..ec5c90e1a2e9 100644
  	data_off = le16_to_cpu(pSMBr->t2.DataOffset);
  	data_count = le16_to_cpu(pSMBr->t2.DataCount);
  	if (data_off + data_count > (unsigned int)bytes_returned) {
-@@ -4161,8 +4171,7 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -4163,8 +4176,7 @@ CIFSFindFirst(const unsigned int xid, struct cifs_tcon *tcon,
  	psrch_inf->smallBuf = false;
  	psrch_inf->srch_entries_start = (char *)&pSMBr->hdr.Protocol + data_off;
  
@@ -104,27 +114,30 @@ index d70c424742e7..ec5c90e1a2e9 100644
  	psrch_inf->endOfSearch = !!parms->EndofSearch;
  
  	psrch_inf->entries_in_buffer = le16_to_cpu(parms->SearchCount);
-@@ -4190,9 +4199,9 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -4192,9 +4204,10 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
  		 __u16 searchHandle, __u16 search_flags,
  		 struct cifs_search_info *psrch_inf)
  {
 +	unsigned int parm_off, parm_count, data_off, data_count;
++	unsigned int rsp_len;
  	TRANSACTION2_FNEXT_REQ *pSMB = NULL;
  	TRANSACTION2_FNEXT_RSP *pSMBr = NULL;
 -	unsigned int data_off, data_count;
  	unsigned int name_len;
  	T2_FNEXT_RSP_PARMS *parms;
  	unsigned int lnoff;
-@@ -4278,6 +4287,16 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -4280,6 +4293,18 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
  		return rc;
  	}
  
++	rsp_len = min_t(unsigned int, bytes_returned,
++			smbCalcSize(&pSMBr->hdr) - offsetof(struct smb_hdr, Protocol));
 +	parm_off = le16_to_cpu(pSMBr->t2.ParameterOffset);
 +	parm_count = le16_to_cpu(pSMBr->t2.ParameterCount);
 +	if (parm_count < sizeof(*parms) ||
-+	    parm_off + parm_count > (unsigned int)bytes_returned) {
-+		cifs_dbg(FYI, "%s: bad parameter area offset %u count %u for response of %d\n",
-+			 __func__, parm_off, parm_count, bytes_returned);
++	    parm_off + parm_count > rsp_len) {
++		cifs_dbg(FYI, "%s: bad parameter area offset %u count %u for response of %u\n",
++			 __func__, parm_off, parm_count, rsp_len);
 +		cifs_buf_release(pSMB);
 +		return -EINVAL;
 +	}
@@ -132,7 +145,7 @@ index d70c424742e7..ec5c90e1a2e9 100644
  	data_off = le16_to_cpu(pSMBr->t2.DataOffset);
  	data_count = le16_to_cpu(pSMBr->t2.DataCount);
  	if (data_off + data_count > (unsigned int)bytes_returned) {
-@@ -4289,8 +4308,7 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
+@@ -4291,8 +4316,7 @@ int CIFSFindNext(const unsigned int xid, struct cifs_tcon *tcon,
  
  	/* BB fixme add lock for file (srch_info) struct here */
  	psrch_inf->unicode = !!(pSMBr->hdr.Flags2 & SMBFLG2_UNICODE);
@@ -142,3 +155,6 @@ index d70c424742e7..ec5c90e1a2e9 100644
  	parms = (T2_FNEXT_RSP_PARMS *)response_data;
  	response_data = (char *)&pSMBr->hdr.Protocol + data_off;
  
+-- 
+2.53.0
+

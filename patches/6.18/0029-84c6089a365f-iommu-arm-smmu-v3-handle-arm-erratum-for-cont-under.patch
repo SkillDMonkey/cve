@@ -1,16 +1,15 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-X-Fasttrack-Source: claude
+From 1cb544d338a45001c165ca9db1fc299f5158af2f Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: stable-queue
 X-Fasttrack-Upstream: 84c6089a365ff5547f9ea30cb407dc5fe3124fd3
 X-Fasttrack-CVE: CVE-2026-99586
-X-Fasttrack-Backport: cve/CVE-2026-99586/6.12
+From: Sasha Levin <sashal@kernel.org>
+Date: Tue, 29 Dec 2026 22:30:28 +0000
+Subject: iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation
+ with SVA
+
 From: Jason Gunthorpe <jgg@nvidia.com>
-Date: Fri, 2 Oct 2026 22:23:20 -0300
-Subject: [PATCH] iommu/arm-smmu-v3: Handle ARM erratum for CONT under
- invalidation with SVA
 
-commit 84c6089a365ff5547f9ea30cb407dc5fe3124fd3 upstream.
-
-[ Backport: 6.12 has no arm_smmu_invs code; add the single-range path to arm_smmu_tlb_inv_range_asid(), the SVA-only caller. Drop the MMU S3 (3673557) part and the doc change: 6.12 does not detect MMU L1/S3. ]
+[ Upstream commit 84c6089a365ff5547f9ea30cb407dc5fe3124fd3 ]
 
 The erratum (MMU-700: #3777127, S3: #3673557) deals with under
 invalidation of a CONT PTE grouping in the SMMU. The recommended work
@@ -57,19 +56,44 @@ Tested-by: Nicolin Chen <nicolinc@nvidia.com>
 Tested-by: Pranjal Shrivastava <praan@google.com>
 Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
 Signed-off-by: Will Deacon <will@kernel.org>
+[ 6.18: This tree does not have the arm_smmu_invs based invalidation
+  (arm_smmu_domain_inv_range(), added in v7.1). SVA invalidation still
+  goes through arm_smmu_tlb_inv_range_asid(), which has no other caller,
+  so issue the single range command from there, with the same scale and
+  num calculation, and fall back to invalidating the whole ASID when the
+  scale does not fit. Commit 3b793983834e ("iommu/arm-smmu-v3: Update Arm
+  errata") is not here either, so add the MMU S3 product ID and list only
+  the two errata this change handles. ]
+Signed-off-by: Jay Wang <wanjay@amazon.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c   |  7 ++++
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   | 42 +++++++++++++++++++
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h   |  5 +++
- 3 files changed, 54 insertions(+)
+ Documentation/arch/arm64/silicon-errata.rst   |  3 ++
+ .../iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c   |  7 +++
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   | 51 +++++++++++++++++++
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h   |  5 ++
+ 4 files changed, 66 insertions(+)
 
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index fb9bc2a710a67..1c42d8e0706b1 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -272,6 +272,9 @@ stable kernels.
+ | ARM            | MMU-600         | #1076982,1209401| N/A                         |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | MMU-700         | #2268618,2812531| N/A                         |
++|                |                 | #3777127        |                             |
+++----------------+-----------------+-----------------+-----------------------------+
++| ARM            | MMU S3          | #3673557        | N/A                         |
+ +----------------+-----------------+-----------------+-----------------------------+
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | GIC-700         | #2941627        | ARM64_ERRATUM_2941627       |
 diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
-index 6cb2fbf43037..14d3b8c12191 100644
+index 80b56d1501b14..426c39783e379 100644
 --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
 +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-sva.c
-@@ -209,6 +209,13 @@ bool arm_smmu_sva_supported(struct arm_smmu_device *smmu)
- 	if (vabits_actual == 52)
- 		feat_mask |= ARM_SMMU_FEAT_VAX;
+@@ -237,6 +237,13 @@ bool arm_smmu_sva_supported(struct arm_smmu_device *smmu)
+ 	if (system_supports_haft())
+ 		feat_mask |= ARM_SMMU_FEAT_HAFT;
  
 +	/*
 +	 * The workaround for ARM_SMMU_OPT_FULL_CONT_RANGE_INV requires range
@@ -82,10 +106,10 @@ index 6cb2fbf43037..14d3b8c12191 100644
  		return false;
  
 diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-index 28331d9118b6..ea4fa26d9e39 100644
+index 8a678910a18cd..2a2f8ea9bf63d 100644
 --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
 +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-@@ -2257,10 +2257,41 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
+@@ -2447,6 +2447,38 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
  	arm_smmu_atc_inv_domain(smmu_domain, iova, size);
  }
  
@@ -97,11 +121,12 @@ index 28331d9118b6..ea4fa26d9e39 100644
 + * the MM is invalidating is covered by a single range invalidation. TTL and
 + * LEAF are always 0 because this is only used by SVA.
 + */
-+static bool arm_smmu_cmdq_issue_range_inv(struct arm_smmu_device *smmu,
-+					  struct arm_smmu_cmdq_ent *cmd,
++static bool arm_smmu_tlb_inv_single_range(struct arm_smmu_cmdq_ent *cmd,
 +					  unsigned long iova, size_t size,
-+					  u8 tgsz_lg2)
++					  struct arm_smmu_domain *smmu_domain)
 +{
++	/* Get the leaf page size */
++	u8 tgsz_lg2 = __ffs(smmu_domain->domain.pgsize_bitmap);
 +	u64 cur_tg = iova >> tgsz_lg2;
 +	u64 num_tg = ((iova + size - 1) >> tgsz_lg2) - cur_tg + 1;
 +	unsigned int scale = fls64((num_tg - 1) / 32);
@@ -111,52 +136,63 @@ index 28331d9118b6..ea4fa26d9e39 100644
 +
 +	cmd->tlbi.num = DIV_ROUND_UP_ULL(num_tg, 1ULL << scale) - 1;
 +	cmd->tlbi.scale = scale;
-+	cmd->tlbi.tg = (tgsz_lg2 - 10) / 2;
-+	cmd->tlbi.ttl = 0;
 +	cmd->tlbi.leaf = false;
++	cmd->tlbi.ttl = 0;
++	/* Convert page size of 12,14,16 (log2) to 1,2,3 */
++	cmd->tlbi.tg = (tgsz_lg2 - 10) / 2;
 +	cmd->tlbi.addr = cur_tg << tgsz_lg2;
-+	arm_smmu_cmdq_issue_cmd_with_sync(smmu, cmd);
++	arm_smmu_cmdq_issue_cmd_with_sync(smmu_domain->smmu, cmd);
 +	return true;
 +}
 +
  void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
  				 size_t granule, bool leaf,
  				 struct arm_smmu_domain *smmu_domain)
- {
-+	struct arm_smmu_device *smmu = smmu_domain->smmu;
- 	struct arm_smmu_cmdq_ent cmd = {
- 		.opcode	= smmu_domain->smmu->features & ARM_SMMU_FEAT_E2H ?
- 			  CMDQ_OP_TLBI_EL2_VA : CMDQ_OP_TLBI_NH_VA,
-@@ -2270,6 +2301,15 @@ void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
+@@ -2459,6 +2491,16 @@ void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
+ 			.leaf	= leaf,
  		},
  	};
- 
-+	/* Only SVA calls this, so the SVA check of upstream is implied. */
-+	if ((smmu->options & ARM_SMMU_OPT_FULL_CONT_RANGE_INV) &&
-+	    size > granule) {
-+		if (!arm_smmu_cmdq_issue_range_inv(smmu, &cmd, iova, size,
-+				__ffs(smmu_domain->domain.pgsize_bitmap)))
-+			arm_smmu_tlb_inv_asid(smmu, asid);
++	/* SVA is the only user of this function */
++	bool single_range_inv =
++		smmu_domain->smmu->options & ARM_SMMU_OPT_FULL_CONT_RANGE_INV;
++
++	if (single_range_inv && size > granule) {
++		if (!arm_smmu_tlb_inv_single_range(&cmd, iova, size,
++						   smmu_domain))
++			arm_smmu_tlb_inv_asid(smmu_domain->smmu, asid);
 +		return;
 +	}
-+
+ 
  	__arm_smmu_tlb_inv_range(&cmd, iova, size, granule, smmu_domain);
  }
+@@ -4366,6 +4408,7 @@ static int arm_smmu_device_reset(struct arm_smmu_device *smmu)
+ #define IIDR_IMPLEMENTER_ARM		0x43b
+ #define IIDR_PRODUCTID_ARM_MMU_600	0x483
+ #define IIDR_PRODUCTID_ARM_MMU_700	0x487
++#define IIDR_PRODUCTID_ARM_MMU_S3	0x498
  
-@@ -4154,6 +4194,8 @@ static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
+ static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
+ {
+@@ -4395,6 +4438,14 @@ static void arm_smmu_device_iidr_probe(struct arm_smmu_device *smmu)
  			smmu->options |= ARM_SMMU_OPT_CMDQ_FORCE_SYNC;
  			/* Arm errata 2268618, 2812531 */
  			smmu->features &= ~ARM_SMMU_FEAT_NESTING;
 +			/* Arm errata 3777127 */
 +			smmu->options |= ARM_SMMU_OPT_FULL_CONT_RANGE_INV;
++			break;
++		case IIDR_PRODUCTID_ARM_MMU_S3:
++			/* Arm errata 3673557 */
++			if (variant < 1 || (variant == 1 && revision < 1))
++				smmu->options |=
++					ARM_SMMU_OPT_FULL_CONT_RANGE_INV;
  			break;
  		}
  		break;
 diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
-index 1e9952ca989f..fa64de1d6fdd 100644
+index d65bbda8aac3b..9afa24ffd155e 100644
 --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
 +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
-@@ -733,6 +733,11 @@ struct arm_smmu_device {
+@@ -779,6 +779,11 @@ struct arm_smmu_device {
  #define ARM_SMMU_OPT_MSIPOLL		(1 << 2)
  #define ARM_SMMU_OPT_CMDQ_FORCE_SYNC	(1 << 3)
  #define ARM_SMMU_OPT_TEGRA241_CMDQV	(1 << 4)
@@ -168,3 +204,6 @@ index 1e9952ca989f..fa64de1d6fdd 100644
  	u32				options;
  
  	struct arm_smmu_cmdq		cmdq;
+-- 
+2.53.0
+

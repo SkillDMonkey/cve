@@ -190,7 +190,9 @@
       "57aa3917a3b3 accel/amdxdna: Reduce log noise during process termination"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_message.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -222,7 +224,9 @@
       "07efce5a6611 accel/amdxdna: Fix command hang on suspended hardware context"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -312,7 +316,9 @@
       "c83ad8ea6b0a accel/amdxdna: Fix order of canceled mailbox messages"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_mailbox.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -643,7 +649,9 @@
       "c8d2530791cb accel/amdxdna: Fix deadlock on debug BO command timeout"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -725,7 +733,9 @@
       "6b13cb8f48a4 accel/amdxdna: Fix runtime suspend deadlock when there is pending job"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included; drivers/accel/amdxdna/amdxdna_gem.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -783,7 +793,9 @@
       "66ff5c0eee02 accel/amdxdna: fix open_ref leak and stale client pointer on dma map failure"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -923,7 +935,9 @@
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): rust/kernel/irq/request.rs: not compiled or included"
   },
   {
     "series": "6.18",
@@ -955,7 +969,9 @@
       "66ff5c0eee02 accel/amdxdna: fix open_ref leak and stale client pointer on dma map failure"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/amdxdna_gem.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -1013,7 +1029,9 @@
       "6a5f427bee12 vfio/pci: Remove the core dependency on driver data"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -2013,7 +2031,9 @@
       "6888eb31578b drm/amdkfd: remove obsolete codes for kfd_mmap"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -2045,7 +2065,9 @@
       "6888eb31578b drm/amdkfd: remove obsolete codes for kfd_mmap"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/gpu/drm/amd/amdkfd/kfd_chardev.c: not compiled or included"
   },
   {
     "series": "6.18",
@@ -2354,7 +2376,9 @@
       "323bbfcf1ef8 Convert 'alloc_flex' family to use the new default GFP_KERNEL argument"
     ],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 6.18 config builds it (21 configs): drivers/accel/amdxdna/aie2_ctx.c: not compiled or included; drivers/accel/amdxdna/aie2_pci.c: not compiled or included; drivers/accel/amdxdna/aie2_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_ctx.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.c: not compiled or included; drivers/accel/amdxdna/amdxdna_pm.h: not compiled or included"
   },
   {
     "series": "6.18",
@@ -16237,38 +16261,6 @@
   {
     "series": "6.1",
     "cves": [
-      "CVE-2026-157738"
-    ],
-    "kev": false,
-    "upstream": "c104c8e6afc39691823f37d5f4ab3fd6fa5a7b9b",
-    "subject": "tcp: Use icsk_bind_hash->l3mdev in __inet_bhash2_update_saddr() and __inet_inherit_port().",
-    "verdict": "needs-backport",
-    "files": [
-      "net/ipv4/inet_hashtables.c"
-    ],
-    "prerequisites": [
-      "8032bf1233a7 treewide: use get_random_u32_below() instead of deprecated function",
-      "2a61776366bd net: document inet[6]_lookup_reuseport sk_state requirements",
-      "6c886db2e78c net: remove duplicate sk_lookup helpers",
-      "74bdfab4fd7c net: remove duplicate INDIRECT_CALLABLE_DECLARE of udp[6]_ehashfn",
-      "207184853dbd tcp/dccp: change source port selection at connect() time",
-      "56f3e3f01f81 tcp: Rearrange tests in inet_bind2_bucket_(addr_match|match_addr_any)().",
-      "06a8c04f8994 tcp: Save v4 address as v4-mapped-v6 in inet_bind2_bucket.v6_rcv_saddr.",
-      "5a22bba13d01 tcp: Save address type in inet_bind2_bucket.",
-      "4dd710885430 tcp: Rename tb in inet_bind2_bucket_(init|create)().",
-      "822fb91fc724 tcp: Link bhash2 to bhash.",
-      "8002d44fe84d tcp: Check hlist_empty(&tb->bhash2) instead of hlist_empty(&tb->owners).",
-      "b2cb9f9ef240 tcp: Unlink sk from bhash.",
-      "770041d337a8 tcp: Link sk and twsk to tb2->owners using skc_bind_node.",
-      "8191792c18c5 tcp: Remove dead code and fields for bhash2.",
-      "6e0735723ab4 inet: move inet_ehash_secret and udp_ehash_secret into net_hotdata"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
-  },
-  {
-    "series": "6.1",
-    "cves": [
       "CVE-2026-157733"
     ],
     "kev": false,
@@ -16946,35 +16938,6 @@
     ],
     "reason": "applies unchanged but does not build; needs a backport or prerequisite",
     "build_log": "## net/core/skbuff.c\nnet/core/skbuff.c:6307:9: error: implicit declaration of function \u2018skb_unset_transport_header\u2019; did you mean \u2018skb_set_transport_header\u2019? [-Wimplicit-function-declaration]"
-  },
-  {
-    "series": "6.1",
-    "cves": [
-      "CVE-2026-98802"
-    ],
-    "kev": false,
-    "upstream": "8ae3f4067ba4ae3a15581392f6dac422e3d3def0",
-    "subject": "seg6: ensure packet data is writable before modifying SRH and IPv6 DA",
-    "verdict": "needs-backport",
-    "files": [
-      "net/ipv6/seg6_local.c"
-    ],
-    "prerequisites": [
-      "d120d1a63b2c net: Remove the obsolte u64_stats_fetch_*_irq() users (net).",
-      "bdf3c0b9c10b seg6: add PSP flavor support for SRv6 End behavior",
-      "7458575a07f1 seg6: add NEXT-C-SID support for SRv6 End.X behavior",
-      "d1542d4ae4df seg6: Use nested-BH locking for seg6_bpf_srh_states.",
-      "50038bf38e65 net: ip: make ip_route_input() return drop reasons",
-      "01c411238c06 seg6: Extend seg6_lookup_any_nexthop() with an oif argument",
-      "3159671855d4 seg6: Call seg6_lookup_any_nexthop() from End.X behavior",
-      "a2840d4e2527 seg6: Allow End.X behavior to accept an oif",
-      "db3e2ceab3c7 seg6: fix lenghts typo in a comment",
-      "1caf27297215 ipv6: adopt dst_dev() helper"
-    ],
-    "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": "",
-    "priority": "low",
-    "priority_reason": "no Armbian 6.1 config builds it (5 configs): net/ipv6/seg6_local.c: not compiled or included"
   },
   {
     "series": "6.1",
@@ -17672,6 +17635,8 @@
     ],
     "prerequisites": [],
     "reason": "does not apply unchanged; needs a manual backport or prerequisite",
-    "build_log": ""
+    "build_log": "",
+    "priority": "low",
+    "priority_reason": "no Armbian 7.3 config builds it (40 configs): rust/kernel/irq/request.rs: not compiled or included"
   }
 ]
