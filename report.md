@@ -1,9 +1,5 @@
 # Kernel security fast-track
 
-**Events this run**
-
-- retired 7.3: 1 patch(es) (landed upstream or superseded)
-
 ## 6.18 (base 6.18.71, `68322516d397`)
 
 Already in tree: 152 · Other architectures (not built): 6 · cve/ backports no longer needed: 13
