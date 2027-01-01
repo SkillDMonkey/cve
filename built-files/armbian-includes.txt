@@ -297,6 +297,7 @@ drm_dumb_buffers.h
 drm_edid.h
 drm_eld.h
 drm_encoder.h
+drm_exec.h
 drm_fb_dma_helper.h
 drm_fb_helper.h
 drm_fbdev_dma.h
@@ -317,6 +318,7 @@ drm_hdcp.h
 drm_hdmi_audio_helper.h
 drm_hdmi_cec_helper.h
 drm_hdmi_helper.h
+drm_ioctl.h
 drm_kunit_helpers.h
 drm_managed.h
 drm_mipi_dbi.h
@@ -1283,6 +1285,7 @@ sun4i-dma.h
 sun4i_crtc.h
 sun4i_drm.h
 sun4i_hdmi.h
+sun4i_mp_drm.h
 sun4i_tcon.h
 sun50i-a64-olinuxino-1G.dts
 sun50i-a64-olinuxino-1Ge4GW.dts
@@ -1324,6 +1327,7 @@ sun6i_isp.h
 sun6i_isp_proc.h
 sun6i_isp_reg.h
 sun6i_isp_stats.h
+sun7i-a20-ccu.h
 sun8i-de2.h
 sun8i-h3-nanopi.dtsi
 sun8i-h3-orangepi-pc.dts
