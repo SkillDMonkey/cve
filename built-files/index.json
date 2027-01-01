@@ -1,5 +1,5 @@
 {
- "armbian_build": "1683d47ab24e04b15ae5461ddf0f3237652b20dc",
+ "armbian_build": "0632ad17dbd6921511fc1f2acff48c55e35efacf",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -681,15 +681,15 @@
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-rockchip64-current--arm64": {
-   "armbian_build": "7a8e2b92fbd8",
+   "armbian_build": "0632ad17dbd6",
    "board": "9tripod-x3568-v4 current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "433 total patches; 433 applied; 16 with problems; 16 needs_rebase"
+    "patching": "441 total patches; 441 applied; 16 with problems; 16 needs_rebase"
    },
-   "config_sha256": "948ab3df83d01cac9221ad837f20e715f0116b8bba361922cbda5f283bcc5add",
+   "config_sha256": "0991b5d89f43b8fce51d37641a1581ba17292ea5428d751539a3df9db6b40225",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-s5p6818-current--arm64": {
@@ -833,7 +833,7 @@
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-arm64-current--arm64": {
-   "armbian_build": "f16a7ef72c64",
+   "armbian_build": "0632ad17dbd6",
    "board": "hikey960 current",
    "build": {
     "arch": "arm64",
@@ -841,7 +841,7 @@
     "kernel": "7.3.11",
     "patching": "39 total patches; 39 applied; 1 with problems; 1 needs_rebase"
    },
-   "config_sha256": "1d40435cdda8ace23f294fab8937aae3ccd5857cb08710de629720f370f15d80",
+   "config_sha256": "07df733a4dde3df201ed6b95124fae299d2d78c6b3c0f42dafdc7f56bc446c3f",
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-arm64-dt-current--arm64": {
