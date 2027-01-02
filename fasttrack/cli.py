@@ -30,7 +30,7 @@ from pathlib import Path
 
 import yaml
 
-from . import build, emit, engine, feeds, followups, gitutil, incident, lore, queue, sync, vulns
+from . import build, built, emit, engine, feeds, followups, gitutil, incident, lore, queue, sync, vulns
 
 log = logging.getLogger("fasttrack")
 
@@ -180,6 +180,7 @@ def _publish(cfg, results) -> int:
     # Work-package results (attempts.json): a "not affected" leaves the open list.
     attempts_file = out / "attempts.json"
     attempts = json.loads(attempts_file.read_text()) if attempts_file.exists() else {}
+    built.mark_reviewed(results, attempts)   # reviewed low priority: the defect is only in code no config builds
     (out / "report.md").write_text(emit.report(results, events, attempts))
     (out / "unpatched.json").write_text(json.dumps(emit.unpatched(results), indent=2) + "\n")
     (out / "cves.json").write_text(json.dumps(emit.index(results, attempts), indent=2) + "\n")
