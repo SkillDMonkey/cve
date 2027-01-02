@@ -1636,6 +1636,21 @@
       "run": null
     }
   },
+  "CVE-2026-143208": {
+    "6.1": {
+      "cost": null,
+      "date": "2027-01-02",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "priority": "low",
+      "priority_files": [
+        "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c"
+      ],
+      "priority_reason": "the defect is only in mlx5/core/en_accel/ipsec.c, which no Armbian 6.1 config builds; en_main.c is built but has no defect on its own",
+      "reason": "low priority from review: the defect is only in mlx5/core/en_accel/ipsec.c, which no Armbian 6.1 config builds; en_main.c is built but has no defect on its own",
+      "run": null
+    }
+  },
   "CVE-2026-143220": {
     "6.1": {
       "cost": null,
@@ -1651,6 +1666,21 @@
       "head": "6.12.123",
       "outcome": "unpatched",
       "reason": "upstream fix is 465 lines on mlx5 PTP; the 6.12 backport needs 585 lines over four files",
+      "run": null
+    }
+  },
+  "CVE-2026-143397": {
+    "6.1": {
+      "cost": null,
+      "date": "2027-01-02",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "priority": "low",
+      "priority_files": [
+        "net/9p/trans_rdma.c"
+      ],
+      "priority_reason": "the defect is only in net/9p/trans_rdma.c, which no Armbian 6.1 config builds; trans_fd.c is built but has no defect on its own",
+      "reason": "low priority from review: the defect is only in net/9p/trans_rdma.c, which no Armbian 6.1 config builds; trans_fd.c is built but has no defect on its own",
       "run": null
     }
   },
@@ -1725,6 +1755,19 @@
       "reason": "6.1 passes no indirect-branch flag to rustc (KBUILD_RUSTFLAGS), so there are no thunk call sites to prefix",
       "reviewed": "2026-12-27",
       "run": null
+    },
+    "6.12": {
+      "cost": null,
+      "date": "2027-01-02",
+      "head": "6.12.123",
+      "outcome": "unpatched",
+      "priority": "low",
+      "priority_files": [
+        "rust/kernel/lib.rs"
+      ],
+      "priority_reason": "it changes only how Rust is built on x86 (two Makefiles), and no Armbian 6.12 config enables CONFIG_RUST (rust/ is not built)",
+      "reason": "low priority from review: it changes only how Rust is built on x86 (two Makefiles), and no Armbian 6.12 config enables CONFIG_RUST (rust/ is not built)",
+      "run": null
     }
   },
   "CVE-2026-145989": {
@@ -1789,6 +1832,20 @@
     }
   },
   "CVE-2026-146244": {
+    "6.1": {
+      "cost": null,
+      "date": "2027-01-02",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "priority": "low",
+      "priority_files": [
+        "arch/arm/probes/kprobes/opt-arm.c",
+        "arch/x86/kernel/kprobes/opt.c"
+      ],
+      "priority_reason": "the defect is only in the optprobe code: arm64 has no HAVE_OPTPROBES, the 6.1 armhf kernels are Thumb-2 (opt-arm.c not built) and no 6.1 config is x86; kernel/kprobes.c is built",
+      "reason": "low priority from review: the defect is only in the optprobe code: arm64 has no HAVE_OPTPROBES, the 6.1 armhf kernels are Thumb-2 (opt-arm.c not built) and no 6.1 config is x86; kernel/kprobes.c is built",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-12-27",
