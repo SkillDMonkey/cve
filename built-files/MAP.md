@@ -21,7 +21,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | Series | Stable configs | Vendor configs | With a list | Boards |
 |---|---|---|---|---|
 | 6.1 | 0 | 5 | 5 of 5 | 102 |
-| 6.12 | 7 | 3 | 10 of 10 | 80 |
+| 6.12 | 7 | 3 | 10 of 10 | 81 |
 | 6.18 | 11 | 9 | 20 of 20 | 50 |
 | 7.3 | 37 | 3 | 40 of 40 | 327 |
 
@@ -45,7 +45,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.12 | `linux-uefi-x86-legacy` | amd64 | stable | 2 | yes | [config](6.12--linux-uefi-x86-legacy--amd64.config.xz) |
 | 6.12 | `linux-k3-beagle-vendor` | arm64 | beagleboard/linux v6.12.49-ti-arm64-r56 | 2 | yes | [config](6.12--linux-k3-beagle-vendor--arm64.config.xz) |
 | 6.12 | `linux-k3-beagle-vendor-rt` | arm64 | beagleboard/linux v6.12.49-ti-arm64-r56 | 2 | yes | [config](6.12--linux-k3-beagle-vendor-rt--arm64.config.xz) |
-| 6.12 | `linux-rk35xx-vendor-next` | arm64 | armbian/linux-rockchip rk-6.12-rkr1.1 | 5 | yes | [config](6.12--linux-rk35xx-vendor-next--arm64.config.xz) |
+| 6.12 | `linux-rk35xx-vendor-next` | arm64 | armbian/linux-rockchip rk-6.12-rkr1.1 | 6 | yes | [config](6.12--linux-rk35xx-vendor-next--arm64.config.xz) |
 | 6.18 | `linux-cix-p1-current` | arm64 | stable | 1 | yes | [config](6.18--linux-cix-p1-current--arm64.config.xz) |
 | 6.18 | `linux-filogic-oldlts` | arm64 | stable | 2 | yes | [config](6.18--linux-filogic-oldlts--arm64.config.xz) |
 | 6.18 | `linux-imx6-oldlts` | armhf | stable | 2 | yes | [config](6.18--linux-imx6-oldlts--armhf.config.xz) |
@@ -64,8 +64,8 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 6.18 | `linux-k3-vendor-edge` | arm64 | TexasInstruments/ti-linux-kernel ti-linux-6.18.y | 10 | yes | [config](6.18--linux-k3-vendor-edge--arm64.config.xz) |
 | 6.18 | `linux-k3-vendor-rt` | arm64 | TexasInstruments/ti-linux-kernel 12.00.00.07 | 13 | yes | [config](6.18--linux-k3-vendor-rt--arm64.config.xz) |
 | 6.18 | `linux-spacemit-current` | riscv64 | jmontleon/kernel-ark fedora-6.18.y-riscv-k1.0 | 5 | yes | [config](6.18--linux-spacemit-current--riscv64.config.xz) |
-| 6.18 | `linux-spacemit-k3-current` | riscv64 | jmontleon/kernel-ark fedora-6.18.y-riscv-k3.0 | 1 | yes |  |
-| 6.18 | `linux-spacemit-k3-legacy` | riscv64 | spacemit-com/linux-6.18 k3-br-v1.0.y | 2 | yes |  |
+| 6.18 | `linux-spacemit-k3-current` | riscv64 | jmontleon/kernel-ark fedora-6.18.y-riscv-k3.0 | 1 | yes | [config](6.18--linux-spacemit-k3-current--riscv64.config.xz) |
+| 6.18 | `linux-spacemit-k3-legacy` | riscv64 | spacemit-com/linux-6.18 k3-br-v1.0.y | 2 | yes | [config](6.18--linux-spacemit-k3-legacy--riscv64.config.xz) |
 | 7.3 | `linux-cix-p1-edge` | arm64 | stable | 1 | yes | [config](7.3--linux-cix-p1-edge--arm64.config.xz) |
 | 7.3 | `linux-d1-current` | riscv64 | stable | 1 | yes | [config](7.3--linux-d1-current--riscv64.config.xz) |
 | 7.3 | `linux-filogic-current` | arm64 | stable | 4 | yes | [config](7.3--linux-filogic-current--arm64.config.xz) |
@@ -104,7 +104,7 @@ with a missing list is not complete, and nothing in it gets low priority.
 | 7.3 | `linux-uefi-x86-cloud` | amd64 | stable | 1 | yes | [config](7.3--linux-uefi-x86-cloud--amd64.config.xz) |
 | 7.3 | `linux-uefi-x86-current` | amd64 | stable | 3 | yes | [config](7.3--linux-uefi-x86-current--amd64.config.xz) |
 | 7.3 | `linux-bcm2711-current` | arm64 | raspberrypi/linux rpi-7.3.y | 1 | yes | [config](7.3--linux-bcm2711-current--arm64.config.xz) |
-| 7.3 | `linux-sc8280xp-vendor` | arm64 | radxa/kernel linux-7.3.6 | 2 | yes |  |
+| 7.3 | `linux-sc8280xp-vendor` | arm64 | radxa/kernel linux-7.3.6 | 2 | yes | [config](7.3--linux-sc8280xp-vendor--arm64.config.xz) |
 | 7.3 | `linux-sprd-ums512-edge` | arm64 | crackerjacques/linux-mainline-sprd 736addef621117635b6bd1e1 | 1 | yes | [config](7.3--linux-sprd-ums512-edge--arm64.config.xz) |
 
 ## Configs on series this repository does not follow

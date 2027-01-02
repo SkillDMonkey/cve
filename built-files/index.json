@@ -1,5 +1,5 @@
 {
- "armbian_build": "f992d96df82a51bed05c0ddb310b74ac1d7419ee",
+ "armbian_build": "50ad0aad252ab66fdde9df3a9cb590ef9ce63489",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
@@ -414,15 +414,27 @@
    "weekly_patches": ""
   },
   "6.18--linux-spacemit-k3-current--riscv64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "50ad0aad252a",
    "board": "k3picoitx current",
+   "build": {
+    "arch": "riscv",
+    "cross_compile": "riscv64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "4 total patches; 4 applied; 1 with problems; 1 needs_rebase"
+   },
    "config_sha256": "aff6af4da58af1e8e770c4657763122d302ef37f2db4c16b4f60d1ca8e9946d6",
    "tree": "gitlab.com/jmontleon/kernel-ark branch:fedora-6.18.y-riscv-k3.0",
    "weekly_patches": ""
   },
   "6.18--linux-spacemit-k3-legacy--riscv64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "50ad0aad252a",
    "board": "firefly-aibox-k3 legacy",
+   "build": {
+    "arch": "riscv",
+    "cross_compile": "riscv64-linux-gnu-",
+    "kernel": "6.18.3",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
    "config_sha256": "8427e7e1ad2e9108ab7825dba32734d564c741ba9695fc879209c339c4681793",
    "tree": "github.com/spacemit-com/linux-6.18 branch:k3-br-v1.0.y",
    "weekly_patches": ""
@@ -717,8 +729,14 @@
    "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sc8280xp-vendor--arm64": {
-   "armbian_build": "04e1f3d066ab",
+   "armbian_build": "50ad0aad252a",
    "board": "radxa-dragon-q8b vendor",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.6",
+    "patching": "3 total patches; 3 applied; 0 with problems"
+   },
    "config_sha256": "98213196697c5dea61be78b0d064c332740f534f95c2213362e0ed489b55c2f7",
    "tree": "github.com/radxa/kernel branch:linux-7.3.6",
    "weekly_patches": ""
