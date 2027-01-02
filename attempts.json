@@ -455,6 +455,17 @@
       "run": null
     }
   },
+  "CVE-2024-50282": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "amdgpu_debugfs_gprwave_read() is not in 6.1 (it came with 553f973a0d7b in v6.5); the older amdgpu_debugfs_gpr_read() already rejects size > 4096 (amdgpu_debugfs.c:1004)",
+      "reviewed": "2026-12-27",
+      "run": null
+    }
+  },
   "CVE-2024-54191": {
     "6.1": {
       "cost": null,
@@ -1186,6 +1197,15 @@
     }
   },
   "CVE-2026-100007": {
+    "6.12": {
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.12.123",
+      "outcome": "not-affected-needs-review",
+      "reason": "the fix is in fs/ntfs, the classic NTFS driver, which 6.12 does not have: 6.12 has only fs/ntfs3, and CONFIG_NTFS_FS is an alias that selects NTFS3_FS",
+      "reviewed": "2026-12-28",
+      "run": null
+    },
     "6.18": {
       "cost": null,
       "date": "2026-12-10",
@@ -1298,6 +1318,15 @@
     }
   },
   "CVE-2026-139403": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "hisi_acc_vf_err_handlers in 6.1 has only reset_done and error_detected; hisi_acc_vf_pci_reset_prepare() and set_reset_flag are not there (they came with a22099ed7936), and the reset_done path checks mig_ops first, so the crash path does not exist",
+      "reviewed": "2026-12-23",
+      "run": null
+    },
     "6.12": {
       "cost": null,
       "date": "2026-12-12",
@@ -1419,6 +1448,17 @@
       "run": null
     }
   },
+  "CVE-2026-142947": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "the fix touches cxl_debugfs_create_dport_dir() and the einj_inject file, neither of which exists in 6.1 (no occurrence in drivers/cxl)",
+      "reviewed": "2026-12-24",
+      "run": null
+    }
+  },
   "CVE-2026-145952": {
     "6.1": {
       "cost": null,
@@ -1456,6 +1496,17 @@
       "outcome": "not-affected-needs-review",
       "reason": "mptcp_graft_subflows()/__mptcp_inherit_memcg() (68c7c3867145) not in 6.18; __inet_accept() does no memcg charge",
       "reviewed": "2026-12-23",
+      "run": null
+    }
+  },
+  "CVE-2026-146317": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "aspeed_wdt.c in 6.1 has no pretimeout support: no aspeed_wdt_set_pretimeout(), no .set_pretimeout in the ops and no WDIOF_PRETIMEOUT",
+      "reviewed": "2026-12-27",
       "run": null
     }
   },
@@ -1557,6 +1608,17 @@
       "date": "2026-12-23",
       "head": "6.18.70",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-157693": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "the whole fix 97c9a31b39c2, rcu_tasks_qs(current, false) with its comment at the start of the io_sq_thread() loop, is already in 6.1 stable (io_uring/sqpoll.c:268-272), line for line",
+      "reviewed": "2026-12-28",
       "run": null
     }
   },
@@ -3241,10 +3303,12 @@
       "run": null
     },
     "6.18": {
-      "cost": 1.3977481999999999,
-      "date": "2026-10-31",
-      "head": "6.18.60",
-      "outcome": "patched-needs-review",
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.18.71",
+      "outcome": "unpatched",
+      "reason": "Not worth a backport: the only upstream fix, c37460cd9b2f, removes the erofs fscache backend, and stable dropped it from the 6.18 queue because the feature is still in use; the only stable fix to the backend, the large folio race (d1079deec828), is already in 6.18.71",
+      "reviewed": "2026-12-29",
       "run": null
     }
   },
@@ -4598,6 +4662,17 @@
       "date": "2026-10-31",
       "head": "6.18.60",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-98975": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-29",
+      "head": "6.1.196",
+      "outcome": "not-affected-needs-review",
+      "reason": "the code fixed by f0bc4d134b46 was in v6.1.0, but stable removed it with 77ffc1b10f1c (backport of c4f79502c168): fs/xfs has no \"Do we have to swap reflink\" block and no tip_flags2, and xfs_bmap_util.c:1794 compares xfs_is_reflink_inode() of both inodes; the other half (xfs_exchmaps.c, 966ceafc7a43) does not exist in 6.1",
+      "reviewed": "2026-12-28",
       "run": null
     }
   },
