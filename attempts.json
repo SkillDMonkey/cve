@@ -2903,6 +2903,17 @@
       "run": null
     }
   },
+  "CVE-2026-72469": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-28",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "Stable dropped af9b65b29af3 from queue-6.1 on 2026-12-12 at the submitter's request: 6.1 still handles RDMA_CM_EVENT_DEVICE_REMOVAL inside rpcrdma_cm_event_handler() (no 3f4eb9ff9234), so an ADDR_CHANGE after ESTABLISHED sets re_connect_status to -ENODEV without a put, a later DEVICE_REMOVAL skips its put too, the ESTABLISHED reference leaks and device removal blocks. The cve/ backport has the same shape. Redo only with 3f4eb9ff9234 as its own commit.",
+      "reviewed": "2026-12-28",
+      "run": null
+    }
+  },
   "CVE-2026-72493": {
     "6.1": {
       "cost": null,
@@ -4785,6 +4796,17 @@
       "date": "2026-11-24",
       "head": "6.12.119",
       "outcome": "patched-needs-review",
+      "run": null
+    }
+  },
+  "CVE-2026-99360": {
+    "6.1": {
+      "cost": null,
+      "date": "2026-12-28",
+      "head": "6.1.196",
+      "outcome": "unpatched",
+      "reason": "Stable dropped 14996e662f3b from queue-6.1 (stable-queue 0cbd07b12ed5, 2026-11-21): before 6.12 nfsd4_cld_register_net() returns the dentry and the caller stores it after pipefs_sb_lock is dropped, so setting nn->cld_net first lets a concurrent rpc_pipefs mount race with init and ends in a use-after-free. 6.1 keeps that return value, so the cve/ backport from #380 had the same problem.",
+      "reviewed": "2026-12-28",
       "run": null
     }
   },
