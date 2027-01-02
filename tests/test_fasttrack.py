@@ -275,6 +275,9 @@ class TestBuilt(Fixture):
         # reviewed low priority: adapt.c is built, but review found the defect only in code no config builds
         attempts = {"CVE-2026-0006": {"6.18": {"outcome": "unpatched", "priority": "low",
                                                "priority_reason": "the defect is only in bar.c, which no config builds"}}}
+        v[self.E].cves.append("CVE-2026-0007")   # a second CVE without the mark keeps the fix at normal priority
+        self.assertEqual((built.mark_reviewed([res], attempts), v[self.E].priority), (0, ""))
+        v[self.E].cves.remove("CVE-2026-0007")
         self.assertEqual(built.mark_reviewed([res], attempts), 1)
         self.assertEqual((v[self.E].priority, v[self.E].priority_reason),
                          (built.LOW, "the defect is only in bar.c, which no config builds"))

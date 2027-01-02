@@ -118,16 +118,18 @@ def load(root: Path, series: str) -> Optional[Built]:
 def mark_reviewed(results, attempts: dict) -> int:
     """Low priority from review, for what the file rule cannot see: a fix that also touches built files while the
     defect itself is only in code no Armbian config builds. attempts.json carries ``"priority": "low"`` and
-    ``priority_reason`` for that CVE and series; the fix stays open like any other low priority one."""
+    ``priority_reason`` for that CVE and series, and every CVE of the fix needs the mark. The fix stays open like
+    any other low priority one."""
     n = 0
     for r in results:
         for c in r.candidates:
             if c.priority or c.verdict != "needs-backport" or c.backport:
                 continue
-            a = next((x for x in ((attempts.get(cve) or {}).get(r.series) or {} for cve in c.cves)
-                      if x.get("priority") == LOW), None)
-            if a:
-                c.priority, c.priority_reason = LOW, a.get("priority_reason") or "marked low priority in attempts.json"
+            entries = [(attempts.get(cve) or {}).get(r.series) or {} for cve in c.cves]
+            if entries and all(x.get("priority") == LOW for x in entries):
+                c.priority = LOW
+                c.priority_reason = (next((x["priority_reason"] for x in entries if x.get("priority_reason")), "")
+                                     or "marked low priority in attempts.json")
                 n += 1
     return n
 
