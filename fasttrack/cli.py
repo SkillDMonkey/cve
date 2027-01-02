@@ -120,13 +120,24 @@ def cmd_run(args) -> int:
     log.info("%d CVE records since %s, %d KEV entries, latest releases %s", len(records),
              cfg.get("cve_since_year", 2024), len(kev), releases or "unknown")
     queue_root = data / "stable-queue"
+    drops = _drops(data)
+
+    def series_drops(s):
+        """{upstream: Drop} of the series, or None: cve/ backports are then not checked for drops."""
+        if drops is None:
+            return None
+        try:
+            return drops(s)
+        except (OSError, subprocess.CalledProcessError) as e:
+            log.warning("%s: stable-queue history not read (%s); cve/ backports not checked for drops", s, e)
+            return None
 
     def one(s):
         return engine.run_series(data / "linux", _series(s), records,
                                  queue_root if queue_root.is_dir() else None,
                                  kev, releases, queue_mode=cfg.get("queue_mode", "cve"),
                                  arches=cfg.get("arches"), builder=_builder(cfg, args),
-                                 cve_root=out / "cve", built_root=out / "built-files")
+                                 cve_root=out / "cve", built_root=out / "built-files", drops=series_drops(s))
 
     # Series are independent (own worktree and build dir): verify them in parallel.
     series = args.series or [str(s) for s in cfg["series"]]
