@@ -272,6 +272,17 @@ class TestBuilt(Fixture):
         p = self.tmp / "unpatched.json"
         p.write_text(json.dumps(emit.unpatched([res])))
         self.assertEqual(list(incident.load_unpatched(p)), ["CVE-2026-0006", "CVE-2026-0003"])
+        # reviewed low priority: adapt.c is built, but review found the defect only in code no config builds
+        attempts = {"CVE-2026-0006": {"6.18": {"outcome": "unpatched", "priority": "low",
+                                               "priority_reason": "the defect is only in bar.c, which no config builds"}}}
+        v[self.E].cves.append("CVE-2026-0007")   # a second CVE without the mark keeps the fix at normal priority
+        self.assertEqual((built.mark_reviewed([res], attempts), v[self.E].priority), (0, ""))
+        v[self.E].cves.remove("CVE-2026-0007")
+        self.assertEqual(built.mark_reviewed([res], attempts), 1)
+        self.assertEqual((v[self.E].priority, v[self.E].priority_reason),
+                         (built.LOW, "the defect is only in bar.c, which no config builds"))
+        self.assertEqual({r["upstream"]: r for r in emit.unpatched([res])}[self.E]["priority"], "low")  # still open
+        self.assertEqual(built.mark_reviewed([res], attempts), 0)                                      # once
 
     def test_no_marking_without_complete_lists(self):
         for d in (self.lists(complete=False), self.lists(failed=["board edge"]), self.tmp / "nothing"):
@@ -359,6 +370,13 @@ class TestBuilt(Fixture):
             self.assertEqual(lzma.decompress((out / "6.18--linux-v-vendor--arm64.config.xz").read_bytes()), b"CONFIG_V=Y\n")
             self.assertEqual(lv["build"], {"kernel": "6.18.9", "arch": "arm64", "cross_compile": "aarch64-linux-gnu-",
                                            "patching": "3 applied; 0 with problems"})
+            # a list made before the full configs were published has no .config.xz: it is made again
+            (out / "6.18--linux-a-current--arm64.config.xz").unlink()
+            self.assertEqual(bf.update(work, out, dry_run=True)["remake"], ["6.18--linux-a-current--arm64"])
+            made.clear()
+            bf.update(work, out, make_lists=make)
+            self.assertEqual(made, ["linux-a-current"])
+            self.assertTrue((out / "6.18--linux-a-current--arm64.config.xz").exists())
             del targets[("6.18", "linux-v-vendor", "arm64")]
             bf.update(work, out, make_lists=make)
             self.assertFalse((out / "6.18--linux-v-vendor--arm64.config.xz").exists())   # gone with its list
@@ -423,6 +441,199 @@ class TestBuilt(Fixture):
         self.assertIn("| 6.18 | `linux-x-current` | arm64 | stable | 2 | yes |  |", m)
         m = bf.config_map(["6.18", "6.1"], bf.load_entries(str(f)), build, {"6.18--linux-x-current--arm64": {"build": {"kernel": "6.18.9"}}})
         self.assertIn("| 6.18 | `linux-x-current` | arm64 | stable | 2 | yes | [config](6.18--linux-x-current--arm64.config.xz) |", m)
+
+
+class TestConfigProfile(unittest.TestCase):
+    """scripts/config-profile.py: the hardening failures of the full configs, sorted into the Armbian profile."""
+
+    def test_categories_and_cache(self):
+        import importlib.util
+        import lzma
+        spec = importlib.util.spec_from_file_location("config_profile", Path(__file__).resolve().parent.parent / "scripts" / "config-profile.py")
+        cp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cp)
+        self.assertEqual([cp.family(c) for c in ("linux-rockchip64-current", "linux-k3-beagle-vendor-rt", "linux-uefi-x86-cloud",
+                                                 "linux-rk35xx-vendor-next", "linux-uefi-arm64-dt-edge")],
+                         ["rockchip64", "k3-beagle", "uefi-x86", "rk35xx", "uefi-arm64-dt"])
+        fails = {"6.18--linux-a-current--arm64": "A B C L", "7.3--linux-a-edge--arm64": "A B C M",
+                 "6.18--linux-b-current--arm64": "A C M", "6.18--linux-d-current--arm64": "A C", "6.18--linux-c-current--armhf": "A"}
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            # b-current has L as "is not set": the 6.18.9 arm64 kernel has L, so on a-current it is left out by a dependency
+            head = {"6.18": "6.18.9", "7.3": "7.3.1"}
+            # a config has the options it fails, with another value; L is not in a-current at all
+            text = {k: k + f"\n# Linux/{k.rsplit('--', 1)[1]} {head[k.split('--')[0]]} Kernel Configuration\n"
+                    + "".join(f"# CONFIG_{o} is not set\n" for o in fails[k].split() if o != "L")
+                    + ("# CONFIG_L is not set\n" if k == "6.18--linux-b-current--arm64" else "") for k in fails}
+            for k in fails:
+                (out / f"{k}.config.xz").write_bytes(lzma.compress(text[k].encode()))
+            (out / "index.json").write_text('{"armbian_build": "abc"}')
+            calls = []
+
+            def check(checker, text):
+                calls.append(text)
+                return [{"type": "kconfig", "option_name": f"CONFIG_{o}", "check_result_bool": False,
+                         "check_result": "FAIL: is not found" if o == "L" else "FAIL: \"y\"", "decision": "kspp", "reason": "self_protection"}
+                        for o in fails[text.splitlines()[0]].split()] + [{"type": "cmdline", "option_name": "x", "check_result_bool": False}]
+
+            # armbian/build: a-edge sets M in its config file, b does not (M is the kernel's default there)
+            kconf = out / "build" / "config" / "kernel"
+            kconf.mkdir(parents=True)
+            (kconf / "linux-a-edge.config").write_text("CONFIG_X=y\n# CONFIG_M is not set\n")
+            for c in ("linux-a-current", "linux-b-current", "linux-c-current", "linux-d-current"):
+                (kconf / f"{c}.config").write_text("CONFIG_X=y\n")
+            with unittest.mock.patch.object(cp, "check", check), \
+                    unittest.mock.patch.object(cp.subprocess, "run", return_value=unittest.mock.Mock(stdout="c0ffee\n")):
+                self.assertEqual(cp.update(out, out), {"configs": 5, "misaligned": 1})
+                self.assertNotIn("written", json.loads((out / cp.PROFILE).read_text())["configs"]["7.3--linux-a-edge--arm64"])
+                self.assertIn("| `CONFIG_M` | 2 | 2 | kspp | self_protection |", (out / "PROFILE.md").read_text())   # no tags
+                self.assertEqual(cp.update(out, out, out / "build"), {"configs": 5, "misaligned": 1})
+                p = json.loads((out / cp.PROFILE).read_text())
+                # A and C fail on every arm64 config: architecture; B on both configs of family a: family;
+                # L only on a-current: line (and not in its config, with the 6.18 kernel having it); M on a-edge and b,
+                # not on a whole group: misaligned
+                self.assertEqual(p["arch"], {"arm64": ["CONFIG_A", "CONFIG_C"], "armhf": ["CONFIG_A"]})
+                self.assertEqual(p["family"], {"a/arm64": ["CONFIG_B"]})
+                a = p["configs"]["6.18--linux-a-current--arm64"]
+                self.assertEqual((a["arch"], a["family_profile"], a["line"], a["misaligned"], a["not_in_config"], a["dependency_off"]),
+                                 (2, 1, ["CONFIG_L"], [], ["CONFIG_L"], ["CONFIG_L"]))
+                self.assertEqual(p["misaligned"], {"CONFIG_M": {"configs": ["6.18--linux-b-current--arm64", "7.3--linux-a-edge--arm64"],
+                                                                "families": 2, "written": ["7.3--linux-a-edge--arm64"],
+                                                                "not_written": ["6.18--linux-b-current--arm64"], "unknown": [],
+                                                                "decision": "kspp", "reason": "self_protection"}})
+                self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["written"], ["CONFIG_M"])
+                self.assertEqual(p["configs"]["6.18--linux-b-current--arm64"]["written"], [])
+                # the tag on each line and misaligned failure
+                self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["tag"], {"CONFIG_M": "written"})
+                self.assertEqual(p["configs"]["6.18--linux-b-current--arm64"]["tag"], {"CONFIG_M": "not written"})
+                self.assertEqual(a["tag"], {"CONFIG_L": "not written"})
+                self.assertEqual((p["checker"], p["armbian_build"]), ("c0ffee", "abc"))
+                md = (out / "PROFILE.md").read_text()
+                for line in ("| Line | only this config fails it | 1 |", "| `CONFIG_M` | 2 | 1 | 1 | 0 | 2 | kspp | self_protection |",
+                             "For 1 of them another config of the same kernel (version, architecture and source tree) has the option",
+                             "| `CONFIG_L` (not written) | 0 |", "| 1 (1 written, 0 not written) |", "| 1 (0 written, 1 not written) |"):
+                    self.assertIn(line, md)
+                # armbian/build has no config file for b: its tags are unknown, not "not written"
+                (kconf / "linux-b-current.config").unlink()
+                cp.update(out, out, out / "build")
+                p = json.loads((out / cp.PROFILE).read_text())
+                self.assertEqual(p["configs"]["6.18--linux-b-current--arm64"]["tag"], {"CONFIG_M": "unknown"})
+                self.assertNotIn("written", p["configs"]["6.18--linux-b-current--arm64"])
+                self.assertEqual((p["misaligned"]["CONFIG_M"]["written"], p["misaligned"]["CONFIG_M"]["not_written"],
+                                  p["misaligned"]["CONFIG_M"]["unknown"]),
+                                 (["7.3--linux-a-edge--arm64"], [], ["6.18--linux-b-current--arm64"]))
+                md = (out / "PROFILE.md").read_text()
+                for line in ("| `CONFIG_M` | 2 | 1 | 0 | 1 | 2 | kspp | self_protection |", "| 1 (0 written, 0 not written, 1 unknown) |",
+                             "for 1, armbian/build has no config file for that config (unknown)."):
+                    self.assertIn(line, md)
+                (kconf / "linux-b-current.config").write_text("CONFIG_X=y\n")
+                # an unchanged config is not checked again
+                calls.clear()
+                cp.update(out, out)
+                self.assertEqual(calls, [])
+                # b changes and no longer fails M: M is left only on a-edge, a line failure
+                fails["6.18--linux-b-current--arm64 "] = "A C"
+                (out / "6.18--linux-b-current--arm64.config.xz").write_bytes(lzma.compress(b"6.18--linux-b-current--arm64 "))
+                self.assertEqual(cp.update(out, out), {"configs": 5, "misaligned": 0})
+                self.assertEqual(len(calls), 1)
+                p = json.loads((out / cp.PROFILE).read_text())
+                self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["line"], ["CONFIG_M"])
+
+    def test_unsupported_architecture_and_oldlts(self):
+        """A config the checker does not support does not stop the profile; an oldlts config is in its family."""
+        import importlib.util
+        import lzma
+        spec = importlib.util.spec_from_file_location("config_profile", Path(__file__).resolve().parent.parent / "scripts" / "config-profile.py")
+        cp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cp)
+        self.assertEqual(cp.family("linux-bcm2711-oldlts"), cp.family("linux-bcm2711-current"))
+        a, loong = "7.3--linux-a-current--arm64", "7.3--linux-l-current--loong64"
+
+        def run(cmd, **kw):
+            if cmd[0] == "git":
+                return unittest.mock.Mock(stdout="c0ffee\n")
+            if "loong64" in Path(cmd[-1]).read_text():
+                return unittest.mock.Mock(returncode=1, stdout="", stderr="[-] ERROR: failed to detect architecture in kconfig\n")
+            return unittest.mock.Mock(returncode=0, stderr="", stdout=json.dumps(
+                [{"type": "kconfig", "option_name": "CONFIG_S", "check_result_bool": False}]))
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(cp.subprocess, "run", run):
+            out = Path(d)
+            for k in (a, loong):
+                (out / f"{k}.config.xz").write_bytes(lzma.compress(f"{k}\n".encode()))
+            (out / "index.json").write_text(json.dumps({"lists": {a: {}, loong: {}}}))
+            self.assertEqual(cp.update(out, out)["configs"], 1)
+            p = json.loads((out / cp.PROFILE).read_text())
+            self.assertEqual((list(p["configs"]), list(p["unsupported"]), p["unchecked"]), ([a], [loong], []))
+            self.assertIn(f"does not support the architecture of `{loong}`", (out / "PROFILE.md").read_text())
+            # the plan does not count it again, until it changes
+            self.assertEqual(cp.stale(out, "c0ffee"), 0)
+            (out / f"{loong}.config.xz").write_bytes(lzma.compress(b"loong64 changed\n"))
+            self.assertEqual(cp.stale(out, "c0ffee"), 1)
+            # any other checker error still stops the profile
+            with unittest.mock.patch.object(cp.subprocess, "run", return_value=unittest.mock.Mock(returncode=1, stdout="", stderr="boom")):
+                with self.assertRaises(RuntimeError):
+                    cp.check(out, "x")
+
+    def test_counts_evidence_and_completeness(self):
+        """Review of armbian/cve#410: line failures count every failing config, dependency evidence comes from the same
+        kernel, an unchecked config makes its groups provisional, absence is read from the config, the plan sees a stale profile."""
+        import importlib.util
+        import lzma
+        spec = importlib.util.spec_from_file_location("config_profile", Path(__file__).resolve().parent.parent / "scripts" / "config-profile.py")
+        cp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cp)
+        f1, f2, g, h = ("6.12--linux-f-current--arm64", "6.12--linux-f-edge--arm64", "6.12--linux-g-current--arm64",
+                        "6.12--linux-h-current--arm64")
+        configs = {f1: {"fail": ["CONFIG_B"], "not_in_config": []}, f2: {"fail": ["CONFIG_B"], "not_in_config": []},
+                   g: {"fail": ["CONFIG_B", "CONFIG_K"], "not_in_config": ["CONFIG_K"]}, h: {"fail": [], "not_in_config": []}}
+        present = {f1: set(), f2: set(), g: set(), h: {"CONFIG_K"}}
+        # B is family f's, and g fails it too: misaligned, not a line failure of g
+        p = cp.classify(configs, {}, present=present, kernel={k: "6.12.9 arm64" for k in configs})
+        self.assertEqual(p["family"], {"f/arm64": ["CONFIG_B"]})
+        self.assertEqual((p["configs"][g]["line"], p["configs"][g]["misaligned"]), (["CONFIG_K"], ["CONFIG_B"]))
+        self.assertEqual(p["misaligned"]["CONFIG_B"]["configs"], [g])
+        # h has K: with the same kernel, K is off by a dependency on g; with another tree, or no version, it is not known
+        self.assertEqual(p["configs"][g]["dependency_off"], ["CONFIG_K"])
+        p = cp.classify(configs, {}, present=present, kernel={f1: None, f2: None, g: "6.12.9 arm64 t1", h: "6.12.9 arm64 t2"})
+        self.assertEqual(p["configs"][g]["dependency_off"], [])
+        self.assertEqual(cp.classify(configs, {}, present=present, kernel={k: None for k in configs})["configs"][g]["dependency_off"], [])
+        # a known config without its full config: its architecture and family are provisional; a failed dump: everything
+        p = cp.classify(configs, {}, expected=set(configs) | {"6.12--linux-f-legacy--arm64"})
+        self.assertEqual((p["unchecked"], p["provisional"]), (["6.12--linux-f-legacy--arm64"], {"arch": ["arm64"], "family": ["f/arm64"]}))
+        self.assertTrue(p["configs"][f1]["provisional"])
+        self.assertEqual(cp.classify(configs, {}, failed_dumps=["board x current"])["provisional"]["family"],
+                         ["f/arm64", "g/arm64", "h/arm64"])
+        self.assertEqual(cp.classify(configs, {})["provisional"], {"arch": [], "family": []})
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            for k in (f1, g):
+                (out / f"{k}.config.xz").write_bytes(lzma.compress(f"{k}\nCONFIG_A=y\n".encode()))
+            (out / "index.json").write_text(json.dumps({"armbian_build": "abc", "lists": {f1: {}, g: {}},
+                                                        "series": {"6.12": {"missing": [h]}}, "failed_dumps": []}))
+            self.assertEqual(cp.stale(out, "c0ffee"), 2)   # no profile yet
+
+            def check(checker, text):
+                # the checker reports S, absent from the config, without the words "is not found"
+                return [{"type": "kconfig", "option_name": "CONFIG_S", "check_result_bool": False, "check_result": "FAIL: \"y\""}]
+            with unittest.mock.patch.object(cp, "check", check), \
+                    unittest.mock.patch.object(cp.subprocess, "run", return_value=unittest.mock.Mock(stdout="c0ffee\n")):
+                cp.update(out, out)
+                p = json.loads((out / cp.PROFILE).read_text())
+                self.assertEqual(p["configs"][g]["not_in_config"], ["CONFIG_S"])
+                self.assertEqual((p["unchecked"], p["provisional"]["arch"]), ([h], ["arm64"]))
+                self.assertIn("**Provisional:** 1 known configs have no full config here (`6.12--linux-h-current--arm64`)",
+                              (out / "PROFILE.md").read_text())
+                # a cached result from before: its absence is computed again from the config
+                p["checked"][g]["not_in_config"] = []
+                (out / cp.PROFILE).write_text(json.dumps(p))
+                cp.update(out, out)
+                self.assertEqual(json.loads((out / cp.PROFILE).read_text())["checked"][g]["not_in_config"], ["CONFIG_S"])
+            # the workflow's plan: nothing to do, another checker commit, a changed config, a removed one
+            self.assertEqual((cp.stale(out, "c0ffee"), cp.stale(out, "beef")), (0, 2))
+            (out / f"{g}.config.xz").write_bytes(lzma.compress(b"changed\n"))
+            self.assertEqual(cp.stale(out, "c0ffee"), 1)
+            (out / f"{g}.config.xz").unlink()
+            self.assertEqual(cp.stale(out, "c0ffee"), 1)
 
 
 class TestPatchFiles(unittest.TestCase):
@@ -1022,6 +1233,32 @@ class TestDropped(Fixture):
         self.assertEqual(cli.main(["--config", str(self.cfg), "dropped"]), 1)
         rows = json.loads((self.out / "dropped.json").read_text())
         self.assertEqual([(r["patch"], r["dropped"]) for r in rows], [("0001-baz.patch", "2026-10-06T12:00:00Z")])
+
+    def test_cve_backport_of_a_dropped_fix_is_listed(self):
+        """A cve/ backport whose fix stable review dropped from the series' queue stays in the set, in a list of its own."""
+        drops = queue.dropped(self.history(), (6, 18))
+        TestRun.cve_backport(self, "CVE-2026-0003", self.C, "baz line 6 REWORKED", "baz line 6 FIXED")
+        res = engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {}, {"6.18": "6.18.2"},
+                                remote="none", cve_root=self.tmp / "cve", drops=drops)
+        c = next(x for x in res.candidates if x.backport == "CVE-2026-0003/6.18")
+        self.assertEqual(c.verdict, engine.ACCEPTED)
+        self.assertEqual(c.stable_dropped, f"2026-10-06T12:00:00Z baz-fix-race.patch (stable-queue {drops[self.C].commit[:12]})")
+        self.assertEqual([x.upstream for x in res.candidates if x.stable_dropped], [self.C])
+        self.assertIn(f"### {emit.DROPPED} (1)", emit.report([res], []))
+        e = [x for x in emit.index([res])["CVE-2026-0003"]["6.18"] if x.get("stable_dropped")]
+        self.assertEqual((e[0]["status"], e[0]["source"]), ("included", "claude"))
+        plain = engine.run_series(self.repo, (6, 18), self.records, self.data / "stable-queue", {}, {"6.18": "6.18.2"},
+                                  remote="none", cve_root=self.tmp / "cve")
+        self.assertNotIn(emit.DROPPED, emit.report([plain], []))
+        # A person checked it: attempts.json "stable_drop_ok" takes it out of the list and keeps the reason.
+        attempts = {"CVE-2026-0003": {"6.18": {"outcome": "patched", "stable_drop_ok": {self.C[:12]: "keeps the lock order"}}}}
+        report = emit.report([res], [], attempts)
+        self.assertNotIn(emit.DROPPED, report)
+        self.assertIn(f"Checked against the stable drop (1): CVE-2026-0003 `{self.C[:12]}` — keeps the lock order", report)
+        e = [x for x in emit.index([res], attempts)["CVE-2026-0003"]["6.18"] if x.get("stable_dropped")]
+        self.assertEqual(e[0]["stable_drop_ok"], "keeps the lock order")
+        other = {"CVE-2026-0003": {"6.18": {"stable_drop_ok": {"0123456789ab": "another fix"}}}}
+        self.assertIn(f"### {emit.DROPPED} (1)", emit.report([res], [], other))
 
     def test_sync_keeps_history_without_blobs(self):
         self.history()

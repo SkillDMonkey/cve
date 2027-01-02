@@ -30,7 +30,7 @@ from pathlib import Path
 
 import yaml
 
-from . import build, emit, engine, feeds, followups, gitutil, incident, lore, queue, sync, vulns
+from . import build, built, emit, engine, feeds, followups, gitutil, incident, lore, queue, sync, vulns
 
 log = logging.getLogger("fasttrack")
 
@@ -120,13 +120,24 @@ def cmd_run(args) -> int:
     log.info("%d CVE records since %s, %d KEV entries, latest releases %s", len(records),
              cfg.get("cve_since_year", 2024), len(kev), releases or "unknown")
     queue_root = data / "stable-queue"
+    drops = _drops(data)
+
+    def series_drops(s):
+        """{upstream: Drop} of the series, or None: cve/ backports are then not checked for drops."""
+        if drops is None:
+            return None
+        try:
+            return drops(s)
+        except (OSError, subprocess.CalledProcessError) as e:
+            log.warning("%s: stable-queue history not read (%s); cve/ backports not checked for drops", s, e)
+            return None
 
     def one(s):
         return engine.run_series(data / "linux", _series(s), records,
                                  queue_root if queue_root.is_dir() else None,
                                  kev, releases, queue_mode=cfg.get("queue_mode", "cve"),
                                  arches=cfg.get("arches"), builder=_builder(cfg, args),
-                                 cve_root=out / "cve", built_root=out / "built-files")
+                                 cve_root=out / "cve", built_root=out / "built-files", drops=series_drops(s))
 
     # Series are independent (own worktree and build dir): verify them in parallel.
     series = args.series or [str(s) for s in cfg["series"]]
@@ -169,6 +180,7 @@ def _publish(cfg, results) -> int:
     # Work-package results (attempts.json): a "not affected" leaves the open list.
     attempts_file = out / "attempts.json"
     attempts = json.loads(attempts_file.read_text()) if attempts_file.exists() else {}
+    built.mark_reviewed(results, attempts)   # reviewed low priority: the defect is only in code no config builds
     (out / "report.md").write_text(emit.report(results, events, attempts))
     (out / "unpatched.json").write_text(json.dumps(emit.unpatched(results), indent=2) + "\n")
     (out / "cves.json").write_text(json.dumps(emit.index(results, attempts), indent=2) + "\n")

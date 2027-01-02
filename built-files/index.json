@@ -1,16 +1,22 @@
 {
- "armbian_build": "573bd30464ba3723f79655b85f6e78c96fc94863",
+ "armbian_build": "f992d96df82a51bed05c0ddb310b74ac1d7419ee",
  "failed_dumps": [],
  "lists": {
   "6.1--linux-imx8ulp-vendor--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "maaxboard-8ulp vendor",
-   "config_sha256": "2e8f680e1c39612ad79ba5969dbec214780c3dc3a48d74deb0f5aef7e542bccc",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.1.22",
+    "patching": "2 total patches; 2 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "c7daca48e646970c12f3e19c1026e74e4c91b3c90fff27938c3590db0b428f51",
    "tree": "github.com/Avnet/linux-imx commit:78ce688d5a792c053827e1edd4a347807c63c06c",
    "weekly_patches": ""
   },
   "6.1--linux-rk35xx-vendor--arm64": {
-   "armbian_build": "573bd30464ba",
+   "armbian_build": "7a8e2b92fbd8",
    "board": "armsom-aim7-io vendor",
    "build": {
     "arch": "arm64",
@@ -18,219 +24,392 @@
     "kernel": "6.1.172",
     "patching": "1 total patches; 1 applied; 0 with problems"
    },
-   "config_sha256": "cd9eb729f0832230de7232e32e7a1271456a0ed45502c41fd41505bf9f70a994",
+   "config_sha256": "aba245c7bdf0b71cedee1f19f1d03702f69affbd3847977760abc43e129c2c8c",
    "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
    "weekly_patches": ""
   },
   "6.1--linux-rockchip-rv1106-vendor--armhf": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "luckfox-pico-max vendor",
-   "config_sha256": "82a89e4dc7e4bbe8d841adbaa8bfa54361696ea307a6c784a5bb437aae5dc29f",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.1.172",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "fd37f4a1469d2fe0fe794e16931499c92f4a81a0ceb76dcc4fd9b26a1732a7b8",
    "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
    "weekly_patches": ""
   },
   "6.1--linux-rockchip-rv1126-vendor--armhf": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "easy-eai-nano vendor",
-   "config_sha256": "6cc3becea9a916494083d6a972de50eda981bd9feb063a820e19948f94446438",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.1.172",
+    "patching": "4 total patches; 4 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "05ebb561f6024a15c39c7658a5b5f87a8c537857ef24adcafe7ac01bc1d662ea",
    "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
    "weekly_patches": ""
   },
   "6.1--linux-rockchip-vendor--armhf": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "7a8e2b92fbd8",
    "board": "armsom-forge1 vendor",
-   "config_sha256": "fe26243419e4c48b0eca1af7b5fe309cb370f360c948cb6747c34315d772185d",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.1.172",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "f50cafb78c3722f2cbe90323e50af42f122c654ffea0259ea698c0305e3cc1ef",
    "tree": "github.com/armbian/linux-rockchip branch:rk-6.1-rkr7.2",
    "weekly_patches": ""
   },
-  "6.12--linux-bcm2711-legacy--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "rpi4b legacy",
-   "config_sha256": "066a760abe7c6fc3a9555db1ba3e8771bea5a0d93261d64fc312ae81e9333ebd",
-   "tree": "github.com/raspberrypi/linux branch:rpi-6.12.y",
-   "weekly_patches": ""
-  },
   "6.12--linux-k3-beagle-vendor--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "beagley-ai vendor",
-   "config_sha256": "5867c2a6a123f05bc88ea5aa4c452b5cc9620ada00c0fee69a66e59ab8fc267b",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.12.49",
+    "patching": "3 total patches; 3 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "648306230ac19f368d3ac2a668fd377607cc3b88192ac58e2437464a3949caa3",
    "tree": "github.com/beagleboard/linux branch:v6.12.49-ti-arm64-r56",
    "weekly_patches": ""
   },
   "6.12--linux-k3-beagle-vendor-rt--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "beagley-ai vendor-rt",
-   "config_sha256": "bd67a880d160364b570c436cc22fe0892142b85d98d4a023dadb643a95c9887e",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.12.49",
+    "patching": "3 total patches; 3 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "5238f0e1e26b110e1f8f6113fc5aa3b9fbc387ab08efbe7ee8402f94f1552e5c",
    "tree": "github.com/beagleboard/linux branch:v6.12.49-ti-arm64-r56",
    "weekly_patches": ""
   },
   "6.12--linux-ls1046a-ask-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "gateway-dk current",
-   "config_sha256": "6d5964897f909a2d7ed45c8f093b7173aa6f7b80bceb71d78e5cc72a889038f9",
-   "weekly_patches": "0740c74798f988207492b4296ee2870ab5a0de1a"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.12.120",
+    "patching": "37 total patches; 37 applied; 24 with problems; 2 not_mbox; 22 needs_rebase"
+   },
+   "config_sha256": "1d839954111578df8f44b52f4de1ab6d980fe330f13983162a6b42508d9cb71b",
+   "weekly_patches": "ac24b8e69a69cdb4917520ee99ab411d449921b8"
   },
   "6.12--linux-meson-current--armhf": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "aml-s805-mxq current",
-   "config_sha256": "eda7aac74b5078dda88c360d1dcac17d7975c3daa2ce86f2ba0bf899435120b6",
-   "weekly_patches": "0740c74798f988207492b4296ee2870ab5a0de1a"
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.12.28",
+    "patching": "55 total patches; 55 applied; 0 with problems"
+   },
+   "config_sha256": "01cb1992bd0eeedc728659ef29b402b75bab5ed37942998cba853528fb1d0899",
+   "weekly_patches": "ac24b8e69a69cdb4917520ee99ab411d449921b8"
   },
   "6.12--linux-rk35xx-vendor-next--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "7a8e2b92fbd8",
    "board": "orangepi5-plus vendor-next",
-   "config_sha256": "924c7b23f7251a3a6600f3241a4316d5159c1bc390c251720de1045c8a1efaf2",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.12.81",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "880e54665e18a330f1c7a47de108540debdab8a1314243adcfa6fb6353d0c783",
    "tree": "github.com/armbian/linux-rockchip branch:rk-6.12-rkr1.1",
    "weekly_patches": ""
   },
   "6.12--linux-sunxi-legacy--armhf": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "bananapi legacy",
-   "config_sha256": "978341662250a8f0c792e37d2c8f9f2e339e332b6413a6f1a4de90dc30077b37",
-   "weekly_patches": "0740c74798f988207492b4296ee2870ab5a0de1a"
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.12.123",
+    "patching": "463 total patches; 463 applied; 53 with problems; 53 needs_rebase; 1 not_mbox"
+   },
+   "config_sha256": "a40dd9bdff8725b6dbbc3514356a516d05ec70e41c1398aec4f1847bf701b5d4",
+   "weekly_patches": "ac24b8e69a69cdb4917520ee99ab411d449921b8"
   },
   "6.12--linux-sunxi64-legacy--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "bananapim64 legacy",
-   "config_sha256": "e0214148396ad11193a7db557f292aab4a4e194c67cf5f83fb7a56718f9ade42",
-   "weekly_patches": "0740c74798f988207492b4296ee2870ab5a0de1a"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.12.123",
+    "patching": "463 total patches; 463 applied; 53 with problems; 53 needs_rebase; 1 not_mbox"
+   },
+   "config_sha256": "ae24430ee92c3b9132f40c949cbfc8de7edc565724f57d15edb8c77c28dbc100",
+   "weekly_patches": "ac24b8e69a69cdb4917520ee99ab411d449921b8"
   },
   "6.12--linux-uefi-arm64-legacy--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "uefi-arm64 legacy",
-   "config_sha256": "6ec776e28b7b755812fd769005308fd27fc57331d9ed35fc46dae3e58d6326f5",
-   "weekly_patches": "0740c74798f988207492b4296ee2870ab5a0de1a"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.12.123",
+    "patching": "4 total patches; 4 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "c29fd4b7abd02d24a0dea3d8692a35255b366dafb4b9f08cc8b39bdc58eefc81",
+   "weekly_patches": "ac24b8e69a69cdb4917520ee99ab411d449921b8"
   },
   "6.12--linux-uefi-riscv64-legacy--riscv64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "uefi-riscv64 legacy",
-   "config_sha256": "79907fca24af3588cf463b10bd8c2cde08cb282e4b325cf15c257157b92b21f0",
-   "weekly_patches": "0740c74798f988207492b4296ee2870ab5a0de1a"
+   "build": {
+    "arch": "riscv",
+    "cross_compile": "riscv64-linux-gnu-",
+    "kernel": "6.12.123",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "95433df38ee41259e7f33e4d9e49674eea8f808d844fc05af561e35a332e8470",
+   "weekly_patches": "ac24b8e69a69cdb4917520ee99ab411d449921b8"
   },
   "6.12--linux-uefi-x86-legacy--amd64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "qemu-uefi-x86 legacy",
-   "config_sha256": "036abd3fac45bfeada95fbf284411d1134b30a97ee1937c88f0219c3c93f1e4f",
-   "weekly_patches": "0740c74798f988207492b4296ee2870ab5a0de1a"
+   "build": {
+    "arch": "x86_64",
+    "cross_compile": "x86_64-linux-gnu-",
+    "kernel": "6.12.123",
+    "patching": "58 total patches; 58 applied; 34 with problems; 34 needs_rebase"
+   },
+   "config_sha256": "c038809d7749cbf5c5fabb12c33dea558f2ebb85687c32e45a3608e7b1958c20",
+   "weekly_patches": "ac24b8e69a69cdb4917520ee99ab411d449921b8"
   },
   "6.18--linux-agilex5-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "agilex5-socdk current",
-   "config_sha256": "ab8f68b56e6983cfefa83cda4bb2629fc8dbaacef9a57d500f2422c01fc2a6aa",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.2",
+    "patching": "1 total patches; 1 applied; 1 with problems; 1 not_mbox"
+   },
+   "config_sha256": "2f82955677861fdb39bdcf823c7126eb35e540c198f27b05beb2a58bee609d7e",
    "tree": "github.com/altera-fpga/linux-socfpga tag:QPDS26.1_REL_GSRD_PR",
    "weekly_patches": ""
   },
-  "6.18--linux-bcm2711-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "rpi4b current",
+  "6.18--linux-bcm2711-oldlts--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "rpi4b oldlts",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.70",
+    "patching": "3 total patches; 3 applied; 1 with problems; 1 needs_rebase"
+   },
    "config_sha256": "8b511073dfa6299037e64c8ef0be1dc67caf1001b8fc3045ad54f9a193df79fb",
    "tree": "github.com/raspberrypi/linux branch:rpi-6.18.y",
    "weekly_patches": ""
   },
   "6.18--linux-cix-p1-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "f16a7ef72c64",
    "board": "cix-acpi current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "210 total patches; 210 applied; 57 with problems; 57 needs_rebase"
+   },
    "config_sha256": "5d6a0e80aab0c896406a4d9899852c4ddfeba77c8125eb5f4ecb28d4b40c76dc",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
-  "6.18--linux-filogic-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "bananapir3mini current",
-   "config_sha256": "e8b4a1e6be42dd4a51a01e498edfd87b3677a284cb825adf837de418c884139b",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+  "6.18--linux-filogic-oldlts--arm64": {
+   "armbian_build": "636c981a0462",
+   "board": "bananapir3mini oldlts",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "158 total patches; 158 applied; 60 with problems; 60 needs_rebase"
+   },
+   "config_sha256": "0c2d2aa9e156e2dfc6f330f988b1bbf3b8039ddadbb5cb07dccaf02f6d1dc4fa",
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
-  "6.18--linux-imx6-current--armhf": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "cubox-i current",
+  "6.18--linux-imx6-oldlts--armhf": {
+   "armbian_build": "01a7fb41f249",
+   "board": "cubox-i oldlts",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.18.71",
+    "patching": "117 total patches; 117 applied; 49 with problems; 49 needs_rebase"
+   },
    "config_sha256": "ee138076b4611d783c6ce1844215f1a39f92a015050271082a350ddaac0b43cd",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-imx8m-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "debix-model-a current",
-   "config_sha256": "6d467db557fbee5fcdd0551caf93d3c545cb6c27fae9b0ba40b8d2a3024d0684",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "124 total patches; 124 applied; 50 with problems; 49 needs_rebase; 1 not_mbox"
+   },
+   "config_sha256": "5b6f2c0edcf005205fca5cb880f02093ad7ecffc8a8b2909b36fd5418837cd5f",
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-imx93-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "mba93xxca-tqma93xx current",
-   "config_sha256": "d769f84f9a4a6541ba4295ee8d52a4004767d6a7129c6d89e8cdf7dab87842b6",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "122 total patches; 122 applied; 50 with problems; 50 needs_rebase"
+   },
+   "config_sha256": "d0b18cdcbc59ab45c4944b8fd8983fecf13ecf17ddc26090bbbc63006a2ec0d1",
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-k3-tq-vendor--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "mba62xx-tqma62xx vendor",
-   "config_sha256": "4d0d897a30e98a5489e0600d839b1dc50b44b7235539a01a9b2981baa0803db1",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.15",
+    "patching": "1 total patches; 1 applied; 0 with problems"
+   },
+   "config_sha256": "1ec25e913851cd7cf31f6e3e25a628ecea0bc4ce579b5634e9c4227bcab0295b",
    "tree": "github.com/tq-systems/linux-tqmaxx commit:d1f6c258293a1c6cf568c78e4ce0207a002823f8",
    "weekly_patches": ""
   },
   "6.18--linux-k3-vendor--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "beaglebadge vendor",
-   "config_sha256": "e23af6fd49685502d6a5e6f275089bb4e2cb7af632f0225b17551010096bcbf9",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.13",
+    "patching": "3 total patches; 3 applied; 0 with problems"
+   },
+   "config_sha256": "92e9278b3a4d2616bf1026e10898e873616486f682eaadba110c252a3e1755a4",
    "tree": "github.com/TexasInstruments/ti-linux-kernel tag:12.00.00.07",
    "weekly_patches": ""
   },
   "6.18--linux-k3-vendor-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "sk-am62-lp vendor-edge",
-   "config_sha256": "d0e8042c5ee41c71256b57d280acc325a09c60d04d6466f0a110c642a1e72a27",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.63",
+    "patching": "3 total patches; 3 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "0d7f92d0212d5f22b5058c3c30cc0df9487e97512538b1ef5b539413405aab01",
    "tree": "github.com/TexasInstruments/ti-linux-kernel branch:ti-linux-6.18.y",
    "weekly_patches": ""
   },
   "6.18--linux-k3-vendor-rt--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "beaglebadge vendor-rt",
-   "config_sha256": "ca565904fc74ba93be700afd65ad877ef694a29b0a535601254f6eeda89c72c5",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.13",
+    "patching": "3 total patches; 3 applied; 0 with problems"
+   },
+   "config_sha256": "3751ec30443a69e06bcd263777001c18aecbfa35b4d997452aab4966dab6834e",
    "tree": "github.com/TexasInstruments/ti-linux-kernel tag:12.00.00.07",
    "weekly_patches": ""
   },
   "6.18--linux-mt7623-current--armhf": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "bananapir2 current",
-   "config_sha256": "5f1ed4319de93d79168b84240b645e2870f459442f03a35d6586263ad7191d90",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.18.71",
+    "patching": "118 total patches; 118 applied; 51 with problems; 49 needs_rebase; 2 not_mbox"
+   },
+   "config_sha256": "084b8facedb30d33cbec966162235a96859fcf2ef8b233792284c98ddd1ce036",
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
-  "6.18--linux-mvebu-current--armhf": {
-   "armbian_build": "f9c81c0dea53",
-   "board": "clearfogbase current",
-   "config_sha256": "d60d134be8a0de2e1fa220ef3e8501018aa244d69ee44c7aad9cbfc7124a669d",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+  "6.18--linux-mvebu-legacy--armhf": {
+   "armbian_build": "5df4dfb900a2",
+   "board": "helios4 legacy",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.18.71",
+    "patching": "130 total patches; 130 applied; 49 with problems; 49 needs_rebase"
+   },
+   "config_sha256": "ecd404b43e0ef7aa002ddf996f6738910292f94ac01943a73b648b2fdf8fa5a4",
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-mvebu64-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "f16a7ef72c64",
    "board": "espressobin current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "116 total patches; 116 applied; 49 with problems; 49 needs_rebase"
+   },
    "config_sha256": "ae1db1e1e5c06bedaa85cb9404afdb54e02e72c33af1f6976c8f74a8d879c3eb",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-odroidu2-current--armhf": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "f16a7ef72c64",
    "board": "odroidu2 current",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "6.18.71",
+    "patching": "118 total patches; 118 applied; 49 with problems; 49 needs_rebase"
+   },
    "config_sha256": "6ebcbc7f139286c5d928bb043e5d2eff90c8e072f483d2369978e560f5c02df2",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
-  },
-  "6.18--linux-realtek-rtd129x-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "bananapim4 current",
-   "config_sha256": "44e431286853a54c6a0edf4cfb6678bba89e23ebf8f644eabced528656f375f0",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-sm8250-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "dg-svr-865-tiny current",
-   "config_sha256": "aeed157f06b979d5cdb59bb84c56ba0619860136d113db9e2b5829d2dcba881e",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "190 total patches; 190 applied; 77 with problems; 77 needs_rebase"
+   },
+   "config_sha256": "579d0183dae2cf40d2715960f4a8036fb00ba7ec363ec9527976e3858a601623",
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-sm8550-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "f16a7ef72c64",
    "board": "ayn-odin2 current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "168 total patches; 168 applied; 91 with problems; 84 needs_rebase; 11 not_mbox"
+   },
    "config_sha256": "268df2453b75b92cda58e899904ed4a5680b764b23ae38668b86097082448d89",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
+   "weekly_patches": "410098b01025e3adcd0944e89aff3d11f100467e"
   },
   "6.18--linux-spacemit-current--riscv64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "bananapif3 current",
-   "config_sha256": "ba75510c4c7cbc85ad26bba9e028776b3090cf32de9ed98d23253f33f5805c76",
+   "build": {
+    "arch": "riscv",
+    "cross_compile": "riscv64-linux-gnu-",
+    "kernel": "6.18.71",
+    "patching": "30 total patches; 30 applied; 9 with problems; 5 needs_rebase; 4 not_mbox"
+   },
+   "config_sha256": "9302cb14b6167837741429f97002c0d8d288dffd2ecbb47b9e451aa236dada05",
    "tree": "gitlab.com/jmontleon/kernel-ark branch:fedora-6.18.y-riscv-k1.0",
    "weekly_patches": ""
   },
@@ -248,162 +427,294 @@
    "tree": "github.com/spacemit-com/linux-6.18 branch:k3-br-v1.0.y",
    "weekly_patches": ""
   },
-  "6.18--linux-sunxi-current--armhf": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "bananapi current",
-   "config_sha256": "f9c9637db83881efadea165bfc33bcba889ec37e00e06a5dc215417cb33e6b5f",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
-  },
-  "6.18--linux-sunxi64-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "anbernic-rg40xxv-ddr3 current",
-   "config_sha256": "d10459199e5c416e9c47f3e3a8d902cb2fcfded574c208ca811eef62ed1c3e27",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
-  },
-  "6.18--linux-uefi-arm64-dt-current--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "uefi-arm64-dt current",
-   "config_sha256": "8881ca6df8bbfde2c1956a322e63dfa839fcb870ae8c61febeab157d64734474",
-   "weekly_patches": "22ec2348003cff02e4da2f03c2959ba0f526cfc3"
-  },
-  "7.3--linux-bcm2711-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "rpi4b edge",
+  "7.3--linux-bcm2711-current--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "rpi4b current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.10",
+    "patching": "2 total patches; 2 applied; 0 with problems"
+   },
    "config_sha256": "6eb252ca5355c4740b10d91a72b6270d6369848d4c673a94a7b641e21d447d8a",
    "tree": "github.com/raspberrypi/linux branch:rpi-7.3.y",
    "weekly_patches": ""
   },
   "7.3--linux-cix-p1-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "f16a7ef72c64",
    "board": "cix-acpi edge",
-   "config_sha256": "68c3821f4649165fc3c6a5baf6965f6c3e347080d5f2a36a35ab1a4a846da9b6",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-d1-edge--riscv64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "mangopi-mq edge",
-   "config_sha256": "ceb5d3fe077b06123a247df7cd28e6e3fd3e4164f2fac92f38f9ba150d2bee52",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-genio-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "radxa-nio-12l edge",
-   "config_sha256": "3f89edf7b3ad554cec350427c1728729d7811e6662f4955713b0309b64b805ec",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-imx8m-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "debix-model-a edge",
-   "config_sha256": "26eafe20a2d2b558fec21993df5774d693d83fe4f5c99ab07362e5b06c690903",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-imx93-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "mba93xxca-tqma93xx edge",
-   "config_sha256": "77f2617f26be73c7bb4d472d61d8a7039f3c3b7fcf852d4790ecc0a66594171e",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-k3-beagle-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "beagley-ai edge",
-   "config_sha256": "4fe8434a2edff8d94d104aeccee753c3a7f193ed20e410a6c5ea39a30e4e154a",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-k3-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "beaglebone-ai64 edge",
-   "config_sha256": "1e46224393e088e148e0b1f395534a4c949103279a021daf2619f5e21c5d300f",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-k3-tq-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "mba62xx-tqma62xx edge",
-   "config_sha256": "d2d526f3a33214a7bddecafdaecf8d876a8a88d7dfd83caf26aeb19183eae779",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-meson-s4t7-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "khadas-vim1s edge",
-   "config_sha256": "9db89f70ef494a4e679f408b0c09e4de350fc3fee788934aed773da3cc9165b5",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-meson64-current--arm64": {
-   "armbian_build": "c5df587e308f",
-   "board": "aml-a311d-cc current",
-   "config_sha256": "29e0b63736f7d0e513fb22f32a1a206ef7bbe89c6d7c0b596214602eeeefbad0",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-mvebu-edge--armhf": {
-   "armbian_build": "f9c81c0dea53",
-   "board": "clearfogbase edge",
-   "config_sha256": "3657fd59a0c89ab6f51cac7c3b51e91ac397eb524ef551ea2c3a8178558540c6",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-mvebu64-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "espressobin edge",
-   "config_sha256": "659c4c424cf055a6b07270ba33a55df2ce344b040e605e67e96d2b4f9d5c7125",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-odroidu2-edge--armhf": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "odroidu2 edge",
-   "config_sha256": "75c4b045cba60cffad834ff5f50a18574aa7341094f940d730772ca50a90055d",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-odroidxu4-edge--armhf": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "odroidxu4 edge",
-   "config_sha256": "7f82c2c65ec2b17a2a54303ceb1c3204c2b2088b31a7a0eb7e96178e912cf5ac",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-qcs6490-edge--arm64": {
-   "armbian_build": "04e1f3d066ab",
-   "board": "radxa-dragon-q6a edge",
-   "config_sha256": "9b154d37235b706db89047c25a821bf1725788eb1adb9b5e31b024ea8a145ba5",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-qrb2210-current--arm64": {
-   "armbian_build": "c5df587e308f",
-   "board": "arduino-uno-q current",
-   "config_sha256": "6f3e54f97f8ad6fef84de5d07b6cbe56ee9a3a28b714ef1f3c8a212d64198b1e",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-realtek-rtd129x-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "bananapim4 edge",
-   "config_sha256": "f30f4b185f104923faffa6dd59f523c7c8453628377774c9f287700ba2f69192",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-rockchip-current--armhf": {
-   "armbian_build": "c5df587e308f",
-   "board": "rk322x-box current",
-   "config_sha256": "8f7f3606b2c942f82552844f62be322f8e11106fd6f85b5a0874a7c47c6305c8",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-rockchip64-current--arm64": {
-   "armbian_build": "c5df587e308f",
-   "board": "9tripod-x3568-v4 current",
-   "config_sha256": "5d1f0f8b367aec351ecee5139e4bdde2650f9e584a69661378e98da4d0dbcd4f",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
-  },
-  "7.3--linux-s5p6818-edge--arm64": {
-   "armbian_build": "dfb2cc442eda",
-   "board": "nanopct3plus edge",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "52 total patches; 52 applied; 5 with problems; 5 needs_rebase"
+    "patching": "138 total patches; 138 applied; 13 with problems; 13 needs_rebase"
    },
-   "config_sha256": "44f60f7a38aa884e8f67947561f8e9371dc5d45e835ad4367a6ccd7c86b1be55",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "config_sha256": "68c3821f4649165fc3c6a5baf6965f6c3e347080d5f2a36a35ab1a4a846da9b6",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-d1-current--riscv64": {
+   "armbian_build": "77c6b5db09a0",
+   "board": "mangopi-mq current",
+   "build": {
+    "arch": "riscv",
+    "cross_compile": "riscv64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "14 total patches; 14 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "ceb5d3fe077b06123a247df7cd28e6e3fd3e4164f2fac92f38f9ba150d2bee52",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-filogic-current--arm64": {
+   "armbian_build": "3ebc37412eb1",
+   "board": "bananapir3mini current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "58 total patches; 58 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "1f60f2f10a63d1231dbd7de3df08dc0a603a69d56f1c23a3789cc6afe0ded49e",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-genio-edge--arm64": {
+   "armbian_build": "f16a7ef72c64",
+   "board": "radxa-nio-12l edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "15 total patches; 15 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "3f89edf7b3ad554cec350427c1728729d7811e6662f4955713b0309b64b805ec",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-imx6-current--armhf": {
+   "armbian_build": "01a7fb41f249",
+   "board": "cubox-i current",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "7.3.11",
+    "patching": "3 total patches; 3 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "be926f5ff351e997ddaca77cae4d3094ca893449849be4671b246c03facd577c",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-imx8m-edge--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "debix-model-a edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "11 total patches; 11 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "b00594c6ddeb9fdeb2bdf8ea1b2dfd06ec7d3532fd8aef6a2b28b490d3203e5d",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-imx93-edge--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "mba93xxca-tqma93xx edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "4 total patches; 4 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "cd3a17277370b4a66ba16c24c80888eec5c7e12bf133b40e0535979ce1e5d265",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-k3-beagle-edge--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "beagley-ai edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "23 total patches; 23 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "0fbd115df3654b3c198ccb17af8f2b99f76d34eeeca75d243a2fa768ce005a5e",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-k3-edge--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "beaglebone-ai64 edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "2 total patches; 2 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "98f2ae510e3c89b90617d3cd0814c368042f7a2d867b891354c9fd6ca16a7e1d",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-k3-tq-edge--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "mba62xx-tqma62xx edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "3 total patches; 3 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "e57786f064a2d9c2a5ffcf34ff2bdb37b3aad7cfe98e2a8d7cea6aa25ea2286f",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-meson-s4t7-current--arm64": {
+   "armbian_build": "3ebc37412eb1",
+   "board": "khadas-vim1s current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "164 total patches; 164 applied; 16 with problems; 16 needs_rebase"
+   },
+   "config_sha256": "8c58ae34961c0ce974aed2f7069be111e35786a698c39cc7b6852d6f936be380",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-meson64-current--arm64": {
+   "armbian_build": "f16a7ef72c64",
+   "board": "aml-a311d-cc current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "98 total patches; 98 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "29e0b63736f7d0e513fb22f32a1a206ef7bbe89c6d7c0b596214602eeeefbad0",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-mvebu-current--armhf": {
+   "armbian_build": "5df4dfb900a2",
+   "board": "clearfogbase current",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "7.3.11",
+    "patching": "19 total patches; 19 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "3657fd59a0c89ab6f51cac7c3b51e91ac397eb524ef551ea2c3a8178558540c6",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-mvebu64-edge--arm64": {
+   "armbian_build": "f16a7ef72c64",
+   "board": "espressobin edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "2 total patches; 2 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "659c4c424cf055a6b07270ba33a55df2ce344b040e605e67e96d2b4f9d5c7125",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-odroidu2-edge--armhf": {
+   "armbian_build": "f16a7ef72c64",
+   "board": "odroidu2 edge",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "7.3.11",
+    "patching": "4 total patches; 4 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "75c4b045cba60cffad834ff5f50a18574aa7341094f940d730772ca50a90055d",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-odroidxu4-edge--armhf": {
+   "armbian_build": "f16a7ef72c64",
+   "board": "odroidxu4 edge",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "7.3.11",
+    "patching": "4 total patches; 4 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "7f82c2c65ec2b17a2a54303ceb1c3204c2b2088b31a7a0eb7e96178e912cf5ac",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-qcs6490-edge--arm64": {
+   "armbian_build": "7a8e2b92fbd8",
+   "board": "radxa-dragon-q6a edge",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "184 total patches; 184 applied; 8 with problems; 8 needs_rebase"
+   },
+   "config_sha256": "4c0ae02eb0904fd8e649aace175a101801e42bf0c5d938eaa895b9fe0da53a69",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-qrb2210-current--arm64": {
+   "armbian_build": "01a7fb41f249",
+   "board": "arduino-uno-q current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "47 total patches; 47 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "e60ab83efde0df6575f8cdfb01aec057a36295b3459ef484c8c8595738a148f9",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-realtek-rtd129x-current--arm64": {
+   "armbian_build": "2c0dc6855e8f",
+   "board": "bananapim4 current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "65 total patches; 65 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "45bf6f333e80a0e0111ade82a489370a3c32fa4886b3447a2585af742c69bf5d",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-rockchip-current--armhf": {
+   "armbian_build": "01a7fb41f249",
+   "board": "rk322x-box current",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "7.3.11",
+    "patching": "107 total patches; 107 applied; 57 with problems; 57 needs_rebase"
+   },
+   "config_sha256": "4f61d9f41f6441acb173f9f175ad1281173dde5ec9070cf046725a92925e8088",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-rockchip64-current--arm64": {
+   "armbian_build": "0632ad17dbd6",
+   "board": "9tripod-x3568-v4 current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "441 total patches; 441 applied; 16 with problems; 16 needs_rebase"
+   },
+   "config_sha256": "0991b5d89f43b8fce51d37641a1581ba17292ea5428d751539a3df9db6b40225",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
+  },
+  "7.3--linux-s5p6818-current--arm64": {
+   "armbian_build": "2c0dc6855e8f",
+   "board": "nanopct3plus current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "54 total patches; 54 applied; 1 with problems; 1 needs_rebase"
+   },
+   "config_sha256": "c4e295d16f6015a47cf21285075e14ad0fe298b912ca22e1fe6a960e0947530f",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sc8280xp-current--arm64": {
-   "armbian_build": "04e1f3d066ab",
+   "armbian_build": "f16a7ef72c64",
    "board": "radxa-dragon-q8b current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "173 total patches; 173 applied; 5 with problems; 5 needs_rebase"
+   },
    "config_sha256": "64beb012b29bf097d8f109b9277b466e2130249f1e9898c9480e9aec4af528c7",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sc8280xp-vendor--arm64": {
    "armbian_build": "04e1f3d066ab",
@@ -412,139 +723,186 @@
    "tree": "github.com/radxa/kernel branch:linux-7.3.6",
    "weekly_patches": ""
   },
-  "7.3--linux-sm8450-negroni-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+  "7.3--linux-sm8450-edge--arm64": {
+   "armbian_build": "3ebc37412eb1",
    "board": "oneplus-negroni edge",
-   "config_sha256": "a81e5844f742944cbf49bea1bb439a1bf156635fd9d9ee8aa796e10eca7779d1",
-   "tree": "github.com/withsalt/linux commit:6732cbb2b0b1559f0551329047a30bcca4d27883",
-   "weekly_patches": ""
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "62 total patches; 62 applied; 4 with problems; 4 needs_rebase"
+   },
+   "config_sha256": "d1b22fe5912f3a981bfd1f8865b355b3241ba11166144408f98c2247aca21094",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sm8750-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "ayn-odin3 edge",
-   "config_sha256": "7df4c7b7deebda3d0a53e170874fd074349510b2d27af91bfe9d18c4e437bdb3",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.9",
+    "patching": "129 total patches; 129 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "08af01718c5a4eac2672347a69b8dd8aad6890b0936fbaa5ff1174964ca1b324",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sophgo-sg200x-arm64-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "7a8e2b92fbd8",
    "board": "milkv-duos-arm edge",
-   "config_sha256": "67ce0549ad53beb5a098e44814175077370eb24bea5382272f9e2424f75d983b",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "67 total patches; 67 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "6e2c185bbcacbb15d095c7df5cb2e32293e1f6545ced0738fbea0f8160fb797e",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sophgo-sg200x-riscv64-edge--riscv64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "7a8e2b92fbd8",
    "board": "milkv-duos-riscv edge",
-   "config_sha256": "0a7041df6d99834749d4fd781fff884b9533ce095f55aa0efac11230508bf504",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "build": {
+    "arch": "riscv",
+    "cross_compile": "riscv64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "67 total patches; 67 applied; 2 with problems; 2 needs_rebase"
+   },
+   "config_sha256": "295b09bb7e70476898d8c4126ec0043febb4dc2ecd4a3362c0f850695a03ac81",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-sprd-ums512-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "01a7fb41f249",
    "board": "anbernic-rg-rotate edge",
-   "config_sha256": "bd05fabe528d8e9913f048e437dc3bf8d914f1757f8e9f0e0296e276d0eee797",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.0",
+    "patching": "3 total patches; 3 applied; 2 with problems; 2 not_mbox"
+   },
+   "config_sha256": "3dd3c77a7e354460260fed3f13b7fdbeabf2a949ee7521c9de4d3b3bcac92bc5",
    "tree": "github.com/crackerjacques/linux-mainline-sprd commit:736addef621117635b6bd1e151d025b3514723f8",
    "weekly_patches": ""
   },
   "7.3--linux-sun60iw2-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
+   "armbian_build": "7a8e2b92fbd8",
    "board": "radxa-cubie-a7a edge",
-   "config_sha256": "a494ecc3352b207c354161c68ca1655b7ca733cb381c64ac243efa6f0443c736",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "243 total patches; 243 applied; 41 with problems; 40 needs_rebase; 4 not_mbox"
+   },
+   "config_sha256": "6ceb147fa7e8499b018026bff82a9a74c81afd81e40492717b8865a25ec5f0ca",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-sunxi-edge--armhf": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "bananapi edge",
+  "7.3--linux-sunxi-current--armhf": {
+   "armbian_build": "2c0dc6855e8f",
+   "board": "bananapi current",
+   "build": {
+    "arch": "arm",
+    "cross_compile": "arm-linux-gnueabihf-",
+    "kernel": "7.3.11",
+    "patching": "822 total patches; 822 applied; 20 with problems; 20 needs_rebase"
+   },
    "config_sha256": "179e8bd59cb63560ef6531423766cb999332e65178a5b708a843d5c925d1329b",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-sunxi64-edge--arm64": {
-   "armbian_build": "64bb57ec76dd",
-   "board": "anbernic-rg40xxv-ddr3 edge",
-   "config_sha256": "2719b8963e5fcc206ada18ee46cfdc6844970b8fdd73f1727a7920a1b2ef29bc",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  "7.3--linux-sunxi64-current--arm64": {
+   "armbian_build": "7a8e2b92fbd8",
+   "board": "anbernic-rg40xxv-ddr3 current",
+   "build": {
+    "arch": "arm64",
+    "cross_compile": "aarch64-linux-gnu-",
+    "kernel": "7.3.11",
+    "patching": "823 total patches; 823 applied; 20 with problems; 20 needs_rebase"
+   },
+   "config_sha256": "ecd37a45aa338fa669d1813916837f8a8f6f16e24ef8011851dd6af4d8951810",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-arm64-cloud--arm64": {
-   "armbian_build": "573bd30464ba",
+   "armbian_build": "01a7fb41f249",
    "board": "uefi-arm64 cloud",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "37 total patches; 37 applied; 0 with problems"
+    "patching": "38 total patches; 38 applied; 1 with problems; 1 needs_rebase"
    },
-   "config_sha256": "d9ff47fef4e812760d0e3167eef9025b08d581afdcba05f8814f18a60af400d0",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "config_sha256": "d9ce0355a6a9fb90bc228a8d9184ac0abe575e048da2f66a8a61a0c7b15b6561",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-arm64-current--arm64": {
-   "armbian_build": "573bd30464ba",
+   "armbian_build": "0632ad17dbd6",
    "board": "hikey960 current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "38 total patches; 38 applied; 0 with problems"
+    "patching": "39 total patches; 39 applied; 1 with problems; 1 needs_rebase"
    },
-   "config_sha256": "1d40435cdda8ace23f294fab8937aae3ccd5857cb08710de629720f370f15d80",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "config_sha256": "07df733a4dde3df201ed6b95124fae299d2d78c6b3c0f42dafdc7f56bc446c3f",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
-  "7.3--linux-uefi-arm64-dt-edge--arm64": {
-   "armbian_build": "dfb2cc442eda",
-   "board": "oneplus-kebab edge",
+  "7.3--linux-uefi-arm64-dt-current--arm64": {
+   "armbian_build": "77c6b5db09a0",
+   "board": "oneplus-kebab current",
    "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "48 total patches; 48 applied; 30 with problems; 27 not_mbox; 7 needs_rebase"
+    "patching": "49 total patches; 49 applied; 31 with problems; 8 needs_rebase; 27 not_mbox"
    },
    "config_sha256": "2acf1af69d5b43e60768edbe83743994012d110d9391d0616a5a681836f596e3",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-loong64-current--loong64": {
-   "armbian_build": "573bd30464ba",
+   "armbian_build": "f16a7ef72c64",
    "board": "uefi-loong64 current",
    "build": {
     "arch": "loongarch",
     "cross_compile": "loongarch64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "2 total patches; 2 applied; 0 with problems"
+    "patching": "3 total patches; 3 applied; 1 with problems; 1 needs_rebase"
    },
    "config_sha256": "acbf32ff13fade03fc81329ca71274ee94a740588167cdf445bf44bf30e4e129",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-riscv64-current--riscv64": {
-   "armbian_build": "573bd30464ba",
+   "armbian_build": "f16a7ef72c64",
    "board": "uefi-riscv64 current",
    "build": {
     "arch": "riscv",
     "cross_compile": "riscv64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "1 total patches; 1 applied; 0 with problems"
+    "patching": "2 total patches; 2 applied; 1 with problems; 1 needs_rebase"
    },
    "config_sha256": "265bb6ffce4636a071a0c74073cb1b284d23c087f7b184b01eb648c4b193d5d3",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-x86-cloud--amd64": {
-   "armbian_build": "573bd30464ba",
+   "armbian_build": "01a7fb41f249",
    "board": "uefi-x86 cloud",
    "build": {
     "arch": "x86_64",
     "cross_compile": "x86_64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "1 total patches; 1 applied; 0 with problems"
+    "patching": "2 total patches; 2 applied; 1 with problems; 1 needs_rebase"
    },
-   "config_sha256": "b896faae81b5000ec27c7b9c1081a5184ad3939479c880b8da3b09822673df51",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "config_sha256": "f2d38609eb1f302fa1e0d907129ef91014cbb2046790536d37fb49d2a1be45da",
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   },
   "7.3--linux-uefi-x86-current--amd64": {
-   "armbian_build": "573bd30464ba",
+   "armbian_build": "f16a7ef72c64",
    "board": "qemu-uboot-x86 current",
    "build": {
     "arch": "x86_64",
     "cross_compile": "x86_64-linux-gnu-",
     "kernel": "7.3.11",
-    "patching": "2 total patches; 2 applied; 0 with problems"
+    "patching": "3 total patches; 3 applied; 1 with problems; 1 needs_rebase"
    },
    "config_sha256": "ac2adf0678326765ca901ec96beedbe99dfffe300b5cc5530f449d8106aa8309",
-   "weekly_patches": "c2442fadebe689aaaf10cebd5680c265fd150948"
+   "weekly_patches": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
   }
  },
  "series": {
@@ -562,7 +920,6 @@
   "6.12": {
    "complete": true,
    "configs": [
-    "linux-bcm2711-legacy--arm64",
     "linux-k3-beagle-vendor--arm64",
     "linux-k3-beagle-vendor-rt--arm64",
     "linux-ls1046a-ask-current--arm64",
@@ -580,10 +937,10 @@
    "complete": true,
    "configs": [
     "linux-agilex5-current--arm64",
-    "linux-bcm2711-current--arm64",
+    "linux-bcm2711-oldlts--arm64",
     "linux-cix-p1-current--arm64",
-    "linux-filogic-current--arm64",
-    "linux-imx6-current--armhf",
+    "linux-filogic-oldlts--arm64",
+    "linux-imx6-oldlts--armhf",
     "linux-imx8m-current--arm64",
     "linux-imx93-current--arm64",
     "linux-k3-tq-vendor--arm64",
@@ -591,58 +948,56 @@
     "linux-k3-vendor-edge--arm64",
     "linux-k3-vendor-rt--arm64",
     "linux-mt7623-current--armhf",
-    "linux-mvebu-current--armhf",
+    "linux-mvebu-legacy--armhf",
     "linux-mvebu64-current--arm64",
     "linux-odroidu2-current--armhf",
-    "linux-realtek-rtd129x-current--arm64",
     "linux-sm8250-current--arm64",
     "linux-sm8550-current--arm64",
     "linux-spacemit-current--riscv64",
     "linux-spacemit-k3-current--riscv64",
-    "linux-spacemit-k3-legacy--riscv64",
-    "linux-sunxi-current--armhf",
-    "linux-sunxi64-current--arm64",
-    "linux-uefi-arm64-dt-current--arm64"
+    "linux-spacemit-k3-legacy--riscv64"
    ],
    "missing": []
   },
   "7.3": {
    "complete": true,
    "configs": [
-    "linux-bcm2711-edge--arm64",
+    "linux-bcm2711-current--arm64",
     "linux-cix-p1-edge--arm64",
-    "linux-d1-edge--riscv64",
+    "linux-d1-current--riscv64",
+    "linux-filogic-current--arm64",
     "linux-genio-edge--arm64",
+    "linux-imx6-current--armhf",
     "linux-imx8m-edge--arm64",
     "linux-imx93-edge--arm64",
     "linux-k3-beagle-edge--arm64",
     "linux-k3-edge--arm64",
     "linux-k3-tq-edge--arm64",
-    "linux-meson-s4t7-edge--arm64",
+    "linux-meson-s4t7-current--arm64",
     "linux-meson64-current--arm64",
-    "linux-mvebu-edge--armhf",
+    "linux-mvebu-current--armhf",
     "linux-mvebu64-edge--arm64",
     "linux-odroidu2-edge--armhf",
     "linux-odroidxu4-edge--armhf",
     "linux-qcs6490-edge--arm64",
     "linux-qrb2210-current--arm64",
-    "linux-realtek-rtd129x-edge--arm64",
+    "linux-realtek-rtd129x-current--arm64",
     "linux-rockchip-current--armhf",
     "linux-rockchip64-current--arm64",
-    "linux-s5p6818-edge--arm64",
+    "linux-s5p6818-current--arm64",
     "linux-sc8280xp-current--arm64",
     "linux-sc8280xp-vendor--arm64",
-    "linux-sm8450-negroni-edge--arm64",
+    "linux-sm8450-edge--arm64",
     "linux-sm8750-edge--arm64",
     "linux-sophgo-sg200x-arm64-edge--arm64",
     "linux-sophgo-sg200x-riscv64-edge--riscv64",
     "linux-sprd-ums512-edge--arm64",
     "linux-sun60iw2-edge--arm64",
-    "linux-sunxi-edge--armhf",
-    "linux-sunxi64-edge--arm64",
+    "linux-sunxi-current--armhf",
+    "linux-sunxi64-current--arm64",
     "linux-uefi-arm64-cloud--arm64",
     "linux-uefi-arm64-current--arm64",
-    "linux-uefi-arm64-dt-edge--arm64",
+    "linux-uefi-arm64-dt-current--arm64",
     "linux-uefi-loong64-current--loong64",
     "linux-uefi-riscv64-current--riscv64",
     "linux-uefi-x86-cloud--amd64",
@@ -652,9 +1007,9 @@
   }
  },
  "weekly_patches": {
-  "6.1": "390769b896e3ec8678f10bd9dad3121604012d5c",
-  "6.12": "0740c74798f988207492b4296ee2870ab5a0de1a",
-  "6.18": "22ec2348003cff02e4da2f03c2959ba0f526cfc3",
-  "7.3": "c2442fadebe689aaaf10cebd5680c265fd150948"
+  "6.1": "e6070cdbd1a84f3e8e691e944a23e3a6fb8253d0",
+  "6.12": "ac24b8e69a69cdb4917520ee99ab411d449921b8",
+  "6.18": "410098b01025e3adcd0944e89aff3d11f100467e",
+  "7.3": "01804ee26ca8b8cae6fc9ea0020f2784c3fbe72f"
  }
 }

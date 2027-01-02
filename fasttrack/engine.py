@@ -61,6 +61,7 @@ class Candidate:
     unaffected: bool = False                                # CVE records: this series is not affected
     priority: str = ""                                      # "low": no Armbian config builds the code (built.py)
     priority_reason: str = ""
+    stable_dropped: str = ""                                # cve/ backport: stable review dropped this fix from the queue
     patch: str = field(default="", repr=False)
 
     def public(self) -> dict:
@@ -352,6 +353,7 @@ def run_series(
     builder=None,
     cve_root: Optional[Path] = None,
     built_root: Optional[Path] = None,
+    drops: Optional[dict] = None,
 ) -> SeriesResult:
     label = f"{series[0]}.{series[1]}"
     branch = branch_fmt.format(s=label)
@@ -367,6 +369,11 @@ def run_series(
     if cve_root and cve_root.is_dir():
         cands += load_backports(cve_root, label)
         _place_carried(cands)
+        # A reviewed backport stays in the set, but one whose fix stable review dropped
+        # from this series' queue is listed apart: the drop gives a reason to check it.
+        for c in cands:
+            if c.backport and drops and (d := drops.get(c.upstream)):
+                c.stable_dropped = f"{d.date} {d.file} (stable-queue {d.commit[:12]})"
     log.info("%s: verify %d candidates on %s", label, len(cands), ref[:12])
     verify(repo, ref, cands, arches=arches, builder=builder)
     if built_root:

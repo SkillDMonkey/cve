@@ -34,7 +34,7 @@ Apply the patches in `series.conf` order on the commit in `base`. Each [release]
 | `report.md` | Latest gather-and-verify report, per series |
 | `cve-report.md` | Latest per-incident resolution report |
 | `unpatched.json`, `cves.json`, `attempts.json` | Machine-readable state consumed by the tool |
-| `built-files/` | Sources each Armbian kernel config compiles, made by `scripts/built-files.py`; marks fixes in code no config builds as low priority |
+| `built-files/` | Sources each Armbian kernel config compiles, made by `scripts/built-files.py`; marks fixes in code no config builds as low priority; `armbian-config-profile.json` sorts the hardening failures of the full configs (`scripts/config-profile.py`) |
 
 ## Requirements
 
@@ -98,7 +98,10 @@ Each candidate gets one verdict:
 `"priority": "low"` in `unpatched.json`, with `priority_reason`, when none of its files is built: no listed
 source, no header a listed source includes, and no header Armbian's patches include. It stays open, under its own
 heading in `report.md`, and `fasttrack cve --unpatched` takes it last: people who build their own kernels can
-enable that code. A series is marked only when every config the framework builds for it has its list
+enable that code. Review can mark what the file rule cannot see, a fix that also touches built files while the
+defect is only in code no config builds: `"priority": "low"` and `priority_reason` in the `attempts.json` entry of
+that CVE and series. Every CVE of the fix needs the mark.
+A series is marked only when every config the framework builds for it has its list
 (`built-files/index.json`, `complete`). The configs are all those that build a kernel of the series, from the
 stable tree or from a vendor tree: 6.1 is built only from vendor trees (Rockchip, i.MX). The fixes do not reach
 vendor kernels, but their lists say what Armbian builds of that series. `built-files/MAP.md` is the map of all
@@ -120,6 +123,25 @@ another source or ref (`tree` in `index.json`). For each one, `scripts/built-fil
 `./compile.sh rewrite-kernel-config` prepare the real tree and lists the sources with `make -n vmlinux modules`
 in Armbian's build container. It needs docker and about 20 GB of disk (7 GB of framework caches, the 6 GB build
 image, room for one kernel tree); `--dry-run` says what it would make, in seconds and without docker.
+
+`scripts/config-profile.py` checks each full config with
+[kernel-hardening-checker](https://github.com/a13xp0p0v/kernel-hardening-checker) (the commit is fixed in
+`built-files.yml`) and sorts every failed kernel config check: `arch` when every config of the architecture
+fails it, `family` when every config of the family does (config name without `linux-` and the branch, families
+of two or more configs), `line` when no other config fails it, `misaligned` otherwise. The first two are the Armbian
+profile. `built-files/armbian-config-profile.json` is for armbian/build's kernel security check, which can keep
+the profile failures of a PR collapsed and show the rest; `built-files/PROFILE.md` has the counts and the
+misaligned options, one decision each, and the configs furthest from the profile, one decision each. With
+`--build`, a line or misaligned failure is tagged `written` when its option is set in armbian/build's
+`config/kernel/<config>.config` (a maintainer's choice), `not written` when it is not (the kernel's default or a value set by
+another option), and `unknown` when armbian/build has no config file for that config. A failure whose option is not in the
+full config at all is listed in `not_in_config`; that kernel can still have the option with a dependency off, and when another
+config of the same kernel (version in the config header, architecture and source tree) has it, the failure is also in
+`dependency_off`. A config that `index.json` knows without its full config here is listed in `unchecked`, and its architecture
+and family in `provisional` (all of them while there are failed dumps): an Armbian failure there may be one of a single config.
+A config whose architecture the checker does not support (loong64) is listed in `unsupported` and is in no category.
+Only changed configs are checked again. The profile step does not hold back the lists: if the checker or the profile fails, the
+lists are committed without it, and `config-profile.py --stale` makes the next plan run again for a missing or stale profile.
 
 ### Patches retire themselves
 

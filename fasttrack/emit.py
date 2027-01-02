@@ -103,6 +103,17 @@ def review(c, series: str, attempts: dict) -> str:
     return "; ".join(dict.fromkeys(n["reason"] for n in notes if n.get("reviewed") and n.get("reason")))
 
 
+DROPPED = "cve/ backport of a fix stable dropped from this series"
+
+
+def drop_checked(c, series: str, attempts: dict) -> str:
+    """Why a person found that the cve/ backport avoids the reason of the stable drop; empty if not checked.
+
+    attempts.json, per CVE and series: "stable_drop_ok": {"<upstream sha12>": "<why the backport avoids it>"}."""
+    notes = [attempts.get(cve, {}).get(series, {}).get("stable_drop_ok", {}) for cve in c.cves]
+    why = [{k[:12]: v for k, v in n.items()}.get(c.upstream[:12]) for n in notes]
+    return "; ".join(dict.fromkeys(why)) if why and all(why) else ""
+
 # Report groups: (key in cves.json, heading in report.md). Quiet groups get a count only.
 QUIET = ((PRESENT, "in-tree", "Already in tree"),
          (OTHER_ARCH, "other-arch", "Other architectures (not built)"),
@@ -165,6 +176,10 @@ def index(results: list[SeriesResult], attempts: Optional[dict] = None) -> dict:
                 e = {"status": key[id(c)], "upstream": c.upstream[:12], "source": c.source, "subject": c.subject}
                 if c.verdict == ACCEPTED:
                     e["patch"] = f"patches/{r.series}/{c.filename}"
+                if c.stable_dropped:
+                    e["stable_dropped"] = c.stable_dropped
+                    if ok := drop_checked(c, r.series, attempts):
+                        e["stable_drop_ok"] = ok
                 found = [attempts.get(cve, {}).get(r.series, {}).get("reason", "")] if "not-affected" in e["status"] else []
                 if why := review(c, r.series, attempts) or next(filter(None, found), "") or c.reason:
                     e["reason"] = why
@@ -204,6 +219,19 @@ def report(results: list[SeriesResult], events: list[str], attempts: Optional[di
                 subject = c.subject + (f" — {why}" if (why := review(c, r.series, attempts)) else "")
                 out.append(f"| {flag} | {cves} | `{c.upstream[:12] or '—'}` | {c.source} | {subject.replace('|', '/')} |")
             out.append("")
+        # Cousins of the stale backports: still in the set, but stable review dropped the fix
+        # from this series' queue, so a person checks that the backport avoids the reason.
+        dropped = [c for c in r.candidates if c.stable_dropped and not drop_checked(c, r.series, attempts)]
+        checked = [c for c in r.candidates if c.stable_dropped and drop_checked(c, r.series, attempts)]
+        if checked:
+            out += [f"Checked against the stable drop ({len(checked)}): " + "; ".join(
+                f"{', '.join(c.cves)} `{c.upstream[:12]}` — {drop_checked(c, r.series, attempts)}" for c in checked), ""]
+        if dropped:
+            out += [f"### {DROPPED} ({len(dropped)})", "",
+                    "| CVE | Upstream | Backport | Dropped from the stable queue |", "|---|---|---|---|"]
+            out += [f"| {', '.join(c.cves) or '—'} | `{c.upstream[:12]}` | cve/{c.backport} | {c.stable_dropped} |" for c in dropped]
+            out += ["", "The backport stays in the set. Read the reason in the stable-queue commit and check that "
+                    "the backport does not bring the same problem.", ""]
         if any(key[id(c)] in ("needs-backport", "low-priority") for c in r.candidates):
             out += ["Fix any of these with `fasttrack cve <ID>` (add `--claude` for a Claude-made backport).", ""]
         if not r.candidates:
