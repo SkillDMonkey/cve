@@ -1225,17 +1225,6 @@
       "run": null
     }
   },
-  "CVE-2026-139069": {
-    "6.1": {
-      "cost": null,
-      "date": "2026-12-29",
-      "head": "6.1.196",
-      "outcome": "not-affected-needs-review",
-      "reason": "the commit in Fixes, dccc0c3ddf8f, is not in 6.1, so the bug this CVE describes is not there",
-      "reviewed": "2026-12-21",
-      "run": null
-    }
-  },
   "CVE-2026-139235": {
     "6.1": {
       "cost": null,
