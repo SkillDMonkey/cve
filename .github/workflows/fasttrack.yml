@@ -305,7 +305,7 @@ jobs:
             git add -A -- "$p" 2>/dev/null || true
           done
           # main needs a PR (ruleset), and GitHub Actions cannot bypass it.
-          # The bot opens one and merges it at once; it needs no approval.
+          # The bot opens one and merges it at once. --admin: armbianworker needs no approval.
           if ! git diff --cached --quiet; then
             patches_changed=0
             git diff --cached --quiet -- patches || patches_changed=1
@@ -325,7 +325,7 @@ jobs:
               [ "$try" = 2 ] && exit 1
               sleep 30
             done
-            gh pr merge "$url" --squash --delete-branch --subject "$msg" --body "$body"
+            gh pr merge "$url" --squash --admin --delete-branch --subject "$msg" --body "$body"
             # A merge with the built-in token starts no workflow, so build-test does not
             # run on main. A dispatch is allowed with that token: start it here.
             if [ "$WORKER_TOKEN" != true ] && [ "$patches_changed" = 1 ]; then

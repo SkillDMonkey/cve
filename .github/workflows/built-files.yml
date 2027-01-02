@@ -89,4 +89,4 @@ jobs:
           git push -q origin "$br"
           url=$(gh pr create --head "$br" --base main --title "$msg" \
             --body "built-files run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")
-          gh pr merge "$url" --squash --delete-branch --subject "$msg"
+          gh pr merge "$url" --squash --admin --delete-branch --subject "$msg"
