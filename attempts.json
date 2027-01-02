@@ -1482,17 +1482,6 @@
       "run": null
     }
   },
-  "CVE-2026-142814": {
-    "6.1": {
-      "cost": null,
-      "date": "2026-12-27",
-      "head": "6.1.196",
-      "outcome": "not-affected-needs-review",
-      "reason": "14ad1f21fbf0 reworks breaks over durable handles and tracked TCP writes (ksmbd_reopen_durable_fd, ksmbd_conn_write_tracked), not in 6.1; opinfo_get_list() already skips an opinfo whose connection is releasing",
-      "reviewed": "2026-12-27",
-      "run": null
-    }
-  },
   "CVE-2026-142898": {
     "6.1": {
       "cost": null,
@@ -1645,17 +1634,6 @@
       "head": "6.1.196",
       "outcome": "not-affected-needs-review",
       "reason": "the .function suffix in parse_pred() and FILTER_PRED_FN_FUNCTION come with e6745a4da964 (v6.2), not in 6.1",
-      "reviewed": "2026-12-27",
-      "run": null
-    }
-  },
-  "CVE-2026-143784": {
-    "6.1": {
-      "cost": null,
-      "date": "2026-12-27",
-      "head": "6.1.196",
-      "outcome": "not-affected-needs-review",
-      "reason": "6.1 has b7aef561e1dc: l2cap_chan_le_send_credits() sends with the reserved ident and never calls l2cap_get_ident() or ida_free(), so the double ida_free cannot happen",
       "reviewed": "2026-12-27",
       "run": null
     }
