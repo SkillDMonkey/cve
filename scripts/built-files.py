@@ -193,7 +193,7 @@ def update(work: Path, out: Path, dry_run: bool = False, image_info: str = IMAGE
             continue
         old = lists.get(k, {})
         if (old.get("config_sha256") != sha or old.get("weekly_patches", "") != patches[t] or old.get("tree", "") != tree[t]
-                or not (out / f"{k}.txt.xz").exists()):
+                or not all((out / f"{k}{x}").exists() for x in (".txt.xz", ".config.xz"))):
             want[t] = sha
     gone = sorted(set(lists) - {key(t) for t in targets})
     # A config whose dump fails (or comes back) changes no list, but the published index must say so:
