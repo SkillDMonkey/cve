@@ -1,0 +1,138 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: d350956d829f4b620faf294c86116de640f1518c
+X-Fasttrack-CVE: CVE-2026-138833
+X-Fasttrack-Backport: cve/CVE-2026-138833/6.12
+From: Gregory Price <gourry@gourry.net>
+Date: Sat, 12 Sep 2026 08:28:22 -0400
+Subject: [PATCH] proc/task_mmu: handle special PMDs in clear_refs and pagemap
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+commit d350956d829f4b620faf294c86116de640f1518c upstream.
+
+[ Backport:
+- The second upstream hunk sits in pagemap_pmd_range_thp(), a function
+  this series does not have (it comes from a later refactor of
+  pagemap_pmd_range() that is not part of 6.12). The same code is in
+  the THP branch of pagemap_pmd_range() here (fs/proc/task_mmu.c),
+  where pmd_page(pmd) is replaced by vm_normal_page_pmd(vma, addr,
+  pmd). Both helpers exist in this series with the same semantics as
+  upstream (mm/memory.c:671 and mm/memory.c:710, declared in
+  include/linux/mm.h:2512): they return NULL for special PMDs, for the
+  huge zero PMD, for devmap PMDs and for PFNMAP/VM_MIXEDMAP mappings.
+  The following "if (page)" block and the populate loop already guard
+  on a NULL folio/page, so pagemap still reports PM_PRESENT and the
+  PFN for a special PMD while skipping the folio-derived PM_FILE and
+  PM_MMAP_EXCLUSIVE, matching the upstream user-facing behaviour.
+- The first hunk applies to clear_refs_pte_range() with only a line
+  offset (upstream :1704, here :1486); the surrounding code is
+  identical, and the PTE path below it already uses vm_normal_folio().
+- Upstream tags the fix «Cc: <stable@vger.kernel.org> # v6.19+» because
+  the known trigger, mshv_vtl_low, only exists from 6.19 on; nothing in
+  the fix itself is missing from 6.12. The code the Fixes: commit
+  3c8e44c9b369 added is present in this series (the pmd_mkspecial /
+  pud_mkspecial marking in insert_pfn_pmd() and insert_pfn_pud(),
+  mm/huge_memory.c:1413-1417 and 1511-1515), so a special PMD without a
+  memmap entry can be installed here too, and both unguarded users this
+  commit fixes exist as well. 6.12 therefore receives the fix.
+]
+
+mshv_vtl_low can install a special PMD from a PFN supplied in the mmap file
+offset.  That PFN need not have a memmap entry.  Reading /proc/PID/pagemap
+or writing /proc/PID/clear_refs for such a mapping oopses the kernel.
+
+With a test driver mapping the PFN at the 1 TiB mark:
+
+  echo 1 > /proc/self/clear_refs
+
+  BUG: unable to handle page fault for address: fffffb5b80000008
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  RIP: 0010:clear_refs_pte_range+0xb1/0x1e0
+  Call Trace:
+   walk_pgd_range+0x50a/0xad0
+   __walk_page_range+0x6a/0x1d0
+   walk_page_range_mm_unsafe+0x193/0x230
+   clear_refs_write+0x18e/0x3f0
+
+  pread(pagemap_fd, buf, 512 * 8, addr / PAGE_SIZE * 8)
+
+  BUG: unable to handle page fault for address: fffff57840000008
+  RIP: 0010:pagemap_pmd_range+0x3cf/0x6b0
+  Call Trace:
+   walk_pgd_range+0x50a/0xad0
+   __walk_page_range+0x6a/0x1d0
+   walk_page_range_mm_unsafe+0x193/0x230
+   pagemap_read+0x1dc/0x350
+
+clear_refs_pte_range() passes the PMD to pmd_folio(), while
+pagemap_pmd_range_thp() uses pmd_page() followed by page_folio().
+
+Both paths assume the PFN has a struct page and dereference bad address.
+
+Use vm_normal_folio_pmd() and vm_normal_page_pmd() so clear_refs skips
+folio operations and pagemap skips folio-derived flags for special PMDs.
+This matches the PTE paths, which already use vm_normal_folio() and
+vm_normal_page().
+
+User-facing notes:
+ - Pagemap still reports PM_PRESENT and the PFN to a CAP_SYS_ADMIN reader.
+
+ - For a special PMD backed by a valid memmap entry and for the huge
+   zero PMD, PM_FILE changes from set to clear.
+
+ - PM_MMAP_EXCLUSIVE is already clear in both cases.
+
+ - The output for an anonymous THP is unchanged.
+
+Tested in QEMU with the test driver on broken and fixed kernels.  Both proc
+operations oops before the fix and return 0 after it.
+
+This is technically reachable via mshv_vtl_low, so I tagged it stable.
+
+Link: https://lore.kernel.org/20260912122822.3348978-1-gourry@gourry.net
+Fixes: 3c8e44c9b369 ("mm: mark special bits for huge pfn mappings when inject")
+Signed-off-by: Gregory Price <gourry@gourry.net>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260912034833.2952750-1-gourry%40gourry.net
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Assisted-by: LLM
+Cc: Jann Horn <jannh@google.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: <stable@vger.kernel.org> # v6.19+
+---
+ fs/proc/task_mmu.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+index bc38ba6aa37e..089c85ca3f8b 100644
+--- a/fs/proc/task_mmu.c
++++ b/fs/proc/task_mmu.c
+@@ -1483,7 +1483,9 @@ static int clear_refs_pte_range(pmd_t *pmd, unsigned long addr,
+ 		if (!pmd_present(*pmd))
+ 			goto out;
+ 
+-		folio = pmd_folio(*pmd);
++		folio = vm_normal_folio_pmd(vma, addr, *pmd);
++		if (!folio)
++			goto out;
+ 
+ 		/* Clear accessed and referenced bits. */
+ 		pmdp_test_and_clear_young(vma, addr, pmd);
+@@ -1792,7 +1794,7 @@ static int pagemap_pmd_range(pmd_t *pmdp, unsigned long addr, unsigned long end,
+ 			goto populate_pagemap;
+ 
+ 		if (pmd_present(pmd)) {
+-			page = pmd_page(pmd);
++			page = vm_normal_page_pmd(vma, addr, pmd);
+ 
+ 			flags |= PM_PRESENT;
+ 			if (pmd_soft_dirty(pmd))

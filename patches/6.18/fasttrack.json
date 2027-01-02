@@ -27,7 +27,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -50,7 +51,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -73,7 +75,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -101,7 +104,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -124,7 +128,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -147,7 +152,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -170,7 +176,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -193,7 +200,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -217,7 +225,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -240,7 +249,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -266,7 +276,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -289,7 +300,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -312,7 +324,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -335,7 +348,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -358,7 +372,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -381,7 +396,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -404,7 +420,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -427,7 +444,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -450,7 +468,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -473,7 +492,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -496,7 +516,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -519,7 +540,8 @@
       ],
       "unaffected": true,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -542,7 +564,8 @@
       ],
       "unaffected": true,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -565,7 +588,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -588,7 +612,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -611,7 +636,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -634,7 +660,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -657,7 +684,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -680,7 +708,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -703,7 +732,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -726,7 +756,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -749,7 +780,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -772,7 +804,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -795,7 +828,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -818,7 +852,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -841,7 +876,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -865,7 +901,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -886,7 +923,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -907,7 +945,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -928,7 +967,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -949,7 +989,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -970,7 +1011,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -991,7 +1033,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1012,7 +1055,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1033,7 +1077,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1054,7 +1099,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1075,7 +1121,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1096,7 +1143,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1117,7 +1165,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1138,7 +1187,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1165,7 +1215,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1186,7 +1237,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1207,7 +1259,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1228,7 +1281,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1249,7 +1303,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1270,7 +1325,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1291,7 +1347,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1312,7 +1369,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1333,7 +1391,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1354,7 +1413,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1375,7 +1435,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1396,7 +1457,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": "2026-10-03T01:29:30Z xfs-drop-dquot-flush-lock-when-we-can-t-find-a-buffer-to-flush.patch (stable-queue 33b7fa26a38a)"
     },
     {
       "series": "6.18",
@@ -1417,7 +1479,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1438,7 +1501,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1459,7 +1523,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1480,7 +1545,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1501,7 +1567,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1522,7 +1589,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1543,7 +1611,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1564,7 +1633,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1585,7 +1655,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1606,7 +1677,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1627,7 +1699,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1648,7 +1721,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1669,7 +1743,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1690,7 +1765,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1711,7 +1787,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1732,7 +1809,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1753,7 +1831,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1774,7 +1853,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1795,7 +1875,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1816,7 +1897,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1837,7 +1919,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1858,7 +1941,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1879,7 +1963,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1900,7 +1985,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1923,7 +2009,8 @@
       ],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1944,7 +2031,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1965,7 +2053,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -1986,7 +2075,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2007,7 +2097,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2028,7 +2119,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2049,7 +2141,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2070,7 +2163,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2091,7 +2185,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2112,7 +2207,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2133,7 +2229,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": "2026-12-11T15:44:10Z libfs-walk-offset-directories-in-offset-order.patch (stable-queue 02a60b776e41)"
     },
     {
       "series": "6.18",
@@ -2154,7 +2251,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2175,7 +2273,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2196,7 +2295,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2217,28 +2317,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
-    },
-    {
-      "series": "6.18",
-      "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
-      "subject": "virtio_ring: use shadow flags when detaching split descriptors",
-      "source": "claude",
-      "cves": [
-        "CVE-2026-143299"
-      ],
-      "kev": false,
-      "verdict": "accepted",
-      "reason": "",
-      "filename": "0102-e498eb93f961-virtio-ring-use-shadow-flags-when-detaching-split-de.patch",
-      "files": [],
-      "prerequisites": [],
-      "build_log": "",
-      "backport": "CVE-2026-143299/6.18",
-      "bug_commits": [],
-      "unaffected": false,
-      "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2251,7 +2331,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0103-3b112e854286-btrfs-fix-a-race-between-reflink-and-compressed-writ.patch",
+      "filename": "0102-3b112e854286-btrfs-fix-a-race-between-reflink-and-compressed-writ.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2259,7 +2339,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2272,7 +2353,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0104-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch",
+      "filename": "0103-3e6d7522af2c-bpf-check-the-maps-that-sleepable-callbacks-use.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2280,7 +2361,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2293,7 +2375,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0105-070a96b2a98f-bpf-hold-the-socket-in-the-sk-storage-map-iterator.patch",
+      "filename": "0104-070a96b2a98f-bpf-hold-the-socket-in-the-sk-storage-map-iterator.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2301,7 +2383,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2314,7 +2397,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0106-ffe0f6f3e264-alsa-core-seq-fix-race-at-sndrv-seq-ioctl-set-queue.patch",
+      "filename": "0105-ffe0f6f3e264-alsa-core-seq-fix-race-at-sndrv-seq-ioctl-set-queue.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2322,7 +2405,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2335,7 +2419,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0107-b72a03ebd958-cxl-core-hold-the-dport-host-lock-across-dport-looku.patch",
+      "filename": "0106-b72a03ebd958-cxl-core-hold-the-dport-host-lock-across-dport-looku.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2343,7 +2427,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2356,7 +2441,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0108-db61b199031c-ice-extract-ice-vsi-free-stats.patch",
+      "filename": "0107-db61b199031c-ice-extract-ice-vsi-free-stats.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2364,7 +2449,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2377,7 +2463,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0109-ed3cbc4430c2-ice-extract-ice-vsi-new-stat-arrays.patch",
+      "filename": "0108-ed3cbc4430c2-ice-extract-ice-vsi-new-stat-arrays.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2385,7 +2471,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2398,7 +2485,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0110-4425fa055c0d-ice-extract-ice-vsi-get-num-qs.patch",
+      "filename": "0109-4425fa055c0d-ice-extract-ice-vsi-get-num-qs.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2406,7 +2493,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2419,7 +2507,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0111-66444f06a9fe-ice-rebuild-ring-stats-arrays-instead-of-reallocatin.patch",
+      "filename": "0110-66444f06a9fe-ice-rebuild-ring-stats-arrays-instead-of-reallocatin.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2427,7 +2515,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2440,7 +2529,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0112-f1c3b87896e6-ice-size-ring-stats-arrays-from-the-final-queue-coun.patch",
+      "filename": "0111-f1c3b87896e6-ice-size-ring-stats-arrays-from-the-final-queue-coun.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2448,7 +2537,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2461,7 +2551,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0113-0977715850ac-smb-server-introduce-struct-ksmbd-transport-write.patch",
+      "filename": "0112-0977715850ac-smb-server-introduce-struct-ksmbd-transport-write.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2469,7 +2559,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2482,7 +2573,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0114-49f6a485868e-smb-server-use-msg-eor-for-async-interim-response.patch",
+      "filename": "0113-49f6a485868e-smb-server-use-msg-eor-for-async-interim-response.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2490,7 +2581,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2503,7 +2595,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0115-c0632d2010ff-ksmbd-track-delivery-of-queued-tcp-writes.patch",
+      "filename": "0114-c0632d2010ff-ksmbd-track-delivery-of-queued-tcp-writes.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2511,7 +2603,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2524,7 +2617,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0116-146c3fc6540e-ksmbd-keep-retry-timeout-clamp-bounds-constant.patch",
+      "filename": "0115-146c3fc6540e-ksmbd-keep-retry-timeout-clamp-bounds-constant.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2532,7 +2625,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2545,7 +2639,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0117-91068ed2d3ee-bpf-x86-fix-bpf-throw-in-a-prog-with-a-private-stack.patch",
+      "filename": "0116-91068ed2d3ee-bpf-x86-fix-bpf-throw-in-a-prog-with-a-private-stack.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2553,7 +2647,8 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
     },
     {
       "series": "6.18",
@@ -2566,7 +2661,7 @@
       "kev": false,
       "verdict": "accepted",
       "reason": "",
-      "filename": "0118-14ad1f21fbf0-ksmbd-retry-break-notifications-on-another-connectio.patch",
+      "filename": "0117-14ad1f21fbf0-ksmbd-retry-break-notifications-on-another-connectio.patch",
       "files": [],
       "prerequisites": [],
       "build_log": "",
@@ -2574,7 +2669,360 @@
       "bug_commits": [],
       "unaffected": false,
       "priority": "",
-      "priority_reason": ""
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "1aa82181a3c285c7351523d587f7981ae4c015c8",
+      "subject": "accel/amdxdna: Fix dead lock for suspend and resume",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-23295"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0118-1aa82181a3c2-accel-amdxdna-fix-dead-lock-for-suspend-and-resume.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-23295/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "75c299a917e4547dfe640ce7fd83c8a14d8409d0",
+      "subject": "io_uring/zcrx: reverse ifq refcount",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-43174"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0119-75c299a917e4-io-uring-zcrx-reverse-ifq-refcount.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-43174/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "5d540e4508950c674d6feef1d95463d039bbf4f5",
+      "subject": "io_uring/zcrx: fix post open error handling",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-43174"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0120-5d540e450895-io-uring-zcrx-fix-post-open-error-handling.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-43174/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "2c8f4742bb76117d735f92a3932d85239b16c494",
+      "subject": "netfs: Fix potential for tearing in ->remote_i_size and ->zero_point",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-64160"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0121-2c8f4742bb76-netfs-fix-potential-for-tearing-in-remote-i-size-and.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-64160/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "4543a4d737944134a1394afe797622546fbcc98a",
+      "subject": "netfs: Fix zeropoint update where i_size > remote_i_size",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-64160"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0122-4543a4d73794-netfs-fix-zeropoint-update-where-i-size-remote-i-siz.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-64160/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "8cf8b5ae8e093132b0dce0a932af10c9ef077936",
+      "subject": "cifs: Fix undefined variables",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-64160"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0123-8cf8b5ae8e09-cifs-fix-undefined-variables.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-64160/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "117b8bbd2b80f0d11667ceae051c5175026378cc",
+      "subject": "netfs: Document the remote size member and its accessors",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-64160"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0124-117b8bbd2b80-netfs-document-the-remote-size-member-and-its-access.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-64160/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "a3a81d247651218e47153f2d2afd7aee236726fd",
+      "subject": "bpf: Cancel special fields on map value recycle",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-74314"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0125-a3a81d247651-bpf-cancel-special-fields-on-map-value-recycle.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-74314/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "14b007e178811db72fbb1ebb3535160db6ec1e6a",
+      "subject": "block: validate user space vectors during extraction",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-89584"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0126-14b007e17881-block-validate-user-space-vectors-during-extraction.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-89584/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": "2026-09-09T13:13:43Z block-validate-user-space-vectors-during-extraction.patch (stable-queue 3b8ba4e76357)"
+    },
+    {
+      "series": "6.18",
+      "upstream": "17637e1a581a22466ac3620a91e099683ff9cc6f",
+      "subject": "bpf: Skip detached progs in trampoline images that are still in use",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98799"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0127-17637e1a581a-bpf-skip-detached-progs-in-trampoline-images-that-ar.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98799/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "0fb5751a6e411b1b466c06e50021818d9391df98",
+      "subject": "bpf: Wait for an RCU tasks grace period before freeing trampoline progs",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98800"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0128-0fb5751a6e41-bpf-wait-for-an-rcu-tasks-grace-period-before-freein.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98800/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "7ce090afbf725e25fff29caacce1eaf8459b1117",
+      "subject": "bpf: Infer zext_dst based on static register liveness analysis",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98869"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0129-7ce090afbf72-bpf-infer-zext-dst-based-on-static-register-liveness.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98869/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "6abc8e4dcfbc1d26a94c0ac037dfb3716f686b1f",
+      "subject": "drm/vc4: Disable the V3D interrupt across runtime suspend",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-98946"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0130-6abc8e4dcfbc-drm-vc4-disable-the-v3d-interrupt-across-runtime-sus.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-98946/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "e498eb93f961db1a1dfdabd373500f0d4019c9a4",
+      "subject": "virtio_ring: use shadow flags when detaching split descriptors",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143299"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0131-e498eb93f961-virtio-ring-use-shadow-flags-when-detaching-split-de.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143299/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": "2026-12-11T10:48:54Z virtio_ring-use-shadow-flags-when-detaching-split-de.patch (stable-queue 5adf12246e1c)"
+    },
+    {
+      "series": "6.18",
+      "upstream": "03f05c4eeb7bc5019deb25f7415a7af8dc3fdd3f",
+      "subject": "virtio_ring: determine descriptor flags at one time",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-143299"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0132-03f05c4eeb7b-virtio-ring-determine-descriptor-flags-at-one-time.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-143299/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
+    },
+    {
+      "series": "6.18",
+      "upstream": "2ff3730998b015b5b0a3f28330bee16c648dd114",
+      "subject": "smb/server: prevent file publication after tree disconnect",
+      "source": "claude",
+      "cves": [
+        "CVE-2026-99792"
+      ],
+      "kev": false,
+      "verdict": "accepted",
+      "reason": "",
+      "filename": "0133-2ff3730998b0-smb-server-prevent-file-publication-after-tree-disco.patch",
+      "files": [],
+      "prerequisites": [],
+      "build_log": "",
+      "backport": "CVE-2026-99792/6.18",
+      "bug_commits": [],
+      "unaffected": false,
+      "priority": "",
+      "priority_reason": "",
+      "stable_dropped": ""
     }
   ]
 }

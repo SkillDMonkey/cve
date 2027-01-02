@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 117b8bbd2b80f0d11667ceae051c5175026378cc
+X-Fasttrack-CVE: CVE-2026-64160
+X-Fasttrack-Backport: cve/CVE-2026-64160/6.12
+From: Karl Mehltretter <kmehltretter@gmail.com>
+Date: Sat, 12 Sep 2026 09:34:44 +0200
+Subject: [PATCH] netfs: Document the remote size member and its accessors
+
+commit 117b8bbd2b80f0d11667ceae051c5175026378cc upstream.
+
+[ Backport:
+- Documentation/filesystems/netfs_library.rst: the series' doc predates
+  the remote size member: the struct netfs_inode excerpt lists only
+  inode, ops and cache, and the field description has no remote_i_size
+  entry, so there is no old member name to rename. The patch adds the
+  member to the excerpt and the field description with the post-fix name
+  _remote_i_size and the accessor and i_lock guidance, the documented
+  end state the upstream update produces.
+]
+
+netfs_inode.remote_i_size was renamed to _remote_i_size and accessors
+were added to prevent torn accesses. The netfs library documentation
+still shows the old member name.
+
+Update the struct excerpt and member description. Direct readers to
+netfs_read_remote_i_size() and netfs_write_remote_i_size(), and state
+that writes require inode->i_lock.
+
+Fixes: 2c8f4742bb76 ("netfs: Fix potential for tearing in ->remote_i_size and ->zero_point")
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://patch.msgid.link/20260912073444.51152-1-kmehltretter@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ Documentation/filesystems/netfs_library.rst | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/Documentation/filesystems/netfs_library.rst b/Documentation/filesystems/netfs_library.rst
+index ad4362653801..f3c5240f4250 100644
+--- a/Documentation/filesystems/netfs_library.rst
++++ b/Documentation/filesystems/netfs_library.rst
+@@ -41,6 +41,7 @@ structure is defined::
+ 		struct inode inode;
+ 		const struct netfs_request_ops *ops;
+ 		struct fscache_cookie *cache;
++		loff_t _remote_i_size;
+ 	};
+ 
+ A network filesystem that wants to use netfs lib must place one of these in its
+@@ -71,6 +72,14 @@ The structure contains the following fields:
+    Local caching cookie, or NULL if no caching is enabled.  This field does not
+    exist if fscache is disabled.
+ 
++ * ``_remote_i_size``
++
++   The size of the file on the server.  This differs from inode->i_size if
++   local modifications have been made but not yet written back.
++
++   Use netfs_read_remote_i_size() and netfs_write_remote_i_size() to access
++   this field.  Hold inode->i_lock when writing it.
++
+ 
+ Inode Context Helper Functions
+ ------------------------------

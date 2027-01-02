@@ -1,0 +1,88 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: ffb48dccce1960a9ea24463a2f3c21d124d6b672
+X-Fasttrack-CVE: CVE-2026-98444
+X-Fasttrack-Backport: cve/CVE-2026-98444/6.12
+From: "Darrick J. Wong" <djwong@kernel.org>
+Date: Mon, 14 Sep 2026 22:38:54 -0700
+Subject: [PATCH] xfs: drop dquot flush lock when we can't find a buffer to
+ flush
+
+commit ffb48dccce1960a9ea24463a2f3c21d124d6b672 upstream.
+
+[ Backport:
+- stable dropped this fix from 6.12; the 6.18 drop (33b7fa26a38a) gives
+  the reason: without the lockref_get_not_dead() reference of
+  0c5e80bd579f the added xfs_qm_dqrele() is unbalanced, and 6.12
+  xfs_qm_flush_one() takes no reference either. This backport replaces
+  the dropped one: it keeps the flush-lock drop, which is the fix, and
+  leaves the unbalanced reference release out.
+- The fix kept: when no buffer can be grabbed (xfs_dquot_use_attached_buf()
+  returns an error, or returns a NULL bp because the dquot was dirtied but
+  the filesystem shut down before the buffer was attached), the dqflock
+  taken by xfs_dqflock() (fs/xfs/xfs_qm.c:1263) is dropped at out_dqflock
+  (fs/xfs/xfs_qm.c:1280), because with no buffer queued no buffer
+  completion will drop it.
+- The upstream success-path xfs_qm_dqrele() is not brought in: it would
+  drop a reference this series never took. xfs_qm_dquot_walk()
+  (fs/xfs/xfs_qm.c:52) hands the dquot to the callback from the radix
+  tree batch under qi_tree_lock with no reference, xfs_qm_flush_one()
+  takes none, and this series counts dquot references with q_nrefs
+  (fs/xfs/xfs_dquot.h:68): 0c5e80bd579f is absent, there is no lockref
+  count here. xfs_qm_dqrele() -> xfs_qm_dqput() asserts q_nrefs > 0 and
+  decrements it (fs/xfs/xfs_dquot.c:1127-1132), so the call would
+  underflow the count and corrupt the dquot's lifetime.
+- The success path therefore only releases q_qlock, written xfs_dqunlock()
+  as the surrounding code does (fs/xfs/xfs_dquot.h:128 wraps
+  mutex_unlock(&dqp->q_qlock); upstream spells mutex_unlock() because
+  6129b088e1f1 removed xfs_dqunlock and friends, which this series has
+  at fs/xfs/xfs_dquot.h:123,128). On success the flush lock is dropped
+  by the buffer write completion (xfs_qm_dqflush_done() ->
+  xfs_dqfunlock(), fs/xfs/xfs_dquot.c:1209), and on an xfs_qm_dqflush()
+  error by xfs_qm_dqflush() itself (fs/xfs/xfs_dquot.c:1493), as the
+  comment in xfs_qm_dqpurge() says (fs/xfs/xfs_qm.c:159).
+]
+
+LOLLM noticed that xfs_qm_flush_one fails to drop the dquot flush lock
+if it can't grab the buffer associated with the dquot.  Since there's no
+buffer, nobody else is going to drop the dqflock, so we need to do it
+ourselves.
+
+Cc: stable@vger.kernel.org # v6.13
+Fixes: ca378189fdfa89 ("xfs: convert quotacheck to attach dquot buffers")
+Signed-off-by: Darrick J. Wong <djwong@kernel.org>
+Assisted-by: LOLLM # finding obvious bugs
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
+---
+ fs/xfs/xfs_qm.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/fs/xfs/xfs_qm.c b/fs/xfs/xfs_qm.c
+index 5f629ad8a413..9f9e8220d3c6 100644
+--- a/fs/xfs/xfs_qm.c
++++ b/fs/xfs/xfs_qm.c
+@@ -1264,16 +1264,21 @@ xfs_qm_flush_one(
+ 
+ 	error = xfs_dquot_use_attached_buf(dqp, &bp);
+ 	if (error)
+-		goto out_unlock;
++		goto out_dqflock;
+ 	if (!bp) {
+ 		error = -EFSCORRUPTED;
+-		goto out_unlock;
++		goto out_dqflock;
+ 	}
+ 
+ 	error = xfs_qm_dqflush(dqp, bp);
+ 	if (!error)
+ 		xfs_buf_delwri_queue(bp, buffer_list);
+ 	xfs_buf_relse(bp);
++	xfs_dqunlock(dqp);
++	return error;
++
++out_dqflock:
++	xfs_dqfunlock(dqp);
+ out_unlock:
+ 	xfs_dqunlock(dqp);
+ 	return error;

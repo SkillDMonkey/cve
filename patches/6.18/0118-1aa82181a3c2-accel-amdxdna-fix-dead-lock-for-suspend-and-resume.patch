@@ -1,0 +1,174 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+X-Fasttrack-Source: claude
+X-Fasttrack-Upstream: 1aa82181a3c285c7351523d587f7981ae4c015c8
+X-Fasttrack-CVE: CVE-2026-23295
+X-Fasttrack-Backport: cve/CVE-2026-23295/6.18
+From: Lizhi Hou <lizhi.hou@amd.com>
+Date: Wed, 11 Feb 2026 12:46:44 -0800
+Subject: [PATCH] accel/amdxdna: Fix dead lock for suspend and resume
+
+commit 1aa82181a3c285c7351523d587f7981ae4c015c8 upstream.
+
+[ Backport:
+- The SRCU section of amdxdna_drm_config_hwctx_ioctl() that the upstream
+  patch drops (it converts the ioctl to guard(mutex) and removes
+  srcu_read_lock()/srcu_read_unlock()) is kept here. In this series the
+  SRCU read section is what keeps the hwctx alive while hwctx_config()
+  runs: amdxdna_drm_config_hwctx_ioctl() takes it right after
+  dev_lock (drivers/accel/amdxdna/amdxdna_ctx.c:343-344) and the
+  destroy path waits for it in amdxdna_hwctx_destroy_rcu() with
+  synchronize_srcu() before hwctx_fini() and kfree(hwctx)
+  (drivers/accel/amdxdna/amdxdna_ctx.c:68-75). Since
+  amdxdna_pm_resume_get_locked() now drops dev_lock inside
+  aie2_hwctx_cu_config(), a concurrent DESTROY_HWCTX could take
+  dev_lock, erase the handle and free the hwctx while the config call
+  is still using it if the SRCU section were removed too.
+- The matching hunk in amdxdna_hwctx_sync_debug_bo() has no counterpart
+  here: this series has no firmware debug buffer support and no
+  amdxdna_hwctx_sync_debug_bo() at all (git grep sync_debug_bo finds
+  nothing in drivers/accel/amdxdna), so there is nothing to convert.
+- The guard(mutex) conversion of amdxdna_drm_config_hwctx_ioctl() and
+  the "int ret, idx" declaration split it needs belong to those two
+  hunks only and are left out, the mutex_lock()/mutex_unlock() pair and
+  the unlock_srcu label stay as they are.
+- aie2_cmd_submit() keeps amdxdna_pm_resume_get(), like upstream: it
+  does not hold dev_lock, it serialises on hwctx->priv->job_sem
+  (drivers/accel/amdxdna/aie2_ctx.c:949-953).
+]
+
+When an application issues a query IOCTL while auto suspend is running,
+a deadlock can occur. The query path holds dev_lock and then calls
+pm_runtime_resume_and_get(), which waits for the ongoing suspend to
+complete. Meanwhile, the suspend callback attempts to acquire dev_lock
+and blocks, resulting in a deadlock.
+
+Fix this by releasing dev_lock before calling pm_runtime_resume_and_get()
+and reacquiring it after the call completes. Also acquire dev_lock in the
+resume callback to keep the locking consistent.
+
+Fixes: 063db451832b ("accel/amdxdna: Enhance runtime power management")
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
+Link: https://patch.msgid.link/20260211204644.722758-1-lizhi.hou@amd.com
+---
+ drivers/accel/amdxdna/aie2_ctx.c   |  4 ++--
+ drivers/accel/amdxdna/aie2_pci.c   |  7 +++----
+ drivers/accel/amdxdna/aie2_pm.c    |  2 +-
+ drivers/accel/amdxdna/amdxdna_pm.c |  2 ++
+ drivers/accel/amdxdna/amdxdna_pm.h | 11 +++++++++++
+ 5 files changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
+index fb411887b647..e22c516bed33 100644
+--- a/drivers/accel/amdxdna/aie2_ctx.c
++++ b/drivers/accel/amdxdna/aie2_ctx.c
+@@ -672,7 +672,7 @@ int aie2_hwctx_init(struct amdxdna_hwctx *hwctx)
+ 		goto free_cmd_bufs;
+ 	}
+ 
+-	ret = amdxdna_pm_resume_get(xdna);
++	ret = amdxdna_pm_resume_get_locked(xdna);
+ 	if (ret)
+ 		goto free_col_list;
+ 
+@@ -809,7 +809,7 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+ 	if (!hwctx->cus)
+ 		return -ENOMEM;
+ 
+-	ret = amdxdna_pm_resume_get(xdna);
++	ret = amdxdna_pm_resume_get_locked(xdna);
+ 	if (ret)
+ 		goto free_cus;
+ 
+diff --git a/drivers/accel/amdxdna/aie2_pci.c b/drivers/accel/amdxdna/aie2_pci.c
+index 02880ba60c7e..c117095ac854 100644
+--- a/drivers/accel/amdxdna/aie2_pci.c
++++ b/drivers/accel/amdxdna/aie2_pci.c
+@@ -450,7 +450,6 @@ static int aie2_hw_suspend(struct amdxdna_dev *xdna)
+ {
+ 	struct amdxdna_client *client;
+ 
+-	guard(mutex)(&xdna->dev_lock);
+ 	list_for_each_entry(client, &xdna->client_list, node)
+ 		aie2_hwctx_suspend(client);
+ 
+@@ -849,7 +848,7 @@ static int aie2_get_info(struct amdxdna_client *client, struct amdxdna_drm_get_i
+ 	if (!drm_dev_enter(&xdna->ddev, &idx))
+ 		return -ENODEV;
+ 
+-	ret = amdxdna_pm_resume_get(xdna);
++	ret = amdxdna_pm_resume_get_locked(xdna);
+ 	if (ret)
+ 		goto dev_exit;
+ 
+@@ -932,7 +931,7 @@ static int aie2_get_array(struct amdxdna_client *client,
+ 	if (!drm_dev_enter(&xdna->ddev, &idx))
+ 		return -ENODEV;
+ 
+-	ret = amdxdna_pm_resume_get(xdna);
++	ret = amdxdna_pm_resume_get_locked(xdna);
+ 	if (ret)
+ 		goto dev_exit;
+ 
+@@ -987,7 +986,7 @@ static int aie2_set_state(struct amdxdna_client *client,
+ 	if (!drm_dev_enter(&xdna->ddev, &idx))
+ 		return -ENODEV;
+ 
+-	ret = amdxdna_pm_resume_get(xdna);
++	ret = amdxdna_pm_resume_get_locked(xdna);
+ 	if (ret)
+ 		goto dev_exit;
+ 
+diff --git a/drivers/accel/amdxdna/aie2_pm.c b/drivers/accel/amdxdna/aie2_pm.c
+index afcd6d4683e5..68d72231c3c8 100644
+--- a/drivers/accel/amdxdna/aie2_pm.c
++++ b/drivers/accel/amdxdna/aie2_pm.c
+@@ -31,7 +31,7 @@ int aie2_pm_set_dpm(struct amdxdna_dev_hdl *ndev, u32 dpm_level)
+ {
+ 	int ret;
+ 
+-	ret = amdxdna_pm_resume_get(ndev->xdna);
++	ret = amdxdna_pm_resume_get_locked(ndev->xdna);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/accel/amdxdna/amdxdna_pm.c b/drivers/accel/amdxdna/amdxdna_pm.c
+index d024d480521c..b1fafddd7ad5 100644
+--- a/drivers/accel/amdxdna/amdxdna_pm.c
++++ b/drivers/accel/amdxdna/amdxdna_pm.c
+@@ -16,6 +16,7 @@ int amdxdna_pm_suspend(struct device *dev)
+ 	struct amdxdna_dev *xdna = to_xdna_dev(dev_get_drvdata(dev));
+ 	int ret = -EOPNOTSUPP;
+ 
++	guard(mutex)(&xdna->dev_lock);
+ 	if (xdna->dev_info->ops->suspend)
+ 		ret = xdna->dev_info->ops->suspend(xdna);
+ 
+@@ -28,6 +29,7 @@ int amdxdna_pm_resume(struct device *dev)
+ 	struct amdxdna_dev *xdna = to_xdna_dev(dev_get_drvdata(dev));
+ 	int ret = -EOPNOTSUPP;
+ 
++	guard(mutex)(&xdna->dev_lock);
+ 	if (xdna->dev_info->ops->resume)
+ 		ret = xdna->dev_info->ops->resume(xdna);
+ 
+diff --git a/drivers/accel/amdxdna/amdxdna_pm.h b/drivers/accel/amdxdna/amdxdna_pm.h
+index 77b2d6e45570..3d26b973e0e3 100644
+--- a/drivers/accel/amdxdna/amdxdna_pm.h
++++ b/drivers/accel/amdxdna/amdxdna_pm.h
+@@ -15,4 +15,15 @@ void amdxdna_pm_suspend_put(struct amdxdna_dev *xdna);
+ void amdxdna_pm_init(struct amdxdna_dev *xdna);
+ void amdxdna_pm_fini(struct amdxdna_dev *xdna);
+ 
++static inline int amdxdna_pm_resume_get_locked(struct amdxdna_dev *xdna)
++{
++	int ret;
++
++	mutex_unlock(&xdna->dev_lock);
++	ret = amdxdna_pm_resume_get(xdna);
++	mutex_lock(&xdna->dev_lock);
++
++	return ret;
++}
++
+ #endif /* _AMDXDNA_PM_H_ */
