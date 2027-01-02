@@ -100,7 +100,9 @@ source, no header a listed source includes, and no header Armbian's patches incl
 heading in `report.md`, and `fasttrack cve --unpatched` takes it last: people who build their own kernels can
 enable that code. Review can mark what the file rule cannot see, a fix that also touches built files while the
 defect is only in code no config builds: `"priority": "low"` and `priority_reason` in the `attempts.json` entry of
-that CVE and series. Every CVE of the fix needs the mark.
+that CVE and series, with `priority_files`, the files that hold the defect. Every CVE of the fix needs the
+mark. The mark has no end date, so every run checks it again: it has no effect as soon as a config of that
+series builds one of `priority_files`, or when the entry names no files.
 A series is marked only when every config the framework builds for it has its list
 (`built-files/index.json`, `complete`). The configs are all those that build a kernel of the series, from the
 stable tree or from a vendor tree: 6.1 is built only from vendor trees (Rockchip, i.MX). The fixes do not reach

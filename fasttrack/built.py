@@ -115,22 +115,32 @@ def load(root: Path, series: str) -> Optional[Built]:
     return Built(series, files, list(entry["configs"]), arches, set(inc.read_text().split()) if inc.exists() else set())
 
 
-def mark_reviewed(results, attempts: dict) -> int:
+def mark_reviewed(results, attempts: dict, repo: Optional[Path] = None, built_root: Optional[Path] = None) -> int:
     """Low priority from review, for what the file rule cannot see: a fix that also touches built files while the
-    defect itself is only in code no Armbian config builds. attempts.json carries ``"priority": "low"`` and
-    ``priority_reason`` for that CVE and series, and every CVE of the fix needs the mark. The fix stays open like
-    any other low priority one."""
+    defect itself is only in code no Armbian config builds. attempts.json carries ``"priority": "low"``,
+    ``priority_reason`` and ``priority_files`` (the files that hold the defect) for that CVE and series, and every
+    CVE of the fix needs the mark. The mark has no end date, so each run checks it again: it has no effect when a
+    config of the series builds one of ``priority_files``, when the entry names no files, or when the series has
+    no complete lists. The fix stays open like any other low priority one."""
     n = 0
+    lists: dict = {}
     for r in results:
         for c in r.candidates:
             if c.priority or c.verdict != "needs-backport" or c.backport:
                 continue
             entries = [(attempts.get(cve) or {}).get(r.series) or {} for cve in c.cves]
-            if entries and all(x.get("priority") == LOW for x in entries):
-                c.priority = LOW
-                c.priority_reason = (next((x["priority_reason"] for x in entries if x.get("priority_reason")), "")
-                                     or "marked low priority in attempts.json")
-                n += 1
+            if not entries or not all(x.get("priority") == LOW for x in entries):
+                continue
+            files = sorted({f for x in entries for f in (x.get("priority_files") or [])})
+            if r.series not in lists:
+                lists[r.series] = load(built_root, r.series) if built_root and repo else None
+            b = lists[r.series]
+            if not files or b is None or not b.not_built(repo, r.head, files):
+                continue            # no files named, no complete lists, or a config builds the code now
+            c.priority = LOW
+            c.priority_reason = (next((x["priority_reason"] for x in entries if x.get("priority_reason")), "")
+                                 or "marked low priority in attempts.json")
+            n += 1
     return n
 
 

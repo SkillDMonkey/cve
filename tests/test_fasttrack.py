@@ -272,17 +272,29 @@ class TestBuilt(Fixture):
         p = self.tmp / "unpatched.json"
         p.write_text(json.dumps(emit.unpatched([res])))
         self.assertEqual(list(incident.load_unpatched(p)), ["CVE-2026-0006", "CVE-2026-0003"])
-        # reviewed low priority: adapt.c is built, but review found the defect only in code no config builds
-        attempts = {"CVE-2026-0006": {"6.18": {"outcome": "unpatched", "priority": "low",
-                                               "priority_reason": "the defect is only in bar.c, which no config builds"}}}
+        # reviewed low priority: adapt.c is built, but review found the defect only in baz.c, which no config builds
+        d = self.out / "built-files"
+        mark = {"outcome": "unpatched", "priority": "low", "priority_files": ["baz.c"],
+                "priority_reason": "the defect is only in baz.c, which no config builds"}
+        attempts = {"CVE-2026-0006": {"6.18": dict(mark)}}
         v[self.E].cves.append("CVE-2026-0007")   # a second CVE without the mark keeps the fix at normal priority
-        self.assertEqual((built.mark_reviewed([res], attempts), v[self.E].priority), (0, ""))
+        self.assertEqual((built.mark_reviewed([res], attempts, self.repo, d), v[self.E].priority), (0, ""))
         v[self.E].cves.remove("CVE-2026-0007")
-        self.assertEqual(built.mark_reviewed([res], attempts), 1)
+        attempts["CVE-2026-0006"]["6.18"]["priority_files"] = []            # a mark without files has no effect
+        self.assertEqual(built.mark_reviewed([res], attempts, self.repo, d), 0)
+        attempts["CVE-2026-0006"]["6.18"]["priority_files"] = ["adapt.c"]   # a config builds that file: no effect
+        self.assertEqual(built.mark_reviewed([res], attempts, self.repo, d), 0)
+        self.assertEqual(built.mark_reviewed([res], {"CVE-2026-0006": {"6.18": dict(mark)}}, self.repo), 0)  # no lists
+        attempts["CVE-2026-0006"]["6.18"] = dict(mark)
+        self.assertEqual(built.mark_reviewed([res], attempts, self.repo, d), 1)
         self.assertEqual((v[self.E].priority, v[self.E].priority_reason),
-                         (built.LOW, "the defect is only in bar.c, which no config builds"))
+                         (built.LOW, "the defect is only in baz.c, which no config builds"))
         self.assertEqual({r["upstream"]: r for r in emit.unpatched([res])}[self.E]["priority"], "low")  # still open
-        self.assertEqual(built.mark_reviewed([res], attempts), 0)                                      # once
+        self.assertEqual(built.mark_reviewed([res], attempts, self.repo, d), 0)                        # once
+        # a later config builds baz.c: the next run leaves the fix at normal priority
+        res = self.run_with(self.lists(built_files=("adapt.c", "foo.c", "baz.c")))
+        v = {c.upstream: c for c in res.candidates}
+        self.assertEqual((built.mark_reviewed([res], attempts, self.repo, d), v[self.E].priority), (0, ""))
 
     def test_no_marking_without_complete_lists(self):
         for d in (self.lists(complete=False), self.lists(failed=["board edge"]), self.tmp / "nothing"):

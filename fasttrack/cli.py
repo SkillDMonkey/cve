@@ -180,7 +180,8 @@ def _publish(cfg, results) -> int:
     # Work-package results (attempts.json): a "not affected" leaves the open list.
     attempts_file = out / "attempts.json"
     attempts = json.loads(attempts_file.read_text()) if attempts_file.exists() else {}
-    built.mark_reviewed(results, attempts)   # reviewed low priority: the defect is only in code no config builds
+    # reviewed low priority: the defect is only in code no config builds, checked again on every run
+    built.mark_reviewed(results, attempts, Path(cfg["data"]) / "linux", out / "built-files")
     (out / "report.md").write_text(emit.report(results, events, attempts))
     (out / "unpatched.json").write_text(json.dumps(emit.unpatched(results), indent=2) + "\n")
     (out / "cves.json").write_text(json.dumps(emit.index(results, attempts), indent=2) + "\n")
