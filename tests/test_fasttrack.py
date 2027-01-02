@@ -1200,6 +1200,14 @@ class TestDropped(Fixture):
         self.assertEqual(sorted(drops), sorted([self.A, self.C]))   # qux came back and was moved: not a drop
         self.assertEqual((drops[self.C].file, drops[self.C].date), (f"{s}/baz.patch", "2026-10-02T12:00:00Z"))
         self.assertEqual((drops[self.A].file, drops[self.A].date), ("foo.patch", "2026-10-06T12:00:00Z"))
+        # the same patch staged twice: the removal of the second copy is not a drop
+        step("2026-10-07", "Fixes for all trees", {f"{s}/dup.patch": self.B, f"{s}/dup-123.patch": self.B})
+        (src / s / "dup-123.patch").write_text((src / s / "dup.patch").read_text())
+        sh(src, "git", "commit", "-qam", "byte for byte the same")
+        step("2026-10-08", "drop duplicate staging patches", {f"{s}/dup-123.patch": None})
+        self.assertNotIn(self.B, queue.dropped(src, (6, 18)))
+        step("2026-10-09", "drop dup from staging", {f"{s}/dup.patch": None})
+        self.assertEqual(queue.dropped(src, (6, 18))[self.B].file, f"{s}/dup.patch")
 
     def test_posts_before_the_drop_are_skipped(self):
         drop = queue.dropped(self.history(), (6, 18))[self.C]

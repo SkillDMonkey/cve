@@ -197,7 +197,8 @@ dropped. Candidates can also be dropped before they reach the queue: they wait i
 ("Fixes for all trees"), and every few days they move into `queue-X.Y/` under the same file name
 ("merge staging into queue"). A file that leaves `staging-X.Y/` in the commit that adds it to
 `queue-X.Y/` was moved; one that leaves staging and does not enter the queue in that commit counts
-as dropped, with `staging-X.Y/<name>` as its file. Its file is then read once, for its upstream commit. `cve` skips the posts of that commit
+as dropped, with `staging-X.Y/<name>` as its file. The removal of a copy is not a drop when the same
+patch stays under another name. Its file is then read once, for its upstream commit. `cve` skips the posts of that commit
 that are older than the drop, and logs it. A post newer than the drop (a fixed version) is still
 taken. `fasttrack dropped` lists the `stable-list` patches already in `patches/<series>/` whose
 commit was dropped after they were taken, and writes `dropped.json`.

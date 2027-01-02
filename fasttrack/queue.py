@@ -157,7 +157,10 @@ def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict
                 oids.append(_git(history, "rev-parse", "--verify", "--quiet", rev).strip())
             except subprocess.CalledProcessError:
                 oids.append("")
-    readable = [(g, oid) for g, oid in zip(gone, oids) if oid]
+    # A second copy of a patch that stays under another name was not dropped ("drop duplicate staging patches").
+    kept = {sha: set(_git(history, "ls-tree", "--format=%(objectname)", sha, *(f"{d}/" for d in dirs)).split())
+            for sha in {sha for _, sha, _, _ in gone}}
+    readable = [(g, oid) for g, oid in zip(gone, oids) if oid and oid not in kept[g[1]]]
     if not readable:
         return {}
     out: dict[str, Drop] = {}
