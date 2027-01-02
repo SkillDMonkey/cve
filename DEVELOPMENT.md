@@ -50,7 +50,7 @@ The tool is written in Python 3. `fasttrack.sh` and `scripts/build-test.sh` are 
 | Source | Gives | Role |
 |---|---|---|
 | `stable-queue.git` | stable maintainers' backports queued for the next point release | preferred; days ahead of the release |
-| `stable-queue.git` history | patches stable review dropped from the queue (`stable_queue_history_days`) | a post of a dropped patch is not taken |
+| `stable-queue.git` history | patches stable review dropped from the queue or from staging (`stable_queue_history_days`) | a post of a dropped patch is not taken |
 | `vulns.git` | CVE records: mainline fix commits, per-series affected / fixed-in | decides what is a security fix and what is still open |
 | `linux.git` `master` + `linux-X.Y.y` | the base to verify on; mainline commits to pick | — |
 | kernel.org `releases.json` | latest release per series | warns when the mirror is stale |
@@ -193,7 +193,11 @@ and the posts are still there. A release instead moves the queue to `releases/X.
 `sync` keeps `stable_queue_history_days` (default 180 in `fasttrack.yaml`, 0 turns it off) of
 stable-queue history in `data/stable-queue-history`: a partial clone without file contents, about
 35 MB. A patch whose last event in `queue-X.Y/` is a deletion that was not a release counts as
-dropped. Its file is then read once, for its upstream commit. `cve` skips the posts of that commit
+dropped. Candidates can also be dropped before they reach the queue: they wait in `staging-X.Y/`
+("Fixes for all trees"), and every few days they move into `queue-X.Y/` under the same file name
+("merge staging into queue"). A file that leaves `staging-X.Y/` in the commit that adds it to
+`queue-X.Y/` was moved; one that leaves staging and does not enter the queue in that commit counts
+as dropped, with `staging-X.Y/<name>` as its file. Its file is then read once, for its upstream commit. `cve` skips the posts of that commit
 that are older than the drop, and logs it. A post newer than the drop (a fixed version) is still
 taken. `fasttrack dropped` lists the `stable-list` patches already in `patches/<series>/` whose
 commit was dropped after they were taken, and writes `dropped.json`.

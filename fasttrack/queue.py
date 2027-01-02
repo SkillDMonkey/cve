@@ -103,36 +103,50 @@ def _blobs(repo: Path, oids: list[str]) -> list[str]:
 
 
 def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict[str, Drop]:
-    """Upstream sha → the drop, for patches whose last event in queue-X.Y/ is a removal
-    that was not a release. ``history`` is a clone of stable-queue with history (a
-    blob-less partial clone is enough: only the dropped files are read)."""
+    """Upstream sha → the drop, for patches whose last event in queue-X.Y/ or staging-X.Y/
+    is a removal that was not a release or a move. ``history`` is a clone of stable-queue
+    with history (a blob-less partial clone is enough: only the dropped files are read).
+
+    staging-X.Y/ holds candidates before they reach the queue: every few days they move
+    into queue-X.Y/ under the same file name ("merge staging into queue"). So a file that
+    leaves staging-X.Y/ in the commit that adds it to queue-X.Y/ was moved; one that
+    leaves staging and does not enter the queue in that commit was dropped there, and its
+    ``Drop.file`` is ``staging-X.Y/<name>``."""
     label = f"{series[0]}.{series[1]}"
     released = re.compile(rf"releases/{re.escape(label)}\.\d+/(.+)$")
+    dirs = (f"queue-{label}", f"staging-{label}")
     log = _git(history, "log", "--reverse", "--no-renames", "--format=@%H %ct", "--name-status",
-               ref, "--", f"queue-{label}/", "releases/")
-    commits: list[tuple[str, str, list[tuple[str, str]], set[str]]] = []
+               ref, "--", *(f"{d}/" for d in dirs), "releases/")
+    commits: list[tuple[str, str, list[tuple[str, str, str]], set[str]]] = []
     for line in log.splitlines():
         if line.startswith("@"):
             sha, ts = line[1:].split()
             commits.append((sha, utc(datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc)), [], set()))
         elif line.strip() and commits:
             status, path = line[0], line.split("\t")[-1]
-            if path.startswith(f"queue-{label}/") and not path.endswith("/series"):
-                commits[-1][2].append((status, path.split("/", 1)[1]))
+            top, _, name = path.partition("/")
+            if top in dirs and name and name != "series":
+                commits[-1][2].append((status, top, name))
             elif status == "A" and (m := released.match(path)):
                 commits[-1][3].add(m.group(1))
-    last: dict[str, tuple[str, str, str]] = {}          # file → (event, commit, date)
-    for sha, day, queued, rel in commits:
-        for status, name in queued:
-            if status == "A":
-                last[name] = ("queued", sha, day)
-            elif status == "D":
-                last[name] = ("released" if name in rel else "dropped", sha, day)
-    gone = [(name, sha, day) for name, (event, sha, day) in last.items() if event == "dropped"]
+    last: dict[str, tuple[str, str, str, str]] = {}     # file → (event, commit, date, directory)
+    for sha, day, changes, rel in commits:
+        queued_now = {name for status, top, name in changes if status == "A" and top == dirs[0]}
+        for status, top, name in changes:
+            if top == dirs[0]:
+                if status == "A":
+                    last[name] = ("queued", sha, day, top)
+                elif status == "D":
+                    last[name] = ("released" if name in rel else "dropped", sha, day, top)
+            elif status == "A" and last.get(name, ("",))[0] != "queued":
+                last[name] = ("staged", sha, day, top)
+            elif status == "D" and name not in queued_now and last.get(name, ("",))[0] == "staged":
+                last[name] = ("dropped", sha, day, top)
+    gone = [(name, sha, day, top) for name, (event, sha, day, top) in last.items() if event == "dropped"]
     if not gone:
         return {}
     # Blob ids come from trees; cat-file then fetches the missing blobs of a partial clone.
-    revs = [f"{sha}^:queue-{label}/{name}" for name, sha, _ in gone]
+    revs = [f"{sha}^:{top}/{name}" for name, sha, _, top in gone]
     try:
         oids = _git(history, "rev-parse", *revs).split()
     except subprocess.CalledProcessError:
@@ -147,12 +161,12 @@ def dropped(history: Path, series: tuple[int, int], ref: str = "master") -> dict
     if not readable:
         return {}
     out: dict[str, Drop] = {}
-    for (name, sha, day), body in zip([g for g, _ in readable], _blobs(history, [oid for _, oid in readable])):
+    for (name, sha, day, top), body in zip([g for g, _ in readable], _blobs(history, [oid for _, oid in readable])):
         m = _UPSTREAM.search(body)
         if m:
             up = m.group(1) or m.group(2)
             if up not in out or out[up].date < day:
-                out[up] = Drop(up, name, sha, day)
+                out[up] = Drop(up, name if top == dirs[0] else f"{top}/{name}", sha, day)
     return out
 
 

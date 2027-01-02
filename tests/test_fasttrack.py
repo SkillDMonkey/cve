@@ -1166,6 +1166,41 @@ class TestDropped(Fixture):
         self.assertEqual((drops[self.C].file, drops[self.C].date), ("baz-fix-race.patch", "2026-10-06T12:00:00Z"))
         self.assertEqual(queue.dropped(self.data / "stable-queue-history", (6, 1)), {})
 
+    def test_staging_drops_count_and_moves_do_not(self):
+        """staging-X.Y/: a file moved into the queue under the same name is not a drop; one
+        that leaves staging without entering the queue is, and so is a later queue drop."""
+        src = self.tmp / "sq-staging"
+        src.mkdir()
+        sh(src, "git", "init", "-q", "-b", "master")
+        sh(src, "git", "config", "user.email", "t@t")
+        sh(src, "git", "config", "user.name", "t")
+
+        def step(day, msg, files):
+            for path, sha in files.items():
+                f = src / path
+                if sha is None:
+                    f.unlink()
+                else:
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    f.write_text(f"Subject: [PATCH] {f.name}\n\ncommit {sha} upstream.\n\n")
+            sh(src, "git", "add", "-A")
+            env = {**os.environ, "GIT_AUTHOR_DATE": f"{day}T12:00:00Z", "GIT_COMMITTER_DATE": f"{day}T12:00:00Z"}
+            subprocess.run(["git", "commit", "-q", "-m", msg], cwd=src, check=True, env=env)
+
+        s, q = "staging-6.18", "queue-6.18"
+        step("2026-10-01", "Fixes for all trees", {f"{s}/foo.patch": self.A, f"{s}/baz.patch": self.C,
+                                                   f"{s}/qux.patch": self.D})
+        step("2026-10-02", "drop baz from staging", {f"{s}/baz.patch": None})
+        step("2026-10-03", "drop qux from staging", {f"{s}/qux.patch": None})
+        step("2026-10-04", "Fixes for all trees", {f"{s}/qux.patch": self.D})
+        step("2026-10-05", "merge staging into queue", {f"{s}/foo.patch": None, f"{q}/foo.patch": self.A,
+                                                       f"{s}/qux.patch": None, f"{q}/qux.patch": self.D})
+        step("2026-10-06", "drop foo from the queue", {f"{q}/foo.patch": None})
+        drops = queue.dropped(src, (6, 18))
+        self.assertEqual(sorted(drops), sorted([self.A, self.C]))   # qux came back and was moved: not a drop
+        self.assertEqual((drops[self.C].file, drops[self.C].date), (f"{s}/baz.patch", "2026-10-02T12:00:00Z"))
+        self.assertEqual((drops[self.A].file, drops[self.A].date), ("foo.patch", "2026-10-06T12:00:00Z"))
+
     def test_posts_before_the_drop_are_skipped(self):
         drop = queue.dropped(self.history(), (6, 18))[self.C]
         old, new = self.posted("Thu, 1 Oct 2026 08:00:00 +0000"), self.posted("Mon, 12 Oct 2026 08:00:00 +0000")
