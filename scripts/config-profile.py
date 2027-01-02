@@ -42,6 +42,8 @@ Output, written again on every run:
   keep the profile failures of a PR collapsed and show the rest.
 - ``built-files/PROFILE.md``: the same, to read: the counts and the misaligned options.
 
+A config of an architecture the checker does not support (loong64) is in no category: ``unsupported`` lists it.
+
 ``--stale`` checks nothing: it prints how many full configs the profile does not cover with the checker commit
 ``--checker-ref`` (new, changed or removed configs, or all of them with another checker commit or no profile), for the
 workflow's plan.
@@ -66,7 +68,11 @@ TAG = {True: "written", False: "not written", None: "unknown"}
 OPTION = re.compile(r"^(?:# )?(CONFIG_\w+)(?:=| is not set)", re.M)
 VERSION = re.compile(r"^# Linux/\S+ (\S+) Kernel Configuration", re.M)
 FAR = 10   # misaligned failures from which a config is listed among the furthest from the profile
-BRANCH = re.compile(r"-(current|edge|legacy|vendor|cloud)(-[a-z0-9]+)?$")
+BRANCH = re.compile(r"-(current|edge|legacy|oldlts|vendor|cloud)(-[a-z0-9]+)?$")
+
+
+class Unsupported(Exception):
+    """The checker does not know the architecture of the config."""
 
 
 def family(config: str) -> str:
@@ -84,6 +90,8 @@ def check(checker: Path, text: str) -> list[dict]:
                             "import sys; sys.path.insert(0, sys.argv[1]); sys.argv = ['kernel-hardening-checker', '-c', sys.argv[2], '-m', 'json'];"
                             "from kernel_hardening_checker import main; main()", str(checker), f.name],
                            capture_output=True, text=True, timeout=300)
+    if p.returncode and "failed to detect architecture" in p.stdout + p.stderr:
+        raise Unsupported
     if p.returncode or not p.stdout.strip().startswith("["):
         raise RuntimeError(f"kernel-hardening-checker rc={p.returncode}: {(p.stderr or p.stdout)[-300:]}")
     return json.loads(p.stdout)
@@ -200,6 +208,9 @@ def markdown(p: dict) -> str:
         o += ["**Provisional:** " + "; ".join(why) + ". The conclusions for these architectures and families are provisional: "
               "an Armbian failure there may be one of a single config. Architectures: " + (", ".join(pa) or "none")
               + "; families: " + (", ".join(pf) or "none") + ".", ""]
+    if p.get("unsupported"):
+        o += ["**Not checked:** the checker does not support the architecture of "
+              + ", ".join(f"`{k}`" for k in sorted(p["unsupported"])) + ".", ""]
     tagged = all("tag" in c for c in cs.values())
     if tagged:
         tags = [t for c in cs.values() for t in c["tag"].values()]
@@ -264,7 +275,7 @@ def stale(out: Path, commit: str) -> int:
         prof = json.loads((out / PROFILE).read_text())
     except (OSError, ValueError):
         return len(files)
-    old = prof.get("checked", {}) if prof.get("checker") == commit else {}
+    old = {**prof.get("checked", {}), **prof.get("unsupported", {})} if prof.get("checker") == commit else {}
     n = sum(1 for k in old if k not in files)
     for k, f in files.items():
         text = lzma.decompress(f.read_bytes()).decode("utf-8", "replace")
@@ -274,13 +285,11 @@ def stale(out: Path, commit: str) -> int:
 
 
 def update(out: Path, checker: Path, build: Path | None = None) -> dict:
-    old = {}
-    if (out / PROFILE).exists():
-        old = json.loads((out / PROFILE).read_text()).get("checked", {})
+    prof = json.loads((out / PROFILE).read_text()) if (out / PROFILE).exists() else {}
+    old, old_checks = prof.get("checked", {}), prof.get("checks", {})
     commit = subprocess.run(["git", "-C", str(checker), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    old_checks = json.loads((out / PROFILE).read_text()).get("checks", {}) if (out / PROFILE).exists() else {}
     index = json.loads((out / "index.json").read_text()) if (out / "index.json").exists() else {}
-    checked, checks, present, kernel = {}, {}, {}, {}
+    checked, checks, present, kernel, unsupported = {}, {}, {}, {}, {}
     for f in sorted(out.glob("*--*--*.config.xz")):
         k = f.name.removesuffix(".config.xz")
         text = lzma.decompress(f.read_bytes()).decode("utf-8", "replace")
@@ -293,16 +302,21 @@ def update(out: Path, checker: Path, build: Path | None = None) -> dict:
             checks.update({o: old_checks[o] for o in fail if o in old_checks})
         else:
             # only the kernel config checks: cmdline and sysctl are not in a .config
-            rows = [r for r in check(checker, text) if r.get("type") == "kconfig" and not r.get("check_result_bool")]
+            try:
+                rows = [r for r in check(checker, text) if r.get("type") == "kconfig" and not r.get("check_result_bool")]
+            except Unsupported:
+                unsupported[k] = {"sha256": sha}
+                continue
             fail = sorted({r["option_name"] for r in rows})
             checks.update({r["option_name"]: {"decision": r.get("decision", ""), "reason": r.get("reason", "")} for r in rows})
         # not in the config: read from the full config itself, on a cached result too
         checked[k] = {"sha256": sha, "checker": commit, "fail": fail,
                       "not_in_config": sorted(o for o in fail if o not in present[k])}
     expected = set(index.get("lists", {})) | {k for s in index.get("series", {}).values() for k in s.get("missing", [])}
+    expected -= set(unsupported)
     profile = {"checker": commit, "armbian_build": index.get("armbian_build", ""),
                **classify(checked, checks, build, present, kernel, expected, index.get("failed_dumps", [])),
-               "checked": checked, "checks": dict(sorted(checks.items()))}
+               "unsupported": unsupported, "checked": checked, "checks": dict(sorted(checks.items()))}
     (out / PROFILE).write_text(json.dumps(profile, indent=1, sort_keys=True) + "\n")
     (out / "PROFILE.md").write_text(markdown(profile))
     return {"configs": len(checked), "misaligned": len(profile["misaligned"])}

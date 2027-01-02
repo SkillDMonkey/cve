@@ -521,6 +521,41 @@ class TestConfigProfile(unittest.TestCase):
                 p = json.loads((out / cp.PROFILE).read_text())
                 self.assertEqual(p["configs"]["7.3--linux-a-edge--arm64"]["line"], ["CONFIG_M"])
 
+    def test_unsupported_architecture_and_oldlts(self):
+        """A config the checker does not support does not stop the profile; an oldlts config is in its family."""
+        import importlib.util
+        import lzma
+        spec = importlib.util.spec_from_file_location("config_profile", Path(__file__).resolve().parent.parent / "scripts" / "config-profile.py")
+        cp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cp)
+        self.assertEqual(cp.family("linux-bcm2711-oldlts"), cp.family("linux-bcm2711-current"))
+        a, loong = "7.3--linux-a-current--arm64", "7.3--linux-l-current--loong64"
+
+        def run(cmd, **kw):
+            if cmd[0] == "git":
+                return unittest.mock.Mock(stdout="c0ffee\n")
+            if "loong64" in Path(cmd[-1]).read_text():
+                return unittest.mock.Mock(returncode=1, stdout="", stderr="[-] ERROR: failed to detect architecture in kconfig\n")
+            return unittest.mock.Mock(returncode=0, stderr="", stdout=json.dumps(
+                [{"type": "kconfig", "option_name": "CONFIG_S", "check_result_bool": False}]))
+        with tempfile.TemporaryDirectory() as d, unittest.mock.patch.object(cp.subprocess, "run", run):
+            out = Path(d)
+            for k in (a, loong):
+                (out / f"{k}.config.xz").write_bytes(lzma.compress(f"{k}\n".encode()))
+            (out / "index.json").write_text(json.dumps({"lists": {a: {}, loong: {}}}))
+            self.assertEqual(cp.update(out, out)["configs"], 1)
+            p = json.loads((out / cp.PROFILE).read_text())
+            self.assertEqual((list(p["configs"]), list(p["unsupported"]), p["unchecked"]), ([a], [loong], []))
+            self.assertIn(f"does not support the architecture of `{loong}`", (out / "PROFILE.md").read_text())
+            # the plan does not count it again, until it changes
+            self.assertEqual(cp.stale(out, "c0ffee"), 0)
+            (out / f"{loong}.config.xz").write_bytes(lzma.compress(b"loong64 changed\n"))
+            self.assertEqual(cp.stale(out, "c0ffee"), 1)
+            # any other checker error still stops the profile
+            with unittest.mock.patch.object(cp.subprocess, "run", return_value=unittest.mock.Mock(returncode=1, stdout="", stderr="boom")):
+                with self.assertRaises(RuntimeError):
+                    cp.check(out, "x")
+
     def test_counts_evidence_and_completeness(self):
         """Review of armbian/cve#410: line failures count every failing config, dependency evidence comes from the same
         kernel, an unchecked config makes its groups provisional, absence is read from the config, the plan sees a stale profile."""

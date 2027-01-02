@@ -136,6 +136,7 @@ full config at all is listed in `not_in_config`; that kernel can still have the 
 config of the same kernel (version in the config header, architecture and source tree) has it, the failure is also in
 `dependency_off`. A config that `index.json` knows without its full config here is listed in `unchecked`, and its architecture
 and family in `provisional` (all of them while there are failed dumps): an Armbian failure there may be one of a single config.
+A config whose architecture the checker does not support (loong64) is listed in `unsupported` and is in no category.
 Only changed configs are checked again. The profile step does not hold back the lists: if the checker or the profile fails, the
 lists are committed without it, and `config-profile.py --stale` makes the next plan run again for a missing or stale profile.
 
